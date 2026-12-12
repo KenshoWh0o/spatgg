@@ -63,6 +63,7 @@ export type Overrides = {
     sources: Source[];
   };
   recipes: { status: Status; note: Localized; source: Source };
+  art?: { base: string; status: Status; note: Localized; source: Source; files: Record<string, string> };
 };
 
 export type Derived = {
@@ -163,6 +164,7 @@ export function buildGameData(raw: RawInputs): GameData {
       forms,
       icon: imageUrl(version, 'tft-champion', fr.image.icon ?? fr.image.full),
       splash: imageUrl(version, 'tft-champion', fr.image.full),
+      art: ov.art?.files[fr.id] ? `${ov.art.base}${ov.art.files[fr.id]}` : null,
       plannerCode,
       plannerCodeStatus: plannerCode == null ? 'unknown' : tp.codes[fr.id] ? tp.status : (extra?.status ?? 'unknown'),
       unlockable: unlockIds.has(fr.id),
@@ -236,6 +238,7 @@ export function buildGameData(raw: RawInputs): GameData {
     },
     ov.variableTraits.source,
     ov.recipes.source,
+    ...(ov.art ? [ov.art.source] : []),
     ...ov.shop.sources,
     ...tp.sources,
   ];

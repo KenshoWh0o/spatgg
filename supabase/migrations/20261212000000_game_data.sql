@@ -27,6 +27,7 @@ create table if not exists public.champions (
   forms text[] not null default '{}',
   icon text not null,
   splash text not null,
+  art text,
   planner_code integer,
   planner_code_status text not null,
   unlockable boolean not null default false,

@@ -6,7 +6,8 @@
   "description": "Données du set en cours (Data Dragon + compléments), import et outils (codes d'équipe, traits).",
   "exports": {
     ".": "./src/index.ts",
-    "./data.json": "./data/current.json"
+    "./data.json": "./data/current.json",
+    "./team-code": "./src/team-code.ts"
   },
   "scripts": {
     "import": "tsx src/cli/import.ts",
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "^22",
+    "sharp": "0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"

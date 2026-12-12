@@ -48,6 +48,8 @@ export type Champion = {
   traitsStatus: Status;
   icon: string;
   splash: string;
+  /** Illustration carrée haute définition (fichiers du client via CommunityDragon), si connue. */
+  art: string | null;
   /** Formes successives (Séraphine) : le champion n'a qu'un de ces traits à la fois. */
   forms: string[];
   /** Identifiant du planificateur d'équipe du jeu (null si inconnu). */

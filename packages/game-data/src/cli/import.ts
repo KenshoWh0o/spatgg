@@ -2,14 +2,16 @@
  * Import du set en cours, en une commande : `pnpm data:import` (à la racine du dépôt).
  * 1. Télécharge Data Dragon (dernière version, FR et EN) et les recettes CommunityDragon.
  * 2. Ajoute les compléments du dépôt (overrides/set<N>.json, overrides/derived-set<N>.json).
- * 3. Écrit data/current.json, lu par le site.
- * 4. Si SUPABASE_URL et SUPABASE_SECRET_KEY sont définies, envoie aussi les données dans Supabase.
+ * 3. Copie les images (réduites, en WebP) dans apps/web/public/game/<version>/.
+ * 4. Écrit data/current.json, lu par le site.
+ * 5. Si SUPABASE_URL et SUPABASE_SECRET_KEY sont définies, envoie aussi les données dans Supabase.
  */
 import fs from 'node:fs';
 import { buildGameData, type Derived, type Overrides, type RawInputs } from '../build';
 import { fetchDD, getJson, latestVersion, type DDFile } from '../ddragon';
 import { pushToSupabase } from '../supabase';
 import { checkGameData } from '../check';
+import { localizeAssets } from '../assets';
 
 const SET = Number(process.env.TFT_SET ?? 19);
 const CDRAGON_ITEMS = 'https://raw.communitydragon.org/latest/cdragon/tft/en_us.json';
@@ -44,7 +46,7 @@ const [champion, trait, item, augments, unlockable, encounters, cd] = await Prom
   getJson<{ items: RawInputs['cdItems'] }>(CDRAGON_ITEMS),
 ]);
 
-const data = buildGameData({
+const built = buildGameData({
   version,
   champion,
   trait,
@@ -57,6 +59,10 @@ const data = buildGameData({
   derived,
   generatedAt: new Date().toISOString(),
 });
+
+// Images copiées dans le site (apps/web/public/game/<version>/), sauf si IMPORT_ASSETS=0.
+const publicDir = new URL('../../../../apps/web/public', import.meta.url).pathname;
+const data = process.env.IMPORT_ASSETS === '0' ? built : await localizeAssets(built, publicDir);
 
 const report = checkGameData(data);
 for (const line of report.warnings) console.warn(`Attention : ${line}`);

@@ -32,6 +32,7 @@ export function supabaseRows(data: GameData) {
       forms: c.forms,
       icon: c.icon,
       splash: c.splash,
+      art: c.art,
       planner_code: c.plannerCode,
       planner_code_status: c.plannerCodeStatus,
       unlockable: c.unlockable,
