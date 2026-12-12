@@ -26,14 +26,14 @@ const PATCH_ART = championById.get('DA_19_Ahri')?.art ?? game.champions[0].splas
 
 /**
  * Accueil, phase 1 : recherche de joueur visible mais désactivée (elle arrive avec les profils), carte du
- * patch en cours, top compos (phase 2, privée) et déblocages tirés des données du jeu.
+ * patch en cours, top compos (phase 2) et déblocages tirés des données du jeu.
  */
 export default async function HomePage() {
   const t = await getTranslations('home');
   const locale = await getLocale();
   const unlockableCount = game.champions.filter((c) => c.unlockable).length;
   const tm = await getTranslations('metaPage');
-  // Top compos (phase 2, privée) : les 4 premières du classement, visibles seulement hors production publique.
+  // Top compos (phase 2) : les 4 premières du classement, visibles seulement hors production publique.
   const topComps = statsVisible ? stats.comps.slice(0, 4) : [];
 
   return (

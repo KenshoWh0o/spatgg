@@ -311,7 +311,7 @@
     "rank": "Émeraude et plus",
     "region": "EUW",
     "queue": "Classé",
-    "privateNote": "Version privée : ces chiffres viennent de parties récupérées avec une clé de développement Riot. Ils ne seront publics qu'après la validation de spatgg par Riot.",
+    "privateNote": "Version d'essai : ces chiffres viennent d'un échantillon de parties récupérées avec une clé de développement Riot, mis à jour à la main. Ils changeront à mesure que l'échantillon grandit.",
     "popularTitle": "Les plus jouées",
     "popularNote": "part des plateaux",
     "tierTitle": "Tier {tier}",

@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Outil Emblèmes (phase 2, privée) : saisie manuelle de 1 à 4 emblèmes, plusieurs compos proposées à partir de
+ * Outil Emblèmes (phase 2) : saisie manuelle de 1 à 4 emblèmes, plusieurs compos proposées à partir de
  * statistiques figées. Aucune lecture de la partie en cours (règles de Riot, dossier d'expertise section 12).
  */
 export default async function Page() {

@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('title') };
 }
 
-/** Méta : les compos détectées dans nos parties, classées par tier (phase 2, privée tant que Riot n'a pas validé). */
+/** Méta : les compos détectées dans nos parties, classées par tier (phase 2). */
 export default async function Page() {
   const t = await getTranslations('metaPage');
   if (!statsVisible) return <ComingSoon title={t('title')} />;

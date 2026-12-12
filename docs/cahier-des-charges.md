@@ -448,6 +448,7 @@ Ces décisions ont été validées le 12 décembre 2026 et s'appliquent à tout 
 | Logo | Spatule dont la tête est une case hexagonale arrondie, dégradé or, violet, bleu ; logotype « spatgg » avec le « gg » au même dégradé |
 | Montée de niveau | Bande simple par stage comme MetaTFT, sans plan de jeu détaillé |
 | Notes de patch | Fonction phare : récap visuel partageable et chaque changement expliqué en clair |
+| Stats publiques avant la clé de production | Décision du porteur du projet, 12 décembre 2026 : les onglets Méta, Stats et Emblèmes sont publics dès maintenant, sans attendre la clé de production (« mets sur le site public »). Cela remplace « en privé » pour la phase 2. Risque connu : la politique de Riot réserve les clés personnelles et de développement aux projets personnels ou aux prototypes ; Riot peut révoquer la clé. Pour masquer à nouveau : variable `SPATGG_STATS=off` sur Vercel |
 
 **Points encore ouverts**
 

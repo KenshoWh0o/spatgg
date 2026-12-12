@@ -9,11 +9,10 @@ import { championById, game, itemById, traitById, tr } from './game';
 export const stats = raw as unknown as StatsFile;
 
 /**
- * Phase 2 privée (cahier des charges) : les pages de stats ne s'affichent pas sur le site public
- * tant que Riot n'a pas validé le produit. Elles s'affichent en local et sur les déploiements d'aperçu,
- * ou en production si SPATGG_STATS=on.
+ * Pages de stats publiques depuis le 12 décembre 2026 (décision du porteur du projet, cahier des charges,
+ * « Décisions validées »). SPATGG_STATS=off les remplace par « Bientôt » sans toucher au code.
  */
-export const statsVisible = process.env.VERCEL_ENV !== 'production' || process.env.SPATGG_STATS === 'on';
+export const statsVisible = process.env.SPATGG_STATS !== 'off';
 
 /** En dessous de ce nombre de plateaux, un chiffre est grisé (peu fiable). */
 export const RELIABLE = 50;

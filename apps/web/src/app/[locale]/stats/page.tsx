@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('title') };
 }
 
-/** Stats : les champions (catégorie par défaut). Phase 2, privée tant que Riot n'a pas validé. */
+/** Stats : les champions (catégorie par défaut). Phase 2. */
 export default async function Page() {
   const t = await getTranslations('statsPage');
   if (!statsVisible) return <ComingSoon title={t('title')} />;
