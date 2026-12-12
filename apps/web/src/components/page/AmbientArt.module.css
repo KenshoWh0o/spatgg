@@ -1,0 +1,38 @@
+.ambient {
+  /* Hauteur de la zone d'ambiance : dix cibles tactiles (environ un écran de téléphone sur deux). */
+  --ambient-height: calc(var(--touch-target) * 10);
+  --ambient-bleed: calc(var(--blur-ambient) * -2);
+
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--ambient-height);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.image {
+  position: absolute;
+  top: var(--ambient-bleed);
+  left: var(--ambient-bleed);
+  width: calc(100% - 2 * var(--ambient-bleed));
+  max-width: none;
+  height: calc(100% - 2 * var(--ambient-bleed));
+  object-fit: cover;
+  object-position: 60% 20%;
+  filter: blur(var(--blur-ambient)) saturate(1.3);
+  opacity: 0.55;
+}
+
+.ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface-base) 15%, transparent) 0%,
+    var(--surface-base) 100%
+  );
+}

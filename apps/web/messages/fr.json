@@ -32,25 +32,41 @@
     "regionLabel": "Région",
     "searchButton": "Rechercher",
     "searchSoon": "La recherche de joueurs arrive avec les profils.",
-    "patchBadge": "Dernier patch",
     "toolsTitle": "Outils",
     "tools": {
       "planner": {
         "title": "Planificateur",
-        "text": "Compose ton équipe"
+        "text": "Compose ton équipe",
+        "stat": "{count} champions"
       },
       "items": {
         "title": "Objets",
-        "text": "Recettes de tous les objets"
+        "text": "Recettes de tous les objets",
+        "stat": "{count} recettes"
       },
       "reroll": {
         "title": "Calculateur de reroll",
-        "text": "Chances de trouver une unité"
+        "text": "Chances de trouver une unité",
+        "stat": "Niveaux 1 à {max}"
       },
       "encounters": {
         "title": "Rencontres",
-        "text": "Ce que fait chaque rencontre"
+        "text": "Ce que fait chaque rencontre",
+        "stat": "{count} rencontres"
       }
+    },
+    "patch": {
+      "badge": "Patch en cours",
+      "title": "Patch {patch}",
+      "set": "Set {set} : {name}",
+      "facts": "{champions} champions, {traits} traits et {unlockables} champions à débloquer.",
+      "cta": "Composer une équipe",
+      "updated": "Données du jeu du {date}"
+    },
+    "unlocks": {
+      "title": "À débloquer ce set",
+      "more": "Voir les {count} déblocages",
+      "cost": "{cost} PO"
     }
   },
   "soon": {
@@ -63,7 +79,7 @@
     "back": "Retour",
     "planner": {
       "title": "Planificateur",
-      "intro": "Touche une unité pour la poser, touche-la sur le plateau pour l'enlever."
+      "intro": "Touche un champion pour le poser. Touche-le sur le plateau pour changer ses étoiles, le déplacer ou l'enlever."
     },
     "items": {
       "title": "Objets",
@@ -101,5 +117,53 @@
     "title": "Page introuvable",
     "text": "Cette adresse n'existe pas ou a changé.",
     "back": "Retour à l'accueil"
+  },
+  "planner": {
+    "board": "Plateau",
+    "units": "{count, plural, =0 {Aucune unité} one {# unité} other {# unités}} sur le plateau",
+    "level": "Niveau {level}",
+    "emptyCell": "Case vide",
+    "moveHere": "Déplacer ici",
+    "cell": "{name}, {stars} étoile(s)",
+    "traitsTitle": "Traits",
+    "traitsActive": "{count, plural, =0 {Aucun actif} one {# actif} other {# actifs}}",
+    "traitsEmpty": "Pose des champions pour voir leurs traits.",
+    "championsTitle": "Champions",
+    "setLabel": "Set {set}",
+    "costFilter": "Filtrer par coût",
+    "costAll": "Tous",
+    "costValue": "{cost} PO",
+    "search": "Chercher un champion ou un trait",
+    "noResult": "Aucun champion ne correspond.",
+    "add": "Poser {name}",
+    "onBoard": "déjà sur le plateau",
+    "selectedTitle": "Unité choisie",
+    "stars": "Étoiles",
+    "starsValue": "{count} étoile(s)",
+    "form": "Forme",
+    "remove": "Enlever",
+    "close": "Fermer",
+    "moveHint": "Touche une case vide pour l'y déplacer.",
+    "clear": "Vider le plateau",
+    "share": "Copier le lien de l'équipe",
+    "copyCode": "Copier le code d'équipe",
+    "copied": "Code copié. Colle-le dans le planificateur du jeu.",
+    "linkCopied": "Lien de l'équipe copié.",
+    "copyFailed": "Copie impossible : sélectionne le code et copie-le à la main.",
+    "emptyExport": "Pose au moins un champion pour obtenir un code.",
+    "importLabel": "Coller un code d'équipe du jeu",
+    "importButton": "Charger",
+    "importError": "Ce texte n'est pas un code d'équipe du set {set}.",
+    "imported": "Équipe chargée.",
+    "missingCode": "Sans code connu, non inclus : {names}.",
+    "overflow": "Le code du jeu contient au plus 10 champions. Non inclus : {names}.",
+    "starsCount": "compte les étoiles",
+    "unknownTier": "?",
+    "dataTitle": "D'où viennent ces données",
+    "dataTraits": "Traits et paliers déduits par spatgg de {matches} parties classées (Master et plus, EUW, du {from} au {to}). Ils expliquent {agreement} des plateaux observés.",
+    "dataRange": "Un palier écrit « 5–6 » n'a pas encore été observé à son seuil exact. « ? » : palier jamais atteint dans l'échantillon.",
+    "dataStars": "K/DA compte les niveaux d'étoiles de ses champions (fichiers du jeu).",
+    "dataCollab": "Collab change de champions à chaque partie : il n'est pas compté ici.",
+    "dataCode": "Code d'équipe : format et identifiants non documentés par Riot, publiés par des outils communautaires et vérifiés sur un code publié. Sans code connu pour l'instant : {names}."
   }
 }
