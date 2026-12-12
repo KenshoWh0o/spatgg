@@ -1,0 +1,17 @@
+{
+  "name": "spatgg",
+  "private": true,
+  "description": "spatgg — compagnon pour Teamfight Tactics (spatgg.com)",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @spatgg/web dev",
+    "build": "pnpm -r build",
+    "tokens": "pnpm --filter @spatgg/tokens build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  }
+}

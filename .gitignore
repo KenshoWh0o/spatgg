@@ -1,0 +1,32 @@
+# dépendances
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# fichiers générés (recréés à chaque build depuis docs/tokens.json)
+packages/tokens/dist/
+
+# tests
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+
+# secrets : jamais dans git (voir .env.example)
+.env
+.env.*
+!.env.example
+
+# divers
+.DS_Store
+*.pem
+.vercel
+npm-debug.log*
+.pnpm-debug.log*
