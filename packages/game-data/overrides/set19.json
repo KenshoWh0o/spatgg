@@ -1,0 +1,361 @@
+{
+  "patch": "19.1",
+  "set": 19,
+  "setCoreName": "TFTSet19",
+  "setName": {
+    "fr": "Prismatic Tour",
+    "en": "Prismatic Tour"
+  },
+  "variableTraits": {
+    "ids": [
+      "DA_Collab19"
+    ],
+    "status": "official",
+    "note": {
+      "fr": "À chaque partie, un ensemble différent de champions obtient le type Collab.",
+      "en": "Each game, a different set of champions gets the Collab trait."
+    },
+    "source": {
+      "label": "Fichiers du jeu 19.1 (localisation, CommunityDragon)",
+      "url": "https://explore.communitydragon.org/tft/19.1.0/tft/content/localization/game_locchunk1/fr-fr/game_locchunk1.json",
+      "status": "official",
+      "checkedAt": "2026-12-12"
+    }
+  },
+  "forms": {
+    "DA_Seraphine19_Indie": {
+      "traits": [
+        "DA_Seraphine19_IndieTrait",
+        "DA_Seraphine19_RisingStarTrait",
+        "DA_Seraphine19_SuperstarTrait"
+      ],
+      "status": "official",
+      "note": {
+        "fr": "Séraphine commence Indé, devient Étoile montante quand vous obtenez un champion 3 étoiles, puis Superstar. Elle n’a qu’une forme à la fois.",
+        "en": "Seraphine starts as Indie, becomes Rising Star when you get a 3-star champion, then Superstar. She has one form at a time."
+      }
+    }
+  },
+  "starCountedTraits": {
+    "ids": [
+      "DA_KDA19"
+    ],
+    "status": "official",
+    "note": {
+      "fr": "K/DA compte les niveaux d’étoiles des champions K/DA, pas leur nombre.",
+      "en": "K/DA counts the star levels of K/DA champions, not how many there are."
+    }
+  },
+  "shop": {
+    "levels": [
+      {
+        "level": 1,
+        "odds": [
+          100,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 2,
+        "odds": [
+          100,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 3,
+        "odds": [
+          75,
+          25,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 4,
+        "odds": [
+          55,
+          30,
+          15,
+          0,
+          0
+        ]
+      },
+      {
+        "level": 5,
+        "odds": [
+          45,
+          33,
+          20,
+          2,
+          0
+        ]
+      },
+      {
+        "level": 6,
+        "odds": [
+          30,
+          40,
+          25,
+          5,
+          0
+        ]
+      },
+      {
+        "level": 7,
+        "odds": [
+          16,
+          30,
+          43,
+          10,
+          1
+        ]
+      },
+      {
+        "level": 8,
+        "odds": [
+          15,
+          20,
+          32,
+          30,
+          3
+        ]
+      },
+      {
+        "level": 9,
+        "odds": [
+          10,
+          17,
+          25,
+          33,
+          15
+        ]
+      },
+      {
+        "level": 10,
+        "odds": [
+          5,
+          10,
+          20,
+          40,
+          25
+        ]
+      }
+    ],
+    "oddsStatus": "community",
+    "copiesPerChampion": {
+      "1": 30,
+      "2": 25,
+      "3": 18,
+      "4": 10,
+      "5": 9,
+      "7": 9
+    },
+    "copiesStatus": "community",
+    "xpToNext": {
+      "1": 2,
+      "2": 2,
+      "3": 6,
+      "4": 10,
+      "5": 20,
+      "6": 36,
+      "7": 60,
+      "8": 68,
+      "9": 68
+    },
+    "xpStatus": "community",
+    "notes": [
+      {
+        "fr": "Riot ne publie pas la table des probabilités de boutique du set 19 : ces chiffres viennent de deux tables communautaires concordantes (patch 19.1c).",
+        "en": "Riot does not publish the Set 19 shop odds table: these numbers come from two matching community tables (patch 19.1c)."
+      },
+      {
+        "fr": "Officiel (notes 19.1) : le passage du niveau 7 au niveau 8 coûte 60 XP (56 avant).",
+        "en": "Official (19.1 notes): going from level 7 to 8 costs 60 XP (56 before)."
+      },
+      {
+        "fr": "Officiel (notes 19.1) : les unités de plus de 5 PO comptent comme légendaires, avec 9 exemplaires.",
+        "en": "Official (19.1 notes): units above 5 gold count as Legendary, with 9 copies."
+      },
+      {
+        "fr": "Officiel (notes 19.1) : un champion déverrouillable apparaît dans la case la plus à droite de la boutique et partage le même stock.",
+        "en": "Official (19.1 notes): an unlockable champion appears in the rightmost shop slot and shares the same pool."
+      },
+      {
+        "fr": "Inconnu : la répartition exacte entre coût 5 et coût 7 dans la dernière colonne.",
+        "en": "Unknown: the exact split between 5-cost and 7-cost in the last column."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Notes de patch 19.1 (Riot)",
+        "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+        "status": "official",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "label": "TFT Flow, table set 19 (patch 19.1c)",
+        "url": "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+        "status": "community",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "label": "Little Buddy Bot, shop odds set 19 (patch 19.1c)",
+        "url": "https://www.littlebuddybot.com/en/shop-odds/",
+        "status": "community",
+        "checkedAt": "2026-12-12"
+      }
+    ]
+  },
+  "teamPlanner": {
+    "version": "02",
+    "slots": 10,
+    "status": "community",
+    "note": {
+      "fr": "Format non documenté par Riot. Identifiants publiés par des outils communautaires (Blitz/IES), vérifiés par un code publié pour le set 19 et cohérents avec l’ordre alphabétique des noms internes. Le code ne contient ni étoiles, ni objets, ni positions. Baron Nashor occupe deux places dans l’équipe mais une seule case du code.",
+      "en": "Format not documented by Riot. IDs published by community tools (Blitz/IES), checked against a published Set 19 code and consistent with the alphabetical order of internal names. The code holds no stars, items or positions. Baron Nashor takes two team slots but one code slot."
+    },
+    "codes": {
+      "DA_Elise19": 1021,
+      "DA_Gnar19": 1026,
+      "DA_Katarina19": 1036,
+      "DA_Kayn19": 1038,
+      "DA_Lillia19": 1043,
+      "DA_Neeko19": 1052,
+      "DA_Olaf19": 1095,
+      "DA_Sett19": 1064,
+      "DA_Taric19": 1072,
+      "DA_Varus19": 1078,
+      "DA_Yunara19": 1088,
+      "DA_Ziggs19": 1092,
+      "DA_Zoe19": 1093,
+      "DA_Annie19": 1008,
+      "DA_Ashe19": 1010,
+      "DA_Camille19": 1016,
+      "DA_Ezreal19": 1023,
+      "DA_Gragas19": 1027,
+      "DA_Illaoi19": 1029,
+      "DA_Jax19": 1031,
+      "DA_Karthus19": 1035,
+      "DA_Lucian19": 1045,
+      "DA_Lulu19": 1046,
+      "DA_Lux19": 1047,
+      "DA_Qiyana19": 1057,
+      "DA_RenataGlasc19": 1059,
+      "DA_Renekton19": 1060,
+      "DA_Samira19": 1061,
+      "DA_Seraphine19_Indie": 1063,
+      "DA_Tristana19": 1076,
+      "DA_Amumu19": 1007,
+      "DA_Bard19": 1012,
+      "DA_Braum19": 1014,
+      "DA_Briar19": 1015,
+      "DA_Draven19": 1018,
+      "DA_Ekko19": 1020,
+      "DA_Evelynn19": 1022,
+      "DA_Galio19": 1024,
+      "DA_KSante19": 1041,
+      "DA_Kaisa19": 1034,
+      "DA_Malzahar19": 1048,
+      "DA_Senna19": 1062,
+      "DA_Swain19": 1069,
+      "DA_Syndra19": 1070,
+      "DA_Tibbers19": 1075,
+      "DA_Viego19": 1081,
+      "DA_19_Ahri": 1001,
+      "DA_Alistar19": 1005,
+      "DA_Alune19": 1006,
+      "DA_Aurora19": 1011,
+      "DA_Garen19": 1025,
+      "DA_Jhin19": 1032,
+      "DA_Jinx19": 1033,
+      "DA_Kayle19": 1037,
+      "DA_Leona19": 1042,
+      "DA_Locke19": 1044,
+      "DA_Mel19": 1049,
+      "DA_Shyvana19": 1065,
+      "DA_Thresh19": 1074,
+      "DA_Vayne19": 1079,
+      "DA_Wukong19": 1083,
+      "DA_Xayah19": 1084,
+      "DA_Yasuo19": 1085,
+      "DA_Yone19": 1086,
+      "DA_Yorick19": 1087,
+      "DA_Yuumi19": 1089,
+      "DA_Zac19": 1090,
+      "DA_AkaliKDA19": 1004,
+      "DA_Akali_TrueDamage19": 1002,
+      "DA_Aphelios19": 1009,
+      "DA_DrMundo19": 1019,
+      "DA_Gwen19": 1028,
+      "DA_Janna19": 1030,
+      "DA_LeeSin19": 1103,
+      "DA_MissFortune19": 1050,
+      "DA_Nidalee19": 1053,
+      "DA_Nunu19": 1054,
+      "DA_Pyke19": 1056,
+      "DA_Rell19": 1058,
+      "DA_Taliyah19": 1071,
+      "DA_Teemo19": 1073,
+      "DA_TwistedFate19": 1077,
+      "DA_Vi19": 1080,
+      "DA_Vladimir19": 1082,
+      "DA_Zeri19": 1091,
+      "DA_BaronNashor19": 1013,
+      "DA_Rakan19": 1096,
+      "DA_Smeech19": 1066,
+      "DA_Sona19": 1068
+    },
+    "codesExtra": {
+      "DA_Kennen19": {
+        "code": 1039,
+        "status": "community",
+        "note": "Blitz : 1039 ; Mobalytics attribue 1039 à Kobuko. 1039 = place de Kennen dans l’ordre alphabétique (entre Kayn 1038 et K’Santé 1041)."
+      },
+      "DA_Kobuko19": {
+        "code": 1040,
+        "status": "community",
+        "note": "Blitz : 1040. 1040 = place de Kobuko dans l’ordre alphabétique."
+      }
+    },
+    "missing": {
+      "DA_Graves19": "Les sources publient 1097 pour Graves, Mordekaiser et Nasus à la fois : identifiant réel inconnu.",
+      "DA_Mordekaiser19": "Idem ; l’une des deux places possibles est 1051 (entre Miss Fortune 1050 et Neeko 1052), l’autre est inconnue.",
+      "DA_Nasus19": "Idem."
+    },
+    "sources": [
+      {
+        "label": "Code publié par TFT-Coaching.com (K/DA, set 19)",
+        "url": "https://x.com/TFTCoachingcom/status/2128254641251238005",
+        "status": "community",
+        "checkedAt": "2026-12-12"
+      },
+      {
+        "label": "Table compilée prokjs/tft-tool-set-19 (Blitz/IES, Mobalytics)",
+        "url": "https://github.com/prokjs/tft-tool-set-19/blob/main/data/team_planner_ids.json",
+        "status": "community",
+        "checkedAt": "2026-12-12"
+      }
+    ]
+  },
+  "recipes": {
+    "status": "community",
+    "note": {
+      "fr": "Recettes reprises des données du set 18 (CommunityDragon) pour les objets dont l’identifiant existe encore au set 19. Non revérifiées dans le client du set 19.",
+      "en": "Recipes taken from Set 18 data (CommunityDragon) for items whose ID still exists in Set 19. Not rechecked in the Set 19 client."
+    },
+    "source": {
+      "label": "CommunityDragon, données TFT (set 18)",
+      "url": "https://raw.communitydragon.org/latest/cdragon/tft/fr_fr.json",
+      "status": "community",
+      "checkedAt": "2026-12-12"
+    }
+  }
+}

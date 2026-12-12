@@ -1,0 +1,23 @@
+{
+  "name": "@spatgg/game-data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Données du set en cours (Data Dragon + compléments), import et outils (codes d'équipe, traits).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./data.json": "./data/current.json"
+  },
+  "scripts": {
+    "import": "tsx src/cli/import.ts",
+    "infer": "tsx src/cli/infer.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

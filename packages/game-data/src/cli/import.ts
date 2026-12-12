@@ -1,0 +1,81 @@
+/**
+ * Import du set en cours, en une commande : `pnpm data:import` (à la racine du dépôt).
+ * 1. Télécharge Data Dragon (dernière version, FR et EN) et les recettes CommunityDragon.
+ * 2. Ajoute les compléments du dépôt (overrides/set<N>.json, overrides/derived-set<N>.json).
+ * 3. Écrit data/current.json, lu par le site.
+ * 4. Si SUPABASE_URL et SUPABASE_SECRET_KEY sont définies, envoie aussi les données dans Supabase.
+ */
+import fs from 'node:fs';
+import { buildGameData, type Derived, type Overrides, type RawInputs } from '../build';
+import { fetchDD, getJson, latestVersion, type DDFile } from '../ddragon';
+import { pushToSupabase } from '../supabase';
+import { checkGameData } from '../check';
+
+const SET = Number(process.env.TFT_SET ?? 19);
+const CDRAGON_ITEMS = 'https://raw.communitydragon.org/latest/cdragon/tft/en_us.json';
+
+const readJson = <T>(rel: string): T | null => {
+  const url = new URL(rel, import.meta.url);
+  return fs.existsSync(url) ? (JSON.parse(fs.readFileSync(url, 'utf8')) as T) : null;
+};
+
+const overrides = readJson<Overrides>(`../../overrides/set${SET}.json`);
+if (!overrides) {
+  console.error(`Fichier overrides/set${SET}.json introuvable.`);
+  process.exit(1);
+}
+const derived = readJson<Derived>(`../../overrides/derived-set${SET}.json`);
+
+console.log('Data Dragon : recherche de la dernière version…');
+const version = process.env.DDRAGON_VERSION ?? (await latestVersion());
+console.log(`Version ${version}. Téléchargement FR et EN…`);
+
+const both = async <T>(file: DDFile) => {
+  const [fr, en] = await Promise.all([fetchDD<T>(version, 'fr', file), fetchDD<T>(version, 'en', file)]);
+  return { fr, en };
+};
+const [champion, trait, item, augments, unlockable, encounters, cd] = await Promise.all([
+  both<RawInputs['champion']['fr']>('tft-champion'),
+  both<RawInputs['trait']['fr']>('tft-trait'),
+  both<RawInputs['item']['fr']>('tft-item'),
+  both<RawInputs['augments']['fr']>('tft-augments'),
+  both<RawInputs['unlockable']['fr']>('tft-unlockable'),
+  both<RawInputs['encounters']['fr']>('tft-encounters'),
+  getJson<{ items: RawInputs['cdItems'] }>(CDRAGON_ITEMS),
+]);
+
+const data = buildGameData({
+  version,
+  champion,
+  trait,
+  item,
+  augments,
+  unlockable,
+  encounters,
+  cdItems: cd.items.map((i) => ({ apiName: i.apiName, composition: i.composition ?? [] })),
+  overrides,
+  derived,
+  generatedAt: new Date().toISOString(),
+});
+
+const report = checkGameData(data);
+for (const line of report.warnings) console.warn(`Attention : ${line}`);
+if (report.errors.length) {
+  for (const line of report.errors) console.error(`Erreur : ${line}`);
+  process.exit(1);
+}
+
+const target = new URL('../../data/current.json', import.meta.url);
+fs.mkdirSync(new URL('.', target), { recursive: true });
+fs.writeFileSync(target, JSON.stringify(data, null, 1) + '\n');
+console.log(
+  `Écrit data/current.json : patch ${data.meta.patch}, ${data.champions.length} champions, ${data.traits.length} traits, ` +
+    `${data.items.length} objets, ${data.augments.length} augments, ${data.encounters.length} rencontres, ` +
+    `${data.unlocks.length} déblocages.`,
+);
+
+if (process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY) {
+  await pushToSupabase(data, process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY);
+} else {
+  console.log('Supabase : SUPABASE_URL ou SUPABASE_SECRET_KEY absente, envoi ignoré.');
+}

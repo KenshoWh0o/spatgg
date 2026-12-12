@@ -1,0 +1,2475 @@
+{
+  "set": 19,
+  "generatedAt": "2026-12-12T08:00:43.146Z",
+  "ddragonVersion": "16.24.1",
+  "method": "Traits : candidats = traits présents sur tous les plateaux du champion ; attribution qui explique le plus de comptes réels (num_units), emblèmes compris, en testant le comptage par champion et par étoiles. Paliers : plus petit compte observé pour chaque palier atteint.",
+  "sample": {
+    "source": "API Riot TFT match-v1, parties classées EUW de joueurs Master et plus",
+    "matches": 400,
+    "boards": 3200,
+    "from": "2026-12-08T04:07:10.725Z",
+    "to": "2026-12-12T07:47:51.758Z",
+    "agreement": 0.9563
+  },
+  "champions": {
+    "DA_Galio19": {
+      "traits": [
+        "DA_Frontman19",
+        "DA_Jazz19"
+      ],
+      "boards": 1114
+    },
+    "DA_Mel19": {
+      "traits": [
+        "DA_Arcanist19",
+        "DA_RnB19"
+      ],
+      "boards": 959
+    },
+    "DA_Nasus19": {
+      "traits": [
+        "DA_Bodyguard19",
+        "DA_Virtuosos19"
+      ],
+      "boards": 499
+    },
+    "DA_KSante19": {
+      "traits": [
+        "DA_Bodyguard19",
+        "DA_Heartsteel19"
+      ],
+      "boards": 1067
+    },
+    "DA_Vladimir19": {
+      "traits": [
+        "DA_Arcanist19",
+        "DA_Virtuosos19"
+      ],
+      "boards": 288
+    },
+    "DA_Nunu19": {
+      "traits": [
+        "DA_Frontman19",
+        "DA_Nunu19_UniqueTrait"
+      ],
+      "boards": 208
+    },
+    "DA_Zeri19": {
+      "traits": [
+        "DA_Swiftstriker19",
+        "DA_Zeri19_UniqueTrait"
+      ],
+      "boards": 190
+    },
+    "DA_Bard19": {
+      "traits": [
+        "DA_Jazz19",
+        "DA_Swiftstriker19"
+      ],
+      "boards": 659
+    },
+    "DA_Smeech19": {
+      "traits": [
+        "DA_Jazz19",
+        "DA_Mosher19"
+      ],
+      "boards": 352
+    },
+    "DA_Lillia19": {
+      "traits": [
+        "DA_Bodyguard19",
+        "DA_KDA19"
+      ],
+      "boards": 365
+    },
+    "DA_Qiyana19": {
+      "traits": [
+        "DA_Renegade19",
+        "DA_TrueDamage19"
+      ],
+      "boards": 201
+    },
+    "DA_Kennen19": {
+      "traits": [
+        "DA_Bodyguard19",
+        "DA_TrueDamage19"
+      ],
+      "boards": 413
+    },
+    "DA_Evelynn19": {
+      "traits": [
+        "DA_KDA19",
+        "DA_Renegade19"
+      ],
+      "boards": 285
+    },
+    "DA_Gragas19": {
+      "traits": [
+        "DA_Juggernaut19",
+        "DA_KDA19"
+      ],
+      "boards": 366
+    },
+    "DA_Graves19": {
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Renegade19"
+      ],
+      "boards": 538
+    },
+    "DA_Ekko19": {
+      "traits": [
+        "DA_Juggernaut19",
+        "DA_Prodigy19",
+        "DA_TrueDamage19"
+      ],
+      "boards": 431
+    },
+    "DA_Olaf19": {
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Juggernaut19",
+        "DA_Pentakill19"
+      ],
+      "boards": 837
+    },
+    "DA_Gnar19": {
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Trickshot19"
+      ],
+      "boards": 397
+    },
+    "DA_Yorick19": {
+      "traits": [
+        "DA_Juggernaut19",
+        "DA_Pentakill19"
+      ],
+      "boards": 859
+    },
+    "DA_Vayne19": {
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Trickshot19"
+      ],
+      "boards": 489
+    },
+    "DA_Zac19": {
+      "traits": [
+        "DA_Juggernaut19",
+        "DA_OceanSong19"
+      ],
+      "boards": 573
+    },
+    "DA_Taric19": {
+      "traits": [
+        "DA_Juggernaut19",
+        "DA_OceanSong19"
+      ],
+      "boards": 509
+    },
+    "DA_Pyke19": {
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Renegade19"
+      ],
+      "boards": 676
+    },
+    "DA_TwistedFate19": {
+      "traits": [
+        "DA_Trickshot19",
+        "DA_TwistedFate19_UniqueTrait"
+      ],
+      "boards": 422
+    },
+    "DA_Ziggs19": {
+      "traits": [
+        "DA_Arcanist19",
+        "DA_GlitterBomb19",
+        "DA_Swiftstriker19"
+      ],
+      "boards": 172
+    },
+    "DA_Kobuko19": {
+      "traits": [
+        "DA_Frontman19",
+        "DA_GlitterBomb19"
+      ],
+      "boards": 66
+    },
+    "DA_Lulu19": {
+      "traits": [
+        "DA_Choreographer19",
+        "DA_GlitterBomb19"
+      ],
+      "boards": 145
+    },
+    "DA_Tristana19": {
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Hitmaker19"
+      ],
+      "boards": 55
+    },
+    "DA_Seraphine19_Indie": {
+      "traits": [
+        "DA_Seraphine19_IndieTrait",
+        "DA_Seraphine19_RisingStarTrait",
+        "DA_Seraphine19_SuperstarTrait"
+      ],
+      "boards": 405
+    },
+    "DA_Swain19": {
+      "traits": [
+        "DA_Arcanist19",
+        "DA_DemonVision19",
+        "DA_Frontman19"
+      ],
+      "boards": 790
+    },
+    "DA_Teemo19": {
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Teemo19_UniqueTrait"
+      ],
+      "boards": 59
+    },
+    "DA_Garen19": {
+      "traits": [
+        "DA_Choreographer19",
+        "DA_Garen19_UniqueTrait"
+      ],
+      "boards": 469
+    },
+    "DA_Braum19": {
+      "traits": [
+        "DA_Illbeats19",
+        "DA_Juggernaut19"
+      ],
+      "boards": 462
+    },
+    "DA_Annie19": {
+      "traits": [
+        "DA_Arcanist19",
+        "DA_IonicSpark19",
+        "DA_Juggernaut19"
+      ],
+      "boards": 351
+    },
+    "DA_Shyvana19": {
+      "traits": [
+        "DA_Frontman19",
+        "DA_IonicSpark19"
+      ],
+      "boards": 291
+    },
+    "DA_Lucian19": {
+      "traits": [
+        "DA_Encore19",
+        "DA_Hitmaker19",
+        "DA_Jazz19"
+      ],
+      "boards": 474
+    },
+    "DA_Jinx19": {
+      "traits": [
+        "DA_Hitmaker19",
+        "DA_IonicSpark19"
+      ],
+      "boards": 249
+    },
+    "DA_Yuumi19": {
+      "traits": [
+        "DA_Encore19",
+        "DA_Illbeats19"
+      ],
+      "boards": 264
+    },
+    "DA_Kayle19": {
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Swiftstriker19"
+      ],
+      "boards": 374
+    },
+    "DA_Locke19": {
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Swiftstriker19"
+      ],
+      "boards": 572
+    },
+    "DA_Karthus19": {
+      "traits": [
+        "DA_Arcanist19",
+        "DA_Pentakill19"
+      ],
+      "boards": 86
+    },
+    "DA_Jax19": {
+      "traits": [
+        "DA_Bodyguard19",
+        "DA_EDM19",
+        "DA_Swiftstriker19"
+      ],
+      "boards": 355
+    },
+    "DA_Leona19": {
+      "traits": [
+        "DA_Bodyguard19",
+        "DA_KDA19",
+        "DA_Manager19"
+      ],
+      "boards": 842
+    },
+    "DA_Senna19": {
+      "traits": [
+        "DA_Hitmaker19",
+        "DA_TrueDamage19"
+      ],
+      "boards": 98
+    },
+    "DA_Yasuo19": {
+      "traits": [
+        "DA_Mosher19",
+        "DA_TrueDamage19"
+      ],
+      "boards": 126
+    },
+    "DA_Akali_TrueDamage19": {
+      "traits": [
+        "DA_Akali_TrueDamage19_UniqueTrait",
+        "DA_TrueDamage19"
+      ],
+      "boards": 67
+    },
+    "DA_Amumu19": {
+      "traits": [
+        "DA_Amumu19_UniqueTrait"
+      ],
+      "boards": 139
+    },
+    "DA_Xayah19": {
+      "traits": [
+        "DA_Heavenscale19",
+        "DA_Hitmaker19"
+      ],
+      "boards": 119
+    },
+    "DA_LeeSin19": {
+      "traits": [
+        "DA_Heavenscale19"
+      ],
+      "boards": 45
+    },
+    "DA_Janna19": {
+      "traits": [
+        "DA_Heavenscale19",
+        "DA_Janna19_UniqueTrait",
+        "DA_Prodigy19"
+      ],
+      "boards": 62
+    },
+    "DA_Yone19": {
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Mosher19"
+      ],
+      "boards": 381
+    },
+    "DA_DrMundo19": {
+      "traits": [
+        "DA_DrMundo19_UniqueTrait",
+        "DA_Manager19"
+      ],
+      "boards": 292
+    },
+    "DA_MissFortune19": {
+      "traits": [
+        "DA_Hitmaker19",
+        "DA_MissFortune19_UniqueTrait"
+      ],
+      "boards": 109
+    },
+    "DA_Alune19": {
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Manager19",
+        "DA_Prodigy19"
+      ],
+      "boards": 442
+    },
+    "DA_Wukong19": {
+      "traits": [
+        "DA_Heavenscale19"
+      ],
+      "boards": 80
+    },
+    "DA_Vi19": {
+      "traits": [
+        "DA_EDM19",
+        "DA_Juggernaut19"
+      ],
+      "boards": 291
+    },
+    "DA_Illaoi19": {
+      "traits": [
+        "DA_Frontman19",
+        "DA_Illbeats19"
+      ],
+      "boards": 158
+    },
+    "DA_Renekton19": {
+      "traits": [
+        "DA_Frontman19",
+        "DA_OceanSong19"
+      ],
+      "boards": 107
+    },
+    "DA_Taliyah19": {
+      "traits": [
+        "DA_Encore19",
+        "DA_OceanSong19"
+      ],
+      "boards": 80
+    },
+    "DA_Syndra19": {
+      "traits": [
+        "DA_Choreographer19",
+        "DA_OceanSong19"
+      ],
+      "boards": 119
+    },
+    "DA_Sett19": {
+      "traits": [
+        "DA_Frontman19",
+        "DA_Heartsteel19"
+      ],
+      "boards": 108
+    },
+    "DA_Malzahar19": {
+      "traits": [
+        "DA_Malzahar19_UniqueTrait",
+        "DA_Prodigy19"
+      ],
+      "boards": 338
+    },
+    "DA_19_Ahri": {
+      "traits": [
+        "DA_Choreographer19",
+        "DA_KDA19"
+      ],
+      "boards": 396
+    },
+    "DA_Nidalee19": {
+      "traits": [
+        "DA_Choreographer19",
+        "DA_Nidalee19_UniqueTrait"
+      ],
+      "boards": 236
+    },
+    "DA_Viego19": {
+      "traits": [
+        "DA_Choreographer19",
+        "DA_Mosher19",
+        "DA_Pentakill19"
+      ],
+      "boards": 307
+    },
+    "DA_Rell19": {
+      "traits": [
+        "DA_Rell19_UniqueTrait",
+        "DA_RnB19"
+      ],
+      "boards": 350
+    },
+    "DA_Neeko19": {
+      "traits": [
+        "DA_Encore19",
+        "DA_KDA19",
+        "DA_Prodigy19"
+      ],
+      "boards": 173
+    },
+    "DA_Ashe19": {
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Swiftstriker19"
+      ],
+      "boards": 114
+    },
+    "DA_Samira19": {
+      "traits": [
+        "DA_Renegade19",
+        "DA_Trickshot19",
+        "DA_Virtuosos19"
+      ],
+      "boards": 117
+    },
+    "DA_Zoe19": {
+      "traits": [
+        "DA_Arcanist19",
+        "DA_OceanSong19"
+      ],
+      "boards": 36
+    },
+    "DA_Ezreal19": {
+      "traits": [
+        "DA_Encore19",
+        "DA_Heartsteel19"
+      ],
+      "boards": 67
+    },
+    "DA_Jhin19": {
+      "traits": [
+        "DA_Encore19",
+        "DA_Virtuosos19"
+      ],
+      "boards": 230
+    },
+    "DA_Aphelios19": {
+      "traits": [
+        "DA_Heartsteel19"
+      ],
+      "boards": 97
+    },
+    "DA_Kayn19": {
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Mosher19"
+      ],
+      "boards": 115
+    },
+    "DA_Yunara19": {
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Swiftstriker19"
+      ],
+      "boards": 29
+    },
+    "DA_Alistar19": {
+      "traits": [
+        "DA_Alistar19_UniqueTrait"
+      ],
+      "boards": 251
+    },
+    "DA_Aurora19": {
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Renegade19"
+      ],
+      "boards": 391
+    },
+    "DA_Elise19": {
+      "traits": [
+        "DA_Frontman19",
+        "DA_IonicSpark19"
+      ],
+      "boards": 85
+    },
+    "DA_Gwen19": {
+      "traits": [
+        "DA_Gwen19_UniqueTrait",
+        "DA_IonicSpark19"
+      ],
+      "boards": 60
+    },
+    "DA_Thresh19": {
+      "traits": [
+        "DA_Frontman19",
+        "DA_Virtuosos19"
+      ],
+      "boards": 216
+    },
+    "DA_Draven19": {
+      "traits": [
+        "DA_Illbeats19",
+        "DA_Trickshot19"
+      ],
+      "boards": 205
+    },
+    "DA_AkaliKDA19": {
+      "traits": [
+        "DA_KDA19"
+      ],
+      "boards": 72
+    },
+    "DA_Briar19": {
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Mosher19"
+      ],
+      "boards": 63
+    },
+    "DA_Kaisa19": {
+      "traits": [
+        "DA_KDA19",
+        "DA_Trickshot19"
+      ],
+      "boards": 144
+    },
+    "DA_Varus19": {
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Encore19"
+      ],
+      "boards": 25
+    },
+    "DA_RenataGlasc19": {
+      "traits": [
+        "DA_Choreographer19",
+        "DA_Virtuosos19"
+      ],
+      "boards": 44
+    },
+    "DA_Katarina19": {
+      "traits": [
+        "DA_Mosher19",
+        "DA_Virtuosos19"
+      ],
+      "boards": 25
+    },
+    "DA_Rakan19": {
+      "traits": [
+        "DA_Choreographer19",
+        "DA_Rakan19_UniqueTrait"
+      ],
+      "boards": 134
+    },
+    "DA_Tibbers19": {
+      "traits": [
+        "DA_Bodyguard19",
+        "DA_IonicSpark19"
+      ],
+      "boards": 67
+    },
+    "DA_Camille19": {
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Mosher19"
+      ],
+      "boards": 42
+    },
+    "DA_Mordekaiser19": {
+      "traits": [
+        "DA_Pentakill19"
+      ],
+      "boards": 77
+    },
+    "DA_BaronNashor19": {
+      "traits": [
+        "DA_BaronNashor19_UniqueTrait"
+      ],
+      "boards": 17
+    },
+    "DA_Sona19": {
+      "traits": [
+        "DA_Sona19_UniqueTrait"
+      ],
+      "boards": 42
+    },
+    "DA_Lux19": {
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Prodigy19"
+      ],
+      "boards": 54
+    }
+  },
+  "traits": {
+    "DA_Arcanist19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 6,
+          "range": [
+            5,
+            6
+          ],
+          "exact": false,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 1477,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Bodyguard19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 6,
+          "range": [
+            6,
+            6
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 1488,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Frontman19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 6,
+          "range": [
+            5,
+            6
+          ],
+          "exact": false,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 1599,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Heartsteel19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": 7,
+          "range": [
+            7,
+            7
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        },
+        {
+          "tier": 5,
+          "minUnits": null,
+          "range": null,
+          "exact": false,
+          "style": null,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 5,
+      "observations": 1334,
+      "highestObservedTier": 4,
+      "agreement": 0.9835,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Mosher19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 6,
+          "range": [
+            5,
+            6
+          ],
+          "exact": false,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 898,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Swiftstriker19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 4,
+      "observations": 1216,
+      "highestObservedTier": 4,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Virtuosos19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 6,
+          "range": [
+            6,
+            6
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 693,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Jazz19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 1208,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Nunu19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 208,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_RnB19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 2,
+      "observations": 1225,
+      "highestObservedTier": 2,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Zeri19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 190,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Renegade19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 4,
+      "observations": 1110,
+      "highestObservedTier": 4,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Juggernaut19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 6,
+          "range": [
+            6,
+            6
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 1965,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_KDA19": {
+      "mode": "stars",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 7,
+          "range": [
+            7,
+            7
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": 10,
+          "range": [
+            10,
+            10
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 5,
+          "minUnits": 13,
+          "range": [
+            13,
+            13
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 6,
+          "minUnits": 15,
+          "range": [
+            15,
+            15
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        },
+        {
+          "tier": 7,
+          "minUnits": null,
+          "range": null,
+          "exact": false,
+          "style": null,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 7,
+      "observations": 1270,
+      "highestObservedTier": 6,
+      "agreement": 0.9898,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_OceanSong19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 7,
+          "range": [
+            7,
+            7
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 805,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Prodigy19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 4,
+      "observations": 892,
+      "highestObservedTier": 4,
+      "agreement": 0.9989,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_TrueDamage19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": null,
+          "range": null,
+          "exact": false,
+          "style": null,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": 3,
+          "range": null,
+          "exact": false,
+          "style": 1,
+          "anomaly": true
+        },
+        {
+          "tier": 5,
+          "minUnits": 5,
+          "range": null,
+          "exact": false,
+          "style": 4,
+          "anomaly": true
+        },
+        {
+          "tier": 6,
+          "minUnits": null,
+          "range": null,
+          "exact": false,
+          "style": null,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 6,
+      "observations": 753,
+      "highestObservedTier": 5,
+      "agreement": 0.9973,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Collab19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 2,
+      "observations": 1350,
+      "highestObservedTier": 2,
+      "agreement": 0,
+      "unexplained": false,
+      "variable": true
+    },
+    "DA_DemonVision19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": 7,
+          "range": [
+            7,
+            7
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 4,
+      "observations": 1432,
+      "highestObservedTier": 4,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Pentakill19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 7,
+          "range": [
+            6,
+            7
+          ],
+          "exact": false,
+          "style": 4,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": null,
+          "range": null,
+          "exact": false,
+          "style": null,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 4,
+      "observations": 1193,
+      "highestObservedTier": 3,
+      "agreement": 0.9941,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Trickshot19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 712,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_TwistedFate19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 422,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Hitmaker19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 2,
+      "observations": 739,
+      "highestObservedTier": 2,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Choreographer19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 4,
+      "observations": 838,
+      "highestObservedTier": 4,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_GlitterBomb19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 4,
+      "observations": 177,
+      "highestObservedTier": 4,
+      "agreement": 0.9944,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Garen19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 469,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Teemo19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 59,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Seraphine19_SuperstarTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 328,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Encore19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 2,
+      "observations": 797,
+      "highestObservedTier": 2,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Illbeats19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 583,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_IonicSpark19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 5,
+          "range": [
+            5,
+            5
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 7,
+          "range": [
+            7,
+            7
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        },
+        {
+          "tier": 4,
+          "minUnits": 10,
+          "range": [
+            9,
+            10
+          ],
+          "exact": false,
+          "style": 5,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 4,
+      "observations": 889,
+      "highestObservedTier": 4,
+      "agreement": 0.9978,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_EDM19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 453,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Manager19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 930,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Seraphine19_RisingStarTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 72,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Heavenscale19": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 2,
+          "range": [
+            2,
+            2
+          ],
+          "exact": true,
+          "style": 1,
+          "anomaly": false
+        },
+        {
+          "tier": 2,
+          "minUnits": 3,
+          "range": [
+            3,
+            3
+          ],
+          "exact": true,
+          "style": 2,
+          "anomaly": false
+        },
+        {
+          "tier": 3,
+          "minUnits": 4,
+          "range": [
+            4,
+            4
+          ],
+          "exact": true,
+          "style": 4,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 3,
+      "observations": 122,
+      "highestObservedTier": 3,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Amumu19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 139,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Janna19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 62,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Akali_TrueDamage19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 67,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_DrMundo19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 292,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_MissFortune19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 109,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Malzahar19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 338,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Nidalee19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 236,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Rell19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 350,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Alistar19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 251,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Gwen19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 60,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Rakan19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 134,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_BaronNashor19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 17,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Sona19_UniqueTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 42,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    },
+    "DA_Seraphine19_IndieTrait": {
+      "mode": "count",
+      "tiers": [
+        {
+          "tier": 1,
+          "minUnits": 1,
+          "range": [
+            1,
+            1
+          ],
+          "exact": true,
+          "style": 3,
+          "anomaly": false
+        }
+      ],
+      "tierTotal": 1,
+      "observations": 5,
+      "highestObservedTier": 1,
+      "agreement": 1,
+      "unexplained": false,
+      "variable": false
+    }
+  }
+}

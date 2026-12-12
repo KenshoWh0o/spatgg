@@ -12,6 +12,8 @@
     "tokens": "pnpm --filter @spatgg/tokens build",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "data:import": "pnpm --filter @spatgg/game-data run import",
+    "data:infer": "pnpm --filter @spatgg/game-data run infer"
   }
 }
