@@ -1,0 +1,35 @@
+/* Raccourcis en verre, posés sous le titre, sur l'illustration d'ambiance. */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--touch-target);
+  padding: 0 var(--space-2) 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--glass-fill);
+  box-shadow: var(--shadow-glass-active);
+  color: var(--ink);
+  font: var(--type-label);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tile-md);
+  height: var(--tile-md);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill-strong);
+  font-variant-numeric: tabular-nums;
+}

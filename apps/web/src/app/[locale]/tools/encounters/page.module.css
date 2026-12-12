@@ -1,0 +1,171 @@
+.section {
+  margin-top: var(--space-8);
+  scroll-margin-top: var(--space-6);
+}
+
+.heading {
+  font: var(--type-heading);
+}
+
+.lead {
+  max-width: 60ch;
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+}
+
+.group {
+  margin-top: var(--space-6);
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--type-title);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.groupCount {
+  font: var(--type-label);
+  color: var(--ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rencontres et déblocages : lignes alignées séparées par un trait fin, en colonnes sur grand écran. */
+.encounters,
+.unlocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--touch-target) * 8)), 1fr));
+  column-gap: var(--space-6);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.encounter,
+.unlock {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-top: var(--border-hairline) solid var(--divider);
+  scroll-margin-top: var(--space-6);
+}
+
+/* Arrivée depuis un lien (accueil : « À débloquer ce set ») : la ligne visée est mise en avant. */
+.encounter:target,
+.unlock:target {
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--perf-gold) 10%, transparent);
+  box-shadow: inset 0 0 0 var(--border-hairline) color-mix(in srgb, var(--perf-gold) 60%, transparent);
+}
+
+.host,
+.hostEmpty,
+.face {
+  --c: var(--cost-1);
+
+  flex-shrink: 0;
+  width: calc(var(--tile-lg) * 1.4);
+  height: calc(var(--tile-lg) * 1.4);
+  border-radius: var(--radius-md);
+  border: var(--border-thick) solid var(--c);
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.hostEmpty {
+  border: var(--border-hairline) solid var(--glass-border);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--perf-violet) 22%, transparent), transparent 70%),
+    var(--surface-raised);
+}
+
+.host[data-cost='2'],
+.face[data-cost='2'],
+.costDot[data-cost='2'] { --c: var(--cost-2); }
+
+.host[data-cost='3'],
+.face[data-cost='3'],
+.costDot[data-cost='3'] { --c: var(--cost-3); }
+
+.host[data-cost='4'],
+.face[data-cost='4'],
+.costDot[data-cost='4'] { --c: var(--cost-4); }
+
+.host[data-cost='5'],
+.face[data-cost='5'],
+.costDot[data-cost='5'] { --c: var(--cost-5); }
+
+.host[data-cost='7'],
+.face[data-cost='7'] {
+  border-color: transparent;
+  background: var(--cost-7) border-box;
+}
+
+.encounterBody,
+.unlockBody {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.encounterName,
+.unlockName {
+  margin: 0;
+  font: var(--type-body);
+  font-weight: 700;
+}
+
+.byline,
+.traits {
+  font: var(--type-micro);
+  color: var(--ink-subtle);
+}
+
+.effect,
+.condition {
+  font: var(--type-label);
+  color: var(--ink-soft);
+}
+
+.unknown {
+  font: var(--type-label);
+  color: var(--ink-faint);
+}
+
+.quote {
+  padding-left: var(--space-2);
+  border-left: var(--border-thick) solid var(--divider);
+  font: var(--type-micro);
+  color: var(--ink-subtle);
+}
+
+.unlockHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+.level {
+  font: var(--type-micro);
+  font-weight: 600;
+  color: var(--perf-gold-pale);
+}
+
+.costDot {
+  --c: var(--cost-1);
+
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--c);
+}
+
+.costDot[data-cost='7'] {
+  background: var(--cost-7);
+}

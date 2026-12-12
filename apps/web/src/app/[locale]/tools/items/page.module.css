@@ -1,0 +1,71 @@
+.section {
+  margin-top: var(--space-8);
+  scroll-margin-top: var(--space-6);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: var(--type-heading);
+}
+
+.headingCount {
+  font: var(--type-label);
+  color: var(--ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.lead {
+  max-width: 60ch;
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+}
+
+/* Catalogues (emblèmes, objets de la lumière, artefacts, spéciaux) : icône et nom, en colonnes. */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--touch-target) * 5.5)), 1fr));
+  column-gap: var(--space-5);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--touch-target) * 1.2);
+  padding: var(--space-1) var(--space-1);
+  border-top: var(--border-hairline) solid var(--divider);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--tile-lg);
+  height: var(--tile-lg);
+  border-radius: var(--radius-sm);
+}
+
+.entry[data-kind='radiant'] .icon {
+  border: var(--border-hairline) solid color-mix(in srgb, var(--perf-gold) 70%, transparent);
+  box-shadow: 0 0 var(--space-2) color-mix(in srgb, var(--perf-gold) 30%, transparent);
+}
+
+.entryBody {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.entryName {
+  font: var(--type-label);
+  font-weight: 600;
+}
+
+.entrySub {
+  font: var(--type-micro);
+  color: var(--ink-subtle);
+}

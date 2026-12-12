@@ -1,0 +1,125 @@
+.section {
+  margin-top: var(--space-8);
+  scroll-margin-top: var(--space-6);
+}
+
+/* Grand écran : probabilités à gauche, stock et XP à droite. */
+@media (min-width: 1024px) {
+  .reference {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+  }
+
+  .odds {
+    grid-row: span 2;
+  }
+
+  .reference .tableWrap {
+    max-width: none;
+  }
+}
+
+.heading {
+  font: var(--type-heading);
+}
+
+.lead {
+  max-width: 60ch;
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+}
+
+/* Tableaux de chiffres : fond plein (charte), défilement horizontal propre au tableau si besoin. */
+.tableWrap {
+  max-width: calc(var(--touch-target) * 16);
+  margin-top: var(--space-4);
+  overflow-x: auto;
+  border-radius: var(--radius-xl);
+  border: var(--border-hairline) solid var(--divider);
+  background: var(--surface-raised);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--type-label);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-hairline) solid var(--divider);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table thead th {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+/* Intitulé de ligne (« Copies par champion ») : peut passer à la ligne sur petit écran. */
+.table .rowHead {
+  white-space: normal;
+}
+
+/* Petit écran : marges réduites et pastille au-dessus du coût, pour que six colonnes tiennent en 360 px. */
+@media (max-width: 479px) {
+  .table th,
+  .table td {
+    padding-inline: var(--space-1);
+  }
+
+  .table tr > :first-child {
+    padding-inline-start: var(--space-3);
+  }
+
+  .table tr > :last-child {
+    padding-inline-end: var(--space-3);
+  }
+
+  .table .costHead {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+  }
+}
+
+.table .num {
+  text-align: right;
+}
+
+.table td[data-zero] {
+  color: var(--ink-faint);
+}
+
+.costHead {
+  --c: var(--cost-1);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.costHead[data-cost='2'] { --c: var(--cost-2); }
+.costHead[data-cost='3'] { --c: var(--cost-3); }
+.costHead[data-cost='4'] { --c: var(--cost-4); }
+.costHead[data-cost='5'] { --c: var(--cost-5); }
+
+.dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--c);
+}

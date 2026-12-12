@@ -1,0 +1,398 @@
+/*
+ * Mobile : résultat, réglages, détails, l'un sous l'autre ; le résultat reste collé en haut de l'écran
+ * pendant que tu règles. Grand écran : réglages à gauche, résultat et détails à droite.
+ */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'hero' 'controls' 'details';
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.controls {
+  grid-area: controls;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  grid-area: hero;
+  min-width: 0;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  grid-area: details;
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: var(--space-3) var(--gutter);
+    border-bottom: var(--border-hairline) solid var(--divider);
+    background: var(--surface-base);
+  }
+
+  .hero .heroValue {
+    flex-shrink: 0;
+    font: var(--type-display-l);
+    font-family: var(--font-display);
+  }
+
+  .hero .heroText {
+    font: var(--type-label);
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, calc(var(--touch-target) * 10.5)) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'controls hero' 'controls details';
+    align-items: start;
+    column-gap: var(--space-8);
+  }
+
+  .controls {
+    position: sticky;
+    top: var(--space-6);
+  }
+}
+
+/* Réglages : fond plein (pas de verre hors illustration). */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  border: var(--border-hairline) solid var(--divider);
+  background: var(--surface-raised);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  padding: 0;
+  font: var(--type-label);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hint {
+  font: var(--type-micro);
+  color: var(--ink-subtle);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  --c: var(--ink-muted);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: transparent;
+  color: var(--ink-soft);
+  font: var(--type-label);
+  font-size: var(--chip-font);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--link);
+  background: color-mix(in srgb, var(--link) 16%, var(--surface-raised));
+  color: var(--ink);
+}
+
+.chip[data-cost='1'] { --c: var(--cost-1); }
+.chip[data-cost='2'] { --c: var(--cost-2); }
+.chip[data-cost='3'] { --c: var(--cost-3); }
+.chip[data-cost='4'] { --c: var(--cost-4); }
+.chip[data-cost='5'] { --c: var(--cost-5); }
+
+.dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--c);
+}
+
+.stars {
+  color: var(--star);
+  letter-spacing: 0;
+}
+
+/* Compteurs « − valeur + ». */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.stepperText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.stepperControls {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--glass-border);
+}
+
+.stepButton {
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font: var(--type-title);
+  cursor: pointer;
+}
+
+.stepButton:disabled {
+  color: var(--ink-faint);
+  cursor: default;
+}
+
+.stepValue {
+  width: calc(var(--space-6) + var(--space-2));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: var(--type-body);
+  font-weight: 700;
+  text-align: center;
+  appearance: textfield;
+}
+
+.goldHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.goldValue {
+  font-family: var(--font-display);
+  font-size: var(--type-title-size);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.range {
+  width: 100%;
+  height: var(--touch-target);
+  margin: 0;
+  accent-color: var(--link);
+  cursor: pointer;
+}
+
+/* Résultat. */
+.message {
+  max-width: 60ch;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  border: var(--border-hairline) solid var(--divider);
+  background: var(--surface-raised);
+  color: var(--ink-soft);
+}
+
+.heroValue {
+  font: var(--type-display-xl);
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
+.heroText {
+  max-width: 48ch;
+  color: var(--ink-soft);
+}
+
+/* Niveau choisi et voisins : même mesure, un niveau de plus ou de moins. */
+.levels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.levelTile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  border: var(--border-hairline) solid var(--divider);
+  background: var(--surface-raised);
+}
+
+.levelTile[aria-current='true'] {
+  border-color: var(--link);
+}
+
+.levelName {
+  font: var(--type-label);
+  color: var(--ink-muted);
+}
+
+.levelChance {
+  font: var(--type-stat);
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.blockTitle {
+  margin: 0;
+  font: var(--type-title);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* « Au moins k copies » : barres fines, valeur à droite. */
+.copies {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.copyRow {
+  display: grid;
+  grid-template-columns: calc(var(--touch-target) * 2) minmax(0, 1fr) calc(var(--touch-target) * 1.6);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.copyLabel {
+  font: var(--type-label);
+  color: var(--ink-soft);
+}
+
+.track {
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--divider);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--link);
+}
+
+.copyValue {
+  font: var(--type-label);
+  font-weight: 700;
+  text-align: right;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--touch-target) * 4)), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-top: var(--border-hairline) solid var(--divider);
+}
+
+.fact dt {
+  font: var(--type-label);
+  color: var(--ink-muted);
+}
+
+.fact dd {
+  margin: 0;
+  font: var(--type-body);
+  font-weight: 700;
+}
+
+.table summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--link);
+  font: var(--type-label);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table table {
+  width: 100%;
+  max-width: calc(var(--touch-target) * 8);
+  border-collapse: collapse;
+  font: var(--type-label);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-hairline) solid var(--divider);
+  text-align: left;
+}
+
+.table th {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.table td:last-child,
+.table th:last-child {
+  text-align: right;
+}

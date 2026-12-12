@@ -1,0 +1,91 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3) 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+/* Hauteur réservée avant la mesure de la largeur, pour éviter un saut de mise en page. */
+.placeholder {
+  height: calc(var(--touch-target) * 5);
+}
+
+.grid {
+  stroke: var(--divider);
+  stroke-width: 1;
+}
+
+.yLabel,
+.xLabel {
+  fill: var(--ink-subtle);
+  font: var(--type-micro);
+}
+
+.area {
+  fill: color-mix(in srgb, var(--link) 10%, transparent);
+}
+
+.line {
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.reference {
+  stroke: var(--ink-subtle);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.refLabel {
+  fill: var(--ink-muted);
+  font: var(--type-micro);
+  font-weight: 600;
+}
+
+.crosshair {
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+}
+
+.dot {
+  fill: var(--link);
+  stroke: var(--surface-raised);
+  stroke-width: 2;
+}
+
+.tooltip {
+  position: absolute;
+  top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--surface-base);
+  box-shadow: var(--shadow-float);
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tipValue {
+  font: var(--type-body);
+  font-weight: 700;
+}
+
+.tipLabel {
+  font: var(--type-micro);
+  color: var(--ink-muted);
+}
