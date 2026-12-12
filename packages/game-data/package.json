@@ -13,7 +13,8 @@
     "import": "tsx src/cli/import.ts",
     "infer": "tsx src/cli/infer.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "reference": "tsx src/cli/reference.ts"
   },
   "devDependencies": {
     "@types/node": "^22",

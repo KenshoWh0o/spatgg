@@ -15,6 +15,7 @@
     "test": "pnpm -r test",
     "data:import": "pnpm --filter @spatgg/game-data run import",
     "data:infer": "pnpm --filter @spatgg/game-data run infer",
+    "data:reference": "pnpm --filter @spatgg/game-data run reference",
     "stats:collect": "pnpm --filter @spatgg/stats run collect",
     "stats:compute": "pnpm --filter @spatgg/stats run compute"
   }
