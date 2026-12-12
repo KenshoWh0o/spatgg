@@ -1,6 +1,7 @@
 /**
  * Import du set en cours, en une commande : `pnpm data:import` (à la racine du dépôt).
- * 1. Télécharge Data Dragon (dernière version, FR et EN) et les recettes CommunityDragon.
+ * 1. Télécharge Data Dragon (dernière version, FR et EN), les recettes CommunityDragon et les textes
+ *    du jeu qui décrivent les rencontres (fichiers de traduction, via CommunityDragon).
  * 2. Ajoute les compléments du dépôt (overrides/set<N>.json, overrides/derived-set<N>.json).
  * 3. Copie les images (réduites, en WebP) dans apps/web/public/game/<version>/.
  * 4. Écrit data/current.json, lu par le site.
@@ -46,6 +47,16 @@ const [champion, trait, item, augments, unlockable, encounters, cd] = await Prom
   getJson<{ items: RawInputs['cdItems'] }>(CDRAGON_ITEMS),
 ]);
 
+// Effets des rencontres : textes du jeu (Data Dragon ne donne que les noms).
+type LocChunk = Record<string, Record<string, string>>;
+const gameText = overrides.encounterText
+  ? await Promise.all(
+      (['fr-fr', 'en-us'] as const).map((lang) =>
+        getJson<LocChunk>(`${overrides.encounterText!.locBase}/${lang}/game_locchunk1.json`),
+      ),
+    ).then(([fr, en]) => ({ fr: fr[''] ?? {}, en: en[''] ?? {} }))
+  : undefined;
+
 const built = buildGameData({
   version,
   champion,
@@ -55,6 +66,7 @@ const built = buildGameData({
   unlockable,
   encounters,
   cdItems: cd.items.map((i) => ({ apiName: i.apiName, composition: i.composition ?? [] })),
+  gameText,
   overrides,
   derived,
   generatedAt: new Date().toISOString(),

@@ -74,7 +74,17 @@ export type Item = {
 
 export type Augment = { id: string; name: Localized; description: Localized; icon: string };
 
-export type Encounter = { id: string; name: Localized };
+export type Encounter = {
+  id: string;
+  name: Localized;
+  /** Effet (texte du jeu), s'il a pu être rattaché à la rencontre. */
+  description: Localized | null;
+  /** Phrase d'annonce dite par le champion qui présente la rencontre. */
+  announcement: Localized | null;
+  /** Champion qui présente la rencontre (déduit de la phrase d'annonce). */
+  host: string | null;
+  textStatus: Status;
+};
 
 export type UnlockCondition = { description: Localized; requiredValue: number };
 export type Unlock = {

@@ -21,6 +21,14 @@ export function checkGameData(data: GameData): { errors: string[]; warnings: str
   for (const i of data.items) {
     for (const part of i.recipe ?? []) if (!itemIds.has(part)) errors.push(`${i.id} : composant ${part} inconnu.`);
   }
+  const championIds = new Set(data.champions.map((c) => c.id));
+  for (const e of data.encounters) {
+    if (e.host && !championIds.has(e.host)) errors.push(`rencontre ${e.id} : champion ${e.host} inconnu.`);
+    if (!e.description && !e.announcement) warnings.push(`rencontre ${e.id} : effet non relevé.`);
+  }
+  for (const u of data.unlocks) {
+    if (!championIds.has(u.champion)) errors.push(`déblocage : champion ${u.champion} inconnu.`);
+  }
   const shopRows = data.shop.levels.filter((l) => l.odds.reduce((a, b) => a + b, 0) !== 100);
   for (const row of shopRows) errors.push(`boutique niveau ${row.level} : le total ne fait pas 100 %.`);
   return { errors, warnings };

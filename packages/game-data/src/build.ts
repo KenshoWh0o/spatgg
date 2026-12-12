@@ -38,6 +38,8 @@ export type RawInputs = {
   encounters: Pair<{ data: Record<string, { name: string }> }>;
   /** Objets CommunityDragon (apiName + composition). */
   cdItems: { apiName: string; composition: string[] }[];
+  /** Textes du jeu (fichiers de traduction), clé → texte, si overrides.encounterText est défini. */
+  gameText?: Pair<Record<string, string>>;
   overrides: Overrides;
   derived: Derived | null;
   generatedAt: string;
@@ -64,6 +66,14 @@ export type Overrides = {
   };
   recipes: { status: Status; note: Localized; source: Source };
   art?: { base: string; status: Status; note: Localized; source: Source; files: Record<string, string> };
+  /** Effets des rencontres : clés des textes du jeu, rattachées à la main (Data Dragon ne donne que les noms). */
+  encounterText?: {
+    locBase: string;
+    status: Status;
+    note: Localized;
+    source: Source;
+    entries: Record<string, { description?: string; announcement?: string; host?: string }>;
+  };
 };
 
 export type Derived = {
@@ -211,10 +221,25 @@ export function buildGameData(raw: RawInputs): GameData {
     };
   });
 
-  const encounters: Encounter[] = Object.entries(raw.encounters.fr.data).map(([id, fr]) => ({
-    id,
-    name: loc(fr.name, raw.encounters.en.data[id]?.name),
-  }));
+  const text = (key: string | undefined): Localized | null => {
+    if (!key || !raw.gameText) return null;
+    const fr = raw.gameText.fr[key];
+    const en = raw.gameText.en[key];
+    return fr || en ? loc(plainText(fr ?? ''), plainText(en ?? '')) : null;
+  };
+  const encounters: Encounter[] = Object.entries(raw.encounters.fr.data).map(([id, fr]) => {
+    const entry = ov.encounterText?.entries[id];
+    const description = text(entry?.description);
+    const announcement = text(entry?.announcement);
+    return {
+      id,
+      name: loc(fr.name, raw.encounters.en.data[id]?.name),
+      description,
+      announcement,
+      host: entry?.host ?? null,
+      textStatus: description || announcement ? (ov.encounterText?.status ?? 'unknown') : 'unknown',
+    };
+  });
 
   const unlocks: Unlock[] = Object.entries(raw.unlockable.fr.data).map(([champion, fr]) => {
     const en = raw.unlockable.en.data[champion];

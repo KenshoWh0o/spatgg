@@ -74,6 +74,10 @@ create table if not exists public.encounters (
   patch text not null references public.patches (version) on delete cascade,
   id text not null,
   name jsonb not null,
+  description jsonb,          -- effet, texte du jeu (null si non relevé)
+  announcement jsonb,         -- phrase d'annonce du champion qui présente la rencontre
+  host text,                  -- id du champion qui présente la rencontre (déduit)
+  text_status text not null default 'unknown',
   primary key (patch, id)
 );
 

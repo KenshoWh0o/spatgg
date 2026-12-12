@@ -467,5 +467,99 @@
       "DA_Ziggs19": "tft/plugins/gamefeatures/set_19/content/champions/ziggs/ui/t_19_ziggs_mobile.png",
       "DA_Zoe19": "tft/plugins/gamefeatures/set_19/content/champions/zoe/ui/t_19_zoe_mobile.png"
     }
+  },
+  "encounterText": {
+    "locBase": "https://explore.communitydragon.org/tft/19.1.0/tft/content/localization/game_locchunk1",
+    "status": "inferred",
+    "note": {
+      "fr": "Textes officiels du jeu (fichiers de traduction du patch 19.1). Data Dragon ne donne que le nom des rencontres : chaque texte a été rattaché à sa rencontre par son contenu, à la main. Effet non relevé pour Attraction phare, Forge d'objet, Trésor chanceux, Battement et Superstar.",
+      "en": "Official game text (patch 19.1 localization files). Data Dragon only gives encounter names: each text was matched to its encounter by its content, by hand. Effect not found for Star Attraction, Item Forge, Lucky Treasure, Beat Drop and Superstar."
+    },
+    "source": {
+      "label": "CommunityDragon, game_locchunk1 19.1.0 (fr-fr, en-us)",
+      "url": "https://explore.communitydragon.org/tft/19.1.0/tft/content/localization/game_locchunk1/"
+    },
+    "entries": {
+      "DA_19_2CostStart": {
+        "description": "0CC9E1444002963A62173CA3B1E7D0E8"
+      },
+      "DA_19_3CostStart": {
+        "description": "35F9B15848A7E32883FFBA8814B77002"
+      },
+      "DA_19_AnvilComponents": {
+        "description": "B1EB83B84B9066203237E087CE27EB9B",
+        "announcement": "87608EE641382A9A6FC2FC8988F6B5EF",
+        "host": "DA_Jinx19"
+      },
+      "DA_19_Encounter_CompletedAnvil": {
+        "description": "BB7744DC4B7937B6E257D9B110E5D029",
+        "announcement": "B8984D6647E9AD7809A529AB943124B7",
+        "host": "DA_Ekko19"
+      },
+      "DA_19_CheaperLevels": {
+        "announcement": "0487B93E446550603E5348936966951F",
+        "host": "DA_Janna19"
+      },
+      "DA_19_CrescendoEncounter": {
+        "announcement": "378294DC4796F1703F9B92A5B6CB9FA9",
+        "host": "DA_Malzahar19"
+      },
+      "DA_19_EmblemEnsemble": {
+        "description": "1320B98E4F8ACD43C46F109012154840",
+        "announcement": "DB59C8234D5E71C54085D7A2BBD2A13B",
+        "host": "DA_Smeech19"
+      },
+      "DA_19_GoldenFinale": {
+        "announcement": "00E0BFE9463311C1A5FBE4ABA8530B34",
+        "host": "DA_Rell19"
+      },
+      "DA_19_GoldenGala": {
+        "announcement": "D534CE4641D6170CC2D30D97D397E88A",
+        "host": "DA_Mel19"
+      },
+      "DA_19_GoldenPrelude": {
+        "announcement": "9473C36D4A8292E87E93D9B819145DBD",
+        "host": "DA_19_Ahri"
+      },
+      "DA_19_GoldSubscription": {
+        "announcement": "7EFD8412486A08470157C8836906FEF0",
+        "host": "DA_Illaoi19"
+      },
+      "DA_19_LastAugmentPrismatic": {
+        "announcement": "2FF813994232AB0D29DCB684E468B68B",
+        "host": "DA_Nunu19"
+      },
+      "DA_19_PrismaticOpener": {
+        "announcement": "48BEA72F4B4587D5A2E75E8831872DF1"
+      },
+      "DA_19_PrismaticParty": {
+        "announcement": "8F43532A4231BD83F5F9C9AB8A0FB6B4",
+        "host": "DA_Rakan19"
+      },
+      "DA_19_PrismaticTour": {
+        "description": "3557672B4009DD22ABE91CBF3FCCE3B0"
+      },
+      "DA_19_RerollSubscription": {
+        "announcement": "16B5E03245B0B0E3FA961BBC6E7BC0E1",
+        "host": "DA_Teemo19"
+      },
+      "DA_19_SalvagerEncounter": {
+        "description": "4C0F1508409A096965E683AB25B7880A",
+        "host": "DA_Gwen19"
+      },
+      "DA_19_ScuttleParty": {
+        "description": "EF2E163A48719DFE48ED0497A62580CD",
+        "announcement": "3B3D6C524FFB33250CB253920977C1F2"
+      },
+      "DA_19_UpgradedStart": {
+        "description": "7DDA2A62438BBAAB513336AF13276396",
+        "announcement": "F4CC32924F09AD429FE3D6B8572B0D89",
+        "host": "DA_Kobuko19"
+      },
+      "DA_19_ScoutingParty": {
+        "announcement": "3D0D85674D29819E4DED7182A17F0557",
+        "host": "DA_Neeko19"
+      }
+    }
   }
 }

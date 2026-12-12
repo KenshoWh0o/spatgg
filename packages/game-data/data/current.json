@@ -8,7 +8,7 @@
   },
   "setCoreName": "TFTSet19",
   "ddragonVersion": "16.24.1",
-  "generatedAt": "2026-12-12T08:05:15.575Z",
+  "generatedAt": "2026-12-12T20:00:40.714Z",
   "sources": [
    {
     "label": "Data Dragon 16.24.1 (Riot)",
@@ -10077,175 +10077,350 @@
    "name": {
     "fr": "Début à 2 PO",
     "en": "2 Cost Start"
-   }
+   },
+   "description": {
+    "fr": "Vous commencez cette partie avec un champion à 2 PO aléatoire.",
+    "en": "Start with a random 2-cost champion this game."
+   },
+   "announcement": null,
+   "host": null,
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_3CostStart",
    "name": {
     "fr": "Début à 3 PO",
     "en": "3 Cost Start"
-   }
+   },
+   "description": {
+    "fr": "Vous commencez cette partie avec un champion à 3 PO aléatoire.",
+    "en": "Start with a random 3-cost champion this game."
+   },
+   "announcement": null,
+   "host": null,
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_5CostEncounter",
    "name": {
     "fr": "Attraction phare",
     "en": "Star Attraction"
-   }
+   },
+   "description": null,
+   "announcement": null,
+   "host": null,
+   "textStatus": "unknown"
   },
   {
    "id": "DA_19_AnvilComponents",
    "name": {
     "fr": "Enclumes à composants",
     "en": "Component Anvils"
-   }
+   },
+   "description": {
+    "fr": "Vous commencez avec 2 Enclumes à composants.",
+    "en": "Start with 2 component anvils."
+   },
+   "announcement": {
+    "fr": "Jinx vous offre deux Enclumes à composants.",
+    "en": "Jinx gives you two component anvils."
+   },
+   "host": "DA_Jinx19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_CheaperLevels",
    "name": {
     "fr": "Niveaux au rabais",
     "en": "Cheaper Levels"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Janna réduit de 2 XP le coût de tous les niveaux.",
+    "en": "Janna modifies each level to cost 2 XP less."
+   },
+   "host": "DA_Janna19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_CrescendoEncounter",
    "name": {
     "fr": "Crescendo d'optimisations",
     "en": "Augment Crescendo"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Malzahar change les optimisations de cette partie pour qu'elles soient de palier Argent, Or, puis Prismatique.",
+    "en": "Malzahar changes augments this game to be silver, gold, then prismatic tier."
+   },
+   "host": "DA_Malzahar19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_EmblemEnsemble",
    "name": {
     "fr": "Ensemble d'emblèmes",
     "en": "Emblem Ensemble"
-   }
+   },
+   "description": {
+    "fr": "Vous commencez avec 3 emblèmes aléatoires.",
+    "en": "Start with 3 random emblems."
+   },
+   "announcement": {
+    "fr": "Smeech fait commencer votre périple avec 3 emblèmes aléatoires.",
+    "en": "Smeech begins your journey with 3 random emblems."
+   },
+   "host": "DA_Smeech19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_Encounter_CompletedAnvil",
    "name": {
     "fr": "Enclume à objets complets",
     "en": "Completed Item Anvil"
-   }
+   },
+   "description": {
+    "fr": "Vous commencez la partie avec une Enclume à objets complets.",
+    "en": "Start with a completed item anvil."
+   },
+   "announcement": {
+    "fr": "Ekko vous octroie une Enclume à objets complets.",
+    "en": "Ekko grants you a completed item anvil."
+   },
+   "host": "DA_Ekko19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_GoldenFinale",
    "name": {
     "fr": "Final en or",
     "en": "Golden Finale"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Rell change la dernière optimisation de cette partie pour qu'elle soit de palier Or.",
+    "en": "Rell turns the last augment to gold this game."
+   },
+   "host": "DA_Rell19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_GoldenGala",
    "name": {
     "fr": "Gala en or",
     "en": "Golden Gala"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Mel transforme toutes les optimisations de cette partie en optimisations de palier Or.",
+    "en": "Mel changes all augments to gold tier this game."
+   },
+   "host": "DA_Mel19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_GoldenPrelude",
    "name": {
     "fr": "Prélude en or",
     "en": "Golden Prelude"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Ahri change la première optimisation de cette partie pour qu'elle soit de palier Or.",
+    "en": "Ahri changes the first augment to be gold this game."
+   },
+   "host": "DA_19_Ahri",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_GoldSubscription",
    "name": {
     "fr": "Abonnement en or",
     "en": "Gold Subscription"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Illaoi vous octroie des PO au début de chaque phase.",
+    "en": "Illaoi grants you gold at the start of every stage."
+   },
+   "host": "DA_Illaoi19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_ItemForge",
    "name": {
     "fr": "Forge d'objet",
     "en": "Item Forge"
-   }
+   },
+   "description": null,
+   "announcement": null,
+   "host": null,
+   "textStatus": "unknown"
   },
   {
    "id": "DA_19_LastAugmentPrismatic",
    "name": {
     "fr": "Final prismatique",
     "en": "Prismatic Finale"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Nunu et Willump rendent la manche d'augmentation finale prismatique !",
+    "en": "Nunu & Willump make the final augment round prismatic!"
+   },
+   "host": "DA_Nunu19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_PrismaticOpener",
    "name": {
     "fr": "Ouverture prismatique",
     "en": "Prismatic Opener"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Akali change la première optimisation de cette partie pour qu'elle soit de palier Prismatique.",
+    "en": "Akali changes the first augment to prismatic this game."
+   },
+   "host": null,
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_PrismaticParty",
    "name": {
     "fr": "Fête prismatique",
     "en": "Prismatic Party"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Rakan transforme toutes les optimisations en optimisations de palier Prismatique pour cette partie.",
+    "en": "Rakan changes all augments to prismatic tier this game."
+   },
+   "host": "DA_Rakan19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_PrismaticTour",
    "name": {
     "fr": "Prismatic Tour",
     "en": "Prismatic Tour"
-   }
+   },
+   "description": {
+    "fr": "Toutes les optimisations de cette partie seront de palier Prismatique. Commencez avec 3 membres différents du Prismatic Tour à 1 PO.",
+    "en": "All augments offered this game will be prismatic tier. Start with 3 different 1-cost Prismatic Tour members."
+   },
+   "announcement": null,
+   "host": null,
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_RadiantItemEncounter",
    "name": {
     "fr": "Trésor chanceux",
     "en": "Lucky Treasure"
-   }
+   },
+   "description": null,
+   "announcement": null,
+   "host": null,
+   "textStatus": "unknown"
   },
   {
    "id": "DA_19_RerollSubscription",
    "name": {
     "fr": "Abonnement aux relances",
     "en": "Reroll Subscription"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Teemo vous octroie des relances de boutique gratuites à chaque phase.",
+    "en": "Teemo grants you free Shop rerolls every stage."
+   },
+   "host": "DA_Teemo19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_SalvagerEncounter",
    "name": {
     "fr": "Cadeaux de Gwen",
     "en": "Gwen's Gifts"
-   }
+   },
+   "description": {
+    "fr": "Après les 2 premiers carrousels, Gwen octroie un composant aux joueurs, ainsi qu'une paire de ciseaux spéciale.",
+    "en": "After the first 2 carousels, Gwen gifts players a component and a special pair of scissors."
+   },
+   "announcement": null,
+   "host": "DA_Gwen19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_ScoutingParty",
    "name": {
     "fr": "Éclaireurs",
     "en": "Scouting Party"
-   }
+   },
+   "description": null,
+   "announcement": {
+    "fr": "Neeko en reconnaissance",
+    "en": "Neeko is Scouting"
+   },
+   "host": "DA_Neeko19",
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_ScuttleParty",
    "name": {
     "fr": "Fête de carapateurs",
     "en": "Scuttle Party"
-   }
+   },
+   "description": {
+    "fr": "Les manches de combat PVE sont remplacées par des crabes qui laissent tomber du butin bonus.",
+    "en": "Non-player combat rounds are replaced with crabs that drop bonus loot."
+   },
+   "announcement": {
+    "fr": "La scène est envahie de crabes qui laissent tomber du butin bonus !",
+    "en": "The stage is overrun with crabs that drop bonus loot!"
+   },
+   "host": null,
+   "textStatus": "inferred"
   },
   {
    "id": "DA_19_StimmyEncounter",
    "name": {
     "fr": "Battement",
     "en": "Beat Drop"
-   }
+   },
+   "description": null,
+   "announcement": null,
+   "host": null,
+   "textStatus": "unknown"
   },
   {
    "id": "DA_19_SuperstarEncounter",
    "name": {
     "fr": "Superstar",
     "en": "Superstar"
-   }
+   },
+   "description": null,
+   "announcement": null,
+   "host": null,
+   "textStatus": "unknown"
   },
   {
    "id": "DA_19_UpgradedStart",
    "name": {
     "fr": "Début de partie amélioré",
     "en": "Upgraded Start"
-   }
+   },
+   "description": {
+    "fr": "Vous commencez cette partie avec un champion à 2 étoiles !",
+    "en": "Start with a 2-star champion this game."
+   },
+   "announcement": {
+    "fr": "Kobuko augmente le niveau d'étoiles de votre champion de départ qui devient un champion à 2 étoiles.",
+    "en": "Kobuko upgrades your starting champion to 2-star."
+   },
+   "host": "DA_Kobuko19",
+   "textStatus": "inferred"
   }
  ],
  "unlocks": [

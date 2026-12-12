@@ -61,7 +61,15 @@ export function supabaseRows(data: GameData) {
       trait: i.trait,
     })),
     augments: data.augments.map((a) => ({ patch, id: a.id, name: a.name, description: a.description, icon: a.icon })),
-    encounters: data.encounters.map((e) => ({ patch, id: e.id, name: e.name })),
+    encounters: data.encounters.map((e) => ({
+      patch,
+      id: e.id,
+      name: e.name,
+      description: e.description,
+      announcement: e.announcement,
+      host: e.host,
+      text_status: e.textStatus,
+    })),
     unlocks: data.unlocks.map((u) => ({
       patch,
       champion: u.champion,
