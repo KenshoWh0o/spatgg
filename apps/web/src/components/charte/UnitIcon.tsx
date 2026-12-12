@@ -36,7 +36,12 @@ export function UnitIcon({ src, name, cost, stars = 1, items = [], size = 'board
         <img src={src} alt={name} className={styles.face} loading="lazy" decoding="async" />
       </span>
       {shown.length > 0 ? (
-        <span className={styles.items} aria-label={t('items', { items: shown.map((i) => i.name).join(', ') })}>
+        // role="img" : le groupe d'objets se lit comme une seule image décrite (« Objets : … »).
+        <span
+          role="img"
+          className={styles.items}
+          aria-label={t('items', { items: shown.map((i) => i.name).join(', ') })}
+        >
           {shown.map((item, index) => (
             <img
               key={`${item.name}-${index}`}
