@@ -1,0 +1,117 @@
+/** Types du moteur de stats : parties d'entrée (API Riot, champs utiles) et fichier de stats produit. */
+
+/** Ce que le moteur lit d'une partie TFT (match-v1). Les identifiants de joueurs ne sont jamais lus. */
+export type RawUnit = { character_id: string; itemNames: string[]; tier: number };
+export type RawTrait = { name: string; num_units: number; style: number; tier_current: number };
+export type RawParticipant = {
+  placement: number;
+  level: number;
+  last_round: number;
+  units: RawUnit[];
+  traits: RawTrait[];
+};
+export type RawMatch = {
+  metadata: { match_id: string };
+  info: {
+    game_datetime: number;
+    queue_id: number;
+    tft_set_number: number;
+    participants: RawParticipant[];
+  };
+};
+
+/** Plateau final d'un joueur, nettoyé. */
+export type BoardUnit = { id: string; cost: number; star: number; items: string[]; completed: number };
+export type BoardTrait = { id: string; units: number; style: number; unique: boolean };
+export type Board = {
+  placement: number;
+  level: number;
+  lastRound: number;
+  units: BoardUnit[];
+  traits: BoardTrait[];
+  /** Traits donnés par les emblèmes du plateau (un par emblème porté). */
+  emblems: { item: string; trait: string | null; holder: string }[];
+};
+
+/** Résultat agrégé d'un ensemble de plateaux. */
+export type Agg = {
+  /** Nombre de plateaux. */
+  n: number;
+  /** Place moyenne (1 = première). */
+  avg: number;
+  /** Part de plateaux dans les 4 premiers (0 à 1). */
+  top4: number;
+  /** Part de premières places (0 à 1). */
+  win: number;
+  /** Part de tous les plateaux de l'échantillon (0 à 1). */
+  pick: number;
+};
+
+export type UnitStats = Agg & {
+  id: string;
+  cost: number;
+  byStar: Record<'1' | '2' | '3', Agg | null>;
+  items: (Agg & { id: string })[];
+};
+export type ItemStats = Agg & { id: string; holders: (Agg & { id: string })[] };
+export type TraitStats = { id: string; tiers: (Agg & { units: number; style: number })[] };
+
+export type CompUnit = {
+  id: string;
+  /** Part des plateaux de la compo qui ont cette unité (0 à 1). */
+  freq: number;
+  /** Place moyenne quand l'unité est présente. */
+  avg: number;
+  /** Part de ces plateaux où l'unité est 3 étoiles. */
+  threeStar: number;
+  /** Objets complets les plus portés par l'unité dans la compo. */
+  items: (Agg & { id: string })[];
+  /** Ensembles de 3 objets complets les plus fréquents (ordre alphabétique des identifiants). */
+  builds: (Agg & { items: string[] })[];
+};
+
+export type PlayStyle = 'reroll' | 'level8' | 'level9';
+
+export type Comp = Agg & {
+  id: string;
+  carry: string | null;
+  trait: string | null;
+  /** Place moyenne corrigée vers 4,5 pour les petits échantillons ; sert au classement et au tier. */
+  score: number;
+  tier: 'S' | 'A' | 'B' | 'C' | 'D';
+  style: PlayStyle;
+  avgLevel: number;
+  /** Répartition des places de 1 à 8 (nombre de plateaux). */
+  placements: number[];
+  /** Plateau type : les unités les plus fréquentes, autant que la taille moyenne des plateaux. */
+  board: string[];
+  units: CompUnit[];
+  traits: (Agg & { id: string; units: number; style: number; freq: number })[];
+  emblems: (Agg & { id: string; holder: string | null })[];
+};
+
+/** Statistiques d'une combinaison d'emblèmes dans une compo (outil Emblèmes). */
+export type EmblemSet = { emblems: string[]; comps: (Agg & { comp: string; holders: Record<string, string> })[] };
+
+export type StatsFile = {
+  meta: {
+    generatedAt: string;
+    set: number;
+    queue: number;
+    region: string;
+    rank: string;
+    games: number;
+    boards: number;
+    from: string;
+    to: string;
+    /** Parties par palier du joueur qui a servi de point de départ. */
+    seeds: Record<string, number>;
+    /** Seuils utilisés (plateaux minimum). */
+    thresholds: { comp: number; unitItem: number; build: number; emblemSet: number; shrink: number };
+  };
+  units: UnitStats[];
+  items: ItemStats[];
+  traits: TraitStats[];
+  comps: Comp[];
+  emblemSets: EmblemSet[];
+};

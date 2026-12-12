@@ -1,0 +1,273 @@
+/** Calcul de toutes les stats à partir des parties collectées. Fonction pure : pas de fichier, pas de réseau. */
+import type { GameData } from '@spatgg/game-data';
+import { Acc, AccMap, round, shrunk, tierOf } from './aggregate';
+import { indexGame, keepMatch, toBoard } from './board';
+import { clusterBoards, playStyleOf } from './comps';
+import type { Agg, Board, Comp, CompUnit, EmblemSet, RawMatch, StatsFile, TraitStats, UnitStats, ItemStats } from './types';
+
+export type Thresholds = StatsFile['meta']['thresholds'];
+export const DEFAULT_THRESHOLDS: Thresholds = { comp: 30, unitItem: 10, build: 8, emblemSet: 5, shrink: 30 };
+
+export type MatchInput = { match: RawMatch; seed?: string };
+
+const top = <T extends { n: number }>(list: T[], count: number) =>
+  list.sort((a, b) => b.n - a.n || 0).slice(0, count);
+
+/** Sous-ensembles non vides d'une liste triée, jusqu'à `max` éléments. */
+export function subsets<T>(list: T[], max: number): T[][] {
+  const out: T[][] = [];
+  const walk = (start: number, current: T[]) => {
+    for (let i = start; i < list.length; i++) {
+      const next = [...current, list[i]];
+      out.push(next);
+      if (next.length < max) walk(i + 1, next);
+    }
+  };
+  walk(0, []);
+  return out;
+}
+
+export function computeStats(
+  inputs: MatchInput[],
+  game: GameData,
+  options: { region: string; rank: string; thresholds?: Partial<Thresholds>; now?: Date },
+): StatsFile {
+  const th = { ...DEFAULT_THRESHOLDS, ...options.thresholds };
+  const gi = indexGame(game);
+  const kept = inputs.filter((i) => keepMatch(i.match, gi.set));
+  const boards: Board[] = kept.flatMap((i) => i.match.info.participants.map((p) => toBoard(p, gi)));
+  const total = boards.length;
+  const seeds: Record<string, number> = {};
+  for (const i of kept) seeds[i.seed ?? 'unknown'] = (seeds[i.seed ?? 'unknown'] ?? 0) + 1;
+  const dates = kept.map((i) => i.match.info.game_datetime).sort((a, b) => a - b);
+
+  // Champions, objets, traits : chaque élément compte une fois par plateau.
+  const units = new AccMap<string>();
+  const unitStar = new AccMap<string>();
+  const unitItem = new AccMap<string>();
+  const items = new AccMap<string>();
+  const itemHolder = new AccMap<string>();
+  const traits = new AccMap<string>();
+  const traitStyle = new Map<string, number>();
+  for (const b of boards) {
+    const bestStar = new Map<string, number>();
+    const seenUnitItem = new Set<string>();
+    const seenItem = new Set<string>();
+    const seenHolder = new Set<string>();
+    for (const u of b.units) {
+      bestStar.set(u.id, Math.max(bestStar.get(u.id) ?? 0, u.star));
+      for (const item of u.items) {
+        seenUnitItem.add(`${u.id}|${item}`);
+        seenItem.add(item);
+        seenHolder.add(`${item}|${u.id}`);
+      }
+    }
+    for (const [id, star] of bestStar) {
+      units.add(id, b.placement);
+      unitStar.add(`${id}|${Math.min(star, 3)}`, b.placement);
+    }
+    for (const k of seenUnitItem) unitItem.add(k, b.placement);
+    for (const k of seenItem) items.add(k, b.placement);
+    for (const k of seenHolder) itemHolder.add(k, b.placement);
+    for (const t of b.traits) {
+      const key = `${t.id}|${t.units}`;
+      traits.add(key, b.placement);
+      traitStyle.set(key, t.style);
+    }
+  }
+
+  const unitStats: UnitStats[] = units.entries().map(([id, acc]) => {
+    const star = (s: string) => {
+      const a = unitStar.get(`${id}|${s}`);
+      return a ? a.result(total) : null;
+    };
+    const its = unitItem
+      .entries()
+      .filter(([k, a]) => k.startsWith(`${id}|`) && a.n >= th.unitItem)
+      .map(([k, a]) => ({ id: k.slice(id.length + 1), ...a.result(total) }));
+    return { id, cost: gi.cost.get(id) ?? 0, ...acc.result(total), byStar: { '1': star('1'), '2': star('2'), '3': star('3') }, items: top(its, 12) };
+  });
+
+  const itemStats: ItemStats[] = items.entries().map(([id, acc]) => {
+    const holders = itemHolder
+      .entries()
+      .filter(([k, a]) => k.startsWith(`${id}|`) && a.n >= th.unitItem)
+      .map(([k, a]) => ({ id: k.slice(id.length + 1), ...a.result(total) }));
+    return { id, ...acc.result(total), holders: top(holders, 10) };
+  });
+
+  const traitMap = new Map<string, TraitStats>();
+  for (const [key, acc] of traits.entries()) {
+    const [id, count] = key.split('|');
+    const entry = traitMap.get(id) ?? { id, tiers: [] };
+    entry.tiers.push({ units: Number(count), style: traitStyle.get(key) ?? 0, ...acc.result(total) });
+    traitMap.set(id, entry);
+  }
+  for (const t of traitMap.values()) t.tiers.sort((a, b) => a.units - b.units);
+
+  // Compos.
+  const assigned = clusterBoards(boards, th.comp);
+  const groups = new Map<string, Board[]>();
+  assigned.forEach((sig, i) => {
+    if (!sig) return;
+    const list = groups.get(sig) ?? [];
+    list.push(boards[i]);
+    groups.set(sig, list);
+  });
+
+  const emblemSetAcc = new Map<string, Map<string, { acc: Acc; holders: Map<string, Map<string, number>> }>>();
+  const comps: Comp[] = [];
+  for (const [sig, list] of groups) {
+    const [carryId, traitId] = sig.split('|');
+    const carry = carryId === '-' ? null : carryId;
+    const trait = traitId === '-' ? null : traitId;
+    const acc = new Acc();
+    const placements = Array<number>(8).fill(0);
+    let levels = 0;
+    let unitsOnBoard = 0;
+    const cu = new AccMap<string>();
+    const cuThree = new Map<string, number>();
+    const cuItem = new AccMap<string>();
+    const cuBuild = new AccMap<string>();
+    const ct = new AccMap<string>();
+    const ctStyle = new Map<string, number>();
+    const ce = new AccMap<string>();
+    const ceHolder = new Map<string, Map<string, number>>();
+    for (const b of list) {
+      acc.add(b.placement);
+      placements[b.placement - 1]++;
+      levels += b.level;
+      unitsOnBoard += b.units.length;
+      const seen = new Set<string>();
+      for (const u of b.units) {
+        if (seen.has(u.id)) continue;
+        seen.add(u.id);
+        cu.add(u.id, b.placement);
+        if (u.star >= 3) cuThree.set(u.id, (cuThree.get(u.id) ?? 0) + 1);
+        const completed = u.items.filter((it) => ['standard', 'radiant', 'artifact'].includes(gi.kind.get(it) ?? ''));
+        for (const it of new Set(completed)) cuItem.add(`${u.id}|${it}`, b.placement);
+        if (completed.length === 3) cuBuild.add(`${u.id}|${[...completed].sort().join('+')}`, b.placement);
+      }
+      for (const t of b.traits) {
+        const key = `${t.id}|${t.units}`;
+        ct.add(key, b.placement);
+        ctStyle.set(key, t.style);
+      }
+      const emblemItems = [...new Set(b.emblems.map((e) => e.item))].sort();
+      for (const e of b.emblems) {
+        ce.add(e.item, b.placement);
+        const h = ceHolder.get(e.item) ?? new Map<string, number>();
+        h.set(e.holder, (h.get(e.holder) ?? 0) + 1);
+        ceHolder.set(e.item, h);
+      }
+      for (const set of subsets(emblemItems, 4)) {
+        const key = set.join('+');
+        const byComp = emblemSetAcc.get(key) ?? new Map();
+        const entry = byComp.get(sig) ?? { acc: new Acc(), holders: new Map() };
+        entry.acc.add(b.placement);
+        for (const item of set) {
+          const holder = b.emblems.find((e) => e.item === item)!.holder;
+          const h = entry.holders.get(item) ?? new Map<string, number>();
+          h.set(holder, (h.get(holder) ?? 0) + 1);
+          entry.holders.set(item, h);
+        }
+        byComp.set(sig, entry);
+        emblemSetAcc.set(key, byComp);
+      }
+    }
+    const n = list.length;
+    const agg = acc.result(total);
+    const compUnits: CompUnit[] = cu
+      .entries()
+      .map(([id, a]) => {
+        const r = a.result(total);
+        const its = cuItem
+          .entries()
+          .filter(([k, x]) => k.startsWith(`${id}|`) && x.n >= th.unitItem)
+          .map(([k, x]) => ({ id: k.slice(id.length + 1), ...x.result(total) }));
+        const builds = cuBuild
+          .entries()
+          .filter(([k, x]) => k.startsWith(`${id}|`) && x.n >= th.build)
+          .map(([k, x]) => ({ items: k.slice(id.length + 1).split('+'), ...x.result(total) }));
+        return {
+          id,
+          freq: round(r.n / n, 4),
+          avg: r.avg,
+          threeStar: round((cuThree.get(id) ?? 0) / r.n, 4),
+          items: top(its, 6),
+          builds: top(builds, 3),
+        };
+      })
+      .sort((a, b) => b.freq - a.freq || a.avg - b.avg);
+    const boardSize = Math.round(unitsOnBoard / n);
+    const carryUnit = compUnits.find((u) => u.id === carry);
+    const avgLevel = round(levels / n, 2);
+    const score = shrunk(agg, th.shrink);
+    comps.push({
+      id: sig,
+      carry,
+      trait,
+      ...agg,
+      score,
+      tier: tierOf(score),
+      style: playStyleOf(carry ? (gi.cost.get(carry) ?? 4) : 4, carryUnit?.threeStar ?? 0, avgLevel),
+      avgLevel,
+      placements,
+      board: compUnits.slice(0, boardSize).map((u) => u.id),
+      units: compUnits.filter((u) => u.freq >= 0.1),
+      traits: ct
+        .entries()
+        .map(([k, a]) => {
+          const [id, count] = k.split('|');
+          const r = a.result(total);
+          return { id, units: Number(count), style: ctStyle.get(k) ?? 0, freq: round(r.n / n, 4), ...r };
+        })
+        .filter((t) => t.freq >= 0.15)
+        .sort((a, b) => b.freq - a.freq),
+      emblems: ce
+        .entries()
+        .filter(([, a]) => a.n >= th.emblemSet)
+        .map(([id, a]) => {
+          const holders = [...(ceHolder.get(id) ?? new Map()).entries()].sort((x, y) => y[1] - x[1]);
+          return { id, holder: holders[0]?.[0] ?? null, ...a.result(total) };
+        })
+        .sort((a, b) => a.avg - b.avg),
+    });
+  }
+  comps.sort((a, b) => a.score - b.score || b.n - a.n);
+
+  const emblemSets: EmblemSet[] = [];
+  for (const [key, byComp] of emblemSetAcc) {
+    const list = [...byComp.entries()]
+      .filter(([, e]) => e.acc.n >= th.emblemSet)
+      .map(([comp, e]) => {
+        const holders: Record<string, string> = {};
+        for (const [item, h] of e.holders) holders[item] = [...h.entries()].sort((x, y) => y[1] - x[1])[0][0];
+        return { comp, holders, ...e.acc.result(total) } as Agg & { comp: string; holders: Record<string, string> };
+      })
+      .sort((a, b) => shrunk(a, th.shrink) - shrunk(b, th.shrink));
+    if (list.length) emblemSets.push({ emblems: key.split('+'), comps: list });
+  }
+  emblemSets.sort((a, b) => a.emblems.length - b.emblems.length || a.emblems.join().localeCompare(b.emblems.join()));
+
+  return {
+    meta: {
+      generatedAt: (options.now ?? new Date()).toISOString(),
+      set: gi.set,
+      queue: 1100,
+      region: options.region,
+      rank: options.rank,
+      games: kept.length,
+      boards: total,
+      from: dates.length ? new Date(dates[0]).toISOString() : '',
+      to: dates.length ? new Date(dates[dates.length - 1]).toISOString() : '',
+      seeds,
+      thresholds: th,
+    },
+    units: unitStats.sort((a, b) => a.avg - b.avg),
+    items: itemStats.sort((a, b) => a.avg - b.avg),
+    traits: [...traitMap.values()].sort((a, b) => a.id.localeCompare(b.id)),
+    comps,
+    emblemSets,
+  };
+}
