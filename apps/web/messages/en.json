@@ -196,9 +196,9 @@
   "items": {
     "jumpLabel": "Go to",
     "recipesTitle": "Recipes",
-    "recipesIntro": "Tap a component to see what it builds, then a second one for the exact recipe.",
+    "recipesIntro": "Tap a component to see what it builds, then a second one for the exact recipe. Emblems are built with the Spatula or the Frying Pan.",
     "trayLabel": "Components",
-    "all": "{count} completed items.",
+    "all": "{count} recipes.",
     "withOne": "{count, plural, =0 {No known item} one {# item} other {# items}} with {a}.",
     "withTwo": "{a} + {b}",
     "noRecipe": "No known recipe for {a} + {b}.",
@@ -223,10 +223,13 @@
     "dataTitle": "Where this data comes from",
     "dataRecipes": "Names and icons: Data Dragon (Riot), patch 19.1. Recipes: CommunityDragon (community data), since Riot does not publish them in Data Dragon for Set 19.",
     "dataNoRecipe": "No known recipe: {names}.",
-    "dataEmblems": "Emblem recipes: not confirmed for Set 19, so not shown. The \"?\" cells in the table are pairs with no known recipe.",
+    "dataEmblems": "Emblem recipes and item effects: item data published by Blitz (utils.iesdev.com), read from the game files (community source). Checked on 12 December 2026: its 39 completed-item recipes match CommunityDragon. Its address contains \"tftTest\": the file may come from the test server.",
     "dataRadiant": "Each radiant item is matched to its base item by its ID in the game data.",
-    "dataEffects": "Item effects: not yet available in the public Set 19 data, so not shown.",
-    "showAll": "Show all {count} items"
+    "dataEffects": "Effects: game texts from the same source, current patch values. They may change from one patch to the next.",
+    "showAll": "Show all {count} recipes",
+    "emblemTag": "Emblem",
+    "elusive": "Cannot be crafted",
+    "dataProdigy": "The Prodigy Emblem keeps a placeholder name in Riot's data (TFT_Emblem_CHANGEME). In 400 EUW ranked games, its holder does gain the Prodigy trait (118 cases out of 119)."
   },
   "reroll": {
     "jumpLabel": "Jump to",

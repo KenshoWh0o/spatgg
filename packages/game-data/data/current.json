@@ -8,7 +8,7 @@
   },
   "setCoreName": "TFTSet19",
   "ddragonVersion": "16.24.1",
-  "generatedAt": "2026-12-12T20:32:30.051Z",
+  "generatedAt": "2026-12-12T20:45:43.718Z",
   "sources": [
    {
     "label": "Data Dragon 16.24.1 (Riot)",
@@ -25,6 +25,12 @@
    {
     "label": "CommunityDragon, données TFT (set 18)",
     "url": "https://raw.communitydragon.org/latest/cdragon/tft/fr_fr.json",
+    "status": "community",
+    "checkedAt": "2026-12-12"
+   },
+   {
+    "label": "Blitz, données d'objets du set 19 (utils.iesdev.com)",
+    "url": "https://utils.iesdev.com/static/json/tftTest/set19/en_us/items",
     "status": "community",
     "checkedAt": "2026-12-12"
    },
@@ -3772,7 +3778,13 @@
     "DA_Component_NegatronCloak"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 15% de mana bonus, toutes sources confondues. Le porteur gagne un bonus supplémentaire en fonction de son rôle : Tanks et combattants : gagne 30 d'armure et de résistance magique. Autres rôles : gagne 10% de dégâts d'attaque et de puissance.",
+    "en": "Gain an additional 15% Mana from all sources. The wearer gains an additional bonus based on their Role: Tanks and Fighters: Gain 30 Armor and Magic Resistance. Other Roles: Gain 10% Attack Damage and Ability Power."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_AdaptiveHelm_Radiant",
@@ -3784,7 +3796,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 30% de mana bonus, toutes sources confondues. Le porteur gagne un bonus supplémentaire en fonction de son rôle : Tanks et combattants : gagne 80 d'armure et de résistance magique. Autres rôles : gagne 35% de dégâts d'attaque et de puissance.",
+    "en": "Gain an additional 30% Mana from all sources. The wearer gains an additional bonus based on their Role: Tanks and Fighters: Gain 80 Armor and Magic Resistance. Other Roles: Gain 35% Attack Damage and Ability Power."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Arcanist19_Emblem",
@@ -3794,9 +3812,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Arcanist19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Arcanist19"
+   "recipe": [
+    "DA_Component_FryingPan",
+    "DA_Component_NeedlesslyLargeRod"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Arcanist19",
+   "description": {
+    "fr": "Le porteur devient aussi un Arcaniste. Le porteur gagne 10 mana par élimination.",
+    "en": "The holder gains the Arcanist trait. Gain 10 Mana on kill."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_ArchangelsStaff",
@@ -3811,7 +3838,13 @@
     "DA_Component_TearOfTheGoddess"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 20 % de puissance toutes les 5 sec en combat.",
+    "en": "Gain 20% Ability Power every 5 seconds in combat."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_ArchangelsStaffRadiant",
@@ -3823,7 +3856,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 40 % de puissance toutes les 5 sec en combat.",
+    "en": "Gain 40% Ability Power every 5 seconds in combat."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_AegisOfDawn",
@@ -3835,7 +3874,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Toutes les 2.5 sec, le porteur vole 3 d'armure aux ennemis dans un rayon de 1 hexagone et se soigne de (variable) de son armure. Si le porteur est également équipé d'une Égide du crépuscule, l'effet de cet objet est déclenché toutes les 1.25 sec à la place. Les soins augmentent en fonction de la phase.",
+    "en": "Every 2.5 seconds, steal 3 Armor from enemies within 1-hex and heal (varies) of the holder's Armor. If Aegis of Dusk is also equipped, trigger this item's effect every 1.25 seconds instead. Healing increases based on Stage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_AegisOfDusk",
@@ -3847,7 +3892,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Toutes les 2.5 sec, le porteur vole 3 de résistance magique aux ennemis dans un rayon de 1 hexagone et inflige des dégâts magiques équivalents à 18% de la résistance magique du porteur. Si le porteur est également équipé d'une Égide de l'aube, l'effet de cet objet est déclenché toutes les 1.25 sec à la place. Les dégâts augmentent en fonction de la phase.",
+    "en": "Every 2.5 seconds, steal 3 Magic Resist from enemies within 1-hex and deal 18% of the holder's Magic Resist as magic damage. If Aegis of Dawn is also equipped, trigger this item's effect every 1.25 seconds instead. Damage increases based on Stage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_BlightingJewel",
@@ -3859,7 +3910,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Infliger des dégâts magiques réduit de 3 la résistance magique de la cible. Si la résistance magique de la cible est déjà à 0, le porteur récupère 2 mana à la place. Les effets de dégâts sur la durée ne peuvent déclencher cet effet sur un ennemi qu'une fois toutes les 0.5 sec.",
+    "en": "Dealing magic damage reduces the target’s Magic Resist by 3. If their Magic Resist is 0, grant the holder 2 Mana instead. Damage over time effects can only trigger on each enemy once every 0.5 seconds."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_CappaJuice",
@@ -3871,7 +3928,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur se coiffe d'un chapeau à chaque élimination. Le porteur gagne 1% de dégâts d'attaque et de puissance par chapeau. En cas de mort, le porteur perd 20% de ses chapeaux. Chapeaux actuels : (variable)",
+    "en": "The holder dons a Hat on each takedown. The holder gains 1% Attack Damage and Ability Power per Hat. On death lose 20% of all Hats. Current Hats: (varies)"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_Dawncore",
@@ -3883,7 +3946,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les compétences du porteur coûtent 10 mana de moins. Les activations suivantes réduisent le coût de la compétence de 5 %, jusqu'à un minimum de 15.",
+    "en": "The holder's Abilities cost 10 less Mana to cast. Subsequent casts make the Ability cost 5% less, to a minimum of 15."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_DeathsDefiance",
@@ -3895,7 +3964,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "50% des dégâts qui devraient être infligés au porteur sont à la place subis en 4 sec sous forme de dégâts non mortels. [Unique - Un seul exemplaire par champion.]",
+    "en": "50% of the damage the holder receives is instead dealt over 4 seconds as non-lethal damage. Unique - only 1 per champion"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_EternalPact",
@@ -3907,7 +3982,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Une fois par combat, le porteur se lie au champion allié ayant le plus de PV max. S'il meurt, le porteur gagne 10 de régénération de mana et 40% de puissance. Lorsque l'allié utilise sa compétence, le porteur gagne 10 de mana. Toutes les 6 sec, le porteur octroie à l'allié un bouclier équivalent à 200% de la puissance du porteur.",
+    "en": "Once per combat, bind to the highest Max Health allied champion. If they die, gain 10 Mana regen and 40% Ability Power. When the ally uses their ability, gain 10 Mana. Every 6 seconds, shield the ally for 200% of the holder's Ability Power."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_Fishbones",
@@ -3919,7 +4000,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques du porteur ciblent des ennemis aléatoires. Il gagne 2 de portée d'attaque.",
+    "en": "The holder's attacks target random enemies. Gain +2 Attack Range."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_ForbiddenIdol",
@@ -3931,7 +4018,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Convertit 40% de la valeur des boucliers en PV max à la place.",
+    "en": "Shields have 40% of their value converted to max Health instead."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_GamblersBlade",
@@ -3943,7 +4036,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 1% de vitesse d'attaque bonus par PO que vous avez en banque (jusqu'à 30 PO). Chacune de ses attaques a 6% de chances de vous faire gagner 1 PO. PO générées cette partie : (variable) Unique - Un seul exemplaire par champion.",
+    "en": "Grant 1% bonus Attack Speed per gold in your bank (up to 30 gold). Each attack has a 6% chance to drop 1 gold. Gold generated this game: (varies) Unique - only 1 per champion"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_GoldCollector",
@@ -3955,7 +4054,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques et les compétences du porteur exécutent les ennemis qui ont moins de 12% de leurs PV max. Chaque exécution sur un champion a 25% de chances de générer 1 PO. PO obtenues : (variable) Unique - Un seul exemplaire par champion.",
+    "en": "Attacks and Abilities execute enemies below 12% of their maximum Health. Executions on champions have a 25% chance to drop 1 gold. Gold collected: (varies) Unique - only 1 per champion"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_HellfireHatchet",
@@ -3967,7 +4072,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques infligent 3% des PV max du porteur en dégâts physiques bonus. Tous les 1% PV manquants, le porteur gagne 1.5% de vitesse d'attaque.",
+    "en": "Attacks deal 3% of the holder's max Health as bonus physical damage. For every 1% missing Health, gain 1.5% Attack Speed."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_HorizonFocus",
@@ -3979,7 +4090,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Étourdir un ennemi le frappe aussi avec un éclair, lui infligeant des dégâts magiques équivalents à 30% de ses PV max.",
+    "en": "Stunning an enemy causes lightning to strike them, dealing 30% of their max Health as magic damage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_Hullcrusher",
@@ -3991,7 +4108,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Début du combat : si le porteur n'a pas d'allié adjacent, il gagne 500 PV, 15% de dégâts d'attaque et 15% de puissance.",
+    "en": "Combat Start: If there are no adjacent allies, gain 500 Health, 15% Attack Damage, and 15% Ability Power."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_InfinityForce",
@@ -4003,7 +4126,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Des tonnes de TOUT !",
+    "en": "Tons of EVERYTHING!"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_LichBane",
@@ -4015,7 +4144,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "La première attaque du porteur après chaque lancement de sa compétence inflige (variable) pts de dégâts magiques bonus. Les dégâts augmentent au fil des phases.",
+    "en": "The holder’s first attack after each Ability cast deals (varies) bonus magic damage. Damage increases based on Stage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_LightshieldCrest",
@@ -4027,7 +4162,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Toutes les 3 sec, l'allié qui a le pourcentage de PV le plus bas gagne pendant 5 sec un bouclier équivalent à 70% de l'armure et de la résistance magique combinées du porteur. À la mort du porteur, tous les alliés gagnent ce bouclier.",
+    "en": "Every 3 seconds, Shield the lowest percent Health ally for 70% of the holder’s combined Armor and Magic Resist for 5 seconds. On death, grant this Shield to all allies."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_LudensTempest",
@@ -4039,7 +4180,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "100% des dégâts excédentaires plus 130 sont infligés sous forme de dégâts magiques aux deux ennemis les plus proches de sa cible.",
+    "en": "100% of overkill damage plus 130 is dealt as magic damage to the two enemies nearest the target."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_Manazane",
@@ -4051,7 +4198,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Une fois par combat : après avoir lancé sa compétence, le porteur récupère 110 pts de mana en 5 sec.",
+    "en": "After casting the first time in combat, gain 110 Mana over 5 seconds."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_Mittens",
@@ -4063,7 +4216,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur rétrécit, ce qui augmente sa vitesse de déplacement et l'immunise contre les effets de ralentissement, de brûlure, et d'hémorragie. Ralentissement : réduit la vitesse d'attaque. Brûlure : inflige un pourcentage des PV max de la cible en dégâts bruts à chaque seconde. Hémorragie : réduit les soins reçus.",
+    "en": "Shrinks the holder, granting them increased movement speed and immunity to Slow, Burn, and Wound. Slow: Reduces Attack Speed. Burn: Deals a percent of the target’s max Health as true damage every second. Wound: Reduces healing received."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_MogulsMail",
@@ -4075,7 +4234,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 1 d'armure, 1 de résistance magique et 3 PV quand il subit des dégâts (cumulable jusqu'à 35 fois). Au maximum d'effets cumulés, vous gagnez 1 PO instantanément et 1 PO toutes les 11 sec. PO générées cette partie : (variable). [Unique - Un seul exemplaire par champion.]",
+    "en": "Grants 1 Armor, 1 Magic Resist, and 3 Health when taking damage, stacking up to 35 times. At full stacks, grant 1 gold and continue gaining 1 gold every 11 seconds. Gold generated this game: (varies) Unique - only 1 per champion"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_NavoriFlickerblade",
@@ -4087,7 +4252,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques du champion octroient 4% de vitesse d'attaque cumulable. Toutes les 3 attaques octroient 2% de dégâts d'attaque et 2% de puissance.",
+    "en": "Attacks grant 4% stacking Attack Speed. Every 3 attacks also grant 2% Attack Damage and 2% Ability Power."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_RapidFireCannon",
@@ -4099,7 +4270,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Ce champion gagne +1 de portée d'attaque, et ce bonus augmente encore de 1 chaque fois qu'il tue un ennemi.",
+    "en": "Gain +1 Attack Range, increased by 1 whenever the holder kills an enemy."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_SeekersArmguard",
@@ -4111,7 +4288,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Participer à une élimination augmente de 20 l'armure, la résistance magique et la puissance du porteur.",
+    "en": "Takedowns increase the holder’s Armor, Magic Resist, and Ability Power by 20."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_SilvermereDawn",
@@ -4123,7 +4306,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur devient immunisé contre les étourdissements et ses attaques étourdissent la cible pendant 0.8 sec. La vitesse d'attaque du porteur reste bloquée à 0.5.",
+    "en": "Grants immunity to Stuns and the holder's attacks Stun the target for 0.8 seconds. The holder’s Attack Speed is locked at 0.5."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_StatikkShiv",
@@ -4135,7 +4324,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Toutes les 3 attaques, le porteur inflige 15 + des dégâts magiques équivalents à 35% de la puissance du porteur à 6 ennemis.",
+    "en": "Every 3rd attack deals 15 + 35% of the holder's Ability Power as additional magic damage to 6 enemies."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_TheIndomitable",
@@ -4147,7 +4342,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "La vitesse de déplacement du porteur est réduite de manière drastique. Le porteur gagne 15% de PV max, il devient inarrêtable et attire la cible actuelle à portée de mêlée.",
+    "en": "The holder's Move Speed is drastically reduced. Gain 15% max Health, become unstoppable, and pull the current target into melee range."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_TitanicHydra",
@@ -4159,7 +4360,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques infligent 2% des PV max du porteur plus 4% de ses dégâts d'attaque sous forme de dégâts physiques bonus à la cible et aux ennemis adjacents.",
+    "en": "Attacks deal 2% of the holder's max Health plus 4% of their Attack Damage as bonus physical damage to the target and adjacent enemies."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_VoidGauntlet",
@@ -4171,7 +4378,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur stocke 30% de PV max plus 2.5% par seconde. Lorsque le porteur meurt, il inflige des dégâts magiques en fonction des PV stockés, répartis entre les ennemis dans un rayon de 4 hexagones. Unique - Un seul exemplaire par champion.",
+    "en": "Store 30% max Health plus 2.5% more every second. On death, unleash the stored Health as magic damage split between enemies within 4 hexes. Unique - only 1 per champion"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_WitsEnd",
@@ -4183,7 +4396,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques du porteur infligent (variable) pts de dégâts magiques bonus. Le porteur récupère des PV équivalents à 25 % de tous les dégâts magiques qu'il inflige. Les dégâts augmentent au fil des phases.",
+    "en": "Attacks deal (varies) bonus magic damage. Heals the holder for 25% of all magic damage dealt. Damage increases based on Stage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Artifact_ZhonyasParadox",
@@ -4195,7 +4414,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Une fois par combat, quand le porteur tombe à 40% de ses PV, il devient invulnérable, impossible à arrêter et impossible à cibler pendant 3 sec. [Unique - Un seul exemplaire par champion.]",
+    "en": "Once per combat at 40% Health, become invulnerable, unstoppable, and untargetable for 3 seconds. Unique - only 1 per champion"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Bard19_UniqueItem",
@@ -4207,7 +4432,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Vous modifiez la compétence de Bard pour qu'elle invoque des Meeps à vendre contre de l'XP. Cette compétence coûte 130 mana supplémentaire. Seul Bard peut porter cet objet. Mettez Bard sur le banc pour le retirer ! L'effet est temporairement interrompu lors des manches contre les monstres et après avoir été lancé en prolongation.",
+    "en": "Change Bard’s Ability to one that summons meeps which you can sell for XP. This Ability costs 130 more Mana to cast. Only Bard can hold this item. Bench Bard to remove it! Temporarily breaks in rounds vs monsters and after casting in overtime."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Bloodthirster",
@@ -4222,7 +4453,13 @@
     "DA_Component_NegatronCloak"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Une fois par combat, quand le porteur tombe sous 50% de ses PV, il gagne un bouclier de 25% de ses PV max. Après l'activation de cet effet, le porteur gagne 15% d'omnivampirisme pour le reste du combat.",
+    "en": "Once per combat at 50% Health, gain a 25% max Health Shield. After this effect triggers gain 15% Omnivamp for the rest of combat."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_BloodthirsterRadiant",
@@ -4234,7 +4471,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Une fois par combat, quand le porteur tombe sous 50% de ses PV, il gagne un bouclier de 50% de ses PV max. Après l'activation de cet effet, le porteur gagne 30% d'omnivampirisme pour le reste du combat.",
+    "en": "Once per combat at 50% Health, gain a 50% max Health Shield. After this effect triggers gain 30% Omnivamp for the rest of combat."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_BlueBuff",
@@ -4249,7 +4492,13 @@
     "DA_Component_TearOfTheGoddess"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Début du combat : le porteur gagne 10 de mana.",
+    "en": "Combat Start: Gain 10 Mana."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_BlueBuffRadiant",
@@ -4261,7 +4510,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Début du combat : le porteur gagne 20 de mana.",
+    "en": "Combat Start: Gain 20 Mana."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Bodyguard19_Emblem",
@@ -4271,9 +4526,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Bodyguard19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Bodyguard19"
+   "recipe": [
+    "DA_Component_ChainVest",
+    "DA_Component_FryingPan"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Bodyguard19",
+   "description": {
+    "fr": "Le porteur devient aussi un Garde du corps. Il gagne des dégâts d'attaque équivalents à 20% de son total d'armure et de la puissance équivalente à 20% de son total de résistance magique.",
+    "en": "The holder gains the Bodyguard trait. Gain Attack Damage equal to 20% of total Armor and Ability Power equal to 20% of total Magic Resist."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_BrambleVest",
@@ -4288,7 +4552,13 @@
     "DA_Component_ChainVest"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 6% de PV max. Les attaques lui infligent 5% de dégâts en moins. Quand le porteur est touché par une attaque, il inflige 100 pts de dégâts magiques à tous les ennemis adjacents. Délai de récupération : 2 sec.",
+    "en": "Gain 6% max Health. Take 5% reduced damage from attacks. When struck by any attack, deal 100 magic damage to all adjacent enemies. Cooldown: 2 seconds"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_BrambleVestRadiant",
@@ -4300,7 +4570,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 12% de PV max. Les attaques lui infligent 10% de dégâts en moins. Quand le porteur est touché par une attaque, il inflige 200 pts de dégâts magiques à tous les ennemis adjacents. Délai de récupération : 2 sec.",
+    "en": "Gain 12% max Health. Take 10% reduced damage from attacks. When struck by any attack, deal 200 magic damage to all adjacent enemies. Cooldown: 2 seconds"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_ChaliceOfPower",
@@ -4312,7 +4588,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Octroie 25% de puissance et 1 de régénération de mana au porteur et aux alliés dans un rayon de 2 hexagones sur la même rangée.",
+    "en": "Grant 25% Ability Power and 1 Mana Regen to the holder and allies within 2 hexes in the same row."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Choreographer19_Emblem",
@@ -4324,7 +4606,13 @@
    "kind": "emblem",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": "DA_Choreographer19"
+   "trait": "DA_Choreographer19",
+   "description": {
+    "fr": "Le porteur obtient le type Chorégraphe ainsi qu'un bonus supplémentaire selon qu'il est placé sur les 2 premières ou les 2 dernières rangées. À l'avant : soins et boucliers augmentés de 25%. À l'arrière : 20% de vitesse d'attaque et de déplacement bonus. Insaisissable - Fabrication impossible.",
+    "en": "The holder gains the Choreographer trait and an additional bonus based on if they're placed in the front 2 rows or back 2 rows. Front: 25% increased healing and shielding. Back: 20% Attack Speed and additional movement speed. Elusive - Cannot be crafted."
+   },
+   "descriptionStatus": "community",
+   "elusive": true
   },
   {
    "id": "DA_Component_BFSword",
@@ -4336,7 +4624,13 @@
    "kind": "component",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "+10% dégâts d'attaque",
+    "en": "+10% Attack Damage"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Component_ChainVest",
@@ -4348,7 +4642,13 @@
    "kind": "component",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "+20 d'armure",
+    "en": "+20 Armor"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Component_FryingPan",
@@ -4360,7 +4660,13 @@
    "kind": "component",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "... pourquoi serait-elle là, sinon (variable)",
+    "en": "...why else would it be here?"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Component_GiantsBelt",
@@ -4372,7 +4678,13 @@
    "kind": "component",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "+150 PV",
+    "en": "+150 Health"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Component_NeedlesslyLargeRod",
@@ -4384,7 +4696,13 @@
    "kind": "component",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "+10% puissance",
+    "en": "+10% Ability Power"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Component_NegatronCloak",
@@ -4396,7 +4714,13 @@
    "kind": "component",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "+20 résistance magique",
+    "en": "+20 Magic Resist"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Component_RecurveBow",
@@ -4408,7 +4732,13 @@
    "kind": "component",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "+10% de vitesse d'attaque",
+    "en": "+10% Attack Speed"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Component_SparringGloves",
@@ -4420,7 +4750,13 @@
    "kind": "component",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "+20% de chances de coup critique",
+    "en": "+20% Critical Strike Chance"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Component_Spatula",
@@ -4432,7 +4768,13 @@
    "kind": "component",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Ça doit bien servir à quelque chose...",
+    "en": "It must do something..."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Component_TearOfTheGoddess",
@@ -4444,7 +4786,13 @@
    "kind": "component",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "+1 de régénération du mana",
+    "en": "+1 Mana Regeneration"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Consumable_ChampionDuplicator",
@@ -4456,7 +4804,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Utilisez ceci sur un champion pour créer une copie 1 étoile de ce champion et l'ajouter sur votre banc de touche. Consommable - Cet objet disparaît quand il est utilisé.",
+    "en": "Use on a champion to create a 1-star copy on your bench. Consumable - This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Consumable_GoldenItemRemover",
@@ -4468,7 +4822,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Utilisez ceci sur un champion pour lui retirer tous ses objets autant de fois que vous le voulez. Tous vos futurs Suppresseurs magnétiques sont convertis en Reforgeurs. Ne peut pas être utilisé sur les champions en combat. Ne disparait pas après utilisation.",
+    "en": "Use on a champion to unequip all items as many times as you want. Converts all future Magnetic Removers to Reforgers. Cannot be used on champions in combat. Does not disappear when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Consumable_ItemRemover",
@@ -4480,7 +4840,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Utilisez ceci sur un champion pour lui retirer tous ses objets. Ne peut pas être utilisé sur les champions en plein combat. Consommable : cet objet disparaît quand il est utilisé.",
+    "en": "Use on a champion to unequip all items. Cannot be used on champions in combat. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Consumable_LesserChampionDuplicator",
@@ -4492,7 +4858,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Utilisez ceci sur un champion à 3 PO ou moins pour créer une copie 1 étoile de ce champion et l'ajouter sur votre banc. Consommable - Cet objet disparaît quand il est utilisé.",
+    "en": "Use on a 3-cost champion or less to create a 1-star copy on your bench. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Crownguard",
@@ -4507,7 +4879,13 @@
     "DA_Component_ChainVest"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Début du combat : le porteur gagne un bouclier de 20 % de ses PV max pendant 8 sec. Tous les soins et boucliers reçus par le porteur sont augmentés de 20%.",
+    "en": "Combat start: Gain a 20% max Health Shield for 8 seconds. All healing and shielding applied to the holder is increased by 20%."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_CrownguardRadiant",
@@ -4519,7 +4897,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Début du combat : le porteur gagne un bouclier de 30 % de ses PV max pendant 8 sec. Tous les soins et boucliers reçus par le porteur sont augmentés de 50%.",
+    "en": "Combat start: Gain a 30% max Health Shield for 8 seconds. All healing and shielding applied to the holder is increased by 50%."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Deathblade",
@@ -4534,7 +4918,13 @@
     "DA_Component_BFSword"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 15% de dégâts d'attaque bonus provenant de toutes les sources.",
+    "en": "Gain 15% additional Attack Damage from all sources."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_DeathbladeRadiant",
@@ -4546,7 +4936,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 30% de dégâts d'attaque bonus provenant de toutes les sources.",
+    "en": "Gain 30% additional Attack Damage from all sources."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_DemonVision19_Emblem",
@@ -4556,9 +4952,18 @@
    },
    "icon": "/game/16.24.1/items/DA_DemonVision19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_DemonVision19"
+   "recipe": [
+    "DA_Component_SparringGloves",
+    "DA_Component_Spatula"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_DemonVision19",
+   "description": {
+    "fr": "Le porteur devient aussi un Rock.",
+    "en": "The holder gains the Rock trait."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_DragonsClaw",
@@ -4573,7 +4978,13 @@
     "DA_Component_NegatronCloak"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Ce champion gagne 6% de PV max. Toutes les 2 sec, il récupère 2.5% de PV max.",
+    "en": "Gain 6% max Health. Every 2 seconds, heal 2.5% max Health."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_DragonsClawRadiant",
@@ -4585,7 +4996,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 28% PV max. Toutes les 2 sec, il récupère 5% de ses PV max.",
+    "en": "Gain 28% max Health. Every 2 seconds, heal 5% max Health."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_EdgeOfNight",
@@ -4600,7 +5017,13 @@
     "DA_Component_ChainVest"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Quand le porteur tombe à 40% de ses PV, il devient brièvement impossible à cibler, dissipe les effets négatifs qui l'affectent et récupère 15% de ses PV manquants.",
+    "en": "At 40% Health, briefly become untargetable, shed negative effects, and heal 15% missing health."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_EdgeOfNightRadiant",
@@ -4612,7 +5035,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Quand le porteur tombe à 40% de ses PV, il devient brièvement impossible à cibler, dissipe les effets négatifs qui l'affectent et récupère tous ses PV manquants.",
+    "en": "At 40% Health, briefly become untargetable, shed negative effects, and heal all missing health."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Evenshroud",
@@ -4627,7 +5056,13 @@
     "DA_Component_GiantsBelt"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur applique 30 % de scission sur les ennemis dans un rayon de 2 hexagones. Le porteur gagne 15 d'armure et de résistance magique pendant les 15 premières secondes de combat. Scission : réduit l'armure.",
+    "en": "30% Sunder enemies within 2 hexes. Gain 15 Armor and Magic Resist for the first 15 seconds of combat. Sunder: Reduce Armor"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_EvenshroudRadiant",
@@ -4639,7 +5074,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur applique 30 % de scission sur les ennemis dans un rayon de 3 hexagones. Le porteur gagne 50 d'armure et de résistance magique pendant les 20 premières secondes de combat. Scission : réduit l'armure.",
+    "en": "30% Sunder enemies within 3 hexes. Gain 50 Armor and Magic Resist for the first 20 seconds of combat. Sunder: Reduce Armor"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Frontman19_Emblem",
@@ -4649,9 +5090,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Frontman19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Frontman19"
+   "recipe": [
+    "DA_Component_FryingPan",
+    "DA_Component_GiantsBelt"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Frontman19",
+   "description": {
+    "fr": "Le porteur devient aussi une Tête d'affiche. Toutes les 5 sec, sa prochaine attaque inflige 12% de ses PV max sous forme de dégâts magiques.",
+    "en": "The holder gains the Frontman trait. Every 5 seconds, the next attack deals 12% of the holder's max Health as magic damage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_GargoyleStoneplate",
@@ -4666,7 +5116,13 @@
     "DA_Component_NegatronCloak"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 10 d'armure et 10 de résistance magique pour chaque ennemi qui le cible.",
+    "en": "Gain 10 Armor and 10 Magic Resist for each enemy targeting the holder."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_GargoyleStoneplate_Radiant",
@@ -4678,7 +5134,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 20 d'armure et 20 de résistance magique pour chaque ennemi qui le cible.",
+    "en": "Gain 20 Armor and 20 Magic Resist for each enemy targeting the holder."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_GiantSlayer",
@@ -4693,7 +5155,13 @@
     "DA_Component_BFSword"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 15% d'amplification des dégâts bonus contre les tanks.",
+    "en": "Gain 15% additional Damage Amp against Tanks."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_GiantSlayer_Radiant",
@@ -4705,7 +5173,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 30% d'amplification des dégâts bonus contre les tanks.",
+    "en": "Gain 30% additional Damage Amp against Tanks."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_GuinsoosRageblade",
@@ -4720,7 +5194,13 @@
     "DA_Component_NeedlesslyLargeRod"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 7 % de vitesse d'attaque cumulable toutes les secondes.",
+    "en": "Gain 7% stacking Attack Speed every second."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_GuinsoosRagebladeRadiant",
@@ -4732,7 +5212,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 16 % de vitesse d'attaque cumulable toutes les secondes.",
+    "en": "Gain 16% stacking Attack Speed every second."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_HandOfJustice",
@@ -4747,7 +5233,13 @@
     "DA_Component_SparringGloves"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 2 effets : • 18% de dégâts d'attaque et 18% de puissance. • 12% d'omnivampirisme. Quand il a plus de 50% de ses PV, ces dégâts d'attaque et cette puissance sont doublés. Quand il a moins de 50% de ses PV, l'omnivampirisme est doublé.",
+    "en": "Gain 2 effects: • 18% Attack Damage and 18% Ability Power. • 12% Omnivamp. While above 50% health, double the Attack Damage and Ability Power. While below 50% Health, double the Omnivamp."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_HandOfJusticeRadiant",
@@ -4759,7 +5251,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 2 effets : • 35% de dégâts d'attaque et 35% de puissance. • 25% d'omnivampirisme. Quand il a plus de 50% de ses PV, ces dégâts d'attaque et cette puissance sont doublés. Quand il a moins de 50% de ses PV, l'omnivampirisme est doublé.",
+    "en": "Gain 2 effects: • 35% Attack Damage and 35% Ability Power. • 25% Omnivamp. While above 50% health, double the Attack Damage and Ability Power. While below 50% Health, double the Omnivamp."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Heartsteel19_Emblem",
@@ -4769,9 +5267,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Heartsteel19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Heartsteel19"
+   "recipe": [
+    "DA_Component_ChainVest",
+    "DA_Component_Spatula"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Heartsteel19",
+   "description": {
+    "fr": "Le porteur obtient le type HEARTSTEEL. Effet de favori : il obtient 125% de chaque bonus HEARTSTEEL.",
+    "en": "The holder gains the Heartsteel trait. Bias Effect: Gain 125% of every Heartsteel bonus."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Heartsteel19_PrismaticQuestItem",
@@ -4783,7 +5290,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Aidez les membres de HEARTSTEEL à se préparer pour leur prochain comeback !",
+    "en": "Help the Heartsteel members prepare for their next comeback!"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Heavenscale19_DangerousItem",
@@ -4795,7 +5308,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Vous gagnez immédiatement un montant d'XP égal à 20% de vos PV de Tacticien (0.2 XP). La Bête qui dévore toute chanson plane au-dessus de vous pour le reste de la partie. Si vous perdez 2 combats contre un joueur consécutifs, La Bête VOUS dévore ! Lorsque vous remportez un combat contre un joueur, vous gagnez 4 XP, augmentés à 200 au niveau 10. Atteignez le niveau 11 en gagnant (variable) XP pour illuminer la Bête et gagner le pouvoir céleste. Seuls les champions Gu Feng peuvent détenir cet objet.",
+    "en": "Immediately gain XP equal to 20% of your Player Health (0.2 XP). The Beast Who Devours All Song looms over you for the rest of the game. If you lose 2 player combats in a row, The Beast consumes YOU! When you win player combat, gain 4 XP, increased to 200 at Level 10. Reach Level 11 by gaining (varies) XP to enlighten The Beast and obtain Heavenly power. Only Gu Feng champions can hold this item."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Heavenscale19_HeavenlyPrayer",
@@ -4807,7 +5326,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À chaque manche : le porteur s'équipe de 1 objet aléatoire. Seuls les champions Gu Feng peuvent porter cet objet.",
+    "en": "Each round: equip 1 random recommended item. Only Gu Feng champions can hold this item."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_HextechGunblade",
@@ -4822,7 +5347,13 @@
     "DA_Component_NeedlesslyLargeRod"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur rend des PV équivalents à 20% des dégâts qu'il inflige à l'allié qui a le pourcentage de PV le plus bas. Soins aux alliés : (variable)",
+    "en": "Heal the lowest percent Health ally for 20% of damage dealt. Ally Healing: (varies)"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_HextechGunbladeRadiant",
@@ -4834,7 +5365,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur rend des PV équivalents à 40% des dégâts qu'il inflige à l'allié qui a le pourcentage de PV le plus bas. Soins aux alliés : (variable)",
+    "en": "Heal the lowest percent Health ally for 40% of damage dealt. Ally Healing: (varies)"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Hitmaker19_Emblem",
@@ -4844,9 +5381,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Hitmaker19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Hitmaker19"
+   "recipe": [
+    "DA_Component_BFSword",
+    "DA_Component_FryingPan"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Hitmaker19",
+   "description": {
+    "fr": "Le porteur devient aussi un Hitmaker. Il devient une superstar supplémentaire.",
+    "en": "The holder gains the Hitmaker trait. Become an additional Big Shot."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IllBeats19_Emblem",
@@ -4856,9 +5402,18 @@
    },
    "icon": "/game/16.24.1/items/DA_IllBeats19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Illbeats19"
+   "recipe": [
+    "DA_Component_GiantsBelt",
+    "DA_Component_Spatula"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Illbeats19",
+   "description": {
+    "fr": "Le porteur devient aussi un Illbeats.",
+    "en": "The holder gains the IllBeats trait."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_InfinityEdge",
@@ -4873,7 +5428,13 @@
     "DA_Component_SparringGloves"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne Précision. Précision : les dégâts des compétences peuvent infliger un coup critique. La Précision supplémentaire octroie 10 % de dégâts de coup critique.",
+    "en": "Gain Precision. Precision: Ability damage can critically strike. Extra Precision grants 10% Critical Strike Damage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_InfinityEdgeRadiant",
@@ -4885,7 +5446,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne Précision. Précision : les dégâts des compétences peuvent infliger un coup critique. La Précision supplémentaire octroie 10 % de dégâts de coup critique.",
+    "en": "Gain Precision. Precision: Ability damage can critically strike. Extra Precision grants 10% Critical Strike Damage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark",
@@ -4900,7 +5467,13 @@
     "DA_Component_NegatronCloak"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur applique 30% de scission magique sur les ennemis dans un rayon de 2 hexagones. Quand les ennemis lancent une compétence, le porteur leur inflige des dégâts magiques équivalents à 150% du mana dépensé. Scission magique : réduit la résistance magique.",
+    "en": "30% Shred enemies within 2 hexes. When enemies cast an Ability, deal magic damage equal to 150% of the Mana spent. Shred: Reduce Magic Resist"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_Emblem",
@@ -4910,9 +5483,18 @@
    },
    "icon": "/game/16.24.1/items/DA_IonicSpark19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_IonicSpark19"
+   "recipe": [
+    "DA_Component_NegatronCloak",
+    "DA_Component_Spatula"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_IonicSpark19",
+   "description": {
+    "fr": "Le porteur devient aussi un Ionic Spark.",
+    "en": "The holder gains the Ionic Spark trait."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_GreaterEncore",
@@ -4924,7 +5506,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Utilisez ceci sur un champion Ionic Spark pour créer une copie 1 étoile de ce champion et l'ajouter sur votre banc de touche. Consommable - Cet objet disparaît quand il est utilisé.",
+    "en": "Use on an Ionic Spark champion to create a 1-star copy on your bench. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_LargeAPConsumable",
@@ -4936,7 +5524,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À utiliser sur une unité Ionic Spark pour lui conférer 50% de puissance. Consommable : cet objet disparaît après utilisation.",
+    "en": "Use on an Ionic Spark unit to give them 50% Ability Power. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_LargeASConsumable",
@@ -4948,7 +5542,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À utiliser sur une unité Ionic Spark pour lui octroyer 50% de vitesse d'attaque. Consommable : cet objet disparaît après utilisation.",
+    "en": "Use on an Ionic Spark unit to give them 50% Attack Speed. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_LargeCritConsumable",
@@ -4960,7 +5560,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À utiliser sur une unité Ionic Spark pour lui conférer 50% de chances de coup critique. Consommable : cet objet disparaît après utilisation.",
+    "en": "Use on an Ionic Spark unit to give them 50% Critical Strike Chance. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_LargeHPConsumable",
@@ -4972,7 +5578,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À utiliser sur une unité Ionic Spark pour lui octroyer 50% de PV max. Consommable : cet objet disparaît après utilisation.",
+    "en": "Use on an Ionic Spark unit to give them 50% max Health. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_LesserEncore",
@@ -4984,7 +5596,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Utilisez ceci sur un champion Ionic Spark à 3 PO ou moins pour créer une copie 1 étoile de ce champion et l'ajouter sur votre banc. Consommable : cet objet disparaît quand il est utilisé.",
+    "en": "Use on a 3-cost or less Ionic Spark champion to create a 1-star copy on your bench. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_PrismaticQuestItem",
@@ -4996,7 +5614,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Devenez le fan n°1 d'Ionic Spark !",
+    "en": "Become Ionic Spark's #1 fan!"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_SmallADConsumable",
@@ -5008,7 +5632,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À utiliser sur un champion Ionic Spark pour lui octoyer 15% de dégâts d'attaque. Consommable : cet objet disparaît après utilisation.",
+    "en": "Use on an Ionic Spark champion to give them 15% Attack Damage. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_SmallAPConsumable",
@@ -5020,7 +5650,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À utiliser sur un champion Ionic Spark pour lui octroyer 15% de puissance. Consommable : cet objet disparaît après utilisation.",
+    "en": "Use on an Ionic Spark champion to give them 15% Ability Power. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_SmallASConsumable",
@@ -5032,7 +5668,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À utiliser sur un champion Ionic Spark pour lui octroyer 12% de vitesse d'attaque. Consommable : cet objet disparaît après utilisation.",
+    "en": "Use on an Ionic Spark champion to give them 12% Attack Speed. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_SmallCritConsumable",
@@ -5044,7 +5686,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À utiliser sur un champion Ionic Spark pour lui octroyer 10% de chances de coup critique. Consommable : cet objet disparaît après utilisation.",
+    "en": "Use on an Ionic Spark champion to give them 10% Critical Strike Chance. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSpark19_SmallHPConsumable",
@@ -5056,7 +5704,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À utiliser sur un champion Ionic Spark pour lui octroyer 15% de PV max. Consommable : cet objet disparaît après utilisation.",
+    "en": "Use on an Ionic Spark champion to give them 15% max Health. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_IonicSparkRadiant",
@@ -5068,7 +5722,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur applique 30% de scission magique sur les ennemis dans un rayon de 2 hexagones. Quand les ennemis lancent une compétence, le porteur leur inflige des dégâts magiques équivalents à 300% du mana dépensé. Scission magique : réduit la résistance magique.",
+    "en": "30% Shred enemies within 2 hexes. When enemies cast an Ability, deal magic damage equal to 300% of the Mana spent. Shred: Reduce Magic Resist"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Item_Artifact_TalismanOfAscension",
@@ -5080,7 +5740,13 @@
    "kind": "artifact",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Après 22 sec, ce champion gagne 100% de PV max, 12 de régénération de mana et 120% d'amplification des dégâts jusqu'à la fin du combat.",
+    "en": "After 22 seconds gain 100% max Health, 12 Mana Regen, and 120% Damage Amp for the rest of combat."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Jazz19_Emblem",
@@ -5092,7 +5758,13 @@
    "kind": "emblem",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": "DA_Jazz19"
+   "trait": "DA_Jazz19",
+   "description": {
+    "fr": "Le porteur devient aussi un Jazz. Insaisissable - Fabrication impossible.",
+    "en": "The holder gains the Jazz trait. Elusive - Cannot be crafted."
+   },
+   "descriptionStatus": "community",
+   "elusive": true
   },
   {
    "id": "DA_JeweledGauntlet",
@@ -5107,7 +5779,13 @@
     "DA_Component_NeedlesslyLargeRod"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne Précision. Précision : les dégâts des compétences peuvent infliger un coup critique. La Précision supplémentaire octroie 10 % de dégâts de coup critique.",
+    "en": "Gain Precision. Precision: Ability damage can critically strike. Extra Precision grants 10% Critical Strike Damage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_JeweledGauntletRadiant",
@@ -5119,7 +5797,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne Précision. Précision : les dégâts des compétences peuvent infliger un coup critique. La Précision supplémentaire octroie 10 % de dégâts de coup critique.",
+    "en": "Gain Precision. Precision: Ability damage can critically strike. Extra Precision grants 10% Critical Strike Damage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Juggernaut19_Emblem",
@@ -5131,7 +5815,13 @@
    "kind": "emblem",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": "DA_Juggernaut19"
+   "trait": "DA_Juggernaut19",
+   "description": {
+    "fr": "Le porteur devient aussi un Colosse et devient inarrêtable. Il gagne également 5% d'amplification des dégâts par tranche de 1000 PV max. Insaisissable - Fabrication impossible.",
+    "en": "The holder gains the Juggernaut trait and becomes unstoppable. They also gain 5% Damage Amp per 1,000 max Health. Elusive - Cannot be crafted."
+   },
+   "descriptionStatus": "community",
+   "elusive": true
   },
   {
    "id": "DA_KDA19_Emblem",
@@ -5141,9 +5831,18 @@
    },
    "icon": "/game/16.24.1/items/DA_KDA19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_KDA19"
+   "recipe": [
+    "DA_Component_NeedlesslyLargeRod",
+    "DA_Component_Spatula"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_KDA19",
+   "description": {
+    "fr": "Le porteur devient aussi un K/DA.",
+    "en": "The holder gains the K/DA trait."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_KDA19_PrismaticQuestItem",
@@ -5155,7 +5854,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Atteignez 21 niveaux d'étoiles de K/DA !",
+    "en": "Reach 21 K/DA star levels!"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_KrakensFury",
@@ -5170,7 +5875,13 @@
     "DA_Component_NegatronCloak"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques du porteur lui octroient 3.5 % de dégâts d'attaque cumulable, jusqu'à 15 attaques. Après 15 attaques, le porteur gagne 15% de vitesse d'attaque.",
+    "en": "Attacks grant 3.5% stacking Attack Damage, up to 15 attacks. After 15 attacks, gain 15% Attack Speed."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_KrakensFury_Radiant",
@@ -5182,7 +5893,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques du porteur lui octroient 7 % de dégâts d'attaque cumulable, jusqu'à 15 attaques. Après 15 attaques, le porteur gagne 30% de vitesse d'attaque.",
+    "en": "Attacks grant 7% stacking Attack Damage, up to 15 attacks. After 15 attacks, gain 30% Attack Speed."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_LastWhisper",
@@ -5197,7 +5914,13 @@
     "DA_Component_SparringGloves"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques et les compétences infligent 30 % de scission à la cible pendant 3 sec. Cet effet n'est pas cumulable. Scission : réduit l'armure.",
+    "en": "Attacks and Ability damage 30% Sunders the target for 3 seconds. This effect does not stack. Sunder: Reduce Armor"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_LastWhisperRadiant",
@@ -5209,7 +5932,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les dégâts des attaques et des compétences infligent 30 % de scission à la cible pendant le reste du combat. Cet effet n'est pas cumulable. Scission : réduit l'armure.",
+    "en": "Attacks and Ability damage 30% Sunders the target for the rest of combat. This effect does not stack. Sunder: Reduce Armor"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_LuckyItemChest",
@@ -5221,7 +5950,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Utilisez ceci sur un champion pour déverrouiller une armurerie d'objets spécialement adaptés à lui. Ces objets sont ceux conseillés pour le champion.",
+    "en": "Use on a champion to open an armory of items especially suited for them. These items are based on the champion's recommended items."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Manager19_Emblem",
@@ -5233,7 +5968,13 @@
    "kind": "emblem",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": "DA_Manager19"
+   "trait": "DA_Manager19",
+   "description": {
+    "fr": "Le porteur devient aussi un Manager. Au lancement de sa compétence, octroie à l'allié sur l'hexagone projecteur 20% du mana dépensé. Insaisissable - Fabrication impossible.",
+    "en": "The holder gains the Manager trait. On cast, grant the ally in the Spotlight Hex 20% of Mana spent. Elusive - Cannot be crafted."
+   },
+   "descriptionStatus": "community",
+   "elusive": true
   },
   {
    "id": "DA_MasterworkUpgrade",
@@ -5245,7 +5986,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Utilisez ceci sur un champion pour choisir la version de la lumière des objets complets de ce champion. Choisissez l'objet à améliorer en objet de la lumière et retirez-le.",
+    "en": "Use on a champion to choose a Radiant version of that champion's craftable completed items. Upgrade the item you choose to its Radiant equivalent and unequip it."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Morellonomicon",
@@ -5260,7 +6007,13 @@
     "DA_Component_NeedlesslyLargeRod"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques et les compétences du porteur appliquent 1 % de brûlure et 33 % d'hémorragie sur les ennemis pendant 10 sec. Brûlure : inflige chaque seconde des dégâts bruts équivalents à un pourcentage des PV max de la cible. Hémorragie : réduit les soins reçus.",
+    "en": "Attacks and Abilities deal 1% Burn and 33% Wound to enemies for 10 seconds. Burn: Deals a percent of the target’s max Health as true damage every second. Wound: Reduces healing received."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_MorellonomiconRadiant",
@@ -5272,7 +6025,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques et les compétences du porteur appliquent 2 % de brûlure et 33 % d'hémorragie sur les ennemis pendant 10 sec. Brûlure : inflige chaque seconde des dégâts bruts équivalents à un pourcentage des PV max de la cible. Hémorragie : réduit les soins reçus.",
+    "en": "Attacks and Abilities deal 2% Burn and 33% Wound to enemies for 10 seconds. Burn: Deals a percent of the target’s max Health as true damage every second. Wound: Reduces healing received."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Mosher19_Emblem",
@@ -5282,9 +6041,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Mosher19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Mosher19"
+   "recipe": [
+    "DA_Component_FryingPan",
+    "DA_Component_NegatronCloak"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Mosher19",
+   "description": {
+    "fr": "Le porteur obtient le type Bourreau. Il inflige jusqu'à 40% de dégâts bonus aux ennemis en fonction de leurs PV manquants.",
+    "en": "The holder gains the Slayer trait. Deal up to 40% more damage to enemies based on their missing Health."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_NashorsTooth",
@@ -5299,7 +6067,13 @@
     "DA_Component_GiantsBelt"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques du porteur lui octroient 2 de mana bonus, ou 4 de mana bonus en cas de coup critique.",
+    "en": "Attacks grant 2 bonus Mana, increased to 4 if they critically strike."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_NashorsToothRadiant",
@@ -5311,7 +6085,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques du porteur lui octroient 4 de mana bonus, ou 6 de mana bonus en cas de coup critique.",
+    "en": "Attacks grant 4 bonus Mana, increased to 6 if they critically strike."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Oceansong19_Emblem",
@@ -5321,9 +6101,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Oceansong19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_OceanSong19"
+   "recipe": [
+    "DA_Component_Spatula",
+    "DA_Component_TearOfTheGoddess"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_OceanSong19",
+   "description": {
+    "fr": "Le porteur devient aussi un Fête à la piscine.",
+    "en": "The holder gains the Beach Pop trait."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Pentakill19_Emblem",
@@ -5333,9 +6122,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Pentakill19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Pentakill19"
+   "recipe": [
+    "DA_Component_BFSword",
+    "DA_Component_Spatula"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Pentakill19",
+   "description": {
+    "fr": "Le porteur devient aussi un Pentakill.",
+    "en": "The holder gains the Pentakill trait."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Pentakill19_PrismaticQuestItem",
@@ -5347,7 +6145,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Réussissez un quintuplé !",
+    "en": "Score a Pentakill!"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_ProtectorsVow",
@@ -5362,7 +6166,13 @@
     "DA_Component_TearOfTheGoddess"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Début du combat : le porteur gagne 20 pts de mana. Quand le porteur tombe à 40% de PV, il gagne 15 pts de mana et un bouclier de 20% de ses PV max.",
+    "en": "Combat Start: Gain 20 Mana. At 40% Health, gain 15 Mana and a Shield equal to 20% max Health."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_ProtectorsVowRadiant",
@@ -5374,7 +6184,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Début du combat : le porteur gagne 40 pts de mana. Quand le porteur tombe à 40% de PV, il gagne 30 pts de mana et un bouclier de 50% de ses PV max.",
+    "en": "Combat Start: Gain 40 Mana. At 40% Health, gain 30 Mana and a Shield equal to 50% max Health"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Quicksilver",
@@ -5389,7 +6205,13 @@
     "DA_Component_SparringGloves"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur devient inarrêtable pendant les 18 premières secondes du combat. Le porteur gagne 3% de vitesse d'attaque cumulable toutes les secondes.",
+    "en": "Become Unstoppable for the first 18 seconds of combat. Gain 3% stacking Attack Speed every second."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_QuicksilverRadiant",
@@ -5401,7 +6223,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur devient inarrêtable pendant les 45 premières secondes du combat. Le porteur gagne 6% de vitesse d'attaque cumulable toutes les secondes.",
+    "en": "Gain Unstoppable for the first 45 seconds of combat. Gain 6% stacking Attack Speed every second."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_RabadonsDeathcap",
@@ -5416,7 +6244,13 @@
     "DA_Component_NeedlesslyLargeRod"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 15% de puissance supplémentaire provenant de toutes les sources.",
+    "en": "Gain 15% additional Ability Power from all sources."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_RabadonsDeathcap_Radiant",
@@ -5428,7 +6262,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 30% de puissance supplémentaire provenant de toutes les sources.",
+    "en": "Gain 30% additional Ability Power from all sources."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_RadiantLuckyItemChest",
@@ -5440,7 +6280,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Utilisez ceci sur un champion pour déverrouiller une armurerie d'objets spécialement adaptés à lui. Ces objets sont ceux conseillés pour le champion.",
+    "en": "Use on a champion to open an armory of items especially suited for them. These items are based on the champion's recommended items."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_RanduinsOmen",
@@ -5452,7 +6298,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Octroie 33 d'armure et de résistance magique au porteur et aux alliés situés dans un rayon de 1 hexagone.",
+    "en": "Grant 33 Armor and Magic Resist to the holder and allies within 1 hex."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_RedBuff",
@@ -5467,7 +6319,13 @@
     "DA_Component_RecurveBow"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques et les compétences du porteur appliquent 1 % de brûlure et 33 % d'hémorragie sur les ennemis pendant 5 sec. Brûlure : inflige chaque seconde des dégâts bruts équivalents à un pourcentage des PV max de la cible. Hémorragie : réduit les soins reçus.",
+    "en": "Attacks and Abilities 1% Burn and 33% Wound enemies for 5 seconds. Burn: Deals a percent of the target’s max Health as true damage every second. Wound: Reduces healing received."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_RedBuffRadiant",
@@ -5479,7 +6337,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques et les compétences du porteur appliquent 2 % de brûlure et 33 % d'hémorragie sur les ennemis pendant 5 sec. Brûlure : inflige chaque seconde des dégâts bruts équivalents à un pourcentage des PV max de la cible. Hémorragie : réduit les soins reçus.",
+    "en": "Attacks and Abilities 2% Burn and 33% Wound enemies for 5 seconds. Burn: Deals a percent of the target’s max Health as true damage every second. Wound: Reduces healing received."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Reforger",
@@ -5491,7 +6355,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Retire tous les objets du champion et les transforme en nouveaux objets différents aléatoires de même type et de même qualité. Ne peut pas être utilisé sur les champions en combat Consommable - Cet objet disparaît quand il est utilisé.",
+    "en": "Unequip all items and randomly transform them into new ones of a similar type and quality. Cannot be used on champions in combat. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Renegade19_Emblem",
@@ -5501,9 +6371,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Renegade19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Renegade19"
+   "recipe": [
+    "DA_Component_FryingPan",
+    "DA_Component_SparringGloves"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Renegade19",
+   "description": {
+    "fr": "Le porteur devient aussi un Renégat. Les coups critiques ont 50% de chances d'infliger 40% de dégâts de coup critique bonus.",
+    "en": "The holder gains the Renegade trait. Critical Strikes have a 50% chance to deal 40% bonus Critical Strike Damage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_ScissorSalvager",
@@ -5515,7 +6394,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Utilisez ceci sur un champion pour retirer tous ses objets et les désassembler en composants. Les objets du Tacticien et les emblèmes ne peuvent pas être désassemblés. Ne peut pas être utilisé sur les champions en combat. Consommable : cet objet disparaît quand il est utilisé.",
+    "en": "Use on a champion to remove all their items and break them down into components. Tactician's items and Emblems cannot be broken apart. Cannot be used on champions in combat. Consumable: This item disappears when used."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_SpearOfShojin",
@@ -5530,7 +6415,13 @@
     "DA_Component_BFSword"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques du champion lui rendent 5 pts de mana bonus.",
+    "en": "Attacks grant 5 bonus Mana."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_SpearOfShojinRadiant",
@@ -5542,7 +6433,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques du champion lui rendent 10 pts de mana bonus.",
+    "en": "Attacks grant 10 bonus Mana."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_SpiritVisage",
@@ -5557,7 +6454,13 @@
     "DA_Component_TearOfTheGoddess"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur récupère 2 % de ses PV manquants chaque seconde.",
+    "en": "Regenerate 2% of missing Health each second."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_SpiritVisage_Radiant",
@@ -5569,7 +6472,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur récupère 4 % de ses PV manquants chaque seconde.",
+    "en": "Regenerate 4% of missing Health each second."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_SteadfastHeart",
@@ -5584,7 +6493,13 @@
     "DA_Component_SparringGloves"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 5 % de durabilité. Quand le porteur a plus de 50% de ses PV, il gagne à la place 15 % de durabilité.",
+    "en": "Gain 5% Durability. While above 50% Health, instead gain 15% Durability."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_SteadfastHeartRadiant",
@@ -5596,7 +6511,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 10 % de durabilité. Quand le porteur a plus de 50% de ses PV, il gagne à la place 30 % de durabilité.",
+    "en": "Gain 10% Durability. While above 50% Health, instead gain 30% Durability."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_SteraksGage",
@@ -5611,7 +6532,13 @@
     "DA_Component_GiantsBelt"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Lorsqu'il tombe sous 60% de ses PV, le porteur gagne un bouclier de 40% de ses PV max. Ce bouclier se désagrège rapidement en 4 sec.",
+    "en": "At 60% Health, gain a Shield equal to 40% of the wearer's maximum Health that rapidly decays over 4 seconds."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_SteraksGageRadiant",
@@ -5623,7 +6550,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Lorsqu'il tombe sous 60% de ses PV, le porteur gagne un bouclier de 80% de ses PV max. Ce bouclier se désagrège rapidement en 6 sec.",
+    "en": "At 60% Health, gain a Shield equal to 80% of the wearer's maximum Health that rapidly decays over 6 seconds."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_StrikersFlail",
@@ -5638,7 +6571,13 @@
     "DA_Component_SparringGloves"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les coups critiques octroient 5% d'amplification des dégâts pendant 5 sec, cumulable 4 fois.",
+    "en": "Critical Strikes grant 5% Damage Amp for 5 seconds, stacking up to 4 times."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_StrikersFlailRadiant",
@@ -5650,7 +6589,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les coups critiques octroient 10% d'amplification des dégâts pendant 5 sec, cumulable 4 fois.",
+    "en": "Critical Strikes grant 10% Damage Amp for 5 seconds, stacking up to 4 times."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_SunfireCape",
@@ -5665,7 +6610,13 @@
     "DA_Component_GiantsBelt"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 8% de PV max. Toutes les 2 sec, le porteur applique 1 % de brûlure et 33 % d'hémorragie pendant 10 sec sur un ennemi dans un rayon de 2 hexagones. Brûlure : inflige chaque seconde des dégâts bruts équivalents à un pourcentage des PV max de la cible. Hémorragie : réduit les soins reçus.",
+    "en": "Gain 8% max Health. Every 2 seconds, deal 1% Burn and 33% Wound to an enemy within 2 hexes for 10 seconds. Burn: Deals a percent of the target’s max Health as true damage every second. Wound: Reduces healing received."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_SunfireCape_Radiant",
@@ -5677,7 +6628,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Le porteur gagne 16% de PV max. Toutes les 2 sec, le porteur applique 2 % de brûlure et 33 % d'hémorragie pendant 10 sec sur un ennemi dans un rayon de 2 hexagones. Brûlure : inflige chaque seconde des dégâts bruts équivalents à un pourcentage des PV max de la cible. Hémorragie : réduit les soins reçus.",
+    "en": "Gain 16% max Health. Every 2 seconds, deal 2% Burn and 33% Wound to an enemy within 2 hexes for 10 seconds. Burn: Deals a percent of the target’s max Health as true damage every second. Wound: Reduces healing received."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Swiftstriker19_Emblem",
@@ -5687,9 +6644,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Swiftstriker19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Swiftstriker19"
+   "recipe": [
+    "DA_Component_FryingPan",
+    "DA_Component_RecurveBow"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Swiftstriker19",
+   "description": {
+    "fr": "Le porteur devient aussi un Attaquant. Les attaques infligent (variable) dégâts bruts bonus. Les dégâts augmentent en fonction de la phase.",
+    "en": "The holder gains the Swiftstriker trait. Attacks deal (varies) bonus true damage. Damage increases based on Stage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_TacticiansCape",
@@ -5704,7 +6670,13 @@
     "DA_Component_FryingPan"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "La taille maximale de votre équipe augmente de 1. 10% de chances de générer 1 PO après 10 sec en combat. ... et une pointe de chance.",
+    "en": "Your team gains +1 maximum team size. 10% chance to drop 1 gold after 10 seconds of combat. ...and a bit of Luck."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_TacticiansCrown",
@@ -5719,7 +6691,13 @@
     "DA_Component_Spatula"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "La taille maximale de votre équipe augmente de 1. 10% de chances de générer 1 PO quand vous gagnez un combat. ... le cœur d'un héros...",
+    "en": "Your team gains +1 maximum team size. 10% chance to drop 1 gold when you win combat. ...the Heart of a hero..."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_TacticiansShield",
@@ -5734,7 +6712,13 @@
     "DA_Component_FryingPan"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "La taille maximale de votre équipe augmente de 1. 10% de chances de générer 1 PO quand le porteur meurt. Renferme la sagesse d'un philosophe...",
+    "en": "Your team gains +1 maximum team size. 10% chance to drop 1 gold when the holder dies. Imbued with a Philosopher's wisdom..."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_ThiefsGloves",
@@ -5749,7 +6733,13 @@
     "DA_Component_SparringGloves"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À chaque manche : le porteur s'équipe de 2 objets aléatoires. [Nécessite 3 emplacements d'objet.]",
+    "en": "Each round: Equip 2 random items [Consumes 3 item slots.]"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_ThiefsGlovesRadiant",
@@ -5761,7 +6751,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "À chaque manche : le porteur s'équipe de 2 objets de la lumière aléatoires. [Nécessite 3 emplacements d'objet.]",
+    "en": "Each round: Equip 2 random Radiant items [Consumes 3 item slots.]"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_TitansResolve",
@@ -5776,7 +6772,13 @@
     "DA_Component_ChainVest"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Quand le porteur attaque ou subit des dégâts, il gagne 2% de dégâts d'attaque et de puissance (cumulable jusqu'à 25 fois). Au maximum d'effets cumulés, il gagne 15% de PV max et devient inarrêtable.",
+    "en": "Gain 2% Attack Damage and Ability Power when attacking or taking damage, stacking up to 25 times. At full stacks, gain 15% max Health and become Unstoppable."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_TitansResolve_Radiant",
@@ -5788,7 +6790,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Quand le porteur attaque ou subit des dégâts, il gagne 4% de dégâts d'attaque et de puissance (cumulable jusqu'à 25 fois). Au maximum d'effets cumulés, il gagne 30% de PV max et devient inarrêtable.",
+    "en": "Gain 4% Attack Damage and Ability Power when attacking or taking damage, stacking up to 25 times. At full stacks, gain 30% max Health and become Unstoppable."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_TrueDamage19_Emblem",
@@ -5800,7 +6808,13 @@
    "kind": "emblem",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": "DA_TrueDamage19"
+   "trait": "DA_TrueDamage19",
+   "description": {
+    "fr": "Le porteur devient aussi un True Damage. Insaisissable - Fabrication impossible.",
+    "en": "The holder gains the True Damage trait. Elusive - Cannot be crafted."
+   },
+   "descriptionStatus": "community",
+   "elusive": true
   },
   {
    "id": "DA_TrueDamage19_PrismaticQuestItem",
@@ -5812,7 +6826,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Écrivez un remix True Damage !",
+    "en": "Write a True Damage remix!"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_Virtuosos19_Emblem",
@@ -5822,9 +6842,18 @@
    },
    "icon": "/game/16.24.1/items/DA_Virtuosos19_Emblem.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Virtuosos19"
+   "recipe": [
+    "DA_Component_RecurveBow",
+    "DA_Component_Spatula"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Virtuosos19",
+   "description": {
+    "fr": "Le porteur devient aussi un Classique. Les ennemis touchés par sa compétence sont captivés pendant 3 sec. Les ennemis captivés confèrent des bonus aux champions Classique.",
+    "en": "The holder gains the Classical trait. Enemies hit by their Ability are Captivated for 3 seconds. Captivated enemies grant bonuses to Classical champions."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_VoidStaff",
@@ -5839,7 +6868,13 @@
     "DA_Component_TearOfTheGoddess"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les attaques et les compétences infligent 30 % de scission magique à la cible pendant 5 sec. Cet effet n'est pas cumulable. Scission magique : réduit la résistance magique.",
+    "en": "Attacks and Ability damage 30% Shred the target for 5 seconds. This effect does not stack. Shred: Reduce Magic Resist"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_VoidStaffRadiant",
@@ -5851,7 +6886,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Les dégâts des attaques et des compétences infligent 30 % de scission magique à la cible pendant le reste du combat. Cet effet n'est pas cumulable. Scission magique : réduit la résistance magique.",
+    "en": "Attacks and Ability damage 30% Shred the target for the rest of combat. This effect does not stack. Shred: Reduce Magic Resist"
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_WarmogsArmor",
@@ -5866,7 +6907,13 @@
     "DA_Component_GiantsBelt"
    ],
    "recipeStatus": "community",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Ce champion gagne 18% de PV max.",
+    "en": "Gain 18% max Health."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_WarmogsArmorRadiant",
@@ -5878,7 +6925,13 @@
    "kind": "radiant",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Ce champion gagne 36% de PV max.",
+    "en": "Gain 36% max Health."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_ZekesHerald",
@@ -5890,7 +6943,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Octroie 33% de vitesse d'attaque au porteur et aux alliés à moins de 2 hexagones sur la même rangée.",
+    "en": "Grant 33% Attack Speed to the holder and allies within 2 hexes in the same row."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "DA_ZZRotPortal",
@@ -5902,7 +6961,13 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": {
+    "fr": "Invoquez une grosse engeance du Néant. Sa force grandit à chaque phase.",
+    "en": "Summon a large Voidspawn. Its strength increases with each Stage."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   },
   {
    "id": "TFT_Consumable_ChampionDuplicator_I",
@@ -5914,7 +6979,10 @@
    "kind": "other",
    "recipe": null,
    "recipeStatus": "unknown",
-   "trait": null
+   "trait": null,
+   "description": null,
+   "descriptionStatus": "unknown",
+   "elusive": false
   },
   {
    "id": "TFT_Emblem_CHANGEME",
@@ -5924,9 +6992,18 @@
    },
    "icon": "/game/16.24.1/items/TFT_Emblem_CHANGEME.webp",
    "kind": "emblem",
-   "recipe": null,
-   "recipeStatus": "unknown",
-   "trait": "DA_Prodigy19"
+   "recipe": [
+    "DA_Component_FryingPan",
+    "DA_Component_TearOfTheGoddess"
+   ],
+   "recipeStatus": "community",
+   "trait": "DA_Prodigy19",
+   "description": {
+    "fr": "Le porteur devient aussi un Prodige. À chaque lancement, il gagne 1% de PV max par tranche de 15 mana dépensé.",
+    "en": "The holder gains the Prodigy trait. On cast, gain 1% max Health for every 15 Mana spent."
+   },
+   "descriptionStatus": "community",
+   "elusive": false
   }
  ],
  "augments": [

@@ -196,9 +196,9 @@
   "items": {
     "jumpLabel": "Aller à",
     "recipesTitle": "Recettes",
-    "recipesIntro": "Touche un composant pour voir ce qu'il fabrique, puis un deuxième pour la recette exacte.",
+    "recipesIntro": "Touche un composant pour voir ce qu'il fabrique, puis un deuxième pour la recette exacte. Les emblèmes se fabriquent avec la Spatule ou la Poêle.",
     "trayLabel": "Composants",
-    "all": "{count} objets complets.",
+    "all": "{count} recettes.",
     "withOne": "{count, plural, =0 {Aucun objet connu} one {# objet} other {# objets}} avec {a}.",
     "withTwo": "{a} + {b}",
     "noRecipe": "Pas de recette connue pour {a} + {b}.",
@@ -223,10 +223,13 @@
     "dataTitle": "D'où viennent ces données",
     "dataRecipes": "Noms et icônes : Data Dragon (Riot), patch 19.1. Recettes : CommunityDragon (données communautaires), car Riot ne les publie pas dans Data Dragon pour le set 19.",
     "dataNoRecipe": "Sans recette connue : {names}.",
-    "dataEmblems": "Recettes des emblèmes : non confirmées pour le set 19, donc pas affichées. Les cases « ? » du tableau sont des paires sans recette connue.",
+    "dataEmblems": "Recettes des emblèmes et effets des objets : données d'objets publiées par Blitz (utils.iesdev.com), lues dans les fichiers du jeu (source communautaire). Vérifié le 12 décembre 2026 : ses 39 recettes d'objets complets sont identiques à celles de CommunityDragon. Son adresse contient « tftTest » : le fichier vient peut-être du serveur de test.",
     "dataRadiant": "Objet de la lumière rattaché à son objet de base par son identifiant dans les données du jeu.",
-    "dataEffects": "Effets des objets : pas encore disponibles dans les données publiques du set 19, donc pas affichés.",
-    "showAll": "Voir les {count} objets"
+    "dataEffects": "Effets : textes du jeu donnés par cette même source, valeurs du patch en cours. Elles peuvent changer d'un patch à l'autre.",
+    "showAll": "Voir les {count} recettes",
+    "emblemTag": "Emblème",
+    "elusive": "Ne se fabrique pas",
+    "dataProdigy": "L'Emblème de Prodige garde un nom provisoire dans les données de Riot (TFT_Emblem_CHANGEME). Sur 400 parties classées EUW, son porteur gagne bien le type Prodige (118 cas sur 119)."
   },
   "reroll": {
     "jumpLabel": "Aller à",

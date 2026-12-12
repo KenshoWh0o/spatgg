@@ -155,8 +155,28 @@
 }
 
 .itemName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
   font: var(--type-body);
   font-weight: 700;
+}
+
+/* Étiquette « Emblème » : un emblème donne un type, il ne se lit pas comme un objet de combat. */
+.tag {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid color-mix(in srgb, var(--link) 50%, transparent);
+  color: var(--link);
+  font: var(--type-micro);
+  font-weight: 600;
+}
+
+.effect {
+  max-width: 60ch;
+  font: var(--type-micro);
+  color: var(--ink-muted);
 }
 
 .recipe {
@@ -259,6 +279,11 @@
   border: var(--border-hairline) solid var(--divider);
   background: var(--surface-raised);
   cursor: pointer;
+}
+
+/* Case d'emblème : liseré violet, pour repérer d'un coup d'œil les lignes Spatule et Poêle. */
+.cell[data-emblem] {
+  border-color: color-mix(in srgb, var(--link) 55%, transparent);
 }
 
 .cell:focus-visible {

@@ -14,6 +14,8 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "data:import": "pnpm --filter @spatgg/game-data run import",
-    "data:infer": "pnpm --filter @spatgg/game-data run infer"
+    "data:infer": "pnpm --filter @spatgg/game-data run infer",
+    "stats:collect": "pnpm --filter @spatgg/stats run collect",
+    "stats:compute": "pnpm --filter @spatgg/stats run compute"
   }
 }

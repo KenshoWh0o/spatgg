@@ -30,3 +30,6 @@ test-results/
 .vercel
 npm-debug.log*
 .pnpm-debug.log*
+
+# parties collectées (identifiants de joueurs) : jamais dans git
+.cache/

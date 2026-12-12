@@ -70,6 +70,11 @@ export type Item = {
   recipeStatus: Status;
   /** Pour un emblème : le trait qu'il donne. */
   trait: string | null;
+  /** Effet de l'objet (texte du jeu, source communautaire), null si inconnu. */
+  description: Localized | null;
+  descriptionStatus: Status;
+  /** Emblème « insaisissable » : ne se fabrique pas (obtenu autrement). */
+  elusive: boolean;
 };
 
 export type Augment = { id: string; name: Localized; description: Localized; icon: string };

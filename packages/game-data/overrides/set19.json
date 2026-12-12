@@ -561,5 +561,28 @@
         "host": "DA_Neeko19"
       }
     }
+  },
+  "itemData": {
+    "url": {
+      "fr": "https://utils.iesdev.com/static/json/tftTest/set19/fr_fr/items",
+      "en": "https://utils.iesdev.com/static/json/tftTest/set19/en_us/items"
+    },
+    "status": "community",
+    "note": {
+      "fr": "Recettes des emblèmes et effets des objets : données d'objets publiées par Blitz (utils.iesdev.com), lues dans les fichiers du jeu. Vérifié le 12 décembre 2026 : ses 39 recettes d'objets complets sont identiques à celles de CommunityDragon. Le chemin contient « tftTest » : il peut s'agir d'une copie du serveur de test (PBE) ; dernière mise à jour du fichier le 9 décembre 2026.",
+      "en": "Emblem recipes and item effects: item data published by Blitz (utils.iesdev.com), read from the game files. Checked on 12 December 2026: its 39 completed-item recipes match CommunityDragon's. The path contains \"tftTest\": it may be a copy of the test server (PBE); file last updated 9 December 2026."
+    },
+    "source": {
+      "label": "Blitz, données d'objets du set 19 (utils.iesdev.com)",
+      "url": "https://utils.iesdev.com/static/json/tftTest/set19/en_us/items",
+      "status": "community",
+      "checkedAt": "2026-12-12"
+    },
+    "aliases": {
+      "TFT_Emblem_CHANGEME": "DA_Prodigy19_Emblem"
+    },
+    "aliasNotes": {
+      "TFT_Emblem_CHANGEME": "Nom provisoire laissé par Riot. Vérifié sur 400 parties classées EUW (8 au 12 décembre 2026) : le porteur de cet objet gagne le trait Prodige dans 118 cas sur 119 ; l'objet DA_Prodigy19_Emblem n'apparaît dans aucune partie."
+    }
   }
 }

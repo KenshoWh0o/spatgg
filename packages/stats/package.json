@@ -1,0 +1,26 @@
+{
+  "name": "@spatgg/stats",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Moteur de stats : collecte des parties classées (API Riot), détection des compos, calcul des stats.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./stats.json": "./data/stats.json"
+  },
+  "scripts": {
+    "collect": "tsx src/cli/collect.ts",
+    "compute": "tsx src/cli/compute.ts",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@spatgg/game-data": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

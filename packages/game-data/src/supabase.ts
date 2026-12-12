@@ -59,6 +59,9 @@ export function supabaseRows(data: GameData) {
       recipe: i.recipe,
       recipe_status: i.recipeStatus,
       trait: i.trait,
+      description: i.description,
+      description_status: i.descriptionStatus,
+      elusive: i.elusive,
     })),
     augments: data.augments.map((a) => ({ patch, id: a.id, name: a.name, description: a.description, icon: a.icon })),
     encounters: data.encounters.map((e) => ({

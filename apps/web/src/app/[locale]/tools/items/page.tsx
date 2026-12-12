@@ -5,7 +5,7 @@ import { AmbientArt } from '@/components/page/AmbientArt';
 import { DataNotes } from '@/components/page/DataNotes';
 import { JumpNav } from '@/components/page/JumpNav';
 import { PageIntro } from '@/components/page/PageIntro';
-import { championById, game, traitById, tr } from '@/lib/game';
+import { championById, game, itemById, traitById, tr } from '@/lib/game';
 import styles from './page.module.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -52,17 +52,21 @@ export default async function Page() {
   const radiantOf = (id: string) => radiants.find((r) => r.id === `${id}_Radiant` || r.id === `${id}Radiant`);
   const standard = game.items.filter((i) => i.kind === 'standard');
 
-  const items: RecipeItem[] = standard
-    .filter((i) => i.recipe)
+  // Objets complets et emblèmes fabricables : tout ce qui sort de deux composants.
+  const items: RecipeItem[] = game.items
+    .filter((i) => i.recipe && (i.kind === 'standard' || i.kind === 'emblem'))
     .map((i) => {
       const recipe = [...i.recipe!].sort((a, b) => order(a) - order(b)) as [string, string];
       const radiant = radiantOf(i.id);
+      const trait = i.trait ? traitById.get(i.trait) : undefined;
       return {
         id: i.id,
         name: name(i),
         icon: i.icon,
         recipe,
         radiant: radiant ? { name: name(radiant), icon: radiant.icon } : null,
+        description: i.description ? tr(i.description, locale) : null,
+        emblemOf: trait ? name(trait) : null,
       };
     })
     .sort((a, b) => order(a.recipe[0]) - order(b.recipe[0]) || order(a.recipe[1]) - order(b.recipe[1]));
@@ -125,6 +129,23 @@ export default async function Page() {
                   <span className={styles.entryBody}>
                     <span className={styles.entryName}>{name(item)}</span>
                     {sub ? <span className={styles.entrySub}>{sub}</span> : null}
+                    {item.kind === 'emblem' ? (
+                      <span className={styles.entryRecipe}>
+                        {item.recipe
+                          ? item.recipe.map((id, i) => {
+                              const part = itemById.get(id);
+                              return part ? (
+                                <span key={i} className={styles.entryPart}>
+                                  {i ? <span aria-hidden="true">+</span> : null}
+                                  <img src={part.icon} alt="" className={styles.partIcon} loading="lazy" decoding="async" />
+                                  {name(part)}
+                                </span>
+                              ) : null;
+                            })
+                          : ti('elusive')}
+                      </span>
+                    ) : null}
+                    {item.description ? <span className={styles.entryEffect}>{tr(item.description, locale)}</span> : null}
                   </span>
                 </li>
               );
@@ -139,6 +160,7 @@ export default async function Page() {
           ti('dataRecipes'),
           noRecipe.length ? ti('dataNoRecipe', { names: noRecipe.join(', ') }) : '',
           ti('dataEmblems'),
+          ti('dataProdigy'),
           ti('dataRadiant'),
           ti('dataEffects'),
         ].filter(Boolean)}

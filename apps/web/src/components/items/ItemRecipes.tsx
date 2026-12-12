@@ -12,6 +12,10 @@ export type RecipeItem = {
   recipe: [string, string];
   /** Version « de la lumière » de l'objet, si elle existe (rattachée par son identifiant). */
   radiant: { name: string; icon: string } | null;
+  /** Effet de l'objet (texte du jeu), si connu. */
+  description: string | null;
+  /** Pour un emblème : le nom du type qu'il donne. */
+  emblemOf: string | null;
 };
 
 type Props = { components: RecipeComponent[]; items: RecipeItem[] };
@@ -94,7 +98,10 @@ export function ItemRecipes({ components, items }: Props) {
               <li key={item.id} className={styles.row}>
                 <img src={item.icon} alt="" className={styles.itemIcon} loading="lazy" decoding="async" />
                 <span className={styles.rowBody}>
-                  <span className={styles.itemName}>{item.name}</span>
+                  <span className={styles.itemName}>
+                    {item.name}
+                    {item.emblemOf ? <span className={styles.tag}>{t('emblemTag')}</span> : null}
+                  </span>
                   <span className={styles.recipe}>
                     {[a, b].map((part, i) =>
                       part ? (
@@ -110,6 +117,7 @@ export function ItemRecipes({ components, items }: Props) {
                       ) : null,
                     )}
                   </span>
+                  {item.description ? <span className={styles.effect}>{item.description}</span> : null}
                 </span>
                 {item.radiant ? (
                   <img
@@ -163,6 +171,7 @@ export function ItemRecipes({ components, items }: Props) {
                       <button
                         type="button"
                         className={styles.cell}
+                        data-emblem={item?.emblemOf ? 'true' : undefined}
                         onClick={() => setSelected([row.id, col.id])}
                         aria-label={
                           item

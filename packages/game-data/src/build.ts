@@ -27,6 +27,7 @@ type DDUnlock = {
   conditions: { name: string; description: string; requiredValue: number }[];
 };
 type Pair<T> = { fr: T; en: T };
+export type ItemDataEntry = { buildsFrom: string[]; description: string | null; tags: string[] };
 
 export type RawInputs = {
   version: string;
@@ -40,6 +41,8 @@ export type RawInputs = {
   cdItems: { apiName: string; composition: string[] }[];
   /** Textes du jeu (fichiers de traduction), clé → texte, si overrides.encounterText est défini. */
   gameText?: Pair<Record<string, string>>;
+  /** Données d'objets complètes (recette, effet, étiquettes), si overrides.itemData est défini. */
+  itemData?: Pair<Record<string, ItemDataEntry>>;
   overrides: Overrides;
   derived: Derived | null;
   generatedAt: string;
@@ -65,6 +68,17 @@ export type Overrides = {
     sources: Source[];
   };
   recipes: { status: Status; note: Localized; source: Source };
+  /**
+   * Données d'objets d'une source tierce qui lit les fichiers du jeu : recettes des emblèmes, effets.
+   * aliases : identifiant chez nous → identifiant dans la source, quand Riot a laissé un nom provisoire.
+   */
+  itemData?: {
+    url: { fr: string; en: string };
+    status: Status;
+    note: Localized;
+    source: Source;
+    aliases: Record<string, string>;
+  };
   art?: { base: string; status: Status; note: Localized; source: Source; files: Record<string, string> };
   /** Effets des rencontres : clés des textes du jeu, rattachées à la main (Data Dragon ne donne que les noms). */
   encounterText?: {
@@ -87,6 +101,15 @@ const loc = (fr: string | undefined, en: string | undefined): Localized => ({
   fr: (fr ?? en ?? '').trim(),
   en: (en ?? fr ?? '').trim(),
 });
+
+/**
+ * Texte d'objet : retire les icônes de statistique (%i:scaleAD%) puis les balises.
+ * Un « ? » isolé est une valeur calculée pendant la partie (compteur, dégâts selon l'étape) : on l'écrit en clair.
+ */
+export function itemText(text: string, lang: 'fr' | 'en'): string {
+  const variable = lang === 'fr' ? '(variable)' : '(varies)';
+  return plainText(text.replace(/%i:[^%]+%/g, '')).replace(/(^|[\s:(])\?(?=$|[\s.,;)])/g, `$1${variable}`);
+}
 
 /** Retire les balises de texte du jeu (<img id="Icon.X"/>, <br>…) et resserre les espaces. */
 export function plainText(text: string): string {
@@ -195,19 +218,40 @@ export function buildGameData(raw: RawInputs): GameData {
     if (!cd.composition.every((c) => c.startsWith('DA_Component_') && known.has(c))) continue;
     recipes.set(cd.apiName, [cd.composition[0], cd.composition[1]]);
   }
+  // Source complémentaire : recettes absentes de CommunityDragon (emblèmes) et effets des objets.
+  const extra = (id: string, lang: 'fr' | 'en') => {
+    const key = ov.itemData?.aliases[id] ?? id;
+    return raw.itemData?.[lang][key];
+  };
+  const extraRecipe = (id: string): [string, string] | null => {
+    const from = extra(id, 'en')?.buildsFrom ?? [];
+    if (from.length !== 2 || !from.every((c) => c.startsWith('DA_Component_') && known.has(c))) return null;
+    return [from[0], from[1]];
+  };
   const items: Item[] = itemIds.map((id) => {
     const fr = raw.item.fr.data[id];
     const en = raw.item.en.data[id];
-    const recipe = recipes.get(id) ?? null;
+    const cdRecipe = recipes.get(id) ?? null;
+    const other = extraRecipe(id);
+    if (cdRecipe && other && [...cdRecipe].sort().join() !== [...other].sort().join()) {
+      console.warn(`Attention : ${id} : recettes différentes selon les sources (on garde CommunityDragon).`);
+    }
+    const recipe = cdRecipe ?? other;
     const trait = emblems.get(id) ?? null;
+    const frText = extra(id, 'fr')?.description;
+    const enText = extra(id, 'en')?.description;
+    const description = frText || enText ? loc(itemText(frText ?? '', 'fr'), itemText(enText ?? '', 'en')) : null;
     return {
       id,
       name: loc(fr.name, en?.name),
       icon: imageUrl(version, 'tft-item', fr.image.full),
       kind: itemKind(id, trait !== null, recipe !== null),
       recipe,
-      recipeStatus: recipe ? ov.recipes.status : 'unknown',
+      recipeStatus: cdRecipe ? ov.recipes.status : other ? (ov.itemData?.status ?? 'community') : 'unknown',
       trait,
+      description,
+      descriptionStatus: description ? (ov.itemData?.status ?? 'community') : 'unknown',
+      elusive: (extra(id, 'en')?.tags ?? []).includes('Item.Equippable.Item.Emblem.Elusive'),
     };
   });
 
@@ -263,6 +307,7 @@ export function buildGameData(raw: RawInputs): GameData {
     },
     ov.variableTraits.source,
     ov.recipes.source,
+    ...(ov.itemData && raw.itemData ? [ov.itemData.source] : []),
     ...(ov.art ? [ov.art.source] : []),
     ...ov.shop.sources,
     ...tp.sources,

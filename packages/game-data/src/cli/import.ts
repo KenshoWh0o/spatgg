@@ -1,7 +1,8 @@
 /**
  * Import du set en cours, en une commande : `pnpm data:import` (à la racine du dépôt).
- * 1. Télécharge Data Dragon (dernière version, FR et EN), les recettes CommunityDragon et les textes
- *    du jeu qui décrivent les rencontres (fichiers de traduction, via CommunityDragon).
+ * 1. Télécharge Data Dragon (dernière version, FR et EN), les recettes CommunityDragon, les textes
+ *    du jeu qui décrivent les rencontres (fichiers de traduction, via CommunityDragon), et les
+ *    recettes d'emblèmes et effets des objets (données d'objets de Blitz, lues dans les fichiers du jeu).
  * 2. Ajoute les compléments du dépôt (overrides/set<N>.json, overrides/derived-set<N>.json).
  * 3. Copie les images (réduites, en WebP) dans apps/web/public/game/<version>/.
  * 4. Écrit data/current.json, lu par le site.
@@ -9,7 +10,7 @@
  *    .env.local à la racine du dépôt), envoie aussi les données dans Supabase.
  */
 import fs from 'node:fs';
-import { buildGameData, type Derived, type Overrides, type RawInputs } from '../build';
+import { buildGameData, type Derived, type ItemDataEntry, type Overrides, type RawInputs } from '../build';
 import { fetchDD, getJson, latestVersion, type DDFile } from '../ddragon';
 import { pushToSupabase } from '../supabase';
 import { checkGameData } from '../check';
@@ -63,6 +64,14 @@ const gameText = overrides.encounterText
     ).then(([fr, en]) => ({ fr: fr[''] ?? {}, en: en[''] ?? {} }))
   : undefined;
 
+// Recettes des emblèmes et effets des objets : source tierce qui lit les fichiers du jeu.
+const itemData = overrides.itemData
+  ? await Promise.all([
+      getJson<Record<string, ItemDataEntry>>(overrides.itemData.url.fr),
+      getJson<Record<string, ItemDataEntry>>(overrides.itemData.url.en),
+    ]).then(([fr, en]) => ({ fr, en }))
+  : undefined;
+
 const built = buildGameData({
   version,
   champion,
@@ -73,6 +82,7 @@ const built = buildGameData({
   encounters,
   cdItems: cd.items.map((i) => ({ apiName: i.apiName, composition: i.composition ?? [] })),
   gameText,
+  itemData,
   overrides,
   derived,
   generatedAt: new Date().toISOString(),
