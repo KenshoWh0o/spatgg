@@ -351,3 +351,16 @@
   font-weight: 600;
   color: var(--perf-violet-pale);
 }
+
+.comps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--touch-target) * 11)), 1fr));
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comps > li > a {
+  height: 100%;
+}

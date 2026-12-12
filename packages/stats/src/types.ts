@@ -21,7 +21,16 @@ export type RawMatch = {
 };
 
 /** Plateau final d'un joueur, nettoyé. */
-export type BoardUnit = { id: string; cost: number; star: number; items: string[]; completed: number };
+export type BoardUnit = {
+  id: string;
+  cost: number;
+  star: number;
+  items: string[];
+  /** Objets complets (standard, radieux, artefacts). */
+  completed: number;
+  /** Parmi eux, objets offensifs (voir itemRole) : sert à reconnaître le carry, pas un tank. */
+  offensive: number;
+};
 export type BoardTrait = { id: string; units: number; style: number; unique: boolean };
 export type Board = {
   placement: number;
@@ -66,11 +75,17 @@ export type CompUnit = {
   threeStar: number;
   /** Objets complets les plus portés par l'unité dans la compo. */
   items: (Agg & { id: string })[];
+  /** Part de ces plateaux où l'unité porte au moins 2 objets complets (rôle de carry). */
+  carry: number;
   /** Ensembles de 3 objets complets les plus fréquents (ordre alphabétique des identifiants). */
   builds: (Agg & { items: string[] })[];
 };
 
-export type PlayStyle = 'reroll' | 'level8' | 'level9';
+/**
+ * reroll : rester bas et relancer pour des 3 étoiles bon marché ; level : monter pour trouver le carry ;
+ * hybrid : reroll d'unités bon marché, puis montée pour un carry plus cher. Règle : docs/tft/expertise-tft.md, 9.8.
+ */
+export type PlayStyle = 'reroll' | 'level' | 'hybrid';
 
 export type Comp = Agg & {
   id: string;
@@ -79,7 +94,18 @@ export type Comp = Agg & {
   /** Place moyenne corrigée vers 4,5 pour les petits échantillons ; sert au classement et au tier. */
   score: number;
   tier: 'S' | 'A' | 'B' | 'C' | 'D';
+  /** Style déduit des carrys visés (voir playStyleOf). */
   style: PlayStyle;
+  /** Niveau où la compo cherche son carry principal (niveau de reroll pour un reroll). */
+  level: number;
+  /** Hybride seulement : niveau de reroll des unités bon marché visées en 3 étoiles. */
+  rerollLevel: number | null;
+  /**
+   * Porteurs d'objets : le carry principal, puis les unités qui portent au moins 2 objets complets dans au moins
+   * 30 % des parties (des tanks y figurent : ce ne sont pas tous des carrys).
+   */
+  carries: string[];
+  /** Niveau final moyen observé (dépend aussi de la survie). */
   avgLevel: number;
   /** Répartition des places de 1 à 8 (nombre de plateaux). */
   placements: number[];

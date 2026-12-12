@@ -67,6 +67,10 @@
       "title": "Unlockable this set",
       "more": "See all {count} unlocks",
       "cost": "{cost} gold"
+    },
+    "topComps": {
+      "title": "Top comps",
+      "more": "Full meta"
     }
   },
   "soon": {
@@ -111,7 +115,8 @@
     "level": "Level {level}",
     "stage": "stage {stage}",
     "hexagonLabel": "Play style: {grades}",
-    "items": "Items: {items}"
+    "items": "Items: {items}",
+    "played": "played"
   },
   "notFound": {
     "title": "Page not found",
@@ -298,5 +303,149 @@
     "dataLimits": "The calculation does not account for: copies other players buy or sell while you roll, augments and encounters that change the shop or give free rerolls, the interest you lose by spending, or bench space.",
     "dataBuys": "XP buys: 4 gold for 4 XP, a game rule since launch, not re-checked in the Set 19 notes. The table does not count the XP gained automatically each round.",
     "dataSources": "Sources: {sources}."
+  },
+  "metaPage": {
+    "title": "Meta",
+    "intro": "Patch {patch}: {games} ranked games analysed, from {from} to {to}.",
+    "filtersLabel": "Sample",
+    "rank": "Emerald and above",
+    "region": "EUW",
+    "queue": "Ranked",
+    "privateNote": "Private preview: these numbers come from games fetched with a Riot development key. They will go public only once Riot approves spatgg.",
+    "popularTitle": "Most played",
+    "popularNote": "share of boards",
+    "tierTitle": "Tier {tier}",
+    "tierNote": {
+      "S": "Adjusted average placement of 3.75 or better",
+      "A": "Adjusted average placement from 3.76 to 4.05",
+      "B": "Adjusted average placement from 4.06 to 4.35",
+      "C": "Adjusted average placement from 4.36 to 4.65",
+      "D": "Adjusted average placement above 4.65"
+    },
+    "styles": {
+      "reroll": "Reroll level {level}",
+      "level": "Level {level}",
+      "hybrid": "Reroll level {reroll}, then level {level}"
+    },
+    "cardStyle": "{style}, {games} games",
+    "dataTitle": "How these comps are computed",
+    "dataSample": "Sample: {games} ranked games on the EUW server, played from {from} to {to} by Emerald, Diamond, Master and higher players. The Riot API does not give the patch of each game.",
+    "dataMethod": "A comp groups the end-of-game boards that share the same carry and the same main trait. The carry is the unit holding the most offensive items (at least 2 completed items): a tank full of defensive items is not taken for the carry. The main trait is the active trait at the highest tier, unique traits excluded.",
+    "dataScore": "The tier comes from the adjusted average placement: rarely played comps are pulled towards 4.5, so a small sample cannot look excellent by chance. The card shows the real average placement.",
+    "dataStyle": "The style comes from the carry the comp aims for. A 1, 2 or 3-gold carry that ends 3-star in at least half the games: reroll at level 5, 6 or 7 (level 5 for a 1-gold carry is disputed: some guides say to stay at level 4). Otherwise you level up: level 8 for a carry costing 4 gold or less, 9 above; an unlock that requires a level is a floor (Smeech 9, Sona 10). Hybrid: the comp levels up for its carry, but other item holders costing 3 gold or less often end 3-star (reroll first, level later). These are the conventions of player guides (Dignitas, Kakao GG, BunnyMuffins, TFTComps), not a measure of when each player leveled.",
+    "dataLimits": "Limits: the API only gives the final board (no early game, no hex positions) and no longer gives the chosen augments. A well-ranked comp is not always the best one to play: it is often picked by players who already had a strong start.",
+    "empty": "Not enough games yet to rank comps."
+  },
+  "compPage": {
+    "back": "Back to the meta",
+    "level": "Average final level {level}",
+    "games": "{count} games",
+    "avg": "avg. place",
+    "top4": "top 4",
+    "win": "win",
+    "play": "played",
+    "boardTitle": "Typical board",
+    "boardNote": "the most played units, with their most frequent items",
+    "placementsTitle": "Placement spread",
+    "placementsNote": "number of games",
+    "placementLabel": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place: {count} games",
+    "unitsTitle": "Units",
+    "unitsCore": "Core units",
+    "unitsFlex": "Flex units",
+    "unitsNote": "presence, average placement when the unit is played",
+    "unitPresence": "{freq} of games",
+    "threeStar": "3-star in {rate}",
+    "itemsTitle": "Items",
+    "itemsNote": "average placement and games",
+    "buildTitle": "Most played full build",
+    "bestItems": "Single items",
+    "noBuild": "Not enough games for a full build.",
+    "emblemsTitle": "Emblems",
+    "emblemsNote": "average placement with the emblem",
+    "emblemOn": "most often on {unit}",
+    "noEmblems": "Not enough games with an emblem.",
+    "traitsTitle": "Active traits",
+    "traitsNote": "share of games",
+    "unlocksTitle": "Unlockable champions",
+    "unlocksNote": "presence in the comp",
+    "levelingTitle": "Leveling",
+    "levelingText": "The API only gives the final level. Leveling timings will be written by hand, then reviewed by a high-level player.",
+    "smallSample": "Fewer than {count} games: numbers are not reliable yet.",
+    "metaLink": "See all comps"
+  },
+  "statsPage": {
+    "title": "Stats",
+    "intro": "Average placement, top 4 and wins, over {games} ranked games.",
+    "categoriesLabel": "Categories",
+    "categories": {
+      "champions": "Champions",
+      "items": "Items",
+      "traits": "Traits",
+      "emblems": "Emblems",
+      "unlocks": "Unlockables"
+    },
+    "podiumTitle": "Podium",
+    "podiumNote": "best average placements, at least {count} games",
+    "rankingTitle": "Ranking",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Name",
+    "sortLabel": "Sort by",
+    "sort": {
+      "avg": "place",
+      "top4": "top 4",
+      "win": "win",
+      "pick": "played"
+    },
+    "filterLabel": "Filter",
+    "all": "All",
+    "cost": "{cost} gold",
+    "kinds": {
+      "standard": "Completed items",
+      "emblem": "Emblems",
+      "radiant": "Radiant",
+      "artifact": "Artifacts",
+      "component": "Components",
+      "other": "Other"
+    },
+    "count": "{count} entries",
+    "games": "{count} games",
+    "lowSample": "few games",
+    "threshold": "Greyed out: fewer than {count} games.",
+    "unlockCondition": "Condition: {text}",
+    "traitTier": "{units} units",
+    "noResult": "No result.",
+    "dataTitle": "Where these numbers come from",
+    "dataSample": "{games} ranked games on the EUW server, from {from} to {to}, Emerald and higher players.",
+    "dataCount": "An entry counts once per end-of-game board, even if it appears twice on it.",
+    "dataBias": "Average placement of an end-of-game board: expensive units and late unlocks are mostly seen on players who survive long, which improves their average. A good average describes what happens, not necessarily what wins.",
+    "dataAugments": "No augment stats: the Riot API no longer gives the chosen augments."
+  },
+  "emblemsPage": {
+    "title": "Emblems",
+    "intro": "Tap the emblems you have, 1 to 4. We show you the comps that did best with them, and who should hold them. You choose.",
+    "pickTitle": "Your emblems",
+    "picked": "{count} of 4",
+    "clear": "Clear all",
+    "full": "4 emblems at most.",
+    "resultsTitle": "Suggested comps",
+    "resultsNote": "games with these emblems",
+    "pickFirst": "Pick at least one emblem to see comps.",
+    "noData": "No comp has enough games with these emblems yet.",
+    "exact": "{count} games with exactly these emblems",
+    "estimated": "Estimate: each emblem counted alone ({count} appearances; a game with two of these emblems counts twice)",
+    "missing": "No data for: {names}",
+    "placeOn": "{emblem} on {unit}",
+    "reliability": {
+      "high": "reliable",
+      "medium": "to be confirmed",
+      "low": "not reliable"
+    },
+    "compLink": "See the comp",
+    "rules": "You pick your emblems yourself: the tool does not read your current game, and its numbers come from past games. It always offers several comps.",
+    "dataTitle": "How it is computed",
+    "dataMethod": "Base: end-of-game boards where these emblems were held. When the exact combination is too rare, the ranking combines the results of each emblem alone, and says so.",
+    "dataLimit": "Match history shows the emblems held at the end of the game: it does not say how or when the player got them.",
+    "avg": "avg. place",
+    "top4": "top 4"
   }
 }

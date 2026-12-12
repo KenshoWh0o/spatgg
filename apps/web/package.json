@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@spatgg/game-data": "workspace:*",
+    "@spatgg/stats": "workspace:*",
     "@spatgg/tokens": "workspace:*",
     "next": "16.5.1",
     "next-intl": "^4.17.2",

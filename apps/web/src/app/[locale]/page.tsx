@@ -1,9 +1,11 @@
 import { getLocale, getTranslations } from 'next-intl/server';
+import { CompCard } from '@/components/charte/CompCard';
 import { Icon, type IconName } from '@/components/icons/Icon';
 import { AmbientArt } from '@/components/page/AmbientArt';
 import { PageIntro } from '@/components/page/PageIntro';
 import { Link } from '@/i18n/navigation';
 import { championById, game, importDate, tr } from '@/lib/game';
+import { compCardProps, stats, statsVisible, styleValues } from '@/lib/stats';
 import styles from './page.module.css';
 
 const TOOLS: { key: 'planner' | 'items' | 'reroll' | 'encounters'; href: string; icon: IconName; count: number }[] = [
@@ -24,12 +26,15 @@ const PATCH_ART = championById.get('DA_19_Ahri')?.art ?? game.champions[0].splas
 
 /**
  * Accueil, phase 1 : recherche de joueur visible mais désactivée (elle arrive avec les profils), carte du
- * patch en cours et déblocages tirés des données du jeu. Les top compos (stats) arrivent en phase 2.
+ * patch en cours, top compos (phase 2, privée) et déblocages tirés des données du jeu.
  */
 export default async function HomePage() {
   const t = await getTranslations('home');
   const locale = await getLocale();
   const unlockableCount = game.champions.filter((c) => c.unlockable).length;
+  const tm = await getTranslations('metaPage');
+  // Top compos (phase 2, privée) : les 4 premières du classement, visibles seulement hors production publique.
+  const topComps = statsVisible ? stats.comps.slice(0, 4) : [];
 
   return (
     <>
@@ -77,6 +82,30 @@ export default async function HomePage() {
         </span>
       </Link>
       </div>
+
+      {topComps.length ? (
+        <section className={styles.section} aria-labelledby="top-comps-title">
+          <h2 id="top-comps-title" className={styles.heading}>
+            {t('topComps.title')}
+          </h2>
+          <ul className={styles.comps}>
+            {topComps.map((comp) => (
+              <li key={comp.id}>
+                <CompCard
+                  {...compCardProps(
+                    comp,
+                    locale,
+                    tm('cardStyle', { style: tm(`styles.${comp.style}`, styleValues(comp)), games: comp.n }),
+                  )}
+                />
+              </li>
+            ))}
+          </ul>
+          <Link href="/meta" className={styles.more}>
+            {t('topComps.more')}
+          </Link>
+        </section>
+      ) : null}
 
       <section className={styles.section} aria-labelledby="unlocks-title">
         <h2 id="unlocks-title" className={styles.heading}>

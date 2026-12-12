@@ -129,7 +129,7 @@ Chaque case tire d'abord un coût selon le niveau, puis un champion de ce coût 
 | 9 | 10 % | 17 % | 25 % | 33 % | 15 % |
 | 10 | 5 % | 10 % | 20 % | 40 % | 25 % |
 
-Statut : `[COMMUNAUTÉ]`. Riot ne publie pas cette table pour le set 19. Nos chiffres viennent de deux tables communautaires concordantes (patch 19.1c). **Contradiction** : le wiki donne au niveau 7 « 19 / 30 / 40 / 10 / 1 » au lieu de « 16 / 30 / 43 / 10 / 1 » ; le wiki ne date pas sa table. Les autres niveaux concordent.
+Statut : `[COMMUNAUTÉ]`. Riot ne publie pas cette table pour le set 19. Nos chiffres viennent de deux tables communautaires concordantes (patch 19.1c). **Contradiction** : le wiki donne au niveau 7 « 19 / 30 / 40 / 10 / 1 » au lieu de « 16 / 30 / 43 / 10 / 1 » ; le wiki ne date pas sa table. Les autres niveaux concordent. BunnyMuffins (page dite « set 19 », non datée) donne la même table, avec 16 / 30 / 43 au niveau 7, sauf au **niveau 2 : 75 / 25** au lieu de 100 / 0 chez nous. Ce point reste `[À VÉRIFIER]`. Kakao GG (set 19) confirme le coût d'XP du niveau 7 au niveau 8 : 60 (56 avant 19.1).
 
 ### 3.2 Réserve commune (« pool »)
 
@@ -312,15 +312,29 @@ Conseils de choix `[CONSEIL]` (extraits, sites cités ; aucun n'a de preuve chif
 
 Tout ce qui suit est `[CONSEIL]` sauf mention. Les guides lus en entier datent souvent d'anciens sets ; les timings exacts changent avec chaque set.
 
-### 9.1 Les grandes « lignes » de jeu
+### 9.1 Les styles de jeu (« lignes »)
 
-| Ligne | Idée | Repères donnés par les guides | Limites connues |
-|---|---|---|---|
-| Standard | Monter de niveau régulièrement, relancer peu, viser le niveau 8 vers la phase 4-5 | Dignitas (2020) : 5 en 2-6, 6 en 3-2, 7 en 4-1, 8 en 5-1. Mobalytics (extrait) : 8 en 5-1 par défaut, 9 en 6-1 possible. Tacter (set 13) : 4 en 2-1 à 2-3 sans relancer. | Timings de 2020 et du set 13 ; le coût du niveau 8 a changé en 19.1. |
-| Niveau 8 rapide (« fast 8 ») | Ne pas relancer tôt, économiser, passer niveau 8 vers 4-2 et relancer pour des champions à 4 PO | Dignitas : 7 en 3-4, 8 en 4-3. Tacter (set 13) : 8 en 4-2, 4-5, 5-1 ou 5-2 « avec 30 PO ou plus après la montée ». | Demande de bons PV ; échoue si le carry est contesté (section 3.3). |
-| Relance lente (« slow roll », « reroll ») | Rester à un bas niveau (5, 6 ou 7) et relancer l'or au-dessus de 50 PO pour des 3 étoiles à 1, 2 ou 3 PO | Dignitas : niveau 5 pour un carry à 1 PO, 6 pour 2 PO, 7 pour 3 PO ; « relancer jusqu'à revenir à 50 ». Gameleap (set 10, extrait) : 50 PO vers 3-1. | Très sensible à la contestation : 2 joueurs sur le même champion réduisent fortement les chances. |
-| Tout relancer tôt (« hyper roll », « all-in ») | Tout dépenser au début de la phase 3 pour un 3 étoiles | Dignitas le dit « extrêmement risqué » et « sorti de la méta » (2020). | Plan ancien ; sa valeur actuelle `[INCONNU]`. |
-| Niveau 9 rapide (« fast 9 ») | Monter 9 pour les champions à 5 PO | Mentionné par Mobalytics et Tacter (extraits). | Seuils exacts non lus. |
+**Principe commun à toutes les sources lues** `[COMMUNAUTÉ]` : le coût du carry visé fixe le plan. On relance (« roll ») au niveau où la boutique offre le plus souvent ce coût (tableau 3.1) : un carry bon marché se cherche en 3 étoiles à bas niveau, un carry cher se cherche en 2 étoiles à haut niveau. TFTComps : « plus le coût du carry augmente, plus on se rapproche du tempo standard ».
+
+Vocabulaire : **relance lente** (« slow roll ») = garder 50 PO et ne relancer qu'avec l'or au-dessus (LUM.GG, TFTComps) ; **grande relance** (« roll down ») = dépenser une grosse part de l'or en une fois, à un niveau clé (TFTComps : « jusqu'à 10 PO ») ; **se stabiliser** = relancer pour arrêter de perdre des PV (TFTComps : améliorer les unités à 1, 2 et 3 PO en phase 4, idéalement trouver 1 ou 2 unités à 4 PO).
+
+| Style | Carry visé | Niveau de relance | Repères par source (manche = phase-tour) | Quand le choisir | Limites connues |
+|---|---|---|---|---|---|
+| **Reroll 1 PO** | Carry à 1 PO en 3 étoiles | **Contesté : 5 ou 4** | Dignitas (2020) et Kakao GG (set 19, 2 déc. 2026) : niveau 5. BunnyMuffins (titre « set 19 ») : « ne pas monter de niveau avant le 3 étoiles », niveau 4 en 3-1, relancer jusqu'à 32 PO puis relance lente. TFTComps (auteur présenté comme Challenger NA) : niveau 4 avec 40-50 PO en phase 2, « ne pas monter niveau 5 », 3-1 relancer jusqu'à 32 PO, puis relance lente au-dessus de 50 ; 4-1 tout relancer si pas 3 étoiles puis niveau 6 ; 4-2 niveau 7 ; 5-1 niveau 8. | Paires d'un carry à 1 PO tôt, carry non contesté (LUM.GG, Kakao) | Plafond plus bas que les plateaux à 4 et 5 PO (BunnyMuffins, TFTComps) ; échoue si contesté (LUM.GG : « échoue durement ») |
+| **Reroll 2 PO** | Carry à 2 PO en 3 étoiles | 6 | Dignitas, Kakao : niveau 6. TFTComps : 3-1 niveau 5, 3-2 niveau 6, relancer jusqu'aux unités clés améliorées, puis relance lente au-dessus de 50 ; 4-2 : PV bas → relancer jusqu'à 10 PO chaque tour, PV hauts → jusqu'à 50 ; 5-2 viser 8 (souvent bloqué à 7). BunnyMuffins : 3-2 niveau 6 puis relance lente ; 7 vers 4-5 ; 8 en 5-2. | Idem | Doit garder des PV en phases 2 et 3 (TFTComps) |
+| **Reroll 3 PO** | Carry à 3 PO en 3 étoiles | 7 | Dignitas, Kakao : niveau 7. TFTComps : mêmes niveaux que le standard (4 en 2-1, 5 en 2-5, 6 en 3-2, 7 en 4-1) puis relancer pour les améliorations ; ne s'engager que si l'on gagne tôt ou si l'on a beaucoup de copies, sinon niveau 8 standard. BunnyMuffins : 7 en 3-5 (avec augment d'économie) ou 4-1 (avec le carry 2 étoiles), 8 en phase 5, 9 en phase 6. | Idem | Idem |
+| **Hybride** | Unités bon marché en 3 étoiles, puis carry plus cher | Reroll bas, puis 8 ou 9 | BunnyMuffins : hybride 1 + 2 PO (3 étoiles des deux), niveau 5 choisi, 6 vers le début de la phase 4, montée fin de phase 4 après les 3 étoiles. Kakao (set 19) : exemple Ezreal et Nasus 2 étoiles en phase 3, puis « monter pour un carry à 4 PO ». Mobalytics publie un guide « hybrid slow roll » (non lu, site refusé). | — | Repères chiffrés seulement pour 1 + 2 PO |
+| **Standard / niveau 8 rapide (« fast 8 »)** | Carry à 4 PO en 2 étoiles | 8 | TFTComps : 4 en 2-1, 5 en 2-5, 6 en 3-2, 7 en 4-1, 8 en 4-2 puis relancer jusqu'à être stable ; arriver niveau 8 avec 50 PO ; « la plupart des parties, on ne relance pas avant la phase 4 ». BunnyMuffins : série de victoires 4 en 2-1, 5 en 2-5, 6 en 3-1, 7 en 3-5 (30 PO ou plus), 8 en 4-2, 9 en 5-2 ; série de défaites 4 en 2-3, 5 en 2-7, 6 en 3-2, 7 en 3-5 (40 PO ou plus), **8 en 4-1** et relancer un tour avant les autres ; série mixte 8 en 4-2 ou 4-5. TFTFans (set 18) : 7 en 3-5 ou 4-1 en gardant 40-50 PO, 8 en phase 4, relancer par petites vagues. Dignitas (2020) : 7 en 3-4, 8 en 4-3. Kakao (set 19) : « jouer niveau 8 si le plateau 2 étoiles préserve les PV ». | Choix par défaut quand rien n'oriente vers un reroll (LUM.GG : « niveau 8 rapide avec le meilleur plateau possible ») | Demande des PV avant la phase 4 ; échoue si le carry est contesté (3.3) |
+| **Niveau 9 (« fast 9 »)** | Carry à 5 PO (et, au set 19, Smeech et Sona, voir 9.7) | 9 | TFTComps : 9 en 4-2 (si très riche), 4-5 ou 5-1 ; « déconseillé pour grimper », « à garder en réserve ». BunnyMuffins : 9 en 5-2, ou 4-5 avec un augment d'économie très fort. Kakao (set 19) : « le niveau 9 est un choix pour dépenser l'or une fois que le plateau niveau 8 protège les PV ». LUM.GG : se stabiliser à 8 d'abord, puis économiser pour 9. | Plateau fort, PV hauts, série de victoires, augments d'XP ou d'or (LUM.GG, PivotTFT) | Risqué si beaucoup de joueurs relancent tôt (LUM.GG) ; danger d'atteindre 9 avec une seule vie (TFTComps) |
+| **Niveau 10** | Améliorer les 5 PO | 10 | TFTComps : « on n'atteint pas le niveau 10 dans la plupart des parties » ; le pousser seulement avec des 5 PO déjà améliorés ou une économie très haute. | — | Nos données : 503 joueurs sur 6 172 (8 %) ont fini niveau 10 (773 parties, voir plus bas) |
+| **Tout relancer tôt (« hyper roll »)** | 3 étoiles très tôt | bas | Dignitas le dit « extrêmement risqué » et « sorti de la méta » (2020). | — | Plan ancien ; valeur actuelle `[INCONNU]` |
+
+**Contradictions et trous, dits clairement** :
+- Niveau du reroll 1 PO : 5 (Dignitas, Kakao) contre 4 (BunnyMuffins, TFTComps). Aucune source ne tranche pour le set 19.
+- Reroll d'un carry à 4 PO (en 3 étoiles, au niveau 8) : **aucune source lue ne le décrit**. Absent de notre règle (9.8).
+- Les champions à 7 PO du set 19 : aucune source lue ne dit à quel niveau les chercher ; seul le niveau de déblocage est connu (`[JEU]`, 9.7 : Smeech 9, Sona 10).
+- Timings exacts du set 19 : seuls Kakao et BunnyMuffins se disent « set 19 » ; Kakao ne donne pas de manches, BunnyMuffins n'est pas daté. Les autres repères viennent de sets antérieurs ou de pages non datées.
+- Séries de victoires ou de défaites : seul BunnyMuffins donne des repères chiffrés (tableau ci-dessus).
 
 **Ce que nos données disent du niveau final** `[NOS DONNÉES]` (773 parties) :
 
@@ -381,6 +395,38 @@ Analyse de l'auteur à partir des conditions du jeu `[JEU]` ; la valeur réelle 
 - **Liés au niveau** : niveau 7 pour Alistar, Alune, Jinx, Kayle, Vayne, Yasuo, Zac, Pyke ; 8 pour Vladimir ; 9 pour Smeech ; 10 pour Sona. Ces déblocages ne s'ouvrent qu'une fois le niveau atteint, ce qui les attache aux plans de montée de niveau.
 - **Liés à l'économie ou aux séries** : Pyke (finir un combat avec 85 PO ou plus), Janna (25 PO d'intérêts avec Xayah sur le plateau), Rakan (4 victoires ou 3 défaites de suite au niveau 8 ou plus), True Damage Akali (320 de bling).
 - **Exclusifs** : les deux Akali s'excluent (chacune exige que l'autre ne soit pas débloquée).
+
+### 9.8 Reconnaître le style d'une compo sur un plateau final (règle de spatgg)
+
+Les guides décrivent un plan ; l'API Riot ne donne que le **plateau final** (unités, étoiles, objets, niveau). Notre règle, codée dans `packages/stats/src/comps.ts` (`playStyleOf`), déduit le plan du **carry principal**.
+
+**Carry principal** (`carryOf`) : parmi les unités qui portent au moins 2 objets complets, celle qui porte le plus d'**objets offensifs**, puis le plus d'objets complets, puis la plus chère, puis la plus étoilée. Les objets sont classés d'après leurs effets dans le jeu (`[JEU]`, textes de la fiche de référence) :
+- défensifs (aucun dégât) : Armure roncière, Couronne de la reine, Griffe de dragon, Linceul de la congruence, Lithoplastron de gargouille, Étincelle ionique, Vœu du protecteur, Visage spirituel, Cœur intrépide, Cape solaire, Armure de Warmog ;
+- neutres : Casque adaptatif (effet selon le rôle), Gants de voleur (objets aléatoires), objets du Tacticien, artefacts (non classés un par un) ;
+- offensifs : tous les autres objets complets, y compris ceux des combattants (Gage de Sterak, Manteau de la nuit, Soif-de-sang, Détermination du titan) ;
+- un objet radieux suit son objet de base.
+
+Avant ce classement (première version), le carry était l'unité au plus d'objets complets : **24 compos sur 93 avaient un tank pour carry** (Braum dans la compo Draven et Kai'Sa, Dr. Mundo, Rell, Alistar, Zac, Amumu…). Après : 0 sur 90 (contrôle : aucun carry dont 2 des 3 objets les plus portés sont défensifs).
+
+| Cas observé | Style affiché | Niveau | Appui |
+
+| Cas observé | Style affiché | Niveau | Appui |
+|---|---|---|---|
+| Carry à 3 PO ou moins, 3 étoiles dans au moins 50 % des parties | Reroll | coût + 4 : 5, 6, 7 | 9.1 (Dignitas, Kakao) ; 5 pour 1 PO contesté |
+| Carry à 4 PO ou moins, pas en 3 étoiles | Niveau 8 | 8 | 9.1 (« fast 8 ») |
+| Carry à 5 PO ou plus | Niveau 9 | 9 | 9.1 (« fast 9 ») |
+| Le carry exige un niveau pour être débloqué | — | au moins ce niveau | 9.7 (`[JEU]`) : Smeech 9, Sona 10 |
+| Carry non reroll, et d'autres porteurs d'objets (2 objets complets dans au moins 30 % des parties) à 3 PO ou moins, 3 étoiles dans au moins 50 % des parties | Hybride : « reroll niveau X, puis niveau Y » | X = coût + 4 du plus cher de ces porteurs ; Y comme ci-dessus | 9.1 (BunnyMuffins, Kakao) |
+
+**Ce que la règle ne fait pas** (choix et limites) :
+- Les autres porteurs d'objets **ne relèvent pas** le niveau : beaucoup sont des tanks. Une première version qui le faisait classait Jhin Classique niveau 9, alors que Kakao (set 19) le classe niveau 8.
+- Pas de reroll de 4 PO (aucune source).
+- Le niveau final observé **n'entre pas** dans la règle : il dépend surtout de la survie (tableau de 9.1).
+- Hybride 1 + 2 PO : notre règle affiche « reroll niveau 6 » (le plus cher des deux) ; BunnyMuffins conseille le niveau 5.
+- Le carry principal reste désigné par les objets : un combattant de première ligne équipé en objets offensifs passe pour le carry (c'est souvent juste : Smeech, Yasuo). Les artefacts ne sont pas classés.
+- Seuils de 50 % (3 étoiles) et 30 % (porteurs) : choisis par nous, pas tirés d'une source.
+
+**Contrôle fait le 12 décembre 2026** (1 883 parties, 90 compos) contre la liste de Kakao (set 19) : reroll Ziggs Hyperpop et Neeko K/DA (nous : reroll 5), Jax (reroll 6), Viego et Briar, Draven et Kai'Sa, Malzahar (reroll 7) ; niveau 8 Jhin Classique, Jinx Jazz, Kayle Jazz, Aurora (« Locke et Aurora »), Ahri, Vayne Rock ; niveau 9 Vladimir, Smeech : tous concordent. Écart : Kakao nomme une compo niveau 9 d'après Dr. Mundo ; chez nous Dr. Mundo est un tank (objets défensifs) et la compo porte le nom de son carry. Contrôle aussi contre les styles relevés en 14.3 (site tiers) : Ashe et Jax en reroll (nous : reroll 6), Jhin, Kayle, Vayne et Ahri en niveau 8 rapide (nous : niveau 8), Viego en reroll (nous : reroll 7). Cas discutable : Teemo Hyperpop sort hybride (Ziggs et Kobuko 3 étoiles, puis niveau 9 pour Teemo), alors que ces sites parlent de « reroll Hyperpop » ; hypothèse non vérifiée : les deux lectures décrivent la même compo vue à deux moments (reroll en phase 3, montée ensuite).
 
 ## 10. Le placement
 
@@ -553,7 +599,7 @@ Emblèmes les mieux classés (au moins 100 plateaux) : Bourreau (3,24), Garde du
 
 3 étoiles les plus fréquents : Séraphine (678 plateaux, place moyenne 4,12), Jax (431 ; 4,10), Lillia (421 ; 4,26), Gragas (402 ; 4,25), Nasus (357 ; 3,91), Evelynn (280 ; 3,65).
 
-Ce que ces chiffres permettent de dire : ce qui est joué et comment ça finit **dans cet échantillon**. Ce qu'ils ne permettent pas de dire : qu'un champion « est fort » en soi (biais de fin de partie), ni ce que vaut un plan aujourd'hui (le patch du 8 décembre a changé plusieurs de ces champions). Les compos (groupes de champions joués ensemble) seront calculées par le moteur de statistiques de spatgg (`packages/stats`), pas encore écrit à cette date.
+Ce que ces chiffres permettent de dire : ce qui est joué et comment ça finit **dans cet échantillon**. Ce qu'ils ne permettent pas de dire : qu'un champion « est fort » en soi (biais de fin de partie), ni ce que vaut un plan aujourd'hui (le patch du 8 décembre a changé plusieurs de ces champions). Les compos (groupes de champions joués ensemble) sont calculées depuis par le moteur de statistiques de spatgg (`packages/stats`) ; leur style de jeu suit la règle de 9.8.
 
 ### 14.3 Ce que disent des sites tiers `[COMMUNAUTÉ]`
 
@@ -581,6 +627,18 @@ Ces avis précèdent tous l'équilibrage du 8 décembre, qui a réduit Vayne. Il
 - Impossible avec l'API actuelle : statistiques d'augments, dégâts aux joueurs, patch exact d'une partie (section 14.1).
 - Règles de Riot à respecter : section 12. Rien qui aide pendant une partie en cours.
 - Règle du projet : ne pas copier le contenu d'autres sites ; afficher nos chiffres avec leur nombre de parties.
+- **Règle de travail (ajoutée après une erreur, 12 décembre 2026)** : avant de coder une règle de jeu, relire la section du dossier qui la couvre et la citer en commentaire dans le code. Si le dossier ne la couvre pas, la rechercher et l'ajouter au dossier **avant** de coder. Erreur à ne pas refaire : le style de jeu des compos a d'abord été codé sans relire 9.1, puis déduit du niveau final, alors que 9.1 dit que ce chiffre dépend de la survie.
+- Règles de jeu codées et section qui les fonde :
+
+| Code | Règle | Section |
+|---|---|---|
+| `packages/stats/src/comps.ts` `playStyleOf` | Style de jeu d'une compo | 9.1, 9.8 |
+| `packages/stats/src/comps.ts` `carryOf` et `packages/stats/src/board.ts` `itemRole` | Carry = unité au plus d'objets offensifs (au moins 2 objets complets) ; classement des objets | 9.8 |
+| `packages/stats/src/comps.ts` `mainTraitOf` | Trait principal = trait non unique au palier le plus haut | 14 |
+| `packages/stats/src/aggregate.ts` `tierOf`, `shrunk` | Tiers S à D sur place moyenne corrigée vers 4,5 | 14 (choix de spatgg, aucune source) |
+| `packages/stats/src/board.ts` | Objets complets = standard, radieux, artefacts ; emblèmes | 5 |
+| `apps/web/src/lib/reroll.ts` | Probabilités de boutique et réserve | 3.1, 3.2 |
+| `apps/web/src/lib/planner.ts` | Paliers de types | 13, fiche de référence |
 
 ## 17. Sources
 
@@ -602,8 +660,15 @@ Lues pendant ce travail (date de lecture : 12 décembre 2026) :
 | metabot.gg : combat ; placement | https://metabot.gg/en/TFT/guides/tft-combat-mechanics-mana-damage-armor-explained et …/tft-positioning-guide-frontline-backline | juillet 2026, mis à jour le 27 novembre 2026 | Communauté |
 | Dignitas : guide des niveaux | https://dignitas.gg/articles/a-complete-guide-to-leveling-in-tft | 25 novembre 2020 | Communauté (ancien) |
 | tftanalytics.com : set 19, déblocages, patch 19.1, guide des mécaniques | https://tftanalytics.com/set-19 (etc.) | 1er au 12 décembre 2026 | Communauté |
+| Kakao GG : 16 compos du set 19, quand reroll, niveau 8 ou 9 (Kukjin Lee ; texte anglais parfois mal traduit du coréen) | https://www.kakao.gg/en/games/tft/16-tft-set-19-comps-when-to-reroll-fast-8-or-push-level-9 | 2 décembre 2026 | Communauté (set 19) |
+| BunnyMuffins : niveaux et économie « set 19 » | https://bunnymuffins.lol/tft-leveling-guide/ | non datée | Communauté |
+| TFTComps (réseau Blitz) : guide des niveaux, auteur présenté comme Challenger NA | https://tftcomps.gg/news/tft-leveling-guide/ | non datée, set non dit | Communauté |
+| LUM.GG : niveaux et relances | https://lum.gg/tft/guides/leveling-and-rolling | 22 octobre 2026, set non dit | Communauté |
+| PivotTFT : niveaux et relances | https://www.pivottft.com/guides/leveling-and-rolling/ | 28 novembre 2026, set non dit | Communauté |
+| TFTFans : niveau 8 rapide | https://tftfans.com/guides/how-to-play-a-fast-8-tft/ | patch 18.2 (septembre 2026) | Communauté (set 18) |
+| RankForge : niveaux du set 18 | https://rankforge.gg/blog/tft-set-18-leveling-guide | 7 septembre 2026 | Communauté (set 18, sans chiffres) |
 | Parties classées EUW (API Riot, 773 parties) | match-v1, league-v1 | 8 au 12 décembre 2026 | Nos données |
 
-Vues seulement en extrait de moteur de recherche (non lues en entier) : Mobalytics (niveaux, placement, augments, économie), Tacter (niveaux set 13 ; dégâts aux joueurs set 11), tapin.gg (économie 2026), bamboogaming, bunnymuffins, esports.gg, eonsr.com, threadreaderapp.com (fil d'un joueur Challenger), Gamers Decide, Gameleap, une page d'aide Double Up de Riot.
+Vues seulement en extrait de moteur de recherche (non lues en entier) : Mobalytics (niveaux, placement, augments, économie), Tacter (niveaux set 13 ; dégâts aux joueurs set 11), tapin.gg (économie 2026), bamboogaming, bunnymuffins, esports.gg, eonsr.com, threadreaderapp.com (fil d'un joueur Challenger), Gamers Decide, Gameleap, une page d'aide Double Up de Riot. (bunnymuffins a depuis été lu en entier, voir le tableau.)
 
-Refusées (403, 404 ou 410) : Mobalytics, Blitz (articles), Tacter, esports.gg, si.com, tftsense.com (introuvable).
+Refusées (403, 404 ou 410) : Mobalytics, Blitz (articles), Tacter, esports.gg, si.com, tftsense.com (introuvable). Trop de requêtes (429), non lues : hexkey.app (« reroll, fast 8 or fast 9 »), bamboogaming.net.

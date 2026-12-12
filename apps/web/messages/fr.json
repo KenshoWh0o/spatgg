@@ -67,6 +67,10 @@
       "title": "À débloquer ce set",
       "more": "Voir les {count} déblocages",
       "cost": "{cost} PO"
+    },
+    "topComps": {
+      "title": "Top compos",
+      "more": "Toute la méta"
     }
   },
   "soon": {
@@ -111,7 +115,8 @@
     "level": "Niveau {level}",
     "stage": "stage {stage}",
     "hexagonLabel": "Empreinte de jeu : {grades}",
-    "items": "Objets : {items}"
+    "items": "Objets : {items}",
+    "played": "jouée"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -298,5 +303,149 @@
     "dataLimits": "Le calcul ne tient pas compte : des copies que les autres joueurs achètent ou vendent pendant que tu cherches, des augments et rencontres qui changent la boutique ou donnent des actualisations gratuites, de l'intérêt que tu perds en dépensant, ni de la place sur ton banc.",
     "dataBuys": "Achats d'XP : 4 PO pour 4 XP, règle du jeu depuis son lancement, non revérifiée dans les notes du set 19. Le tableau ne compte pas l'XP gagnée automatiquement à chaque manche.",
     "dataSources": "Sources : {sources}."
+  },
+  "metaPage": {
+    "title": "Méta",
+    "intro": "Patch {patch} : {games} parties classées analysées, du {from} au {to}.",
+    "filtersLabel": "Échantillon",
+    "rank": "Émeraude et plus",
+    "region": "EUW",
+    "queue": "Classé",
+    "privateNote": "Version privée : ces chiffres viennent de parties récupérées avec une clé de développement Riot. Ils ne seront publics qu'après la validation de spatgg par Riot.",
+    "popularTitle": "Les plus jouées",
+    "popularNote": "part des plateaux",
+    "tierTitle": "Tier {tier}",
+    "tierNote": {
+      "S": "Place moyenne corrigée de 3,75 ou moins",
+      "A": "Place moyenne corrigée de 3,76 à 4,05",
+      "B": "Place moyenne corrigée de 4,06 à 4,35",
+      "C": "Place moyenne corrigée de 4,36 à 4,65",
+      "D": "Place moyenne corrigée au-delà de 4,65"
+    },
+    "styles": {
+      "reroll": "Reroll niveau {level}",
+      "level": "Niveau {level}",
+      "hybrid": "Reroll niveau {reroll}, puis niveau {level}"
+    },
+    "cardStyle": "{style}, {games} parties",
+    "dataTitle": "Comment ces compos sont calculées",
+    "dataSample": "Échantillon : {games} parties classées du serveur EUW, jouées du {from} au {to} par des joueurs Émeraude, Diamant, Maître et plus. L'API de Riot ne donne pas le patch de chaque partie.",
+    "dataMethod": "Une compo regroupe les plateaux de fin de partie qui ont le même carry et le même trait principal. Le carry est l'unité qui porte le plus d'objets offensifs (au moins 2 objets complets) : un tank couvert d'objets défensifs n'est pas pris pour le carry. Le trait principal est le trait actif au palier le plus haut, hors traits uniques.",
+    "dataScore": "Le tier vient de la place moyenne corrigée : les compos peu jouées sont rapprochées de 4,5, pour qu'un petit échantillon ne paraisse pas excellent par hasard. La carte affiche la vraie place moyenne.",
+    "dataStyle": "Le style vient du carry que la compo vise. Carry à 1, 2 ou 3 PO qui finit 3 étoiles dans au moins la moitié des parties : reroll au niveau 5, 6 ou 7 (le niveau 5 pour un carry à 1 PO est contesté : certains guides conseillent de rester niveau 4). Sinon on monte : niveau 8 pour un carry à 4 PO ou moins, 9 au-delà ; un déblocage qui exige un niveau sert de plancher (Smeech 9, Sona 10). Hybride : la compo monte pour son carry, mais d'autres unités à 3 PO ou moins qui portent des objets finissent souvent 3 étoiles (reroll d'abord, montée ensuite). Ce sont les conventions des guides de joueurs (Dignitas, Kakao GG, BunnyMuffins, TFTComps), pas une mesure du moment où chaque joueur a monté.",
+    "dataLimits": "Limites : l'API donne seulement le plateau final (ni le début de partie, ni le placement sur les cases) et ne donne plus les augments choisis. Une compo bien classée n'est pas forcément la meilleure à jouer : elle est souvent prise par ceux qui ont déjà un bon départ.",
+    "empty": "Pas encore assez de parties pour classer des compos."
+  },
+  "compPage": {
+    "back": "Retour à la méta",
+    "level": "Niveau final moyen {level}",
+    "games": "{count} parties",
+    "avg": "place moy.",
+    "top4": "top 4",
+    "win": "victoire",
+    "play": "jouée",
+    "boardTitle": "Plateau type",
+    "boardNote": "les unités les plus jouées, avec leurs objets les plus fréquents",
+    "placementsTitle": "Répartition des places",
+    "placementsNote": "nombre de parties",
+    "placementLabel": "{place, selectordinal, one {#re} other {#e}} place : {count} parties",
+    "unitsTitle": "Unités",
+    "unitsCore": "Cœur de la compo",
+    "unitsFlex": "Unités flexibles",
+    "unitsNote": "présence, place moyenne quand l'unité est jouée",
+    "unitPresence": "{freq} des parties",
+    "threeStar": "3 étoiles dans {rate}",
+    "itemsTitle": "Objets",
+    "itemsNote": "place moyenne et parties",
+    "buildTitle": "Build complet le plus joué",
+    "bestItems": "Objets un par un",
+    "noBuild": "Pas assez de parties pour un build complet.",
+    "emblemsTitle": "Emblèmes",
+    "emblemsNote": "place moyenne avec l'emblème",
+    "emblemOn": "le plus souvent sur {unit}",
+    "noEmblems": "Pas assez de parties avec un emblème.",
+    "traitsTitle": "Traits actifs",
+    "traitsNote": "part des parties",
+    "unlocksTitle": "Champions à débloquer",
+    "unlocksNote": "présence dans la compo",
+    "levelingTitle": "Montée de niveau",
+    "levelingText": "L'API ne donne que le niveau final. Les moments de montée seront rédigés à la main, puis relus par un joueur de haut niveau.",
+    "smallSample": "Moins de {count} parties : chiffres encore peu fiables.",
+    "metaLink": "Voir toutes les compos"
+  },
+  "statsPage": {
+    "title": "Stats",
+    "intro": "Place moyenne, top 4 et victoires, sur {games} parties classées.",
+    "categoriesLabel": "Catégories",
+    "categories": {
+      "champions": "Champions",
+      "items": "Objets",
+      "traits": "Traits",
+      "emblems": "Emblèmes",
+      "unlocks": "À débloquer"
+    },
+    "podiumTitle": "Podium",
+    "podiumNote": "meilleures places moyennes, {count} parties minimum",
+    "rankingTitle": "Classement",
+    "searchLabel": "Chercher",
+    "searchPlaceholder": "Nom",
+    "sortLabel": "Trier par",
+    "sort": {
+      "avg": "place",
+      "top4": "top 4",
+      "win": "victoire",
+      "pick": "jouée"
+    },
+    "filterLabel": "Filtrer",
+    "all": "Tous",
+    "cost": "{cost} PO",
+    "kinds": {
+      "standard": "Objets complets",
+      "emblem": "Emblèmes",
+      "radiant": "Radieux",
+      "artifact": "Artefacts",
+      "component": "Composants",
+      "other": "Autres"
+    },
+    "count": "{count} éléments",
+    "games": "{count} parties",
+    "lowSample": "peu de parties",
+    "threshold": "Grisé : moins de {count} parties.",
+    "unlockCondition": "Condition : {text}",
+    "traitTier": "{units} unités",
+    "noResult": "Aucun résultat.",
+    "dataTitle": "D'où viennent ces chiffres",
+    "dataSample": "{games} parties classées du serveur EUW, du {from} au {to}, joueurs Émeraude et plus.",
+    "dataCount": "Un élément compte une fois par plateau de fin de partie, même s'il y est en double.",
+    "dataBias": "Place moyenne d'un plateau de fin de partie : les unités chères et les déblocages tardifs sont surtout vus chez les joueurs qui survivent longtemps, ce qui améliore leur moyenne. Une bonne moyenne décrit ce qui se passe, pas forcément ce qui fait gagner.",
+    "dataAugments": "Pas de stats d'augments : l'API de Riot ne donne plus les augments choisis."
+  },
+  "emblemsPage": {
+    "title": "Emblèmes",
+    "intro": "Touche les emblèmes que tu as, de 1 à 4. On te montre les compos qui ont le mieux marché avec eux, et sur qui les mettre. À toi de choisir.",
+    "pickTitle": "Tes emblèmes",
+    "picked": "{count} sur 4",
+    "clear": "Tout enlever",
+    "full": "4 emblèmes au maximum.",
+    "resultsTitle": "Compos conseillées",
+    "resultsNote": "parties avec ces emblèmes",
+    "pickFirst": "Choisis au moins un emblème pour voir des compos.",
+    "noData": "Aucune compo n'a encore assez de parties avec ces emblèmes.",
+    "exact": "{count} parties avec exactement ces emblèmes",
+    "estimated": "Estimation : chaque emblème compté seul ({count} apparitions ; une partie avec deux de ces emblèmes compte deux fois)",
+    "missing": "Pas de données pour : {names}",
+    "placeOn": "{emblem} sur {unit}",
+    "reliability": {
+      "high": "fiable",
+      "medium": "à confirmer",
+      "low": "peu fiable"
+    },
+    "compLink": "Voir la compo",
+    "rules": "Tu choisis toi-même tes emblèmes : l'outil ne lit pas ta partie en cours, et ses chiffres viennent de parties déjà jouées. Il propose toujours plusieurs compos.",
+    "dataTitle": "Comment c'est calculé",
+    "dataMethod": "Base : les plateaux de fin de partie où ces emblèmes étaient portés. Quand la combinaison exacte est trop rare, le classement combine les résultats de chaque emblème seul, et le dit.",
+    "dataLimit": "L'historique de partie montre les emblèmes portés en fin de partie : il ne dit pas comment ni quand le joueur les a obtenus.",
+    "avg": "place moy.",
+    "top4": "top 4"
   }
 }

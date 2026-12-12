@@ -1,0 +1,220 @@
+.tool {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .tool {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: var(--type-heading);
+}
+
+.headingNote {
+  font: var(--type-label);
+  font-weight: 400;
+  color: var(--ink-subtle);
+}
+
+.clear {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: var(--type-label);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Les emblèmes : grandes cases tactiles en verre, sur l'illustration. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--touch-target) * 2), 1fr));
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: calc(var(--touch-target) * 2);
+  padding: var(--space-2) var(--space-1);
+  border-radius: var(--radius-md);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--glass-fill);
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.emblem[aria-pressed='true'] {
+  background: var(--glass-fill-strong);
+  border-color: var(--ink-soft);
+  box-shadow: var(--shadow-glass-active);
+  color: var(--ink);
+}
+
+.emblem[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.emblemIcon {
+  width: var(--tile-md);
+  height: var(--tile-md);
+}
+
+.emblemName {
+  max-width: 100%;
+  font: var(--type-micro);
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin-top: var(--space-3);
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
+.results {
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Résultats chiffrés : fond plein (charte). */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+
+.resultHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.carry {
+  width: var(--stat-icon);
+  height: var(--stat-icon);
+  border-radius: var(--radius-sm);
+  border: var(--border-thick) solid var(--cost-1);
+}
+
+.carry[data-cost='2'] { border-color: var(--cost-2); }
+.carry[data-cost='3'] { border-color: var(--cost-3); }
+.carry[data-cost='4'] { border-color: var(--cost-4); }
+.carry[data-cost='5'] { border-color: var(--cost-5); }
+.carry[data-cost='7'] { border-color: var(--cost-7); }
+
+.resultTitles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.resultName {
+  font: var(--type-body);
+  font-weight: 700;
+}
+
+.resultStyle {
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  font: var(--type-label);
+  color: var(--ink-muted);
+}
+
+.numbers b {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.numbers b:not([class]) {
+  color: var(--ink);
+}
+
+/* Fiabilité : sens neutre (pas l'échelle de performance). */
+.reliability {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--divider);
+  font: var(--type-micro);
+  font-weight: 600;
+}
+
+.reliability[data-level='high'] {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+.reliability[data-level='medium'] {
+  color: var(--ink-muted);
+}
+
+.reliability[data-level='low'] {
+  color: var(--ink-faint);
+}
+
+.basis {
+  font: var(--type-micro);
+  color: var(--ink-subtle);
+}
+
+.holders {
+  margin: 0;
+  padding-left: var(--space-4);
+  font: var(--type-label);
+  color: var(--ink-soft);
+}
+
+.link {
+  align-self: flex-start;
+  min-height: var(--touch-target);
+  display: inline-flex;
+  align-items: center;
+  font: var(--type-label);
+  font-weight: 600;
+}

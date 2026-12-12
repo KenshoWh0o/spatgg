@@ -127,6 +127,7 @@ export function computeStats(
     let unitsOnBoard = 0;
     const cu = new AccMap<string>();
     const cuThree = new Map<string, number>();
+    const cuCarry = new Map<string, number>();
     const cuItem = new AccMap<string>();
     const cuBuild = new AccMap<string>();
     const ct = new AccMap<string>();
@@ -146,6 +147,7 @@ export function computeStats(
         if (u.star >= 3) cuThree.set(u.id, (cuThree.get(u.id) ?? 0) + 1);
         const completed = u.items.filter((it) => ['standard', 'radiant', 'artifact'].includes(gi.kind.get(it) ?? ''));
         for (const it of new Set(completed)) cuItem.add(`${u.id}|${it}`, b.placement);
+        if (completed.length >= 2) cuCarry.set(u.id, (cuCarry.get(u.id) ?? 0) + 1);
         if (completed.length === 3) cuBuild.add(`${u.id}|${[...completed].sort().join('+')}`, b.placement);
       }
       for (const t of b.traits) {
@@ -194,13 +196,21 @@ export function computeStats(
           freq: round(r.n / n, 4),
           avg: r.avg,
           threeStar: round((cuThree.get(id) ?? 0) / r.n, 4),
+          carry: round((cuCarry.get(id) ?? 0) / n, 4),
           items: top(its, 6),
           builds: top(builds, 3),
         };
       })
       .sort((a, b) => b.freq - a.freq || a.avg - b.avg);
     const boardSize = Math.round(unitsOnBoard / n);
+    const info = (u: CompUnit) => ({
+      cost: gi.cost.get(u.id) ?? 4,
+      threeStar: u.threeStar,
+      unlockLevel: gi.unlockLevel.get(u.id) ?? 0,
+    });
     const carryUnit = compUnits.find((u) => u.id === carry);
+    const others = compUnits.filter((u) => u.id !== carry && u.carry >= 0.3);
+    const plan = playStyleOf(carryUnit ? info(carryUnit) : null, others.map(info));
     const avgLevel = round(levels / n, 2);
     const score = shrunk(agg, th.shrink);
     comps.push({
@@ -210,7 +220,10 @@ export function computeStats(
       ...agg,
       score,
       tier: tierOf(score),
-      style: playStyleOf(carry ? (gi.cost.get(carry) ?? 4) : 4, carryUnit?.threeStar ?? 0, avgLevel),
+      style: plan.style,
+      level: plan.level,
+      rerollLevel: plan.rerollLevel,
+      carries: [...(carryUnit ? [carryUnit.id] : []), ...others.map((u) => u.id)],
       avgLevel,
       placements,
       board: compUnits.slice(0, boardSize).map((u) => u.id),

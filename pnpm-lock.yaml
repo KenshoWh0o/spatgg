@@ -13,6 +13,9 @@ importers:
       '@spatgg/game-data':
         specifier: workspace:*
         version: link:../../packages/game-data
+      '@spatgg/stats':
+        specifier: workspace:*
+        version: link:../../packages/stats
       '@spatgg/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens

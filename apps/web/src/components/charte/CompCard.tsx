@@ -20,20 +20,22 @@ type Props = {
   top1: number;
   /**
    * Gain de place moyenne depuis le patch précédent : positif = la compo s'améliore (▲, couleur gain),
-   * négatif = elle recule (▼, couleur loss).
+   * négatif = elle recule (▼, couleur loss). Absent : la carte montre le taux de jeu à la place.
    */
-  trend: number;
+  trend?: number;
+  /** Part des plateaux qui jouent cette compo, entre 0 et 1. */
+  play?: number;
   /** Splash du carry, flouté en fond. */
   splashSrc: string;
   units: Omit<UnitIconProps, 'size'>[];
 };
 
 /** Carte d'une compo méta sur le splash flouté de son carry ; toute la carte est un lien (charte : CompCard). */
-export function CompCard({ href, name, style, tier, average, top4, top1, trend, splashSrc, units }: Props) {
+export function CompCard({ href, name, style, tier, average, top4, top1, trend, play, splashSrc, units }: Props) {
   const format = useFormatter();
   const t = useTranslations('ui');
   const two = { minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
-  const up = trend >= 0;
+  const up = (trend ?? 0) >= 0;
   return (
     <Link href={href} className={styles.card}>
       <img src={splashSrc} alt="" className={styles.art} loading="lazy" decoding="async" />
@@ -64,12 +66,19 @@ export function CompCard({ href, name, style, tier, average, top4, top1, trend, 
           <span>
             <b>{format.number(top1, { style: 'percent' })}</b> {t('top1')}
           </span>
-          <span>
-            <b className={up ? styles.gain : styles.loss}>
-              {up ? '▲' : '▼'} {format.number(Math.abs(trend), two)}
-            </b>{' '}
-            {t('thisPatch')}
-          </span>
+          {trend != null ? (
+            <span>
+              <b className={up ? styles.gain : styles.loss}>
+                {up ? '▲' : '▼'} {format.number(Math.abs(trend), two)}
+              </b>{' '}
+              {t('thisPatch')}
+            </span>
+          ) : null}
+          {play != null ? (
+            <span>
+              <b>{format.number(play, { style: 'percent', maximumFractionDigits: 1 })}</b> {t('played')}
+            </span>
+          ) : null}
         </span>
       </span>
     </Link>

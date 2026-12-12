@@ -1,0 +1,120 @@
+/**
+ * Statistiques calculées par spatgg (packages/stats/data/stats.json, écrit par `pnpm stats:compute`).
+ * Lues côté serveur ; les composants client ne reçoivent que ce qu'ils affichent.
+ */
+import raw from '@spatgg/stats/stats.json';
+import type { Comp, StatsFile } from '@spatgg/stats';
+import { championById, game, itemById, traitById, tr } from './game';
+
+export const stats = raw as unknown as StatsFile;
+
+/**
+ * Phase 2 privée (cahier des charges) : les pages de stats ne s'affichent pas sur le site public
+ * tant que Riot n'a pas validé le produit. Elles s'affichent en local et sur les déploiements d'aperçu,
+ * ou en production si SPATGG_STATS=on.
+ */
+export const statsVisible = process.env.VERCEL_ENV !== 'production' || process.env.SPATGG_STATS === 'on';
+
+/** En dessous de ce nombre de plateaux, un chiffre est grisé (peu fiable). */
+export const RELIABLE = 50;
+
+const short = (id: string) =>
+  id
+    .replace(/^DA_/, '')
+    .replace(/19(_UniqueTrait)?$/, '')
+    .replace(/([a-z])([A-Z])/g, '$1-$2')
+    .toLowerCase();
+
+/** Adresse lisible d'une compo : « jazz-smeech ». */
+export function compSlug(comp: Pick<Comp, 'carry' | 'trait'>): string {
+  return [comp.trait ? short(comp.trait) : null, comp.carry ? short(comp.carry) : 'sans-carry'].filter(Boolean).join('-');
+}
+
+export const compBySlug = new Map(stats.comps.map((c) => [compSlug(c), c]));
+export const compById = new Map(stats.comps.map((c) => [c.id, c]));
+
+export function compName(comp: Pick<Comp, 'carry' | 'trait'>, locale: string): string {
+  const trait = comp.trait ? traitById.get(comp.trait) : null;
+  const carry = comp.carry ? championById.get(comp.carry) : null;
+  return [trait ? tr(trait.name, locale) : null, carry ? tr(carry.name, locale) : null].filter(Boolean).join(' ');
+}
+
+export const championName = (id: string, locale: string) => {
+  const c = championById.get(id);
+  return c ? tr(c.name, locale) : id;
+};
+export const itemName = (id: string, locale: string) => {
+  const i = itemById.get(id);
+  return i ? tr(i.name, locale) : id;
+};
+export const traitName = (id: string, locale: string) => {
+  const t = traitById.get(id);
+  return t ? tr(t.name, locale) : id;
+};
+
+/** Objets d'une unité dans une compo, prêts pour UnitIcon (3 au plus). */
+export function unitItems(comp: Comp, unitId: string, locale: string, count = 3) {
+  const unit = comp.units.find((u) => u.id === unitId);
+  // Sans build complet assez fréquent : les objets portés dans au moins 20 % des parties où l'unité est jouée.
+  const seen = unit ? unit.freq * comp.n : 0;
+  const build =
+    unit?.builds[0]?.items ??
+    unit?.items
+      .filter((i) => i.n >= seen * 0.2)
+      .slice(0, count)
+      .map((i) => i.id) ??
+    [];
+  return build
+    .map((id) => itemById.get(id))
+    .filter((i) => i != null)
+    .map((i) => ({ src: i.icon, name: tr(i.name, locale) }));
+}
+
+/** Date de la dernière partie de l'échantillon, dans la langue de la page. */
+export function statsDate(locale: string): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(new Date(stats.meta.to));
+}
+
+/** Condition de déblocage d'un champion (premier texte des conditions), par identifiant. */
+export const unlockById = new Map(game.unlocks.map((u) => [u.champion, u]));
+
+/** Fiabilité d'un échantillon : au moins 50 plateaux fiable, 15 à confirmer, sinon peu fiable. */
+export function reliability(n: number): 'high' | 'medium' | 'low' {
+  if (n >= RELIABLE) return 'high';
+  if (n >= 15) return 'medium';
+  return 'low';
+}
+
+/** Une compo prête pour CompCard : plateau type trié par coût, objets des porteurs, 3 étoiles si fréquent. */
+export function compCardProps(comp: Comp, locale: string, style: string) {
+  const carry = comp.carry ? championById.get(comp.carry) : undefined;
+  const units = comp.board
+    .map((id) => ({ champion: championById.get(id), unit: comp.units.find((u) => u.id === id) }))
+    .filter((u) => u.champion != null)
+    .sort((a, b) => a.champion!.cost - b.champion!.cost || a.champion!.id.localeCompare(b.champion!.id))
+    .map(({ champion, unit }) => ({
+      src: champion!.icon,
+      name: tr(champion!.name, locale),
+      cost: champion!.cost,
+      stars: (unit && unit.threeStar >= 0.5 ? 3 : 1) as 1 | 3,
+      items: unitItems(comp, champion!.id, locale),
+    }));
+  return {
+    href: `/meta/${compSlug(comp)}`,
+    name: compName(comp, locale),
+    style,
+    tier: comp.tier,
+    average: comp.avg,
+    top4: comp.top4,
+    top1: comp.win,
+    play: comp.pick,
+    splashSrc: carry?.splash ?? game.champions[0].splash,
+    units,
+  };
+}
+
+/** Valeurs du libellé de style (« Reroll niveau 6, puis niveau 9 ») ; règle : docs/tft/expertise-tft.md, 9.8. */
+export const styleValues = (comp: Pick<Comp, 'level' | 'rerollLevel'>) => ({
+  level: comp.level,
+  reroll: comp.rerollLevel ?? comp.level,
+});

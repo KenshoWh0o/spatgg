@@ -7,6 +7,7 @@ import {
   computeStats,
   emblemTraitOf,
   indexGame,
+  itemRole,
   mainTraitOf,
   playStyleOf,
   shrunk,
@@ -86,6 +87,15 @@ describe('plateau', () => {
       { item: 'T2_Emblem', trait: 'T2', holder: 'A' },
     ]);
   });
+  it('classe les objets : défensifs, neutres, offensifs, radieux comme leur base', () => {
+    const g = { ...gi, kind: new Map([...gi.kind, ['DA_WarmogsArmor', 'standard'], ['DA_WarmogsArmorRadiant', 'radiant'], ['DA_ThiefsGloves', 'standard'], ['Relic', 'artifact']]) };
+    expect(itemRole('DA_WarmogsArmor', g)).toBe('defense');
+    expect(itemRole('DA_WarmogsArmorRadiant', g)).toBe('defense');
+    expect(itemRole('DA_ThiefsGloves', g)).toBe('neutral');
+    expect(itemRole('Relic', g)).toBe('neutral');
+    expect(itemRole('Blade', g)).toBe('offense');
+    expect(itemRole('Sword', g)).toBeNull();
+  });
   it('emblemTraitOf distingue emblèmes connus, inconnus et objets ordinaires', () => {
     expect(emblemTraitOf('T1_Emblem', gi)).toBe('T1');
     expect(emblemTraitOf('T2_Emblem', gi)).toBe('T2');
@@ -106,7 +116,14 @@ const board = (units: Board['units'], traits: Board['traits'] = [], placement = 
   traits,
   emblems: [],
 });
-const bu = (id: string, completed: number, cost = 4, star = 2) => ({ id, cost, star, items: [], completed });
+const bu = (id: string, completed: number, cost = 4, star = 2, offensive = completed) => ({
+  id,
+  cost,
+  star,
+  items: [],
+  completed,
+  offensive,
+});
 
 describe('carry et trait principal', () => {
   it('prend l’unité au plus d’objets complets, puis la plus chère, puis la plus étoilée', () => {
@@ -114,6 +131,11 @@ describe('carry et trait principal', () => {
     expect(carryOf(board([bu('A', 2, 1), bu('B', 2, 4)]))?.id).toBe('B');
     expect(carryOf(board([bu('C', 2, 4, 1), bu('B', 2, 4, 2)]))?.id).toBe('B');
     expect(carryOf(board([bu('A', 1)]))).toBeNull();
+  });
+  it('préfère les objets offensifs : un tank à 3 objets défensifs n’est pas le carry', () => {
+    expect(carryOf(board([bu('Tank', 3, 4, 2, 0), bu('Carry', 2, 3, 2, 2)]))?.id).toBe('Carry');
+    // Plateau sans objet offensif : on garde l'unité la plus équipée.
+    expect(carryOf(board([bu('Tank', 3, 4, 2, 0), bu('Other', 2, 4, 2, 0)]))?.id).toBe('Tank');
   });
   it('ignore les traits uniques et préfère le style le plus haut', () => {
     const traits = [
@@ -139,9 +161,26 @@ describe('regroupement', () => {
     expect(subsets(['a', 'b', 'c'], 1)).toEqual([['a'], ['b'], ['c']]);
   });
   it('style de jeu', () => {
-    expect(playStyleOf(2, 0.7, 7)).toBe('reroll');
-    expect(playStyleOf(4, 0.1, 8.4)).toBe('level8');
-    expect(playStyleOf(5, 0, 8.4)).toBe('level9');
+    const c = (cost: number, threeStar = 0, unlockLevel = 0) => ({ cost, threeStar, unlockLevel });
+    const level = (n: number) => ({ style: 'level', level: n, rerollLevel: null });
+    const reroll = (n: number) => ({ style: 'reroll', level: n, rerollLevel: null });
+    expect(playStyleOf(c(1, 0.8))).toEqual(reroll(5));
+    expect(playStyleOf(c(2, 0.7))).toEqual(reroll(6));
+    expect(playStyleOf(c(3, 0.6), [c(2, 0.9)])).toEqual(reroll(7));
+    expect(playStyleOf(c(3, 0.2))).toEqual(level(8));
+    expect(playStyleOf(c(4, 0.1))).toEqual(level(8));
+    // Pas de reroll de 4 PO (aucune source) ; un 4 PO souvent 3 étoiles reste une compo niveau 8.
+    expect(playStyleOf(c(4, 0.6))).toEqual(level(8));
+    // Les autres porteurs d'objets ne relèvent pas le niveau (souvent des tanks).
+    expect(playStyleOf(c(4), [c(5)])).toEqual(level(8));
+    expect(playStyleOf(c(5))).toEqual(level(9));
+    // Hybride : unités bon marché visées en 3 étoiles, puis montée pour le carry.
+    expect(playStyleOf(c(5), [c(2, 1), c(1, 0.9)])).toEqual({ style: 'hybrid', level: 9, rerollLevel: 6 });
+    expect(playStyleOf(c(4), [c(3, 0.6)])).toEqual({ style: 'hybrid', level: 8, rerollLevel: 7 });
+    // Déblocage exigeant un niveau : plancher.
+    expect(playStyleOf(c(7, 0, 9))).toEqual(level(9));
+    expect(playStyleOf(c(7, 0, 10))).toEqual(level(10));
+    expect(playStyleOf(null)).toEqual(level(8));
   });
 });
 
