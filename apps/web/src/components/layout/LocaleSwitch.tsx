@@ -11,8 +11,10 @@ export function LocaleSwitch() {
   const pathname = usePathname();
   const other = locale === 'fr' ? 'en' : 'fr';
   return (
-    <Link href={pathname} locale={other} className={styles.switch} aria-label={t('switchToLabel')} hrefLang={other}>
-      {t('switchTo')}
+    // Le nom lu par les lecteurs d'écran commence par le texte visible (WCAG 2.5.3), puis précise l'action.
+    <Link href={pathname} locale={other} className={styles.switch} hrefLang={other}>
+      <span lang={other}>{t('switchTo')}</span>
+      <span className="sr-only"> · {t('switchToLabel')}</span>
     </Link>
   );
 }
