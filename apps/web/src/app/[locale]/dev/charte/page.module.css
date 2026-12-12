@@ -1,0 +1,72 @@
+.section {
+  margin-top: var(--space-7);
+}
+
+.heading {
+  margin-bottom: var(--space-3);
+  font: var(--type-heading);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.narrow {
+  max-width: var(--content-narrow);
+}
+
+.note {
+  margin-top: var(--space-3);
+  color: var(--ink-muted);
+}
+
+.gain {
+  color: var(--gain);
+}
+
+/* GlassPanel posé sur une illustration, comme dans l'aperçu de la charte. */
+.scene {
+  position: relative;
+  height: calc(var(--touch-target) * 4);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, var(--surface-base));
+}
+
+.sceneArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.sceneGlass {
+  position: absolute;
+  z-index: 1;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: flex;
+  gap: var(--space-6);
+}
+
+.figure {
+  font: var(--type-stat);
+}
+
+.figureLabel {
+  font: var(--type-label);
+  color: var(--ink-muted);
+}

@@ -1,0 +1,19 @@
+/* Tons de l'échelle de performance : fond + texte lisible posé dessus (on-gold, on-violet, on-blue, ink). */
+.goldPale { background: var(--perf-gold-pale); color: var(--on-gold); }
+.gold { background: var(--perf-gold); color: var(--on-gold); }
+.violetPale { background: var(--perf-violet-pale); color: var(--on-violet); }
+.violet { background: var(--perf-violet); color: var(--on-violet); }
+.violetDeep { background: var(--perf-violet-deep); color: var(--on-violet); }
+.blue { background: var(--perf-blue); color: var(--on-blue); }
+.sky { background: var(--perf-sky); color: var(--on-blue); }
+.slate1 { background: var(--perf-slate-1); color: var(--ink); }
+.slate2 { background: var(--perf-slate-2); color: var(--ink); }
+.slate3 { background: var(--perf-slate-3); color: var(--ink); }
+.slate4 { background: var(--perf-slate-4); color: var(--ink); }
+.slate5 { background: var(--perf-slate-5); color: var(--ink); }
+
+/* Chiffres colorés (places moyennes). */
+.textGold { color: var(--perf-gold); }
+.textViolet { color: var(--perf-violet); }
+.textBlue { color: var(--perf-blue); }
+.textFaint { color: var(--ink-faint); }

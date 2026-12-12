@@ -1,0 +1,40 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.hero {
+  margin-top: var(--space-8);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--glass-fill);
+  box-shadow: var(--shadow-glass-active);
+  color: var(--ink);
+}
+
+.title {
+  font: var(--type-display-l);
+  letter-spacing: var(--type-display-l-tracking);
+}
+
+.hero .title {
+  font: var(--type-display-xl);
+  letter-spacing: var(--type-display-xl-tracking);
+}
+
+.text {
+  max-width: 60ch;
+  color: var(--ink-muted);
+}

@@ -1,0 +1,28 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--content-max);
+  margin: var(--space-7) auto 0;
+  /*
+   * Sur mobile, la barre de navigation flottante couvre le bas de l'écran (environ 92 px : 68 px de
+   * barre + 24 px d'écart au bord). On réserve dessous l'écart au bord + deux zones tactiles, pour que
+   * la fin du texte légal reste lisible une fois la page défilée jusqu'en bas.
+   */
+  padding: var(--space-6) 0 calc(var(--space-6) + 2 * var(--touch-target));
+  border-top: var(--border-hairline) solid var(--divider);
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .footer {
+    padding-bottom: var(--space-6);
+  }
+}
+
+.legal {
+  font: var(--type-micro);
+  color: var(--ink-faint);
+}

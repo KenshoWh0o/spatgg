@@ -1,0 +1,19 @@
+.badge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--perf-gold);
+  color: var(--on-gold);
+  font: var(--type-label);
+  font-weight: 700;
+}
+
+.text {
+  max-width: 60ch;
+  color: var(--ink-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+}

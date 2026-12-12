@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "siteName": "spatgg",
+    "description": "Meta, stats, player profiles and emblem help for Teamfight Tactics."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "previewLabel": "Navigation bar example",
+    "home": "Home",
+    "homeLink": "spatgg, home",
+    "meta": "Meta",
+    "stats": "Stats",
+    "profile": "Profile",
+    "emblems": "Emblems",
+    "tools": "Tools",
+    "account": "My account",
+    "notifications": "Notifications",
+    "language": "Language",
+    "switchTo": "Français",
+    "switchToLabel": "Switch the site to French",
+    "skipToContent": "Skip to content"
+  },
+  "footer": {
+    "legal": "spatgg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
+    "legalTranslation": ""
+  },
+  "home": {
+    "title": "Find a player",
+    "intro": "Riot ID and region, just like in the client. Profiles from every region.",
+    "searchLabel": "Riot ID",
+    "searchPlaceholder": "Name#TAG",
+    "regionLabel": "Region",
+    "searchButton": "Search",
+    "searchSoon": "Player search arrives with profiles.",
+    "patchBadge": "Latest patch",
+    "toolsTitle": "Tools",
+    "tools": {
+      "planner": {
+        "title": "Team planner",
+        "text": "Build your team"
+      },
+      "items": {
+        "title": "Items",
+        "text": "Every item recipe"
+      },
+      "reroll": {
+        "title": "Reroll calculator",
+        "text": "Odds of finding a unit"
+      },
+      "encounters": {
+        "title": "Encounters",
+        "text": "What each encounter does"
+      }
+    }
+  },
+  "soon": {
+    "badge": "Soon",
+    "title": "This page is coming soon",
+    "text": "It needs stats computed from ranked games, which are being prepared.",
+    "back": "Back to home"
+  },
+  "tools": {
+    "back": "Back",
+    "planner": {
+      "title": "Team planner",
+      "intro": "Tap a unit to place it, tap it on the board to remove it."
+    },
+    "items": {
+      "title": "Items",
+      "intro": "Recipes for every item in the set, searchable by component."
+    },
+    "reroll": {
+      "title": "Reroll calculator",
+      "intro": "Your odds of finding a unit for your level and gold."
+    },
+    "encounters": {
+      "title": "Encounters",
+      "intro": "What each opening encounter does, and how to unlock each champion."
+    },
+    "inProgress": "Tool under construction."
+  },
+  "charte": {
+    "title": "Design system: components",
+    "intro": "Internal check page, not indexed. Values shown are examples."
+  },
+  "ui": {
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "cost": "{cost} gold",
+    "avgPlacement": "avg. place",
+    "top4": "top 4",
+    "top1": "top 1",
+    "thisPatch": "this patch",
+    "lp": "{lp} LP",
+    "rolldown": "main rolldown level",
+    "level": "Level {level}",
+    "stage": "stage {stage}",
+    "hexagonLabel": "Play style: {grades}",
+    "items": "Items: {items}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address doesn't exist or has changed.",
+    "back": "Back to home"
+  }
+}

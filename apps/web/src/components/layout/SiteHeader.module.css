@@ -1,0 +1,23 @@
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  min-height: var(--touch-target);
+  margin: 0 auto;
+  padding: var(--space-4) var(--gutter) 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+}
+
+.lockup {
+  width: auto;
+  height: var(--logo-height);
+}

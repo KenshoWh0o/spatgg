@@ -1,0 +1,16 @@
+.glass {
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--glass-fill);
+  border: var(--border-hairline) solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+.blur {
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+.active {
+  background: var(--glass-fill-strong);
+  box-shadow: var(--shadow-glass-active);
+}

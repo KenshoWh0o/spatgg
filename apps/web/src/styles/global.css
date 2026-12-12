@@ -1,0 +1,82 @@
+@import '@spatgg/tokens/tokens.css';
+
+/*
+ * Les polices sont chargées par next/font (servies par le site, sans appel à Google à chaque visite).
+ * next/font leur donne un nom interne : on le place en tête des piles définies dans tokens.json.
+ */
+:root {
+  --font-display: var(--font-next-display), system-ui, sans-serif;
+  --font-sans: var(--font-next-sans), system-ui, sans-serif;
+
+  /* Marge latérale commune à l'en-tête, au contenu et au pied de page (alignés sur le même bord). */
+  --gutter: var(--space-5);
+
+  color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: var(--space-8);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--surface-base);
+}
+
+body {
+  margin: 0;
+  background: var(--surface-base);
+  color: var(--ink);
+  font: var(--type-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+}
+
+a:hover {
+  color: var(--perf-violet-pale);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--border-thick) solid var(--perf-violet);
+  outline-offset: var(--border-thick);
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'œil. */
+.sr-only {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+}

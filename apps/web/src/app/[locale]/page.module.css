@@ -1,0 +1,127 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: var(--content-narrow);
+  margin-top: var(--space-5);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--glass-fill);
+  border: var(--border-hairline) solid var(--glass-border);
+  box-shadow: var(--shadow-glass-active);
+}
+
+.input {
+  flex-grow: 1;
+  min-width: 0;
+  height: var(--touch-target);
+  border: 0;
+  background: transparent;
+  font: var(--type-title);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--ink-subtle);
+}
+
+.region {
+  height: var(--tab-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--glass-fill);
+  font: var(--type-label);
+  font-weight: 600;
+}
+
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--perf-gold);
+  color: var(--on-gold);
+  box-shadow: var(--shadow-tile);
+}
+
+.search :disabled {
+  cursor: not-allowed;
+}
+
+.go:disabled,
+.region:disabled {
+  opacity: 0.55;
+}
+
+.soon {
+  margin-top: var(--space-2);
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
+.section {
+  margin-top: var(--space-7);
+}
+
+.heading {
+  font: var(--type-heading);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .tools {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--glass-fill);
+  border: var(--border-hairline) solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.tool:hover {
+  color: var(--ink);
+  background: var(--glass-fill-strong);
+}
+
+.toolIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--unit-card);
+  height: var(--unit-card);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--perf-violet) 16%, transparent);
+  color: var(--perf-violet-pale);
+}
+
+.toolTitle {
+  font: var(--type-body);
+  font-weight: 700;
+}
+
+.toolText {
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}

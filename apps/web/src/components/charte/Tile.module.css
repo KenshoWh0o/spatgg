@@ -1,0 +1,31 @@
+/* Forme commune de la tuile de placement, de la pastille de note et du tier. */
+.tile {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: var(--shadow-tile);
+}
+
+.lg {
+  width: var(--tile-lg);
+  height: var(--tile-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--tile-lg-font);
+}
+
+.md {
+  width: var(--tile-md);
+  height: var(--tile-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--tile-md-font);
+}
+
+.sm {
+  width: var(--tile-sm);
+  height: var(--tile-sm);
+  border-radius: var(--radius-xs);
+  font-size: var(--tile-sm-font);
+}

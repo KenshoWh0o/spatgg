@@ -1,0 +1,18 @@
+.switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  border: var(--border-hairline) solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  color: var(--ink-muted);
+  text-decoration: none;
+  font: var(--type-label);
+  font-weight: 600;
+}
+
+.switch:hover {
+  color: var(--ink);
+}

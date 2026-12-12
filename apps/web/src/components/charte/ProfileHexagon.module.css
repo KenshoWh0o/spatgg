@@ -1,0 +1,56 @@
+.hexagon {
+  width: 100%;
+  height: auto;
+}
+
+.stopGold {
+  stop-color: var(--perf-gold);
+  stop-opacity: 0.55;
+}
+
+.stopViolet {
+  stop-color: var(--perf-violet);
+  stop-opacity: 0.45;
+}
+
+.stopBlue {
+  stop-color: var(--perf-blue);
+  stop-opacity: 0.5;
+}
+
+.ring,
+.ringOuter {
+  fill: none;
+  stroke: var(--divider);
+  stroke-linejoin: round;
+}
+
+.ringOuter {
+  stroke: var(--glass-fill-strong);
+}
+
+.spoke {
+  stroke: var(--divider);
+}
+
+.shape {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.dot {
+  fill: var(--ink);
+}
+
+.axisName {
+  font: var(--type-micro);
+  fill: var(--ink-subtle);
+}
+
+.axisGrade {
+  font-family: var(--font-display);
+  font-size: var(--type-tile-size);
+  font-weight: 800;
+  fill: var(--ink);
+}

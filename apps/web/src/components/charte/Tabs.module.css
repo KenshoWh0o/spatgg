@@ -1,0 +1,27 @@
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+  background: var(--glass-fill);
+  border: var(--border-hairline) solid var(--glass-border);
+}
+
+.tab {
+  flex: 1;
+  min-height: var(--tab-height);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink-subtle);
+  font: var(--type-body);
+  font-size: var(--chip-font);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--glass-fill-strong);
+  color: var(--ink);
+  box-shadow: var(--shadow-glass-active);
+}

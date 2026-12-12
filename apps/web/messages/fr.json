@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "siteName": "spatgg",
+    "description": "Méta, stats, profils et aide aux emblèmes pour Teamfight Tactics."
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "previewLabel": "Exemple de barre de navigation",
+    "home": "Accueil",
+    "homeLink": "spatgg, accueil",
+    "meta": "Méta",
+    "stats": "Stats",
+    "profile": "Profil",
+    "emblems": "Emblèmes",
+    "tools": "Outils",
+    "account": "Mon compte",
+    "notifications": "Notifications",
+    "language": "Langue",
+    "switchTo": "English",
+    "switchToLabel": "Passer le site en anglais",
+    "skipToContent": "Aller au contenu"
+  },
+  "footer": {
+    "legal": "spatgg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
+    "legalTranslation": "spatgg n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc."
+  },
+  "home": {
+    "title": "Cherche un joueur",
+    "intro": "Riot ID et région, comme dans le client. Profils de toutes les régions.",
+    "searchLabel": "Riot ID",
+    "searchPlaceholder": "Nom#TAG",
+    "regionLabel": "Région",
+    "searchButton": "Rechercher",
+    "searchSoon": "La recherche de joueurs arrive avec les profils.",
+    "patchBadge": "Dernier patch",
+    "toolsTitle": "Outils",
+    "tools": {
+      "planner": {
+        "title": "Planificateur",
+        "text": "Compose ton équipe"
+      },
+      "items": {
+        "title": "Objets",
+        "text": "Recettes de tous les objets"
+      },
+      "reroll": {
+        "title": "Calculateur de reroll",
+        "text": "Chances de trouver une unité"
+      },
+      "encounters": {
+        "title": "Rencontres",
+        "text": "Ce que fait chaque rencontre"
+      }
+    }
+  },
+  "soon": {
+    "badge": "Bientôt",
+    "title": "Cette page arrive bientôt",
+    "text": "Elle a besoin des statistiques calculées à partir des parties classées, en cours de préparation.",
+    "back": "Retour à l'accueil"
+  },
+  "tools": {
+    "back": "Retour",
+    "planner": {
+      "title": "Planificateur",
+      "intro": "Touche une unité pour la poser, touche-la sur le plateau pour l'enlever."
+    },
+    "items": {
+      "title": "Objets",
+      "intro": "Les recettes de tous les objets du set, avec recherche par composant."
+    },
+    "reroll": {
+      "title": "Calculateur de reroll",
+      "intro": "Tes chances de trouver une unité selon ton niveau et ton or."
+    },
+    "encounters": {
+      "title": "Rencontres",
+      "intro": "L'effet de chaque rencontre d'ouverture et les conditions de déblocage des champions."
+    },
+    "inProgress": "Outil en cours de construction."
+  },
+  "charte": {
+    "title": "Charte : composants",
+    "intro": "Page interne de contrôle, non indexée. Les valeurs affichées sont des exemples."
+  },
+  "ui": {
+    "stars": "{count, plural, one {# étoile} other {# étoiles}}",
+    "cost": "{cost} PO",
+    "avgPlacement": "place moy.",
+    "top4": "top 4",
+    "top1": "top 1",
+    "thisPatch": "ce patch",
+    "lp": "{lp} LP",
+    "rolldown": "niveau du rolldown principal",
+    "level": "Niveau {level}",
+    "stage": "stage {stage}",
+    "hexagonLabel": "Empreinte de jeu : {grades}",
+    "items": "Objets : {items}"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette adresse n'existe pas ou a changé.",
+    "back": "Retour à l'accueil"
+  }
+}
