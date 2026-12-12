@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Planificateur · spatgg</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C9A2FF}a:hover{color:#E3D0FF}
+</style>
+</helmet>
+<div style="width: 390px; height: 1240px; position: relative; overflow: hidden; background: #17142E; font-family: Geist, system-ui, sans-serif; color: #F5F3FF; font-variant-numeric: tabular-nums">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 300px; overflow: hidden"><img src="/_blob/9726fb487a1dd15ae4ea28b6e381d328" alt="" style="position: absolute; inset: -40px; width: 470px; height: 380px; object-fit: cover; filter: blur(26px) saturate(1.3); opacity: 0.5"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,20,46,0.2) 0%, #17142E 100%)"></div></div>
+<div style="position: relative; display: flex; flex-direction: column; padding: 16px 20px 0">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+<a href="Accueil.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.30); background: rgba(23,20,46,0.30); backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; color: #F5F3FF; padding: 0; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="display: flex; gap: 8px"><button onClick="{{clear}}" aria-label="Vider le plateau" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.30); background: rgba(23,20,46,0.30); backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; color: #F5F3FF; padding: 0; flex-shrink: 0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button><button aria-label="Partager l'équipe" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.30); background: rgba(23,20,46,0.30); backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; color: #F5F3FF; padding: 0; flex-shrink: 0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"></path></svg></button></div>
+</div>
+<h1 style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.8px">Planificateur</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: #CFCAEC">Touche une unité pour la poser, touche-la sur le plateau pour l'enlever.</p>
+
+<div style="margin-top: 16px; padding: 16px 14px 14px; border-radius: 24px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18); backdrop-filter: blur(22px)">
+<div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: 13px; color: #CFCAEC">{{size}}</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700">{{levelLabel}}</span></div>
+<div style="display: flex; flex-direction: column; margin-top: 12px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; gap: 2px; height: 35px; padding-left: {{r.pad}}">
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="7">
+<button onClick="{{c.tap}}" aria-label="{{c.label}}" style="position: relative; width: 40px; height: 46px; flex-shrink: 0; padding: 0; border: 0; background: {{c.ring}}; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); cursor: pointer">
+<span style="position: absolute; inset: 2px; background: rgba(23,20,46,0.9); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)"></span>
+<sc-if value="{{c.has}}" hint-placeholder-val="{{ false }}"><img src="{{c.img}}" alt="" style="position: absolute; inset: 2px; width: 36px; height: 42px; object-fit: cover; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)"></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="margin-top: 22px"><div style="display: flex; align-items: baseline; justify-content: space-between"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 700">Traits</h2><span style="font-size: 12px; color: #A9A3CF">{{traitCount}}</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 10px">
+<sc-for list="{{traits}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 16px; background: {{t.bg}}; border: 1px solid {{t.border}}">
+<span style="width: 28px; height: 28px; border-radius: 8px; background: {{t.color}}; display: flex; align-items: center; justify-content: center"><img src="{{t.img}}" alt="" style="width: 20px; height: 20px; filter: {{t.filter}}"></span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; width: 18px">{{t.n}}</span>
+<span style="flex-grow: 1; font-size: 14px; font-weight: 600; color: {{t.nameColor}}">{{t.name}}</span>
+<span style="font-size: 12px; color: #A9A3CF">{{t.steps}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="margin-top: 22px"><div style="display: flex; align-items: baseline; justify-content: space-between"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 700">Champions</h2><span style="font-size: 12px; color: #A9A3CF">Set 19</span></div></div>
+<div role="tablist" aria-label="Filtrer par coût" style="display: flex; gap: 6px; margin-top: 10px">
+<sc-for list="{{costs}}" as="c" hint-placeholder-count="6"><button role="tab" aria-selected="{{c.selected}}" onClick="{{c.pick}}" style="height: 34px; padding: 0 13px; border-radius: 17px; font: 600 13px Geist, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 0 11px; border: {{c.border}}; background: {{c.bg}}; color: {{c.color}}"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{c.dot}}"></span>{{c.label}}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 6px; margin-top: 12px">
+<sc-for list="{{pool}}" as="p" hint-placeholder-count="12">
+<button onClick="{{p.add}}" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; border: 0; background: transparent; color: #CFCAEC; cursor: pointer; opacity: {{p.opacity}}">
+<img src="{{p.img}}" alt="" style="width: 46px; height: 46px; border-radius: 12px; border: 2px solid {{p.ring}}; box-sizing: border-box">
+<span style="font-size: 11px">{{p.name}}</span>
+</button>
+</sc-for>
+</div>
+<button style="height: 46px; margin-top: 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #F5F3FF; font: 600 14px Geist, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"></rect><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"></path></svg>Copier le code d'équipe</button>
+<div style="font-size: 12px; color: #8F89B8; text-align: center; margin-top: 18px">Traits et paliers d'exemple pour la maquette</div>
+</div>
+<nav aria-label="Navigation principale" style="position: absolute; left: 16px; right: 16px; bottom: 22px; display: flex; padding: 6px; border-radius: 30px; background: rgba(34,30,64,0.62); border: 1px solid rgba(255,255,255,0.18); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 12px 30px rgba(8,6,24,0.45); backdrop-filter: blur(26px)">
+<a href="Main.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0; border-radius: 24px; text-decoration: none; font-size: 11.5px; color: #CFCAEC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path></svg>Méta</a>
+<a href="Stats.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0; border-radius: 24px; text-decoration: none; font-size: 11.5px; color: #CFCAEC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg>Stats</a>
+<a href="Prisme2.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0; border-radius: 24px; text-decoration: none; font-size: 11.5px; color: #CFCAEC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Profil</a>
+<a href="Emblemes.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0; border-radius: 24px; text-decoration: none; font-size: 11.5px; color: #CFCAEC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"></path></svg>Emblèmes</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+
+    const B = '/_blob/';
+    const ID = {"akali": "96461cf14fe7f17131e9f6c557f574a4", "ahri": "9e7ff1a293c82d27493ff96dbe926c4f", "neeko": "e512d1c07af4fdaa264019cdadb8694c", "syndra": "3f8d88256232c94f8068cbebfb1e3941", "evelynn": "39182f6185d50f516941dbed26e6d475", "jinx": "0e372f36fc578e792ca2780cd70b5062", "annie": "36059a2193a77d19d6ada138401b497e", "elise": "87ea350056a724e8a261064b61f35b51", "yunara": "9a65f791b669a32fa8ea392a685de398", "lucian": "d6030b57a41afebb5964f676f2b92a9c", "galio": "d4a9c1b0584d3591c1825db3c7acc73c", "shyvana": "23521de908740649e44a8b285b5a281a", "malzahar": "935fd41058158db2776acf53f1396d3a", "amumu": "22b6e96c93bca32f6ea5670887cbb639", "alune": "16696e41da59d47ffd69f1851555238a", "graves": "02e8ad1f00f06c85839ef039c38357f9", "kayle": "ba76416e58770ddf10bd7ed32b39779a", "ashe": "673bcf85fb0baa0cf123fa453d87a35a", "briar": "67d0b3d4b1e1596af9250e4c1d1ef87f", "illaoi": "0b97a959cab03ca3ff11477ce92a8475", "jhin": "11a2d8bee3e90f8813355f891b056084", "pyke": "93682124d0f1f4819cdb91ed6ecb5b1c", "renekton": "6cd7889106cba7e3b1789189b124eaa9", "samira": "de60240f1329b8381802a290c07dcac4", "sett": "52bb478f6f9a43dc97342f2ffe8a8b09", "taliyah": "7dceb7ae699357b5768e9e88dd959cdb", "taric": "6e48ab741953382875c3097f8b90f34a", "thresh": "fa9ff1536f2a84b0d23c7b262700134c", "vladimir": "8d2a7b3876933c0948ef8260aa775eaa", "yuumi": "9aaeb59280e1087179f0319a90ec68a0", "zac": "3ed3c7f6248d5b8af7f9db17600878f7", "zoe": "4d5caeea619ca35de8ee5a02cc2c4fcd", "guinsoo": "5ca990c79d9764540cba8520bc7ffc75", "infinity": "8a89ed89b33f536e64f825f4c493a8c6", "lastwhisper": "b5a27b07218704b18c42882f43d6020d", "jeweled": "20d6a5cce48efa93fefc10fa31140f4b", "rabadon": "85be4bda67807a18449c0582b9d3e76d", "hoj": "5a7063c212de43c735c241f538a02d09", "visage": "89c365a6cdce52407f5f7e578f48c730", "gargoyle": "5073016e73f4599766489fdc5968870e", "spatula": "4ef6c59f123ecf805edac056b11153ab", "tKda": "49a825a2aaef3d17899e0a88db696167", "tJazz": "d3e3e88943e58bf9a3f9b119616351bd", "tProdigy": "2430bec34212dce700387f9921a144fe", "tJugg": "8eef12c48515e33e338bbedc8ddc106e", "tIonic": "827e71c81922e6427dcd9ab7a61b11a3", "tOcean": "02e1a6719909478e501185a6594cdd14", "aCrown": "990e2e97f6cfd1fc236c2f85411a15f5", "aTour": "e8dcf5809470f3b09986b4f3bf24e94f", "aFlex": "0da00aaf2d7ec89967054ce47c83259e", "aEpoch": "9a6779bfe6321ae21cbbbedda0ec162e", "aLotus": "4c7f5cb11d7c3818a681e7f01b0b0e2c", "aUpward": "bdb3e82d842b7cb32972f88d07eedc84", "aMonsoon": "9e79ecd5063e4a5cac26b2f6c306e809", "aTree": "3bddffad3f2fcfef76eb77c64b19b9f3", "aPandora": "7c01ca96c5fe97bd55a8b23fb4f828de", "eKda": "c76de39d1ed7b679a0bf75f9ba393ed5", "eJazz": "21ed094c58f241bb255265c6c4968f59", "eJugg": "53ebc6876013d861e66df1e893279199", "eOcean": "0fd0c9c0ebfab57f387bb95660cae455", "ePenta": "7df367ebc91e8e583abe3f1c91284406", "eHeart": "2929d2bb2a947dfc1eb60e99e4732158", "eIonic": "8d9c5efac51e7be72ada814b0b2d07c8", "eSwift": "d0c64ebba3ed96ec32338fcde9991d3f", "eArcan": "cc4074447eea764336c8bdbcc6cc051d", "eBody": "3cc6fcbc0d501988942d1ab5a7cf5f96", "eTrue": "3910e1704936b90af8e01151ce87f3da", "eChoreo": "3cfd120f6757eabd8729c93abdda389e", "splashAkali": "a648317f6112e7a5edee942945f9dae6", "sAshe": "2d30f2c015dc1d9a69c9478e65bdb3c1", "sJinx": "d0a28d6767a25233418c14642d94f739", "sTaliyah": "9726fb487a1dd15ae4ea28b6e381d328", "sMalzahar": "1edea822670daf9ef971352d7c197276", "sJhin": "7156fb4bf5dca08cb0ddf2caffd7cf4e", "sAhri": "2a11753bd5a6075cd6e474b3acacb1de", "pp": "104b209938f41553fad9e17fbcaecf26", "emerald": "b2ec138c517605885c1178bbbc13f3c2"};
+    const COSTOF = {"akali": 5, "ahri": 4, "neeko": 1, "syndra": 3, "evelynn": 3, "jinx": 4, "annie": 2, "elise": 1, "yunara": 1, "lucian": 2, "galio": 3, "shyvana": 4, "malzahar": 3, "amumu": 3, "alune": 4, "graves": 4, "kayle": 4, "ashe": 2, "briar": 3, "illaoi": 2, "jhin": 4, "pyke": 5, "renekton": 2, "samira": 2, "sett": 1, "taliyah": 5, "taric": 1, "thresh": 4, "vladimir": 5, "yuumi": 4, "zac": 4, "zoe": 1};
+    const NAME = {"akali": "Akali", "ahri": "Ahri", "neeko": "Neeko", "syndra": "Syndra", "evelynn": "Evelynn", "jinx": "Jinx", "annie": "Annie", "elise": "Elise", "yunara": "Yunara", "lucian": "Lucian", "galio": "Galio", "shyvana": "Shyvana", "malzahar": "Malzahar", "amumu": "Amumu", "alune": "Alune", "graves": "Graves", "kayle": "Kayle", "ashe": "Ashe", "briar": "Briar", "illaoi": "Illaoi", "jhin": "Jhin", "pyke": "Pyke", "renekton": "Renekton", "samira": "Samira", "sett": "Sett", "taliyah": "Taliyah", "taric": "Taric", "thresh": "Thresh", "vladimir": "Vladimir", "yuumi": "Yuumi", "zac": "Zac", "zoe": "Zoé", "guinsoo": "Lame enragée de Guinsoo", "infinity": "Lame d'infini", "lastwhisper": "Dernier souffle", "jeweled": "Gantelet précieux", "rabadon": "Coiffe de Rabadon", "hoj": "Main de la justice", "visage": "Visage spirituel", "gargoyle": "Lithoplastron de gargouille", "spatula": "Spatule", "aCrown": "Couronne de K/DA", "aTour": "K/DA Prismatic Tour", "aFlex": "Emblématique", "aEpoch": "Cycle épique", "aLotus": "Lotus précieux", "aUpward": "Ascension sociale", "aMonsoon": "Pluie d'argent", "aTree": "Emblématiquement", "aPandora": "Objets de Pandore", "eKda": "Emblème de K/DA", "eJazz": "Emblème de Jazz", "eJugg": "Emblème de Colosse", "eOcean": "Emblème de Fête à la piscine", "ePenta": "Emblème de Pentakill", "eHeart": "Emblème de HEARTSTEEL", "eIonic": "Emblème d'Ionic Spark", "eSwift": "Emblème d'Attaquant", "eArcan": "Emblème d'Arcaniste", "eBody": "Emblème de Garde du corps", "eTrue": "Emblème de True Damage", "eChoreo": "Emblème de Chorégraphe"};
+    const img = (k) => B + ID[k];
+    const cost = { 1: '#9AA0B8', 2: '#2BC48A', 3: '#3B8BFF', 4: '#B45CFF', 5: '#FFB627' };
+    const PL = { 1: ['#FFC94D', '#2A1E00'], 2: ['#E3CCFF', '#1D1833'], 3: ['#C9A2FF', '#1D1833'], 4: ['#8FB4FF', '#0E1A33'], 5: ['#4F5488', '#E7E3FF'], 6: ['#454979', '#E7E3FF'], 7: ['#3C3F6B', '#CFCAEC'], 8: ['#34365C', '#CFCAEC'] };
+    const TIER = { S: ['#FFC94D', '#2A1E00'], A: ['#C9A2FF', '#1D1833'], B: ['#8FB4FF', '#0E1A33'], C: ['#5C6190', '#F5F3FF'] };
+    const avgColor = (v) => v < 3.6 ? '#FFC94D' : v < 4.0 ? '#C9A2FF' : v < 4.4 ? '#8FB4FF' : '#8E95B8';
+    const fr = (v, d) => v.toFixed(d === undefined ? 2 : d).replace('.', ',');
+    const it = (k) => ({ img: img(k), name: NAME[k] });
+    const unit = (k, stars, items) => ({ img: img(k), name: NAME[k], ring: cost[COSTOF[k]], stars: stars || '', items: (items || []).map(it) });
+
+    const T = { tKda: ['K/DA', [3, 5, 7, 10]], tJazz: ['Jazz', [2, 4, 6]], tProdigy: ['Prodige', [2, 4]], tJugg: ['Colosse', [2, 4, 6]], tIonic: ['Ionic Spark', [3, 5, 7]], tOcean: ['Fête à la piscine', [2, 4]] };
+    const M = { akali: ['tKda', 'tProdigy'], ahri: ['tKda', 'tIonic'], neeko: ['tKda', 'tOcean'], syndra: ['tKda', 'tIonic'], evelynn: ['tKda', 'tJugg'], jinx: ['tJazz', 'tProdigy'],
+      annie: ['tIonic', 'tProdigy'], elise: ['tJugg', 'tOcean'], galio: ['tJugg', 'tIonic'], amumu: ['tJugg', 'tOcean'], alune: ['tIonic', 'tJazz'], ashe: ['tJazz', 'tOcean'],
+      malzahar: ['tProdigy', 'tIonic'], lucian: ['tJazz'], sett: ['tJugg'], taliyah: ['tOcean', 'tProdigy'], yunara: ['tJazz'], shyvana: ['tJugg'] };
+    const st = this.state || {};
+    const def = Array(28).fill(null);
+    [['galio', 1], ['amumu', 2], ['evelynn', 4], ['elise', 5], ['neeko', 22], ['syndra', 23], ['ahri', 25], ['akali', 27]].forEach(([k, i]) => { def[i] = k; });
+    const board = st.board || def;
+    const set = (b) => this.setState({ board: b });
+    const rows = [0, 1, 2, 3].map((r) => ({ pad: r % 2 ? '21px' : '0px', cells: [0, 1, 2, 3, 4, 5, 6].map((c) => {
+      const i = r * 7 + c; const k = board[i];
+      return { has: !!k, img: k ? img(k) : '', ring: k ? cost[COSTOF[k]] : 'rgba(255,255,255,0.14)', label: k ? 'Retirer ' + NAME[k] : 'Case vide',
+        tap: () => { if (!k) return; const b = board.slice(); b[i] = null; set(b); } };
+    }) }));
+    const placed = board.filter(Boolean);
+    const uniq = placed.filter((k, i) => placed.indexOf(k) === i);
+    const counts = {};
+    uniq.forEach((k) => (M[k] || []).forEach((t) => { counts[t] = (counts[t] || 0) + 1; }));
+    const LV = ['#5C6190', '#8FB4FF', '#C9A2FF', '#FFC94D'];
+    const traits = Object.keys(counts).map((t) => {
+      const n = counts[t]; const bp = T[t][1]; let lvl = -1; bp.forEach((b, j) => { if (n >= b) lvl = j; });
+      const on = lvl >= 0; const col = on ? LV[Math.min(3, lvl + 4 - bp.length)] : 'rgba(255,255,255,0.08)';
+      return { n, name: T[t][0], img: img(t), color: col, filter: on && col !== '#5C6190' ? 'brightness(0.15)' : 'none', active: on,
+        bg: on ? 'rgba(255,255,255,0.08)' : 'transparent', border: on ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.06)', nameColor: on ? '#F5F3FF' : '#A9A3CF',
+        steps: bp.join(' / '), lvl };
+    }).sort((a, b) => (b.active - a.active) || (b.lvl - a.lvl) || (b.n - a.n));
+    const cf = st.cost || 0;
+    const costs = [[0, 'Tous', 'rgba(255,255,255,0.5)'], [1, '1', cost[1]], [2, '2', cost[2]], [3, '3', cost[3]], [4, '4', cost[4]], [5, '5', cost[5]]].map(([v, label, dot]) => ({
+      label, dot, selected: v === cf ? 'true' : 'false', bg: v === cf ? 'rgba(255,255,255,0.18)' : 'transparent', color: v === cf ? '#F5F3FF' : '#CFCAEC',
+      border: v === cf ? '1px solid rgba(255,255,255,0.28)' : '1px solid rgba(255,255,255,0.14)', pick: () => this.setState({ cost: v }) }));
+    const pool = Object.keys(M).filter((k) => !cf || COSTOF[k] === cf).sort((a, b) => COSTOF[a] - COSTOF[b]).map((k) => ({
+      img: img(k), name: NAME[k], ring: cost[COSTOF[k]], opacity: placed.indexOf(k) >= 0 ? 0.45 : 1,
+      add: () => { const b = board.slice(); const order = [21, 22, 23, 24, 25, 26, 27, 14, 15, 16, 17, 18, 19, 20, 7, 8, 9, 10, 11, 12, 13, 0, 1, 2, 3, 4, 5, 6];
+        const front = ['galio', 'amumu', 'evelynn', 'elise', 'sett', 'shyvana'].indexOf(k) >= 0; const seq = front ? order.slice().reverse() : order;
+        const free = seq.find((i) => !b[i]); if (free === undefined) return; b[free] = k; set(b); } }));
+    return { rows, traits, costs, pool, clear: () => set(Array(28).fill(null)),
+      size: placed.length + (placed.length > 1 ? ' unités sur le plateau' : ' unité sur le plateau'), levelLabel: 'Niveau ' + Math.max(1, placed.length),
+      traitCount: traits.filter((t) => t.active).length + ' actifs' };
+  }
+}
+</script>
+</body>
+</html>

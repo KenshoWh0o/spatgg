@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Patch 19.2 · spatgg</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C9A2FF}a:hover{color:#E3D0FF}
+</style>
+</helmet>
+<div style="width: 390px; height: 2440px; position: relative; overflow: hidden; background: #17142E; font-family: Geist, system-ui, sans-serif; color: #F5F3FF; font-variant-numeric: tabular-nums">
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 360px; overflow: hidden; background: #1B1636">
+<img src="/_blob/7156fb4bf5dca08cb0ddf2caffd7cf4e" alt="" style="position: absolute; left: 0; top: 0; width: 390px; height: 360px; object-fit: cover; object-position: 50% 20%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,22,54,0.5) 0%, rgba(23,20,46,0.1) 30%, rgba(23,20,46,0.85) 78%, #17142E 100%)"></div>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; padding: 16px 20px 0">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+<a href="Accueil.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.30); background: rgba(23,20,46,0.30); backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; color: #F5F3FF; padding: 0; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<button aria-label="Partager le résumé" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.30); background: rgba(23,20,46,0.30); backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; color: #F5F3FF; padding: 0; flex-shrink: 0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"></path></svg></button>
+</div>
+<div style="margin-top: 150px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #E7E3FF">15 décembre 2026, set 19 Prismatic Tour</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 800; letter-spacing: -1.4px; line-height: 1">Patch 19.2</h1>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; padding: 14px 4px; border-radius: 22px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); backdrop-filter: blur(22px)">
+<div style="text-align: center"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; color: #7EE8A8">14</div><div style="font-size: 12px; color: #CFCAEC">buffs ▲</div></div>
+<div style="text-align: center; border-left: 1px solid rgba(255,255,255,0.12)"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; color: #FF9A9A">9</div><div style="font-size: 12px; color: #CFCAEC">nerfs ▼</div></div>
+<div style="text-align: center; border-left: 1px solid rgba(255,255,255,0.12)"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800">5</div><div style="font-size: 12px; color: #CFCAEC">ajustements</div></div>
+</div>
+
+<div style="margin-top: 22px; padding: 16px; border-radius: 24px; background: linear-gradient(160deg, rgba(255,201,77,0.12), rgba(201,162,255,0.10) 50%, rgba(143,180,255,0.10)); border: 1px solid rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22)">
+<div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 700">Le récap</h2><div style="display: flex; align-items: center; gap: 6px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gRecap" gradientUnits="userSpaceOnUse" x1="22" y1="4" x2="78" y2="96"><stop offset="0" stop-color="#FFC94D"/><stop offset="0.5" stop-color="#C9A2FF"/><stop offset="1" stop-color="#8FB4FF"/></linearGradient></defs><rect x="44" y="58" width="12" height="38" rx="6" fill="url(#gRecap)"/><path d="M43.94 7.50Q50.00 4.00 56.06 7.50L71.65 16.50Q77.71 20.00 77.71 27.00L77.71 45.00Q77.71 52.00 71.65 55.50L56.06 64.50Q50.00 68.00 43.94 64.50L28.35 55.50Q22.29 52.00 22.29 45.00L22.29 27.00Q22.29 20.00 28.35 16.50Z" fill="url(#gRecap)"/><path d="M26.75 22.25Q22.29 20.00 26.62 17.50L45.67 6.50Q50.00 4.00 54.33 6.50L73.38 17.50Q77.71 20.00 73.25 22.25L54.46 31.75Q50.00 34.00 45.54 31.75Z" fill="#FFFFFF" fill-opacity="0.22"/><rect x="38.6" y="24" width="5.6" height="25" rx="2.8" fill="#17142E"/><rect x="47.2" y="20" width="5.6" height="33" rx="2.8" fill="#17142E"/><rect x="55.8" y="24" width="5.6" height="25" rx="2.8" fill="#17142E"/></svg><span style="font-size: 12px; color: #A9A3CF">spatgg.com</span></div></div>
+<div style="font-size: 12px; color: #A9A3CF; margin-top: 12px">Gagnants : place moyenne estimée</div>
+<div style="display: flex; justify-content: space-between; margin-top: 10px"><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px">
+<div style="position: relative"><img src="/_blob/673bcf85fb0baa0cf123fa453d87a35a" alt="Ashe" style="width: 46px; height: 46px; border-radius: 13px; border: 2px solid #2BC48A; box-sizing: border-box; display: block">
+<span style="position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 10px; background: #7EE8A8; color: #17142E; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #1F1A3C">▲</span></div>
+<span style="font-size: 11px; color: #CFCAEC">Ashe</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px">
+<div style="position: relative"><img src="/_blob/935fd41058158db2776acf53f1396d3a" alt="Malzahar" style="width: 46px; height: 46px; border-radius: 13px; border: 2px solid #3B8BFF; box-sizing: border-box; display: block">
+<span style="position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 10px; background: #7EE8A8; color: #17142E; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #1F1A3C">▲</span></div>
+<span style="font-size: 11px; color: #CFCAEC">Malzahar</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px">
+<div style="position: relative"><img src="/_blob/7dceb7ae699357b5768e9e88dd959cdb" alt="Taliyah" style="width: 46px; height: 46px; border-radius: 13px; border: 2px solid #FFB627; box-sizing: border-box; display: block">
+<span style="position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 10px; background: #7EE8A8; color: #17142E; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #1F1A3C">▲</span></div>
+<span style="font-size: 11px; color: #CFCAEC">Taliyah</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px">
+<div style="position: relative"><img src="/_blob/67d0b3d4b1e1596af9250e4c1d1ef87f" alt="Briar" style="width: 46px; height: 46px; border-radius: 13px; border: 2px solid #3B8BFF; box-sizing: border-box; display: block">
+<span style="position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 10px; background: #7EE8A8; color: #17142E; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #1F1A3C">▲</span></div>
+<span style="font-size: 11px; color: #CFCAEC">Briar</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px">
+<div style="position: relative"><img src="/_blob/36059a2193a77d19d6ada138401b497e" alt="Annie" style="width: 46px; height: 46px; border-radius: 13px; border: 2px solid #2BC48A; box-sizing: border-box; display: block">
+<span style="position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 10px; background: #7EE8A8; color: #17142E; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #1F1A3C">▲</span></div>
+<span style="font-size: 11px; color: #CFCAEC">Annie</span></div></div>
+<div style="font-size: 12px; color: #A9A3CF; margin-top: 16px">Perdants</div>
+<div style="display: flex; gap: 12px; margin-top: 10px"><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px">
+<div style="position: relative"><img src="/_blob/96461cf14fe7f17131e9f6c557f574a4" alt="Akali" style="width: 46px; height: 46px; border-radius: 13px; border: 2px solid #FFB627; box-sizing: border-box; display: block">
+<span style="position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 10px; background: #FF9A9A; color: #17142E; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #1F1A3C">▼</span></div>
+<span style="font-size: 11px; color: #CFCAEC">Akali</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px">
+<div style="position: relative"><img src="/_blob/0e372f36fc578e792ca2780cd70b5062" alt="Jinx" style="width: 46px; height: 46px; border-radius: 13px; border: 2px solid #B45CFF; box-sizing: border-box; display: block">
+<span style="position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 10px; background: #FF9A9A; color: #17142E; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #1F1A3C">▼</span></div>
+<span style="font-size: 11px; color: #CFCAEC">Jinx</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px">
+<div style="position: relative"><img src="/_blob/d4a9c1b0584d3591c1825db3c7acc73c" alt="Galio" style="width: 46px; height: 46px; border-radius: 13px; border: 2px solid #3B8BFF; box-sizing: border-box; display: block">
+<span style="position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 10px; background: #FF9A9A; color: #17142E; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #1F1A3C">▼</span></div>
+<span style="font-size: 11px; color: #CFCAEC">Galio</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 52px">
+<div style="position: relative"><img src="/_blob/3f8d88256232c94f8068cbebfb1e3941" alt="Syndra" style="width: 46px; height: 46px; border-radius: 13px; border: 2px solid #3B8BFF; box-sizing: border-box; display: block">
+<span style="position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 10px; background: #FF9A9A; color: #17142E; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #1F1A3C">▼</span></div>
+<span style="font-size: 11px; color: #CFCAEC">Syndra</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12)">
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><span style="color: #FFC94D; font-weight: 800">1</span><span>K/DA Akali reste jouable mais n'est plus la compo à forcer.</span></div>
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><span style="color: #FFC94D; font-weight: 800">2</span><span>Les rerolls 2 PO reviennent, Ashe en tête.</span></div>
+<div style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45"><span style="color: #FFC94D; font-weight: 800">3</span><span>Le Gantelet précieux perd un peu de force : pense à la Coiffe de Rabadon sur les mages.</span></div>
+</div>
+<button style="width: 100%; height: 46px; margin-top: 16px; border-radius: 16px; border: 0; background: #FFC94D; color: #2A1E00; font: 700 14px Geist, sans-serif; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"></path></svg>Partager l'image du récap</button>
+</div>
+
+<div style="margin-top: 26px"><div style="display: flex; align-items: baseline; justify-content: space-between"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 700">Tous les changements</h2><span style="font-size: 12px; color: #A9A3CF">{{count}}</span></div></div>
+<div role="tablist" aria-label="Filtrer les changements" style="display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button role="tab" aria-selected="{{c.selected}}" onClick="{{c.pick}}" style="height: 34px; padding: 0 13px; border-radius: 17px; font: 600 13px Geist, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: {{c.border}}; background: {{c.bg}}; color: {{c.color}}">{{c.label}}</button></sc-for>
+</div>
+
+<sc-for list="{{changes}}" as="ch" hint-placeholder-count="5">
+<div style="margin-top: 12px; border-radius: 22px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18); overflow: hidden">
+<button onClick="{{ch.toggle}}" aria-expanded="{{ch.open}}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px; border: 0; background: transparent; color: #F5F3FF; text-align: left; cursor: pointer">
+<img src="{{ch.img}}" alt="" style="width: 44px; height: 44px; border-radius: 12px; border: 2px solid {{ch.ring}}; box-sizing: border-box; flex-shrink: 0">
+<div style="flex-grow: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 700">{{ch.name}}</span><span style="padding: 2px 8px; border-radius: 8px; background: {{ch.tagBg}}; color: {{ch.tagColor}}; font-size: 11px; font-weight: 700">{{ch.tag}}</span></div>
+<div style="font-size: 12px; color: #A9A3CF; margin-top: 3px">{{ch.kind}}, impact {{ch.impact}}</div></div>
+<span style="color: #A9A3CF; font-size: 13px">{{ch.arrow}}</span>
+</button>
+<div style="padding: 0 14px 14px; font-size: 14px; line-height: 1.5; color: #E7E3FF">{{ch.plain}}</div>
+<sc-if value="{{ch.open}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 0 14px 14px; padding: 12px; border-radius: 16px; background: rgba(23,20,46,0.55)">
+<sc-for list="{{ch.lines}}" as="l" hint-placeholder-count="2"><div style="font-size: 13px; line-height: 1.45"><div style="color: #A9A3CF">{{l.label}}</div><div><span style="color: #8F89B8; text-decoration: line-through">{{l.before}}</span> <span style="color: #A9A3CF">→</span> <b style="color: {{l.color}}">{{l.after}}</b></div></div></sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px"><span style="font-size: 12px; color: #A9A3CF; align-self: center">Compos touchées :</span><sc-for list="{{ch.comps}}" as="cp" hint-placeholder-count="2"><a href="Compo.dc.html" style="padding: 4px 10px; border-radius: 10px; background: rgba(201,162,255,0.14); font-size: 12px; text-decoration: none">{{cp}}</a></sc-for></div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<div style="font-size: 12px; color: #8F89B8; text-align: center; margin-top: 22px; line-height: 1.5">Notes d'exemple pour la maquette.<br>Les vraies notes viennent du site officiel de Riot, reformulées et vérifiées.</div>
+</div>
+<nav aria-label="Navigation principale" style="position: absolute; left: 16px; right: 16px; bottom: 22px; display: flex; padding: 6px; border-radius: 30px; background: rgba(34,30,64,0.62); border: 1px solid rgba(255,255,255,0.18); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 12px 30px rgba(8,6,24,0.45); backdrop-filter: blur(26px)">
+<a href="Main.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0; border-radius: 24px; text-decoration: none; font-size: 11.5px; color: #CFCAEC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path></svg>Méta</a>
+<a href="Stats.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0; border-radius: 24px; text-decoration: none; font-size: 11.5px; color: #CFCAEC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg>Stats</a>
+<a href="Prisme2.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0; border-radius: 24px; text-decoration: none; font-size: 11.5px; color: #CFCAEC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Profil</a>
+<a href="Emblemes.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0; border-radius: 24px; text-decoration: none; font-size: 11.5px; color: #CFCAEC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"></path></svg>Emblèmes</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2440}}'>
+class Component extends DCLogic {
+  renderVals() {
+
+    const B = '/_blob/';
+    const ID = {"akali": "96461cf14fe7f17131e9f6c557f574a4", "ahri": "9e7ff1a293c82d27493ff96dbe926c4f", "neeko": "e512d1c07af4fdaa264019cdadb8694c", "syndra": "3f8d88256232c94f8068cbebfb1e3941", "evelynn": "39182f6185d50f516941dbed26e6d475", "jinx": "0e372f36fc578e792ca2780cd70b5062", "annie": "36059a2193a77d19d6ada138401b497e", "elise": "87ea350056a724e8a261064b61f35b51", "yunara": "9a65f791b669a32fa8ea392a685de398", "lucian": "d6030b57a41afebb5964f676f2b92a9c", "galio": "d4a9c1b0584d3591c1825db3c7acc73c", "shyvana": "23521de908740649e44a8b285b5a281a", "malzahar": "935fd41058158db2776acf53f1396d3a", "amumu": "22b6e96c93bca32f6ea5670887cbb639", "alune": "16696e41da59d47ffd69f1851555238a", "graves": "02e8ad1f00f06c85839ef039c38357f9", "kayle": "ba76416e58770ddf10bd7ed32b39779a", "ashe": "673bcf85fb0baa0cf123fa453d87a35a", "briar": "67d0b3d4b1e1596af9250e4c1d1ef87f", "illaoi": "0b97a959cab03ca3ff11477ce92a8475", "jhin": "11a2d8bee3e90f8813355f891b056084", "pyke": "93682124d0f1f4819cdb91ed6ecb5b1c", "renekton": "6cd7889106cba7e3b1789189b124eaa9", "samira": "de60240f1329b8381802a290c07dcac4", "sett": "52bb478f6f9a43dc97342f2ffe8a8b09", "taliyah": "7dceb7ae699357b5768e9e88dd959cdb", "taric": "6e48ab741953382875c3097f8b90f34a", "thresh": "fa9ff1536f2a84b0d23c7b262700134c", "vladimir": "8d2a7b3876933c0948ef8260aa775eaa", "yuumi": "9aaeb59280e1087179f0319a90ec68a0", "zac": "3ed3c7f6248d5b8af7f9db17600878f7", "zoe": "4d5caeea619ca35de8ee5a02cc2c4fcd", "guinsoo": "5ca990c79d9764540cba8520bc7ffc75", "infinity": "8a89ed89b33f536e64f825f4c493a8c6", "lastwhisper": "b5a27b07218704b18c42882f43d6020d", "jeweled": "20d6a5cce48efa93fefc10fa31140f4b", "rabadon": "85be4bda67807a18449c0582b9d3e76d", "hoj": "5a7063c212de43c735c241f538a02d09", "visage": "89c365a6cdce52407f5f7e578f48c730", "gargoyle": "5073016e73f4599766489fdc5968870e", "spatula": "4ef6c59f123ecf805edac056b11153ab", "tKda": "49a825a2aaef3d17899e0a88db696167", "tJazz": "d3e3e88943e58bf9a3f9b119616351bd", "tProdigy": "2430bec34212dce700387f9921a144fe", "tJugg": "8eef12c48515e33e338bbedc8ddc106e", "tIonic": "827e71c81922e6427dcd9ab7a61b11a3", "tOcean": "02e1a6719909478e501185a6594cdd14", "aCrown": "990e2e97f6cfd1fc236c2f85411a15f5", "aTour": "e8dcf5809470f3b09986b4f3bf24e94f", "aFlex": "0da00aaf2d7ec89967054ce47c83259e", "aEpoch": "9a6779bfe6321ae21cbbbedda0ec162e", "aLotus": "4c7f5cb11d7c3818a681e7f01b0b0e2c", "aUpward": "bdb3e82d842b7cb32972f88d07eedc84", "aMonsoon": "9e79ecd5063e4a5cac26b2f6c306e809", "aTree": "3bddffad3f2fcfef76eb77c64b19b9f3", "aPandora": "7c01ca96c5fe97bd55a8b23fb4f828de", "eKda": "c76de39d1ed7b679a0bf75f9ba393ed5", "eJazz": "21ed094c58f241bb255265c6c4968f59", "eJugg": "53ebc6876013d861e66df1e893279199", "eOcean": "0fd0c9c0ebfab57f387bb95660cae455", "ePenta": "7df367ebc91e8e583abe3f1c91284406", "eHeart": "2929d2bb2a947dfc1eb60e99e4732158", "eIonic": "8d9c5efac51e7be72ada814b0b2d07c8", "eSwift": "d0c64ebba3ed96ec32338fcde9991d3f", "eArcan": "cc4074447eea764336c8bdbcc6cc051d", "eBody": "3cc6fcbc0d501988942d1ab5a7cf5f96", "eTrue": "3910e1704936b90af8e01151ce87f3da", "eChoreo": "3cfd120f6757eabd8729c93abdda389e", "splashAkali": "a648317f6112e7a5edee942945f9dae6", "sAshe": "2d30f2c015dc1d9a69c9478e65bdb3c1", "sJinx": "d0a28d6767a25233418c14642d94f739", "sTaliyah": "9726fb487a1dd15ae4ea28b6e381d328", "sMalzahar": "1edea822670daf9ef971352d7c197276", "sJhin": "7156fb4bf5dca08cb0ddf2caffd7cf4e", "sAhri": "2a11753bd5a6075cd6e474b3acacb1de", "pp": "104b209938f41553fad9e17fbcaecf26", "emerald": "b2ec138c517605885c1178bbbc13f3c2"};
+    const COSTOF = {"akali": 5, "ahri": 4, "neeko": 1, "syndra": 3, "evelynn": 3, "jinx": 4, "annie": 2, "elise": 1, "yunara": 1, "lucian": 2, "galio": 3, "shyvana": 4, "malzahar": 3, "amumu": 3, "alune": 4, "graves": 4, "kayle": 4, "ashe": 2, "briar": 3, "illaoi": 2, "jhin": 4, "pyke": 5, "renekton": 2, "samira": 2, "sett": 1, "taliyah": 5, "taric": 1, "thresh": 4, "vladimir": 5, "yuumi": 4, "zac": 4, "zoe": 1};
+    const NAME = {"akali": "Akali", "ahri": "Ahri", "neeko": "Neeko", "syndra": "Syndra", "evelynn": "Evelynn", "jinx": "Jinx", "annie": "Annie", "elise": "Elise", "yunara": "Yunara", "lucian": "Lucian", "galio": "Galio", "shyvana": "Shyvana", "malzahar": "Malzahar", "amumu": "Amumu", "alune": "Alune", "graves": "Graves", "kayle": "Kayle", "ashe": "Ashe", "briar": "Briar", "illaoi": "Illaoi", "jhin": "Jhin", "pyke": "Pyke", "renekton": "Renekton", "samira": "Samira", "sett": "Sett", "taliyah": "Taliyah", "taric": "Taric", "thresh": "Thresh", "vladimir": "Vladimir", "yuumi": "Yuumi", "zac": "Zac", "zoe": "Zoé", "guinsoo": "Lame enragée de Guinsoo", "infinity": "Lame d'infini", "lastwhisper": "Dernier souffle", "jeweled": "Gantelet précieux", "rabadon": "Coiffe de Rabadon", "hoj": "Main de la justice", "visage": "Visage spirituel", "gargoyle": "Lithoplastron de gargouille", "spatula": "Spatule", "aCrown": "Couronne de K/DA", "aTour": "K/DA Prismatic Tour", "aFlex": "Emblématique", "aEpoch": "Cycle épique", "aLotus": "Lotus précieux", "aUpward": "Ascension sociale", "aMonsoon": "Pluie d'argent", "aTree": "Emblématiquement", "aPandora": "Objets de Pandore", "eKda": "Emblème de K/DA", "eJazz": "Emblème de Jazz", "eJugg": "Emblème de Colosse", "eOcean": "Emblème de Fête à la piscine", "ePenta": "Emblème de Pentakill", "eHeart": "Emblème de HEARTSTEEL", "eIonic": "Emblème d'Ionic Spark", "eSwift": "Emblème d'Attaquant", "eArcan": "Emblème d'Arcaniste", "eBody": "Emblème de Garde du corps", "eTrue": "Emblème de True Damage", "eChoreo": "Emblème de Chorégraphe"};
+    const img = (k) => B + ID[k];
+    const cost = { 1: '#9AA0B8', 2: '#2BC48A', 3: '#3B8BFF', 4: '#B45CFF', 5: '#FFB627' };
+    const PL = { 1: ['#FFC94D', '#2A1E00'], 2: ['#E3CCFF', '#1D1833'], 3: ['#C9A2FF', '#1D1833'], 4: ['#8FB4FF', '#0E1A33'], 5: ['#4F5488', '#E7E3FF'], 6: ['#454979', '#E7E3FF'], 7: ['#3C3F6B', '#CFCAEC'], 8: ['#34365C', '#CFCAEC'] };
+    const TIER = { S: ['#FFC94D', '#2A1E00'], A: ['#C9A2FF', '#1D1833'], B: ['#8FB4FF', '#0E1A33'], C: ['#5C6190', '#F5F3FF'] };
+    const avgColor = (v) => v < 3.6 ? '#FFC94D' : v < 4.0 ? '#C9A2FF' : v < 4.4 ? '#8FB4FF' : '#8E95B8';
+    const fr = (v, d) => v.toFixed(d === undefined ? 2 : d).replace('.', ',');
+    const it = (k) => ({ img: img(k), name: NAME[k] });
+    const unit = (k, stars, items) => ({ img: img(k), name: NAME[k], ring: cost[COSTOF[k]], stars: stars || '', items: (items || []).map(it) });
+
+    const st = this.state || {};
+    const cat = st.cat || 'tout';
+    const open = st.open === undefined ? 0 : st.open;
+    const cats = [['tout', 'Tout'], ['champions', 'Champions'], ['traits', 'Traits'], ['objets', 'Objets'], ['augments', 'Augments']].map(([id, label]) => ({
+      label, selected: id === cat ? 'true' : 'false', bg: id === cat ? 'rgba(255,255,255,0.18)' : 'transparent', color: id === cat ? '#F5F3FF' : '#CFCAEC',
+      border: id === cat ? '1px solid rgba(255,255,255,0.28)' : '1px solid rgba(255,255,255,0.14)', pick: () => this.setState({ cat: id, open: -1 }) }));
+    const TAG = { Buff: ['rgba(126,232,168,0.16)', '#7EE8A8'], Nerf: ['rgba(255,154,154,0.16)', '#FF9A9A'], 'Ajusté': ['rgba(143,180,255,0.16)', '#8FB4FF'] };
+    const L = (label, before, after, good) => ({ label, before, after, color: good === undefined ? '#F5F3FF' : good ? '#7EE8A8' : '#FF9A9A' });
+    const all = [
+      ['champions', 'akali', 'Nerf', 'Champion 5 PO', 'fort', "Akali lance son sort un peu moins souvent et frappe moins fort à 2 étoiles. La compo reste bonne, mais ce n'est plus celle à forcer chaque partie.", [L('Dégâts du sort', '300 / 450 / 2000 %', '280 / 420 / 2000 %', false), L('Mana', '0 / 60', '0 / 70', false)], ['K/DA Akali']],
+      ['champions', 'ashe', 'Buff', 'Champion 2 PO', 'fort', "Ashe tape plus vite. Le reroll Ashe 3 étoiles redevient une vraie option si tu la vois tôt.", [L("Vitesse d'attaque", '0,70', '0,75', true), L('Flèches du sort', '4 / 5 / 8', '5 / 6 / 9', true)], ['Reroll Ashe', 'Jazz Ashe']],
+      ['traits', 'tKda', 'Ajusté', 'Trait', 'moyen', "K/DA donne un peu plus avec 3 membres et un peu moins à 7. Mieux pour ouvrir la partie, moins écrasant en fin.", [L('Bonus (3 / 5 / 7 / 10)', '10 / 25 / 45 / 80 %', '12 / 25 / 40 / 80 %')], ['K/DA Akali', 'Ionic Ahri']],
+      ['objets', 'jeweled', 'Nerf', 'Objet complet', 'moyen', "Les sorts critiques font un peu moins mal. Sur un mage seul, la Coiffe de Rabadon passe devant.", [L('Dégâts critiques des sorts', '+40 %', '+35 %', false)], ['K/DA Akali', 'Prodige Malzahar']],
+      ['champions', 'malzahar', 'Buff', 'Champion 3 PO', 'moyen', "Malzahar applique ses dégâts sur la durée plus vite. Bon signe pour le reroll Prodige.", [L('Durée du sort', '6 s', '5 s', true), L('Dégâts totaux', '360 / 540 / 860', '360 / 540 / 860')], ['Prodige Malzahar']],
+      ['augments', 'aCrown', 'Buff', 'Augment héroïque', 'faible', "La Couronne de K/DA donne un peu plus de mana. Toujours à prendre si tu joues K/DA.", [L('Mana au début du combat', '+15', '+20', true)], ['K/DA Akali']],
+      ['champions', 'jinx', 'Nerf', 'Champion 4 PO', 'moyen', "Jinx a moins de vitesse d'attaque après son sort. Elle tient encore en carry Jazz, mais avec 3 objets complets.", [L("Bonus de vitesse d'attaque", '60 / 70 / 150 %', '50 / 60 / 150 %', false)], ['Jazz Jinx']],
+    ];
+    const list = all.filter((c) => cat === 'tout' || c[0] === cat);
+    const changes = list.map((c, i) => {
+      const [, k, tag, kind, impact, plain, lines, comps] = c;
+      const isOpen = open === i;
+      return { img: img(k), name: NAME[k] || ({ tKda: 'K/DA' })[k] || k, ring: COSTOF[k] ? cost[COSTOF[k]] : 'rgba(255,255,255,0.16)', tag, tagBg: TAG[tag][0], tagColor: TAG[tag][1],
+        kind, impact, plain, lines, comps, open: isOpen, arrow: isOpen ? 'Masquer ▴' : 'Détails ▾', toggle: () => this.setState({ open: isOpen ? -1 : i }) };
+    });
+    return { cats, changes, count: list.length + ' affichés' };
+  }
+}
+</script>
+</body>
+</html>

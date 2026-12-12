@@ -1,0 +1,6 @@
+<!-- @dsCard group="Actions" height=150 -->
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;background:var(--surface-base);color:var(--ink);font-family:var(--font-sans);font-variant-numeric:tabular-nums}body{padding:20px}</style></head><body class="sp-root">
+<div class="sp-tabs" role="tablist" style="max-width:380px"><button class="sp-tab" role="tab" aria-selected="true">Parties</button><button class="sp-tab" role="tab" aria-selected="false">Analyse</button><button class="sp-tab" role="tab" aria-selected="false">Stats</button><button class="sp-tab" role="tab" aria-selected="false">LP</button></div>
+<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="sp-chip" aria-pressed="true">Émeraude+</button><button class="sp-chip" aria-pressed="false">Classé</button><button class="sp-chip" aria-pressed="false">Double Up</button><button class="sp-chip" aria-pressed="false">EUW</button></div>
+<script>document.querySelectorAll('.sp-tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.sp-tab').forEach(o=>o.setAttribute('aria-selected',o===t))});document.querySelectorAll('.sp-chip').forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'))</script>
+</body></html>
