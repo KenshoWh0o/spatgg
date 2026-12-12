@@ -5,7 +5,8 @@
  * 2. Ajoute les compléments du dépôt (overrides/set<N>.json, overrides/derived-set<N>.json).
  * 3. Copie les images (réduites, en WebP) dans apps/web/public/game/<version>/.
  * 4. Écrit data/current.json, lu par le site.
- * 5. Si SUPABASE_URL et SUPABASE_SECRET_KEY sont définies, envoie aussi les données dans Supabase.
+ * 5. Si SUPABASE_URL et SUPABASE_SECRET_KEY sont définies (dans l'environnement ou dans le fichier
+ *    .env.local à la racine du dépôt), envoie aussi les données dans Supabase.
  */
 import fs from 'node:fs';
 import { buildGameData, type Derived, type Overrides, type RawInputs } from '../build';
@@ -13,6 +14,11 @@ import { fetchDD, getJson, latestVersion, type DDFile } from '../ddragon';
 import { pushToSupabase } from '../supabase';
 import { checkGameData } from '../check';
 import { localizeAssets } from '../assets';
+
+// Clés locales (jamais envoyées sur GitHub) : .env.local à la racine, s'il existe.
+// Une variable déjà définie dans l'environnement garde sa valeur.
+const envFile = new URL('../../../../.env.local', import.meta.url);
+if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
 
 const SET = Number(process.env.TFT_SET ?? 19);
 const CDRAGON_ITEMS = 'https://raw.communitydragon.org/latest/cdragon/tft/en_us.json';
