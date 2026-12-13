@@ -249,6 +249,34 @@
   scroll-snap-align: start;
 }
 
+/*
+ * Sur ordinateur, plus de défilement : une grille qui garde autant d'affiches qu'il en tient
+ * sur une ligne (6, puis 8 sur grand écran), au lieu d'une rangée coupée au bord de l'écran.
+ */
+@media (min-width: 1024px) {
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .railItem:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (min-width: 1400px) {
+  .rail {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .railItem:nth-child(n + 7) {
+    display: block;
+  }
+}
+
 .unlock {
   --c: var(--cost-1);
 
@@ -350,17 +378,4 @@
   font: var(--type-label);
   font-weight: 600;
   color: var(--perf-violet-pale);
-}
-
-.comps {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--touch-target) * 11)), 1fr));
-  gap: var(--space-4);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.comps > li > a {
-  height: 100%;
 }

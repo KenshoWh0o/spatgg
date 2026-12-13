@@ -16,6 +16,8 @@ export type PickerComp = {
   style: string;
   tier: Tier;
   icon: string;
+  /** Illustration nette du carry (fond de la carte de résultat). */
+  art: string | null;
   cost: number;
   /** Résultats de la compo avec chaque emblème porté (au moins 5 plateaux). */
   emblems: { id: string; n: number; avg: number; top4: number; holder: string | null }[];
@@ -24,6 +26,9 @@ export type PickerSet = {
   key: string;
   comps: { comp: string; n: number; avg: number; top4: number; holders: Record<string, string> }[];
 };
+
+/** Emblème proposé avant tout choix : les plus rentables sur l'échantillon. */
+export type PickerStarter = { id: string; n: number; avg: number; top4: number; holder: string | null };
 
 type Result = {
   comp: PickerComp;
@@ -51,19 +56,25 @@ export function EmblemPicker({
   emblems,
   comps,
   sets,
+  starters,
   unitNames,
+  reliable,
 }: {
   emblems: PickerEmblem[];
   comps: PickerComp[];
   sets: PickerSet[];
+  starters: PickerStarter[];
   unitNames: Record<string, string>;
+  /** Seuil de parties d'un chiffre fiable, rappelé dans l'état de départ. */
+  reliable: number;
 }) {
   const t = useTranslations('emblemsPage');
   const format = useFormatter();
   const [picked, setPicked] = useState<string[]>([]);
   const byId = useMemo(() => new Map(comps.map((c) => [c.id, c])), [comps]);
   const setByKey = useMemo(() => new Map(sets.map((s) => [s.key, s])), [sets]);
-  const emblemName = (id: string) => emblems.find((e) => e.id === id)?.name ?? id;
+  const emblemById = useMemo(() => new Map(emblems.map((e) => [e.id, e])), [emblems]);
+  const emblemName = (id: string) => emblemById.get(id)?.name ?? id;
 
   const { results, missing } = useMemo(() => {
     if (!picked.length) return { results: [] as Result[], missing: [] as string[] };
@@ -128,6 +139,31 @@ export function EmblemPicker({
             </button>
           ) : null}
         </div>
+        <ul className={styles.slots} aria-label={t('slotsLabel')}>
+          {Array.from({ length: MAX }, (_, index) => picked[index]).map((id, index) => {
+            const e = id ? emblemById.get(id) : undefined;
+            return e ? (
+              <li key={e.id}>
+                <button
+                  type="button"
+                  className={styles.slot}
+                  onClick={() => toggle(e.id)}
+                  aria-label={t('remove', { name: e.name })}
+                >
+                  <img src={e.icon} alt="" className={styles.slotIcon} />
+                  <span className={styles.slotName}>{e.trait}</span>
+                  <span className={styles.slotRemove} aria-hidden="true">
+                    ×
+                  </span>
+                </button>
+              </li>
+            ) : (
+              <li key={`empty-${index}`} className={styles.slotEmpty} aria-hidden="true">
+                +
+              </li>
+            );
+          })}
+        </ul>
         <ul className={styles.grid}>
           {emblems.map((e) => {
             const on = picked.includes(e.id);
@@ -151,21 +187,58 @@ export function EmblemPicker({
       </section>
 
       <section className={styles.results} aria-labelledby="results-title" aria-live="polite">
-        <h2 id="results-title" className={styles.heading}>
-          {t('resultsTitle')}
-          <span className={styles.headingNote}>{t('resultsNote')}</span>
-        </h2>
-        {!picked.length ? <p className={styles.note}>{t('pickFirst')}</p> : null}
+        {picked.length ? (
+          <h2 id="results-title" className={styles.heading}>
+            {t('resultsTitle')}
+            <span className={styles.headingNote}>{t('resultsNote')}</span>
+          </h2>
+        ) : (
+          <>
+            <h2 id="results-title" className={styles.heading}>
+              {t('startTitle')}
+              <span className={styles.headingNote}>{t('startNote', { count: reliable })}</span>
+            </h2>
+            <p className={styles.note}>{t('startLead')}</p>
+            <ol className={styles.starters}>
+              {starters.map((s) => {
+                const e = emblemById.get(s.id);
+                if (!e) return null;
+                return (
+                  <li key={s.id}>
+                    <button type="button" className={styles.starter} onClick={() => toggle(s.id)}>
+                      <img src={e.icon} alt="" className={styles.starterIcon} loading="lazy" decoding="async" />
+                      <span className={styles.starterText}>
+                        <span className={styles.starterName}>{e.name}</span>
+                        <span className={styles.starterMeta}>
+                          {s.holder ? `${t('startOn', { unit: s.holder })} · ` : ''}
+                          {t('games', { count: format.number(s.n) })}
+                        </span>
+                      </span>
+                      <span className={styles.starterNumbers}>
+                        <b className={TEXT[averageTone(s.avg)]}>{format.number(s.avg, two)}</b>
+                        <span>
+                          {t('top4')} {format.number(s.top4, { style: 'percent' })}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </>
+        )}
         {picked.length && !results.length ? <p className={styles.note}>{t('noData')}</p> : null}
         {missing.length ? (
           <p className={styles.note}>{t('missing', { names: missing.map(emblemName).join(', ') })}</p>
         ) : null}
         <ol className={styles.list}>
-          {results.map((r) => {
+          {results.map((r, index) => {
             const level = reliability(r.basis);
             return (
               <li key={r.comp.id} className={styles.result}>
+                {r.comp.art ? <img src={r.comp.art} alt="" className={styles.resultArt} loading="lazy" decoding="async" /> : null}
                 <div className={styles.resultHead}>
+                  <span className={styles.rank}>{index + 1}</span>
                   <img src={r.comp.icon} alt="" className={styles.carry} data-cost={r.comp.cost} loading="lazy" decoding="async" />
                   <div className={styles.resultTitles}>
                     <span className={styles.resultName}>{r.comp.name}</span>
@@ -192,7 +265,12 @@ export function EmblemPicker({
                 {r.holders.length ? (
                   <ul className={styles.holders}>
                     {r.holders.map((h) => (
-                      <li key={h.emblem}>{t('placeOn', { emblem: emblemName(h.emblem), unit: unitNames[h.unit] ?? h.unit })}</li>
+                      <li key={h.emblem}>
+                        {emblemById.get(h.emblem) ? (
+                          <img src={emblemById.get(h.emblem)!.icon} alt="" className={styles.holderIcon} />
+                        ) : null}
+                        {t('placeOn', { emblem: emblemName(h.emblem), unit: unitNames[h.unit] ?? h.unit })}
+                      </li>
                     ))}
                   </ul>
                 ) : null}

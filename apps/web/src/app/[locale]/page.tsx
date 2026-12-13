@@ -1,11 +1,11 @@
 import { getLocale, getTranslations } from 'next-intl/server';
-import { CompCard } from '@/components/charte/CompCard';
 import { Icon, type IconName } from '@/components/icons/Icon';
+import { CompPoster } from '@/components/meta/CompPoster';
 import { AmbientArt } from '@/components/page/AmbientArt';
 import { PageIntro } from '@/components/page/PageIntro';
 import { Link } from '@/i18n/navigation';
 import { championById, game, importDate, tr } from '@/lib/game';
-import { compCardProps, stats, statsVisible, styleValues } from '@/lib/stats';
+import { compName, compSlug, stats, statsVisible, styleValues } from '@/lib/stats';
 import styles from './page.module.css';
 
 const TOOLS: { key: 'planner' | 'items' | 'reroll' | 'encounters'; href: string; icon: IconName; count: number }[] = [
@@ -33,8 +33,12 @@ export default async function HomePage() {
   const locale = await getLocale();
   const unlockableCount = game.champions.filter((c) => c.unlockable).length;
   const tm = await getTranslations('metaPage');
-  // Top compos (phase 2) : les 4 premières du classement, visibles seulement hors production publique.
-  const topComps = statsVisible ? stats.comps.slice(0, 4) : [];
+  // Top compos : les 8 premières du classement (tier, puis place moyenne corrigée), une seule par
+  // carry pour ne pas montrer deux fois la même illustration (la page Méta les liste toutes).
+  const seen = new Set<string>();
+  const topComps = statsVisible
+    ? stats.comps.filter((c) => (c.carry && seen.has(c.carry) ? false : (seen.add(c.carry ?? c.id), true))).slice(0, 8)
+    : [];
 
   return (
     <>
@@ -88,18 +92,22 @@ export default async function HomePage() {
           <h2 id="top-comps-title" className={styles.heading}>
             {t('topComps.title')}
           </h2>
-          <ul className={styles.comps}>
-            {topComps.map((comp) => (
-              <li key={comp.id}>
-                <CompCard
-                  {...compCardProps(
-                    comp,
-                    locale,
-                    tm('cardStyle', { style: tm(`styles.${comp.style}`, styleValues(comp)), games: comp.n }),
-                  )}
-                />
-              </li>
-            ))}
+          <ul className={styles.rail}>
+            {topComps.map((comp) => {
+              const carry = comp.carry ? championById.get(comp.carry) : undefined;
+              return (
+                <li key={comp.id} className={styles.railItem}>
+                  <CompPoster
+                    href={`/meta/${compSlug(comp)}`}
+                    name={compName(comp, locale)}
+                    style={tm(`styles.${comp.style}`, styleValues(comp))}
+                    tier={comp.tier}
+                    average={comp.avg}
+                    art={carry?.art ?? carry?.splash ?? game.champions[0].splash}
+                  />
+                </li>
+              );
+            })}
           </ul>
           <Link href="/meta" className={styles.more}>
             {t('topComps.more')}
@@ -112,7 +120,7 @@ export default async function HomePage() {
           {t('unlocks.title')}
         </h2>
         <ul className={styles.rail}>
-          {UNLOCKS.slice(0, 12).map(({ unlock, champion }) => (
+          {UNLOCKS.slice(0, 8).map(({ unlock, champion }) => (
             <li key={champion.id} className={styles.railItem}>
               <Link
                 href={`/tools/encounters#${champion.id}`}

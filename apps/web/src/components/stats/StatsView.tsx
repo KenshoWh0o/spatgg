@@ -1,12 +1,15 @@
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
-import perf from '@/components/charte/perf.module.css';
 import { AmbientArt } from '@/components/page/AmbientArt';
 import { DataNotes } from '@/components/page/DataNotes';
 import { PageIntro } from '@/components/page/PageIntro';
 import { Link } from '@/i18n/navigation';
 import { championById, game, itemById, traitById, tr } from '@/lib/game';
-import { averageTone } from '@/lib/perf';
 import { championName, RELIABLE, stats, unlockById } from '@/lib/stats';
+
+const unitStats = new Map(stats.units.map((u) => [u.id, u]));
+const itemStats = new Map(stats.items.map((i) => [i.id, i]));
+const EXTRAS = 3;
+import { StatsPodium, type PodiumEntry } from './StatsPodium';
 import { StatsSample } from './StatsSample';
 import { StatsTable, type StatsRow } from './StatsTable';
 import styles from './StatsView.module.css';
@@ -14,7 +17,6 @@ import styles from './StatsView.module.css';
 export const CATEGORIES = ['champions', 'items', 'traits', 'emblems', 'unlocks'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-const TEXT = { gold: perf.textGold, violet: perf.textViolet, blue: perf.textBlue, faint: perf.textFaint };
 const ITEM_KINDS = ['standard', 'emblem', 'radiant', 'artifact', 'component', 'other'] as const;
 const ART: Record<Category, string> = {
   champions: 'DA_Kayle19',
@@ -23,6 +25,40 @@ const ART: Record<Category, string> = {
   emblems: 'DA_Mel19',
   unlocks: 'DA_Smeech19',
 };
+
+/** Carte du podium : illustration des champions, et ce qui accompagne l'élément le plus souvent. */
+function podiumEntry(
+  category: Category,
+  r: StatsRow,
+  locale: string,
+  t: Awaited<ReturnType<typeof getTranslations<'statsPage'>>>,
+): PodiumEntry {
+  const champion = (id: string) => {
+    const c = championById.get(id);
+    return c ? { id, name: tr(c.name, locale), icon: c.icon, cost: c.cost } : null;
+  };
+  let extras: PodiumEntry['extras'] = { label: '', icons: [] };
+  if (category === 'champions' || category === 'unlocks') {
+    const icons = (unitStats.get(r.id)?.items ?? []).flatMap((i) => {
+      const item = itemById.get(i.id);
+      return item ? [{ id: i.id, name: tr(item.name, locale), icon: item.icon }] : [];
+    });
+    extras = { label: t('podiumItems'), icons: icons.slice(0, EXTRAS) };
+  } else if (category === 'traits') {
+    const traitId = r.id.slice(0, r.id.lastIndexOf('-'));
+    const members = game.champions.filter((c) => c.traits.includes(traitId)).sort((a, b) => a.cost - b.cost);
+    const icons = members.flatMap((c) => champion(c.id) ?? []);
+    extras = { label: t('podiumUnits'), icons: icons.slice(0, EXTRAS + 1) };
+    // Illustration : le champion le plus cher du trait qui en a une.
+    const art = [...members].reverse().find((c) => c.art)?.art;
+    return { ...r, art, extras };
+  } else {
+    const icons = (itemStats.get(r.id)?.holders ?? []).flatMap((h) => champion(h.id) ?? []);
+    extras = { label: t('podiumHolders'), icons: icons.slice(0, EXTRAS) };
+  }
+  const art = category === 'champions' || category === 'unlocks' ? championById.get(r.id)?.art : null;
+  return { ...r, art, extras };
+}
 
 export const categoryHref = (c: Category) => (c === 'champions' ? '/stats' : `/stats/${c}`);
 
@@ -59,21 +95,45 @@ async function rowsFor(category: Category, locale: string) {
   }
 
   if (category === 'traits') {
+    // Une ligne par palier activé (cahier : « stats par palier activé »). Les parties arrivent groupées par
+    // nombre exact d'unités ; chaque plateau n'a qu'un nombre par trait, donc la fusion est exacte (moyennes
+    // pondérées par le nombre de parties). Un nombre dont le style observé ne correspond pas au palier connu
+    // garde sa propre ligne (palier absent des données du jeu).
     const rows: StatsRow[] = stats.traits.flatMap((s) => {
       const trait = traitById.get(s.id);
       if (!trait) return [];
-      return s.tiers.map((tier) => ({
-        id: `${s.id}-${tier.units}`,
-        name: `${tr(trait.name, locale)}${trait.unique ? '' : ` ${tier.units}`}`,
-        icon: trait.icon,
-        group: trait.unique ? 'unique' : 'team',
-        sub: trait.unique ? undefined : t('traitTier', { units: tier.units }),
-        n: tier.n,
-        avg: tier.avg,
-        top4: tier.top4,
-        win: tier.win,
-        pick: tier.pick,
-      }));
+      const groups = new Map<string, { from: number; to: number; tiers: typeof s.tiers }>();
+      for (const tier of s.tiers) {
+        const known = [...trait.tiers].reverse().find((x) => x.minUnits <= tier.units);
+        const from = known && known.style === tier.style ? known.minUnits : tier.units;
+        const key = String(from);
+        const group = groups.get(key) ?? { from, to: tier.units, tiers: [] };
+        group.to = Math.max(group.to, tier.units);
+        group.tiers.push(tier);
+        groups.set(key, group);
+      }
+      return [...groups.values()].map(({ from, to, tiers }) => {
+        const n = tiers.reduce((sum, x) => sum + x.n, 0);
+        const mean = (pick: (x: (typeof tiers)[number]) => number) =>
+          tiers.reduce((sum, x) => sum + pick(x) * x.n, 0) / n;
+        const unit = trait.countsStars ? 'stars' : 'units';
+        return {
+          id: `${s.id}-${from}`,
+          name: `${tr(trait.name, locale)}${trait.unique ? '' : ` ${from}`}`,
+          icon: trait.icon,
+          group: trait.unique ? 'unique' : 'team',
+          sub: trait.unique
+            ? undefined
+            : from === to
+              ? t('traitTier', { unit, units: from })
+              : t('traitTierRange', { unit, from, to }),
+          n,
+          avg: mean((x) => x.avg),
+          top4: mean((x) => x.top4),
+          win: mean((x) => x.win),
+          pick: tiers.reduce((sum, x) => sum + x.pick, 0),
+        };
+      });
     });
     return { rows, filters: [] };
   }
@@ -117,13 +177,20 @@ export async function StatsView({ category }: { category: Category }) {
   const locale = await getLocale();
   const format = await getFormatter();
   const { rows, filters } = await rowsFor(category, locale);
+  // Un trait unique reprend les chiffres de son champion : le podium des traits ne garde que les traits
+  // d'équipe, et un seul palier par trait (le meilleur).
+  const seen = new Set<string>();
   const podium = rows
-    .filter((r) => r.n >= RELIABLE)
+    .filter((r) => r.n >= RELIABLE && (category !== 'traits' || r.group === 'team'))
     .sort((a, b) => a.avg - b.avg)
-    .slice(0, 3);
+    .filter((r) => {
+      const key = category === 'traits' ? r.id.slice(0, r.id.lastIndexOf('-')) : r.id;
+      return seen.has(key) ? false : (seen.add(key), true);
+    })
+    .slice(0, 3)
+    .map((r) => podiumEntry(category, r, locale, t));
   const art = championById.get(ART[category])?.art ?? game.champions[0].splash;
   const date = (iso: string) => format.dateTime(new Date(iso), { day: 'numeric', month: 'long' });
-  const two = { minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
 
   return (
     <>
@@ -149,22 +216,11 @@ export async function StatsView({ category }: { category: Category }) {
         <section className={styles.section} aria-labelledby="podium-title">
           <h2 id="podium-title" className={styles.heading}>
             {t('podiumTitle')}
-            <span className={styles.headingNote}>{t('podiumNote', { count: RELIABLE })}</span>
+            <span className={styles.headingNote}>
+              {t(category === 'traits' ? 'podiumNoteTraits' : 'podiumNote', { count: RELIABLE })}
+            </span>
           </h2>
-          <ol className={styles.podium}>
-            {podium.map((r, index) => (
-              <li key={r.id} className={styles.step} data-rank={index + 1}>
-                <span className={styles.stepRank}>{index + 1}</span>
-                <img src={r.icon} alt="" className={styles.stepIcon} data-cost={r.cost} loading="lazy" decoding="async" />
-                <span className={styles.stepName}>{r.name}</span>
-                {r.sub ? <span className={styles.stepSub}>{r.sub}</span> : null}
-                <span className={`${styles.stepAvg} ${TEXT[averageTone(r.avg)]}`}>{format.number(r.avg, two)}</span>
-                <span className={styles.stepFacts}>
-                  {format.number(r.top4, { style: 'percent' })} {t('sort.top4')} · {t('games', { count: format.number(r.n) })}
-                </span>
-              </li>
-            ))}
-          </ol>
+          <StatsPodium entries={podium} />
         </section>
       ) : null}
 
