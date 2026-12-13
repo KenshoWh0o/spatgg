@@ -83,7 +83,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
   margin-bottom: var(--space-3);
   font: var(--type-title);
 }
@@ -103,7 +104,7 @@
 
 .board {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(calc(var(--unit-hero) + var(--space-5)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--unit-hero) + var(--space-3)), 1fr));
   gap: var(--space-4) var(--space-2);
   justify-items: center;
 }
@@ -283,4 +284,106 @@
 .note {
   font: var(--type-label);
   color: var(--ink-muted);
+}
+
+/* Objets : builds par porteur, puis tous les emblèmes vus dans la compo. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Impact d'une unité : écart entre sa place moyenne et celle de la compo (cahier des charges). */
+.rowValues {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.rowDelta {
+  font: var(--type-micro);
+  color: var(--ink-subtle);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Emblèmes utiles : trois cartes, icône, nom du trait, place moyenne (maquette compo). */
+.emblemCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emblemCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+
+.emblemIcon {
+  flex-shrink: 0;
+  width: var(--stat-icon);
+  height: var(--stat-icon);
+}
+
+.emblemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.emblemName {
+  overflow: hidden;
+  font: var(--type-label);
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+.emblemValue {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Variantes : ce qui change par rapport au plateau type, ses chiffres, puis le plateau. */
+.variants {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.variant {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--border-hairline) solid var(--divider);
+}
+
+.variantHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.variantUnits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Unité absente du plateau type : soulignée d'un trait or. */
+.variantUnit[data-new] {
+  padding-bottom: var(--space-1);
+  border-bottom: var(--border-thick) solid var(--perf-gold);
 }

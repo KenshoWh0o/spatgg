@@ -9,9 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('title') };
 }
 
-/** Stats : les champions (catégorie par défaut). Phase 2. */
+/** Stats : les objets (catégorie par défaut, maquette stats). */
 export default async function Page() {
   const t = await getTranslations('statsPage');
   if (!statsVisible) return <ComingSoon title={t('title')} />;
-  return <StatsView category="champions" />;
+  return <StatsView category="items" />;
 }

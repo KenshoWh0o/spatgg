@@ -1,66 +1,18 @@
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
-import { AmbientArt } from '@/components/page/AmbientArt';
 import { DataNotes } from '@/components/page/DataNotes';
-import { PageIntro } from '@/components/page/PageIntro';
 import { Link } from '@/i18n/navigation';
 import { championById, game, itemById, traitById, tr } from '@/lib/game';
 import { championName, RELIABLE, stats, unlockById } from '@/lib/stats';
-
-const unitStats = new Map(stats.units.map((u) => [u.id, u]));
-const itemStats = new Map(stats.items.map((i) => [i.id, i]));
-const EXTRAS = 3;
-import { StatsPodium, type PodiumEntry } from './StatsPodium';
-import { StatsSample } from './StatsSample';
 import { StatsTable, type StatsRow } from './StatsTable';
 import styles from './StatsView.module.css';
 
-export const CATEGORIES = ['champions', 'items', 'traits', 'emblems', 'unlocks'] as const;
+/** Catégories dans l'ordre du cahier des charges et de la maquette : les objets d'abord (adresse /stats). */
+export const CATEGORIES = ['items', 'champions', 'traits', 'emblems', 'unlocks'] as const;
 export type Category = (typeof CATEGORIES)[number];
+export const DEFAULT_CATEGORY: Category = 'items';
 
 const ITEM_KINDS = ['standard', 'emblem', 'radiant', 'artifact', 'component', 'other'] as const;
-const ART: Record<Category, string> = {
-  champions: 'DA_Kayle19',
-  items: 'DA_Jinx19',
-  traits: 'DA_19_Ahri',
-  emblems: 'DA_Mel19',
-  unlocks: 'DA_Smeech19',
-};
-
-/** Carte du podium : illustration des champions, et ce qui accompagne l'élément le plus souvent. */
-function podiumEntry(
-  category: Category,
-  r: StatsRow,
-  locale: string,
-  t: Awaited<ReturnType<typeof getTranslations<'statsPage'>>>,
-): PodiumEntry {
-  const champion = (id: string) => {
-    const c = championById.get(id);
-    return c ? { id, name: tr(c.name, locale), icon: c.icon, cost: c.cost } : null;
-  };
-  let extras: PodiumEntry['extras'] = { label: '', icons: [] };
-  if (category === 'champions' || category === 'unlocks') {
-    const icons = (unitStats.get(r.id)?.items ?? []).flatMap((i) => {
-      const item = itemById.get(i.id);
-      return item ? [{ id: i.id, name: tr(item.name, locale), icon: item.icon }] : [];
-    });
-    extras = { label: t('podiumItems'), icons: icons.slice(0, EXTRAS) };
-  } else if (category === 'traits') {
-    const traitId = r.id.slice(0, r.id.lastIndexOf('-'));
-    const members = game.champions.filter((c) => c.traits.includes(traitId)).sort((a, b) => a.cost - b.cost);
-    const icons = members.flatMap((c) => champion(c.id) ?? []);
-    extras = { label: t('podiumUnits'), icons: icons.slice(0, EXTRAS + 1) };
-    // Illustration : le champion le plus cher du trait qui en a une.
-    const art = [...members].reverse().find((c) => c.art)?.art;
-    return { ...r, art, extras };
-  } else {
-    const icons = (itemStats.get(r.id)?.holders ?? []).flatMap((h) => champion(h.id) ?? []);
-    extras = { label: t('podiumHolders'), icons: icons.slice(0, EXTRAS) };
-  }
-  const art = category === 'champions' || category === 'unlocks' ? championById.get(r.id)?.art : null;
-  return { ...r, art, extras };
-}
-
-export const categoryHref = (c: Category) => (c === 'champions' ? '/stats' : `/stats/${c}`);
+export const categoryHref = (c: Category) => (c === DEFAULT_CATEGORY ? '/stats' : `/stats/${c}`);
 
 /** Lignes du classement d'une catégorie et filtres proposés, dans la langue de la page. */
 async function rowsFor(category: Category, locale: string) {
@@ -122,6 +74,8 @@ async function rowsFor(category: Category, locale: string) {
           name: `${tr(trait.name, locale)}${trait.unique ? '' : ` ${from}`}`,
           icon: trait.icon,
           group: trait.unique ? 'unique' : 'team',
+          podiumKey: s.id,
+          podium: !trait.unique,
           sub: trait.unique
             ? undefined
             : from === to
@@ -146,15 +100,15 @@ async function rowsFor(category: Category, locale: string) {
       const holder = i.holders[0];
       const trait = item?.trait ? traitById.get(item.trait) : undefined;
       const parts = [
-        category === 'items' ? t(`kinds.${kindOf(i.id)}`) : trait ? tr(trait.name, locale) : null,
-        holder ? championName(holder.id, locale) : null,
+        category === 'items' ? null : trait ? tr(trait.name, locale) : null,
+        holder ? t('holder', { unit: championName(holder.id, locale) }) : null,
       ].filter(Boolean);
       return {
         id: i.id,
         name: item ? tr(item.name, locale) : i.id,
         icon: item?.icon ?? '',
         group: kindOf(i.id),
-        sub: parts.join(' · ') || undefined,
+        sub: parts.join(', ') || undefined,
         n: i.n,
         avg: i.avg,
         top4: i.top4,
@@ -171,75 +125,50 @@ async function rowsFor(category: Category, locale: string) {
   return { rows, filters };
 }
 
-/** Page Stats d'une catégorie : onglets de catégories, podium des 3 meilleures places moyennes, classement. */
+/** Page Stats d'une catégorie (maquette stats) : catégories, recherche, podium compact, classement. */
 export async function StatsView({ category }: { category: Category }) {
   const t = await getTranslations('statsPage');
+  const tm = await getTranslations('metaPage');
   const locale = await getLocale();
   const format = await getFormatter();
   const { rows, filters } = await rowsFor(category, locale);
-  // Un trait unique reprend les chiffres de son champion : le podium des traits ne garde que les traits
-  // d'équipe, et un seul palier par trait (le meilleur).
-  const seen = new Set<string>();
-  const podium = rows
-    .filter((r) => r.n >= RELIABLE && (category !== 'traits' || r.group === 'team'))
-    .sort((a, b) => a.avg - b.avg)
-    .filter((r) => {
-      const key = category === 'traits' ? r.id.slice(0, r.id.lastIndexOf('-')) : r.id;
-      return seen.has(key) ? false : (seen.add(key), true);
-    })
-    .slice(0, 3)
-    .map((r) => podiumEntry(category, r, locale, t));
-  const art = championById.get(ART[category])?.art ?? game.champions[0].splash;
   const date = (iso: string) => format.dateTime(new Date(iso), { day: 'numeric', month: 'long' });
 
   return (
-    <>
-      <AmbientArt src={art} />
-      <PageIntro title={t('title')} intro={t('intro', { games: format.number(stats.meta.games) })} size="hero">
-        <StatsSample />
-      </PageIntro>
+    <div className={styles.page}>
+      <header className={styles.head}>
+        <h1 className={styles.title}>{t('title')}</h1>
+        <p className={styles.sample}>{t('sample', { patch: game.meta.patch, rank: tm('rank') })}</p>
+      </header>
 
       <nav className={styles.categories} aria-label={t('categoriesLabel')}>
         {CATEGORIES.map((c) => (
-          <Link
-            key={c}
-            href={categoryHref(c)}
-            className={styles.category}
-            aria-current={c === category ? 'page' : undefined}
-          >
+          <Link key={c} href={categoryHref(c)} className={styles.category} aria-current={c === category ? 'page' : undefined}>
             {t(`categories.${c}`)}
           </Link>
         ))}
       </nav>
 
-      {podium.length ? (
-        <section className={styles.section} aria-labelledby="podium-title">
-          <h2 id="podium-title" className={styles.heading}>
-            {t('podiumTitle')}
-            <span className={styles.headingNote}>
-              {t(category === 'traits' ? 'podiumNoteTraits' : 'podiumNote', { count: RELIABLE })}
-            </span>
-          </h2>
-          <StatsPodium entries={podium} />
-        </section>
-      ) : null}
-
-      <section className={styles.section} aria-labelledby="ranking-title">
-        <h2 id="ranking-title" className={styles.heading}>
-          {t('rankingTitle')}
-        </h2>
-        <StatsTable rows={rows} filters={filters} reliable={RELIABLE} />
-      </section>
+      <StatsTable
+        category={category}
+        rows={rows}
+        filters={filters}
+        defaultFilter={category === 'items' ? 'standard' : null}
+        reliable={RELIABLE}
+      />
 
       <DataNotes
         title={t('dataTitle')}
         notes={[
           t('dataSample', { games: format.number(stats.meta.games), from: date(stats.meta.from), to: date(stats.meta.to) }),
+          tm('privateNote'),
           t('dataCount'),
+          t('dataImpact'),
           t('dataBias'),
           t('dataAugments'),
+          t('dataMissing'),
         ]}
       />
-    </>
+    </div>
   );
 }

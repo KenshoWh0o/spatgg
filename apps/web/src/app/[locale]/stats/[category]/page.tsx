@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { ComingSoon } from '@/components/page/ComingSoon';
-import { CATEGORIES, StatsView, type Category } from '@/components/stats/StatsView';
+import { CATEGORIES, DEFAULT_CATEGORY, StatsView, type Category } from '@/components/stats/StatsView';
 import { statsVisible } from '@/lib/stats';
 
-/** Les champions vivent à /stats ; les autres catégories ont leur adresse. */
-const OTHERS = CATEGORIES.filter((c) => c !== 'champions');
+/** Les objets vivent à /stats ; les autres catégories ont leur adresse. */
+const OTHERS = CATEGORIES.filter((c) => c !== DEFAULT_CATEGORY);
 const isCategory = (value: string): value is Category => (OTHERS as readonly string[]).includes(value);
 
 export function generateStaticParams() {

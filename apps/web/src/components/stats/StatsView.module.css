@@ -1,9 +1,40 @@
+/* Sur ordinateur, la liste garde une largeur de lecture : les chiffres restent près des noms. */
+.page {
+  max-width: calc(var(--touch-target) * 22);
+}
+
+/* En-tête de la maquette stats : titre à gauche, échantillon en pastille à droite. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+}
+
+.title {
+  font: var(--type-display-xl);
+}
+
+.sample {
+  display: inline-flex;
+  align-items: center;
+  height: var(--chip-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--glass-fill-strong);
+  font: var(--type-label);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .categories {
   display: flex;
   gap: var(--space-2);
-  margin-top: var(--space-5);
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
 }
 
 .category {
@@ -28,22 +59,5 @@
   background: var(--glass-fill-strong);
   color: var(--ink);
   box-shadow: var(--shadow-glass-active);
-}
-
-.section {
-  margin-top: var(--space-7);
-}
-
-.heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2);
-  font: var(--type-heading);
-}
-
-.headingNote {
-  font: var(--type-label);
-  color: var(--ink-subtle);
 }
 

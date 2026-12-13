@@ -13,6 +13,8 @@ test.describe('fiche compo', () => {
     const tabs = page.getByRole('tablist', { name: 'Sections de la compo' });
     await expect(tabs).toBeVisible();
     await expect(page.getByRole('tabpanel', { name: 'Aperçu' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Montée de niveau/ })).toBeVisible();
+    await expect(page.getByText('niveau du rolldown principal')).toHaveCount(1);
 
     await tabs.getByRole('tab', { name: 'Objets' }).click();
     await expect(tabs.getByRole('tab', { name: 'Objets' })).toHaveAttribute('aria-selected', 'true');
@@ -21,11 +23,11 @@ test.describe('fiche compo', () => {
     await expect(page).toHaveURL(/#objets$/);
 
     await page.keyboard.press('ArrowRight');
-    await expect(tabs.getByRole('tab', { name: 'Emblèmes' })).toBeFocused();
-    await expect(page.getByRole('tabpanel', { name: 'Emblèmes' })).toBeVisible();
-
-    await page.goto(`${href}#unites`);
-    await expect(tabs.getByRole('tab', { name: 'Unités' })).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.getByRole('tab', { name: 'Unités' })).toBeFocused();
     await expect(page.getByRole('tabpanel', { name: 'Unités' })).toBeVisible();
+
+    await page.goto(`${href}#variantes`);
+    await expect(tabs.getByRole('tab', { name: 'Variantes' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('tabpanel', { name: 'Variantes' })).toBeVisible();
   });
 });
