@@ -225,7 +225,7 @@ describe('computeStats', () => {
     const [first, second] = stats.comps;
     expect(first).toMatchObject({ n: 8, avg: 2.5, placements: [2, 2, 2, 2, 0, 0, 0, 0], board: ['B', 'A'] });
     expect(first.units[0].builds[0].items).toEqual(['Blade', 'Bow', 'Shield']);
-    expect(first.emblems[0]).toMatchObject({ id: 'T1_Emblem', holder: 'A', n: 8 });
+    expect(first.emblems[0]).toMatchObject({ id: 'T1_Emblem', holder: 'A', n: 8, traitUnits: 2 });
     expect(second.units.find((u) => u.id === 'D')?.threeStar).toBe(1);
   });
   it('ne donne un tier qu’aux compos assez jouées', () => {
@@ -240,7 +240,10 @@ describe('computeStats', () => {
   });
   it('donne les combinaisons d’emblèmes', () => {
     expect(stats.emblemSets).toEqual([
-      { emblems: ['T1_Emblem'], comps: [expect.objectContaining({ comp: 'B|T1', n: 8, holders: { T1_Emblem: 'A' } })] },
+      {
+        emblems: ['T1_Emblem'],
+        comps: [expect.objectContaining({ comp: 'B|T1', n: 8, holders: { T1_Emblem: 'A' }, traitUnits: { T1_Emblem: 2 } })],
+      },
     ]);
   });
   it('ne contient aucun identifiant de partie ou de joueur', () => {

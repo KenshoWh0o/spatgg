@@ -19,29 +19,47 @@ export type PickerComp = {
   art: string | null;
   /** Plateau type, du moins cher au plus cher, avec les objets les plus fréquents. */
   units: PickerUnit[];
-  /** Résultats de la compo avec chaque emblème porté (au moins 5 plateaux). */
-  emblems: { id: string; n: number; avg: number; top4: number; holder: string | null }[];
+  /**
+   * Résultats de la compo avec chaque emblème porté (au moins 5 plateaux) ; traitUnits : palier le plus fréquent
+   * du trait de l'emblème quand il est porté (0 si le trait reste inactif).
+   */
+  emblems: { id: string; n: number; avg: number; top4: number; holder: string | null; traitUnits: number }[];
 };
 export type PickerSet = {
   key: string;
-  comps: { comp: string; n: number; avg: number; top4: number; holders: Record<string, string> }[];
+  comps: {
+    comp: string;
+    n: number;
+    avg: number;
+    top4: number;
+    holders: Record<string, string>;
+    traitUnits: Record<string, number>;
+  }[];
 };
 
 type Result = {
   comp: PickerComp;
-  exact: boolean;
+  /** exact : la combinaison choisie ; partial : une partie d'entre eux vus ensemble ; estimated : emblèmes seuls. */
+  kind: (typeof KINDS)[number];
   n: number;
   avg: number;
   top4: number;
   covered: number;
-  /** Plateaux qui fondent la fiabilité : la combinaison exacte, ou l'emblème le moins vu de l'estimation. */
+  /** Plateaux qui fondent la fiabilité : la combinaison vue ensemble, ou l'emblème le moins vu de l'estimation. */
   basis: number;
-  holders: { emblem: string; unit: string }[];
+  holders: { emblem: string; unit: string; traitUnits: number }[];
 };
 
 const MAX = 4;
 const TEXT = { gold: perf.textGold, violet: perf.textViolet, blue: perf.textBlue, faint: perf.textFaint };
 const LEVELS = ['high', 'medium', 'low'] as const;
+const KINDS = ['exact', 'partial', 'estimated'] as const;
+
+/** Sous-ensembles de `size` éléments, dans l'ordre de la liste. */
+function subsets<T>(list: T[], size: number): T[][] {
+  if (size === 0) return [[]];
+  return list.flatMap((x, i) => subsets(list.slice(i + 1), size - 1).map((rest) => [x, ...rest]));
+}
 const reliability = (n: number) => (n >= 50 ? 'high' : n >= 15 ? 'medium' : 'low');
 
 /**
@@ -69,22 +87,35 @@ export function EmblemPicker({
 
   const { results, missing } = useMemo(() => {
     if (!picked.length) return { results: [] as Result[], missing: [] as string[] };
-    const key = [...picked].sort().join('+');
-    // 1. Combinaison exacte vue dans au moins 5 parties d'une compo.
-    const exact: Result[] = (setByKey.get(key)?.comps ?? [])
-      .filter((x) => byId.has(x.comp))
-      .map((x) => ({
-        comp: byId.get(x.comp)!,
-        exact: true,
-        n: x.n,
-        avg: x.avg,
-        top4: x.top4,
-        covered: picked.length,
-        basis: x.n,
-        holders: Object.entries(x.holders).map(([emblem, unit]) => ({ emblem, unit })),
-      }));
-    // 2. Estimation : chaque emblème seul dans la compo, pondéré par le nombre de parties.
-    const seen = new Set(exact.map((r) => r.comp.id));
+    // 1. Combinaison exacte, puis 2. la plus grande sous-combinaison (triplet, paire) vue avec la compo :
+    // chaque fois des plateaux où ces emblèmes étaient portés ensemble (au moins 5).
+    const together: Result[] = [];
+    const seen = new Set<string>();
+    for (let size = picked.length; size >= 2 || (size === 1 && picked.length === 1); size--) {
+      const found: Result[] = [];
+      for (const sub of subsets([...picked].sort(), size)) {
+        for (const x of setByKey.get(sub.join('+'))?.comps ?? []) {
+          if (!byId.has(x.comp) || seen.has(x.comp)) continue;
+          const prev = found.find((r) => r.comp.id === x.comp);
+          if (prev && prev.n >= x.n) continue;
+          if (prev) found.splice(found.indexOf(prev), 1);
+          found.push({
+            comp: byId.get(x.comp)!,
+            kind: size === picked.length ? 'exact' : 'partial',
+            n: x.n,
+            avg: x.avg,
+            top4: x.top4,
+            covered: size,
+            basis: x.n,
+            holders: Object.entries(x.holders).map(([emblem, unit]) => ({ emblem, unit, traitUnits: x.traitUnits[emblem] ?? 0 })),
+          });
+        }
+      }
+      for (const r of found) seen.add(r.comp.id);
+      together.push(...found);
+      if (size === 1) break;
+    }
+    // 3. Estimation : chaque emblème seul dans la compo, pondéré par le nombre de parties.
     const estimated: Result[] = comps
       .filter((c) => !seen.has(c.id))
       .map((c) => {
@@ -92,22 +123,22 @@ export function EmblemPicker({
         const n = found.reduce((s, e) => s + e.n, 0);
         return {
           comp: c,
-          exact: false,
+          kind: 'estimated' as const,
           n,
           avg: n ? found.reduce((s, e) => s + e.avg * e.n, 0) / n : 0,
           top4: n ? found.reduce((s, e) => s + e.top4 * e.n, 0) / n : 0,
           covered: found.length,
           basis: found.length ? Math.min(...found.map((e) => e.n)) : 0,
-          holders: found.filter((e) => e.holder).map((e) => ({ emblem: e.id, unit: e.holder! })),
+          holders: found.filter((e) => e.holder).map((e) => ({ emblem: e.id, unit: e.holder!, traitUnits: e.traitUnits })),
         };
       })
       .filter((r) => r.covered > 0);
-    // Ordre lisible : combinaison exacte d'abord, puis le plus d'emblèmes couverts, puis la fiabilité,
-    // puis la place moyenne affichée (une petite base ne passe jamais devant une grande).
+    // Ordre lisible : emblèmes vus ensemble d'abord (exacts, puis sous-combinaisons), puis le plus d'emblèmes
+    // couverts, puis la fiabilité, puis la place moyenne affichée (une petite base ne passe jamais devant une grande).
     const level = (r: Result) => LEVELS.indexOf(reliability(r.basis));
     const rank = (a: Result, b: Result) =>
-      Number(b.exact) - Number(a.exact) || b.covered - a.covered || level(a) - level(b) || a.avg - b.avg;
-    const all = [...exact, ...estimated].sort(rank).slice(0, 5);
+      KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || b.covered - a.covered || level(a) - level(b) || a.avg - b.avg;
+    const all = [...together, ...estimated].sort(rank).slice(0, 5);
     const known = new Set(comps.flatMap((c) => c.emblems.map((e) => e.id)));
     return { results: all, missing: picked.filter((id) => !known.has(id)) };
   }, [picked, comps, byId, setByKey]);
@@ -202,7 +233,7 @@ export function EmblemPicker({
                   <div className={styles.resultTitles}>
                     <span className={styles.resultName}>{r.comp.name}</span>
                     <span className={styles.resultMeta}>
-                      {t(r.exact ? 'exact' : 'estimated', { count: format.number(r.n) })}, {t(`reliability.${level}`)}
+                      {t(r.kind, { count: format.number(r.n), covered: r.covered, total: picked.length })}, {t(`reliability.${level}`)}
                     </span>
                   </div>
                   <div className={styles.resultNumbers}>
@@ -227,7 +258,11 @@ export function EmblemPicker({
                         {emblemById.get(h.emblem) ? (
                           <img src={emblemById.get(h.emblem)!.icon} alt="" className={styles.holderIcon} />
                         ) : null}
-                        {t('placeOn', { emblem: emblemById.get(h.emblem)?.trait ?? emblemName(h.emblem), unit: unitNames[h.unit] ?? h.unit })}
+                        {t(h.traitUnits ? 'placeOnTier' : 'placeOn', {
+                          emblem: emblemById.get(h.emblem)?.trait ?? emblemName(h.emblem),
+                          unit: unitNames[h.unit] ?? h.unit,
+                          units: h.traitUnits,
+                        })}
                       </li>
                     ))}
                   </ul>

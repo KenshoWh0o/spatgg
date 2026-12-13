@@ -28,6 +28,22 @@ const top = <T extends { n: number }>(list: T[], count: number) =>
   list.sort((a, b) => b.n - a.n || 0).slice(0, count);
 
 /** Sous-ensembles non vides d'une liste triée, jusqu'à `max` éléments. */
+/** Nombre d'unités du trait donné par un emblème sur ce plateau (0 si le trait n'est pas actif). */
+function traitUnits(b: Board, trait: string | null): number {
+  return trait ? (b.traits.find((t) => t.id === trait)?.units ?? 0) : 0;
+}
+
+function count<K>(map: Map<K, Map<number, number>>, key: K, value: number) {
+  const m = map.get(key) ?? new Map<number, number>();
+  m.set(value, (m.get(value) ?? 0) + 1);
+  map.set(key, m);
+}
+
+/** Valeur la plus fréquente (la plus haute en cas d'égalité), 0 si aucune. */
+function mostCommon(map: Map<number, number> | undefined): number {
+  return [...(map ?? new Map<number, number>()).entries()].sort((x, y) => y[1] - x[1] || y[0] - x[0])[0]?.[0] ?? 0;
+}
+
 export function subsets<T>(list: T[], max: number): T[][] {
   const out: T[][] = [];
   const walk = (start: number, current: T[]) => {
@@ -129,7 +145,10 @@ export function computeStats(
     groups.set(sig, list);
   });
 
-  const emblemSetAcc = new Map<string, Map<string, { acc: Acc; holders: Map<string, Map<string, number>> }>>();
+  const emblemSetAcc = new Map<
+    string,
+    Map<string, { acc: Acc; holders: Map<string, Map<string, number>>; levels: Map<string, Map<number, number>> }>
+  >();
   const comps: Comp[] = [];
   for (const [sig, list] of groups) {
     const [carryId, traitId] = sig.split('|');
@@ -148,6 +167,7 @@ export function computeStats(
     const ctStyle = new Map<string, number>();
     const ce = new AccMap<string>();
     const ceHolder = new Map<string, Map<string, number>>();
+    const ceLevel = new Map<string, Map<number, number>>();
     for (const b of list) {
       acc.add(b.placement);
       placements[b.placement - 1]++;
@@ -175,17 +195,19 @@ export function computeStats(
         const h = ceHolder.get(e.item) ?? new Map<string, number>();
         h.set(e.holder, (h.get(e.holder) ?? 0) + 1);
         ceHolder.set(e.item, h);
+        count(ceLevel, e.item, traitUnits(b, e.trait));
       }
       for (const set of subsets(emblemItems, 4)) {
         const key = set.join('+');
         const byComp = emblemSetAcc.get(key) ?? new Map();
-        const entry = byComp.get(sig) ?? { acc: new Acc(), holders: new Map() };
+        const entry = byComp.get(sig) ?? { acc: new Acc(), holders: new Map(), levels: new Map() };
         entry.acc.add(b.placement);
         for (const item of set) {
-          const holder = b.emblems.find((e) => e.item === item)!.holder;
+          const emblem = b.emblems.find((e) => e.item === item)!;
           const h = entry.holders.get(item) ?? new Map<string, number>();
-          h.set(holder, (h.get(holder) ?? 0) + 1);
+          h.set(emblem.holder, (h.get(emblem.holder) ?? 0) + 1);
           entry.holders.set(item, h);
+          count(entry.levels, item, traitUnits(b, emblem.trait));
         }
         byComp.set(sig, entry);
         emblemSetAcc.set(key, byComp);
@@ -273,7 +295,7 @@ export function computeStats(
         .filter(([, a]) => a.n >= th.emblemSet)
         .map(([id, a]) => {
           const holders = [...(ceHolder.get(id) ?? new Map()).entries()].sort((x, y) => y[1] - x[1]);
-          return { id, holder: holders[0]?.[0] ?? null, ...a.result(total) };
+          return { id, holder: holders[0]?.[0] ?? null, traitUnits: mostCommon(ceLevel.get(id)), ...a.result(total) };
         })
         .sort((a, b) => a.avg - b.avg),
       variants,
@@ -297,7 +319,9 @@ export function computeStats(
       .map(([comp, e]) => {
         const holders: Record<string, string> = {};
         for (const [item, h] of e.holders) holders[item] = [...h.entries()].sort((x, y) => y[1] - x[1])[0][0];
-        return { comp, holders, ...e.acc.result(total) } as Agg & { comp: string; holders: Record<string, string> };
+        const traitLevels: Record<string, number> = {};
+        for (const [item, l] of e.levels) traitLevels[item] = mostCommon(l);
+        return { comp, holders, traitUnits: traitLevels, ...e.acc.result(total) };
       })
       .sort((a, b) => shrunk(a, th.shrink) - shrunk(b, th.shrink));
     if (list.length) emblemSets.push({ emblems: key.split('+'), comps: list });

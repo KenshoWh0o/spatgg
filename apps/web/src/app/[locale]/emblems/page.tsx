@@ -56,12 +56,12 @@ export default async function Page() {
         name: compName(c, locale),
         art: carry?.art ?? null,
         units,
-        emblems: c.emblems.map((e) => ({ id: e.id, n: e.n, avg: e.avg, top4: e.top4, holder: e.holder })),
+        emblems: c.emblems.map((e) => ({ id: e.id, n: e.n, avg: e.avg, top4: e.top4, holder: e.holder, traitUnits: e.traitUnits })),
       };
     });
   const sets: PickerSet[] = stats.emblemSets.map((s) => ({
     key: [...s.emblems].sort().join('+'),
-    comps: s.comps.map((x) => ({ comp: x.comp, n: x.n, avg: x.avg, top4: x.top4, holders: x.holders })),
+    comps: s.comps.map((x) => ({ comp: x.comp, n: x.n, avg: x.avg, top4: x.top4, holders: x.holders, traitUnits: x.traitUnits })),
   }));
   // Noms des unités qui portent un emblème, seulement celles dont l'outil a besoin.
   const holderIds = new Set([

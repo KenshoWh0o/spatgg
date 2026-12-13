@@ -122,13 +122,18 @@ export type Comp = Agg & {
   board: string[];
   units: CompUnit[];
   traits: (Agg & { id: string; units: number; style: number; freq: number })[];
-  emblems: (Agg & { id: string; holder: string | null })[];
+  /** traitUnits : palier le plus fréquent du trait de l'emblème quand il est porté (unités ; 0 = trait inactif). */
+  emblems: (Agg & { id: string; holder: string | null; traitUnits: number })[];
   /** Plateaux les plus joués de la compo (mêmes unités habituelles), 4 au plus, avec leurs stats. */
   variants: (Agg & { units: string[] })[];
 };
 
 /** Statistiques d'une combinaison d'emblèmes dans une compo (outil Emblèmes). */
-export type EmblemSet = { emblems: string[]; comps: (Agg & { comp: string; holders: Record<string, string> })[] };
+export type EmblemSet = {
+  emblems: string[];
+  /** holders et traitUnits : par emblème, l'unité qui le porte le plus souvent et le palier atteint par son trait. */
+  comps: (Agg & { comp: string; holders: Record<string, string>; traitUnits: Record<string, number> })[];
+};
 
 export type StatsFile = {
   meta: {
