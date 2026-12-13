@@ -334,7 +334,26 @@
     "dataScore": "Le tier vient de la place moyenne corrigée : les compos peu jouées sont rapprochées de 4,5, pour qu'un petit échantillon ne paraisse pas excellent par hasard. La carte affiche la vraie place moyenne.",
     "dataStyle": "Le style vient du carry que la compo vise. Carry à 1, 2 ou 3 PO qui finit 3 étoiles dans au moins la moitié des parties : reroll au niveau 5, 6 ou 7 (le niveau 5 pour un carry à 1 PO est contesté : certains guides conseillent de rester niveau 4). Sinon on monte : niveau 8 pour un carry à 4 PO ou moins, 9 au-delà ; un déblocage qui exige un niveau sert de plancher (Smeech 9, Sona 10). Hybride : la compo monte pour son carry, mais d'autres unités à 3 PO ou moins qui portent des objets finissent souvent 3 étoiles (reroll d'abord, montée ensuite). Ce sont les conventions des guides de joueurs (Dignitas, Kakao GG, BunnyMuffins, TFTComps), pas une mesure du moment où chaque joueur a monté.",
     "dataLimits": "Limites : l'API donne seulement le plateau final (ni le début de partie, ni le placement sur les cases) et ne donne plus les augments choisis. Une compo bien classée n'est pas forcément la meilleure à jouer : elle est souvent prise par ceux qui ont déjà un bon départ.",
-    "empty": "Pas encore assez de parties pour classer des compos."
+    "empty": "Pas encore assez de parties pour classer des compos.",
+    "styleFilter": "Style de jeu",
+    "styleFilters": {
+      "all": "Toutes",
+      "level8": "Niveau 8",
+      "level9": "Niveau 9",
+      "reroll": "Reroll",
+      "hybrid": "Hybride"
+    },
+    "columns": {
+      "comp": "Compo",
+      "units": "Unités et objets",
+      "avg": "place",
+      "top4": "top 4",
+      "top1": "top 1",
+      "play": "jouée"
+    },
+    "tierCount": "{count, plural, one {# compo} other {# compos}}",
+    "tierShow": "Afficher",
+    "tierHide": "Masquer"
   },
   "compPage": {
     "back": "Retour à la méta",

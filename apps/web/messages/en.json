@@ -334,7 +334,26 @@
     "dataScore": "The tier comes from the adjusted average placement: rarely played comps are pulled towards 4.5, so a small sample cannot look excellent by chance. The card shows the real average placement.",
     "dataStyle": "The style comes from the carry the comp aims for. A 1, 2 or 3-gold carry that ends 3-star in at least half the games: reroll at level 5, 6 or 7 (level 5 for a 1-gold carry is disputed: some guides say to stay at level 4). Otherwise you level up: level 8 for a carry costing 4 gold or less, 9 above; an unlock that requires a level is a floor (Smeech 9, Sona 10). Hybrid: the comp levels up for its carry, but other item holders costing 3 gold or less often end 3-star (reroll first, level later). These are the conventions of player guides (Dignitas, Kakao GG, BunnyMuffins, TFTComps), not a measure of when each player leveled.",
     "dataLimits": "Limits: the API only gives the final board (no early game, no hex positions) and no longer gives the chosen augments. A well-ranked comp is not always the best one to play: it is often picked by players who already had a strong start.",
-    "empty": "Not enough games yet to rank comps."
+    "empty": "Not enough games yet to rank comps.",
+    "styleFilter": "Play style",
+    "styleFilters": {
+      "all": "All",
+      "level8": "Level 8",
+      "level9": "Level 9",
+      "reroll": "Reroll",
+      "hybrid": "Hybrid"
+    },
+    "columns": {
+      "comp": "Comp",
+      "units": "Units and items",
+      "avg": "place",
+      "top4": "top 4",
+      "top1": "top 1",
+      "play": "played"
+    },
+    "tierCount": "{count, plural, one {# comp} other {# comps}}",
+    "tierShow": "Show",
+    "tierHide": "Hide"
   },
   "compPage": {
     "back": "Back to the meta",

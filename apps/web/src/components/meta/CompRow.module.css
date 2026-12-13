@@ -1,0 +1,179 @@
+/*
+ * Colonnes partagées avec l'en-tête de la liste (page Méta) : nom, plateau, puis quatre chiffres.
+ * Elles ne servent qu'à partir de 1024 px.
+ */
+.row {
+  --row-name: calc(var(--touch-target) * 4.5);
+  --row-number: calc(var(--touch-target) * 1.3);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head average'
+    'units units'
+    'foot foot';
+  gap: var(--space-3);
+  overflow: hidden;
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--surface-hero);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.row:hover {
+  color: var(--ink);
+  border-color: var(--glass-highlight);
+}
+
+/* Tout le texte au-dessus du voile (les cellules aussi : leur parent disparaît sur ordinateur). */
+.row > :not(.art, .veil),
+.cell {
+  position: relative;
+}
+
+.art {
+  position: absolute;
+  inset: calc(var(--blur-art) * -1.5);
+  width: calc(100% + var(--blur-art) * 3);
+  max-width: none;
+  height: calc(100% + var(--blur-art) * 3);
+  object-fit: cover;
+  object-position: 60% 30%;
+  filter: blur(var(--blur-art)) saturate(1.2);
+  opacity: 0.75;
+}
+
+/* Voile plein à gauche : les chiffres restent lisibles sur l'illustration (charte). */
+.veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--surface-base) 92%, transparent) 30%,
+    color-mix(in srgb, var(--surface-base) 60%, transparent)
+  );
+}
+
+.head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font: var(--type-title);
+}
+
+.style {
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
+.units {
+  grid-area: units;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-1);
+}
+
+.average {
+  grid-area: average;
+  align-items: flex-end;
+}
+
+.foot {
+  grid-area: foot;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.foot .cell {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.value {
+  font: var(--type-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.average .value {
+  font: var(--type-stat);
+  font-weight: 800;
+}
+
+.label {
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
+/* Moins de 50 parties : la ligne reste lisible mais passe au second plan. */
+.small .value,
+.small .name {
+  color: var(--ink-subtle);
+}
+
+@media (min-width: 1024px) {
+  .row {
+    grid-template-columns: var(--row-name) minmax(0, 1fr) repeat(4, var(--row-number));
+    grid-template-areas: 'head units average top4 win play';
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .foot {
+    display: contents;
+  }
+
+  .cell {
+    align-items: flex-end;
+  }
+
+  .foot .cell {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .foot .cell:nth-child(1) { grid-area: top4; }
+  .foot .cell:nth-child(2) { grid-area: win; }
+  .foot .cell:nth-child(3) { grid-area: play; }
+
+  .value {
+    font: var(--type-title);
+  }
+
+  .average .value {
+    font: var(--type-stat);
+    font-weight: 800;
+  }
+
+  /* L'en-tête de la liste nomme les colonnes : libellés gardés pour les lecteurs d'écran seulement. */
+  .label {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+  }
+}

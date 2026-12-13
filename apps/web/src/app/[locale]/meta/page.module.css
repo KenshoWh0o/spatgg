@@ -1,6 +1,239 @@
-.section {
-  margin-top: var(--space-8);
+.empty {
+  margin-top: var(--space-6);
+  color: var(--ink-muted);
+}
+
+/*
+ * Liste des compos, puis colonne latérale (échantillon, les plus jouées) à partir de 1400 px :
+ * en dessous, elle prendrait la place des plateaux, qui passeraient sur deux lignes.
+ */
+.layout {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  order: -1;
+}
+
+/* Écrans moyens : échantillon et classement côte à côte, au-dessus de la liste. */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-8);
+  }
+}
+
+@media (min-width: 1400px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) calc(var(--touch-target) * 7);
+    align-items: start;
+  }
+
+  .aside {
+    position: sticky;
+    top: var(--space-6);
+    order: 0;
+  }
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Filtre de style : des boutons radio habillés en puces (charte : Chip). */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filterOption {
+  position: relative;
+  display: inline-flex;
+  min-height: var(--touch-target);
+  align-items: center;
+}
+
+.filterInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--chip-height);
+  padding: 0 var(--space-2) 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--glass-fill);
+  box-shadow: var(--shadow-glass);
+  color: var(--ink-muted);
+  font: var(--type-body);
+  font-size: var(--chip-font);
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.filterInput:checked + .filterChip {
+  background: var(--glass-fill-strong);
+  box-shadow: var(--shadow-glass-active);
+  color: var(--ink);
+}
+
+.filterInput:focus-visible + .filterChip {
+  outline: var(--border-thick) solid var(--perf-violet);
+  outline-offset: var(--border-thick);
+}
+
+.filterCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tile-sm);
+  height: var(--tile-sm);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill-strong);
+  font: var(--type-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+/* En-tête des colonnes : mêmes largeurs que CompRow, visible seulement là où les colonnes existent. */
+.columns {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .columns {
+    display: grid;
+    grid-template-columns: calc(var(--touch-target) * 4.5) minmax(0, 1fr) repeat(4, calc(var(--touch-target) * 1.3));
+    gap: var(--space-3);
+    padding: 0 var(--space-4);
+    font: var(--type-label);
+    color: var(--ink-subtle);
+  }
+
+  .columns > :nth-child(n + 3) {
+    text-align: right;
+  }
+}
+
+.tier {
   scroll-margin-top: var(--space-6);
+}
+
+.tierHead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'badge name toggle'
+    'badge note toggle';
+  align-items: center;
+  column-gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tierHead::-webkit-details-marker {
+  display: none;
+}
+
+.tierHead > :first-child {
+  grid-area: badge;
+}
+
+.tierName {
+  grid-area: name;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: var(--type-heading);
+}
+
+.count {
+  font: var(--type-label);
+  color: var(--ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.tierNote {
+  grid-area: note;
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
+.toggle {
+  grid-area: toggle;
+  display: inline-flex;
+  align-items: center;
+  height: var(--chip-height);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--glass-border);
+  font: var(--type-label);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.tier[open] .toggleShow,
+.tier:not([open]) .toggleHide {
+  display: none;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+/* Filtre sans script : la case cochée masque les autres styles, puis les tiers restés vides. */
+.count > [data-for]:not([data-for='all']) {
+  display: none;
+}
+
+.meta:has(input[value='level8']:checked) .item:not([data-style='level8']),
+.meta:has(input[value='level9']:checked) .item:not([data-style='level9']),
+.meta:has(input[value='reroll']:checked) .item:not([data-style='reroll']),
+.meta:has(input[value='hybrid']:checked) .item:not([data-style='hybrid']),
+.meta:has(input[value='level8']:checked) .tier:not(:has(.item[data-style='level8'])),
+.meta:has(input[value='level9']:checked) .tier:not(:has(.item[data-style='level9'])),
+.meta:has(input[value='reroll']:checked) .tier:not(:has(.item[data-style='reroll'])),
+.meta:has(input[value='hybrid']:checked) .tier:not(:has(.item[data-style='hybrid'])),
+.meta:has(input[value='level8']:checked) .count > [data-for='all'],
+.meta:has(input[value='level9']:checked) .count > [data-for='all'],
+.meta:has(input[value='reroll']:checked) .count > [data-for='all'],
+.meta:has(input[value='hybrid']:checked) .count > [data-for='all'] {
+  display: none;
+}
+
+.meta:has(input[value='level8']:checked) .count > [data-for='level8'],
+.meta:has(input[value='level9']:checked) .count > [data-for='level9'],
+.meta:has(input[value='reroll']:checked) .count > [data-for='reroll'],
+.meta:has(input[value='hybrid']:checked) .count > [data-for='hybrid'] {
+  display: inline;
 }
 
 .heading {
@@ -17,11 +250,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.empty {
-  margin-top: var(--space-6);
-  color: var(--ink-muted);
-}
-
 /* Les plus jouées : classement chiffré, donc sur fond plein (charte). */
 .popular {
   margin: var(--space-3) 0 0;
@@ -29,7 +257,6 @@
   list-style: none;
   border-radius: var(--radius-lg);
   background: var(--surface-raised);
-  max-width: var(--content-narrow);
 }
 
 .popular li + li {
@@ -110,27 +337,3 @@
   font-variant-numeric: tabular-nums;
 }
 
-.tierHead {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.tierNote {
-  font: var(--type-label);
-  color: var(--ink-subtle);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--touch-target) * 11)), 1fr));
-  gap: var(--space-4);
-  margin: var(--space-4) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Cartes d'une même rangée à la même hauteur. */
-.grid > li > a {
-  height: 100%;
-}
