@@ -36,41 +36,32 @@
     "tools": {
       "planner": {
         "title": "Team planner",
-        "text": "Build your team",
-        "stat": "{count} champions"
+        "text": "Build your team"
       },
       "items": {
         "title": "Items",
-        "text": "Every item recipe",
-        "stat": "{count} recipes"
+        "text": "Every item recipe"
       },
       "reroll": {
         "title": "Reroll calculator",
-        "text": "Odds of finding a unit",
-        "stat": "Levels 1 to {max}"
+        "text": "Odds of finding a unit"
       },
       "encounters": {
         "title": "Encounters",
-        "text": "What each encounter does",
-        "stat": "{count} encounters"
+        "text": "What each encounter does"
       }
     },
     "patch": {
       "badge": "Current patch",
       "title": "Patch {patch}",
       "set": "Set {set}: {name}",
-      "facts": "{champions} champions, {traits} traits and {unlockables} champions to unlock.",
-      "cta": "Build a team",
-      "updated": "Game data from {date}"
-    },
-    "unlocks": {
-      "title": "Unlockable this set",
-      "more": "See all {count} unlocks",
-      "cost": "{cost} gold"
+      "released": "Released {released}.",
+      "updated": "Released {released}, updated {updated}.",
+      "cta": "Read Riot's patch notes"
     },
     "topComps": {
-      "title": "Top comps",
-      "more": "Full meta"
+      "title": "Top comps this patch",
+      "more": "See the full meta"
     }
   },
   "soon": {
@@ -309,7 +300,6 @@
   "metaPage": {
     "title": "Meta",
     "intro": "Patch {patch}: {games} ranked games analysed, from {from} to {to}.",
-    "filtersLabel": "Sample",
     "rank": "Emerald and above",
     "region": "EUW",
     "queue": "Ranked",
@@ -323,11 +313,6 @@
       "B": "Playable in the right lobby",
       "C": "Keep for a good start",
       "D": "Rarely pays off"
-    },
-    "styles": {
-      "reroll": "Reroll level {level}",
-      "level": "Level {level}",
-      "hybrid": "Reroll level {reroll}, then level {level}"
     },
     "dataTitle": "How these comps are computed",
     "dataSample": "Sample: {games} ranked games on the EUW server, played from {from} to {to} by Emerald, Diamond, Master and higher players. The Riot API does not give the patch of each game.",
@@ -413,7 +398,6 @@
     "unlocksTitle": "Unlockable champions",
     "unlocksNote": "presence in the comp",
     "smallSample": "Fewer than {count} games: numbers are not reliable yet.",
-    "metaLink": "See all comps",
     "tabsLabel": "Comp sections",
     "tabs": {
       "overview": "Overview",
@@ -481,7 +465,6 @@
       "other": "Other"
     },
     "games": "{count} games",
-    "unlockCondition": "Condition: {text}",
     "traitTier": "{unit, select, stars {{units} star levels} other {{units} units}}",
     "traitTierRange": "{unit, select, stars {{from} to {to} star levels} other {{from} to {to} units}}",
     "noResult": "No result.",
@@ -509,36 +492,33 @@
   },
   "emblemsPage": {
     "title": "Emblems",
-    "intro": "Tap the emblems you have, 1 to 4. We show you the comps that did best with them, and who should hold them. You choose.",
+    "intro": "Tap the emblems you have, 1 to 4. We show you the comps that did best with them; the choice is yours.",
     "pickTitle": "Your emblems",
-    "picked": "{count} of 4",
+    "picked": "{count} of 4 picked",
     "clear": "Clear all",
     "full": "4 emblems at most.",
     "resultsTitle": "Suggested comps",
     "resultsNote": "games with these emblems",
     "slotsLabel": "Picked emblems",
     "remove": "Remove {name}",
-    "startTitle": "Where to start",
-    "startNote": "best-paying emblems, {count} games minimum",
-    "startLead": "Tap an emblem here or in the grid: suggested comps will show up here instead.",
-    "startOn": "often on {unit}",
-    "games": "{count} games",
     "noData": "No comp has enough games with these emblems yet.",
-    "exact": "{count} games with exactly these emblems",
-    "estimated": "Estimate: each emblem counted alone ({count} appearances; a game with two of these emblems counts twice)",
+    "exact": "{count} games",
+    "estimated": "estimate from {count} games with one of these emblems",
     "missing": "No data for: {names}",
     "placeOn": "{emblem} on {unit}",
     "reliability": {
-      "high": "reliable",
-      "medium": "to be confirmed",
-      "low": "not reliable"
+      "high": "high reliability",
+      "medium": "medium reliability",
+      "low": "low reliability"
     },
     "compLink": "See the comp",
-    "rules": "You pick your emblems yourself: the tool does not read your current game, and its numbers come from past games. It always offers several comps.",
+    "rules": "You pick your emblems yourself: the tool does not read your current game (Riot rules), and its numbers come from games already played. It always suggests several comps.",
     "dataTitle": "How it is computed",
-    "dataMethod": "Base: end-of-game boards where these emblems were held. When the exact combination is too rare, the ranking combines the results of each emblem alone, and says so.",
+    "dataMethod": "Base: end-of-game boards where these emblems were held. When the exact combination is too rare, the ranking combines the results of each emblem alone, and says so. Order: exact combinations, then reliability (high from 50 games, medium from 15), then average place.",
     "dataLimit": "Match history shows the emblems held at the end of the game: it does not say how or when the player got them.",
     "avg": "avg. place",
-    "top4": "top 4"
+    "top4": "top 4",
+    "empty": "Pick at least one emblem: the comps that did best with it will show here.",
+    "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} suggested comp"
   }
 }

@@ -1,20 +1,11 @@
 import type { Metadata } from 'next';
-import { getLocale, getTranslations } from 'next-intl/server';
-import {
-  EmblemPicker,
-  type PickerComp,
-  type PickerEmblem,
-  type PickerSet,
-  type PickerStarter,
-} from '@/components/emblems/EmblemPicker';
-import { AmbientArt } from '@/components/page/AmbientArt';
+import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import { EmblemPicker, type PickerComp, type PickerEmblem, type PickerSet } from '@/components/emblems/EmblemPicker';
 import { ComingSoon } from '@/components/page/ComingSoon';
 import { DataNotes } from '@/components/page/DataNotes';
 import { PageIntro } from '@/components/page/PageIntro';
-import { StatsSample } from '@/components/stats/StatsSample';
-import { championById, game, itemById, traitById, tr } from '@/lib/game';
-import { championName, compName, compSlug, RELIABLE, stats, statsVisible, styleValues } from '@/lib/stats';
-import styles from './page.module.css';
+import { championById, game, traitById, tr } from '@/lib/game';
+import { compName, compSlug, stats, statsVisible, unitItems } from '@/lib/stats';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('emblemsPage');
@@ -30,6 +21,9 @@ export default async function Page() {
   if (!statsVisible) return <ComingSoon title={t('title')} />;
   const tm = await getTranslations('metaPage');
   const locale = await getLocale();
+  const format = await getFormatter();
+  const date = (iso: string) => format.dateTime(new Date(iso), { day: 'numeric', month: 'long' });
+  const sample = { games: format.number(stats.meta.games), from: date(stats.meta.from), to: date(stats.meta.to) };
 
   const emblems: PickerEmblem[] = game.items
     .filter((i) => i.kind === 'emblem')
@@ -39,20 +33,32 @@ export default async function Page() {
     })
     .sort((a, b) => a.trait.localeCompare(b.trait, locale));
 
-  const comps: PickerComp[] = stats.comps.map((c) => {
-    const carry = c.carry ? championById.get(c.carry) : undefined;
-    return {
-      id: c.id,
-      href: `/meta/${compSlug(c)}`,
-      name: compName(c, locale),
-      style: tm(`styles.${c.style}`, styleValues(c)),
-      tier: c.tier,
-      icon: carry?.icon ?? '',
-      art: carry?.art ?? null,
-      cost: carry?.cost ?? 1,
-      emblems: c.emblems.map((e) => ({ id: e.id, n: e.n, avg: e.avg, top4: e.top4, holder: e.holder })),
-    };
-  });
+  // Seules les compos qui ont des parties avec un emblème peuvent sortir : on n'envoie que celles-là.
+  const comps: PickerComp[] = stats.comps
+    .filter((c) => c.emblems.length > 0)
+    .map((c) => {
+      const carry = c.carry ? championById.get(c.carry) : undefined;
+      const units = c.board
+        .map((id) => ({ c: championById.get(id), u: c.units.find((x) => x.id === id) }))
+        .filter((x) => x.c != null)
+        .sort((a, b) => a.c!.cost - b.c!.cost || a.c!.id.localeCompare(b.c!.id))
+        .map(({ c: champion, u }) => ({
+          id: champion!.id,
+          src: champion!.icon,
+          name: tr(champion!.name, locale),
+          cost: champion!.cost,
+          stars: (u && u.threeStar >= 0.5 ? 3 : 1) as 1 | 3,
+          items: unitItems(c, champion!.id, locale),
+        }));
+      return {
+        id: c.id,
+        href: `/meta/${compSlug(c)}`,
+        name: compName(c, locale),
+        art: carry?.art ?? null,
+        units,
+        emblems: c.emblems.map((e) => ({ id: e.id, n: e.n, avg: e.avg, top4: e.top4, holder: e.holder })),
+      };
+    });
   const sets: PickerSet[] = stats.emblemSets.map((s) => ({
     key: [...s.emblems].sort().join('+'),
     comps: s.comps.map((x) => ({ comp: x.comp, n: x.n, avg: x.avg, top4: x.top4, holders: x.holders })),
@@ -65,36 +71,14 @@ export default async function Page() {
   const unitNames = Object.fromEntries(
     [...holderIds].map((id) => [id, championById.get(id) ? tr(championById.get(id)!.name, locale) : id]),
   );
-  // État de départ : les emblèmes qui rapportent le plus (place moyenne du plateau qui les porte).
-  const starters: PickerStarter[] = stats.items
-    .filter((i) => itemById.get(i.id)?.kind === 'emblem' && i.n >= RELIABLE)
-    .sort((a, b) => a.avg - b.avg)
-    .slice(0, 6)
-    .map((i) => ({
-      id: i.id,
-      n: i.n,
-      avg: i.avg,
-      top4: i.top4,
-      holder: i.holders[0] ? championName(i.holders[0].id, locale) : null,
-    }));
-  const art = championById.get('DA_Mel19')?.art ?? game.champions[0].splash;
-
   return (
     <>
-      <AmbientArt src={art} />
-      <PageIntro title={t('title')} intro={t('intro')} size="hero">
-        <StatsSample />
-      </PageIntro>
-      <p className={styles.rules}>{t('rules')}</p>
-      <EmblemPicker
-        emblems={emblems}
-        comps={comps}
-        sets={sets}
-        starters={starters}
-        unitNames={unitNames}
-        reliable={RELIABLE}
+      <PageIntro title={t('title')} intro={t('intro')} />
+      <EmblemPicker emblems={emblems} comps={comps} sets={sets} unitNames={unitNames} />
+      <DataNotes
+        title={t('dataTitle')}
+        notes={[t('rules'), tm('dataSample', sample), tm('privateNote'), t('dataMethod'), t('dataLimit')]}
       />
-      <DataNotes title={t('dataTitle')} notes={[t('dataMethod'), t('dataLimit')]} />
     </>
   );
 }

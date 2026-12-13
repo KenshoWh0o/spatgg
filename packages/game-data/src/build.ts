@@ -12,6 +12,7 @@ import type {
   Item,
   ItemKind,
   Localized,
+  PatchNotes,
   Source,
   Status,
   Trait,
@@ -50,6 +51,7 @@ export type RawInputs = {
 
 export type Overrides = {
   patch: string;
+  patchNotes: PatchNotes;
   set: number;
   setCoreName: string;
   setName: Localized;
@@ -324,6 +326,7 @@ export function buildGameData(raw: RawInputs): GameData {
   return {
     meta: {
       patch: ov.patch,
+      patchNotes: ov.patchNotes,
       set,
       setName: ov.setName,
       setCoreName: ov.setCoreName,

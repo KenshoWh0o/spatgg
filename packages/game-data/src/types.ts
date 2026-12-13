@@ -15,6 +15,9 @@ export type Status = 'official' | 'derived' | 'community' | 'unknown';
 
 export type Source = { label: string; url: string; status: Status; checkedAt: string };
 
+/** Notes de patch officielles de Riot (dates au format AAAA-MM-JJ). */
+export type PatchNotes = { released: string; updates: string[]; url: Localized; checkedAt: string };
+
 /**
  * Palier d'un trait. `minUnits` est le seuil retenu ; si `exact` est faux, le seuil réel est quelque part
  * dans `range` (les parties observées ne permettent pas de trancher).
@@ -118,6 +121,8 @@ export type GameData = {
   meta: {
     /** Patch du jeu (ex. « 19.1 »). */
     patch: string;
+    /** Notes de patch officielles : date de sortie, mises à jour en cours de patch, page Riot par langue. */
+    patchNotes: PatchNotes;
     set: number;
     setName: Localized;
     setCoreName: string;

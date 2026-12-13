@@ -1,13 +1,14 @@
 .tool {
   display: grid;
-  gap: var(--space-6);
-  margin-top: var(--space-6);
+  gap: var(--space-7);
+  margin-top: var(--space-5);
 }
 
 @media (min-width: 1024px) {
   .tool {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
+    gap: var(--space-8);
   }
 }
 
@@ -19,22 +20,18 @@
 }
 
 .heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2);
   font: var(--type-heading);
 }
 
 .headingNote {
   font: var(--type-label);
-  font-weight: 400;
   color: var(--ink-subtle);
 }
 
 .clear {
   min-height: var(--touch-target);
-  padding: 0 var(--space-2);
+  margin-top: var(--space-2);
+  padding: 0;
   border: 0;
   background: none;
   color: var(--link);
@@ -43,8 +40,50 @@
   cursor: pointer;
 }
 
-/* Les 4 cases d'emblèmes choisis (maquette) : pleines, elles enlèvent l'emblème au toucher. */
+/* Les 4 cases d'emblèmes choisis (maquette) : pleines, bord or ; vides, pointillés et « + ». */
+/* Quatre cases carrées qui suivent la largeur sur mobile, plafonnées sur ordinateur. */
 .slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, calc(var(--touch-target) * 2)));
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot,
+.slotEmpty {
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: var(--space-3);
+  border: var(--border-hairline) solid color-mix(in srgb, var(--perf-gold) 70%, transparent);
+  background: color-mix(in srgb, var(--perf-gold) 10%, var(--glass-fill));
+  box-shadow: var(--shadow-glass);
+  cursor: pointer;
+}
+
+.slotIcon {
+  width: 80%;
+  height: 80%;
+  border-radius: var(--radius-md);
+}
+
+.slotEmpty {
+  display: grid;
+  place-items: center;
+  border: var(--border-hairline) dashed var(--ink-faint);
+  color: var(--ink-faint);
+  font: var(--type-heading);
+}
+
+/* Grille des emblèmes : 4 colonnes sur mobile (maquette), plus sur grand écran. */
+.grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-2);
@@ -53,91 +92,32 @@
   list-style: none;
 }
 
-.slot,
-.slotEmpty {
-  min-height: calc(var(--touch-target) * 1.6);
-  border-radius: var(--radius-lg);
-}
-
-.slot {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  width: 100%;
-  height: 100%;
-  padding: var(--space-2) var(--space-1);
-  border: var(--border-hairline) solid var(--ink-soft);
-  background: var(--glass-fill-strong);
-  box-shadow: var(--shadow-glass-active);
-  color: var(--ink);
-  backdrop-filter: blur(var(--blur-glass));
-  cursor: pointer;
-}
-
-.slotIcon {
-  width: var(--tile-lg);
-  height: var(--tile-lg);
-}
-
-.slotName {
-  max-width: 100%;
-  overflow: hidden;
-  font: var(--type-micro);
-  font-weight: 600;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.slotRemove {
-  position: absolute;
-  top: var(--space-1);
-  right: var(--space-2);
-  font: var(--type-label);
-  color: var(--ink-subtle);
-}
-
-.slotEmpty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: var(--border-thick) dashed var(--glass-border);
-  color: var(--ink-faint);
-  font: var(--type-heading);
-}
-
-/* Les emblèmes : grandes cases tactiles en verre, sur l'illustration. */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(calc(var(--touch-target) * 1.6), 1fr));
-  gap: var(--space-2);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--touch-target) * 2), 1fr));
+  }
 }
 
 .emblem {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--space-1);
   width: 100%;
-  min-height: calc(var(--touch-target) * 1.6);
+  min-height: calc(var(--touch-target) * 2);
   padding: var(--space-2) var(--space-1);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: var(--border-hairline) solid var(--glass-border);
   background: var(--glass-fill);
-  color: var(--ink-muted);
+  color: var(--ink-soft);
   cursor: pointer;
 }
 
 .emblem[aria-pressed='true'] {
-  background: var(--glass-fill-strong);
-  border-color: var(--ink-soft);
-  box-shadow: var(--shadow-glass-active);
-  color: var(--ink);
+  border-color: color-mix(in srgb, var(--perf-gold) 70%, transparent);
+  background: color-mix(in srgb, var(--perf-gold) 10%, var(--glass-fill));
+  color: var(--perf-gold-pale);
 }
 
 .emblem[aria-disabled='true'] {
@@ -146,8 +126,9 @@
 }
 
 .emblemIcon {
-  width: var(--tile-md);
-  height: var(--tile-md);
+  width: var(--stat-icon);
+  height: var(--stat-icon);
+  border-radius: var(--radius-sm);
 }
 
 .emblemName {
@@ -177,127 +158,42 @@
   list-style: none;
 }
 
-/* État de départ : les emblèmes les plus rentables, à toucher pour les choisir. */
-.starters {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.starter {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  min-height: calc(var(--touch-target) * 1.5);
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-hairline) solid transparent;
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-}
-
-.starter:hover {
-  border-color: var(--glass-border);
-}
-
-.starterIcon {
-  width: var(--stat-icon);
-  height: var(--stat-icon);
-}
-
-.starterText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.starterName {
-  font: var(--type-body);
-  font-weight: 700;
-}
-
-.starterMeta {
-  font: var(--type-label);
-  color: var(--ink-subtle);
-}
-
-.starterNumbers {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font: var(--type-micro);
-  color: var(--ink-subtle);
-  white-space: nowrap;
-}
-
-.starterNumbers b {
-  font: var(--type-stat);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Résultats chiffrés : fond plein (charte), illustration du carry fondue à droite, texte sur le plein. */
+/* Carte de compo conseillée (maquette) : verre, la première illustrée et bordée d'or. */
 .result {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
   padding: var(--space-4);
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
+  border-radius: var(--radius-xl);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--surface-hero);
+  box-shadow: var(--shadow-glass);
   isolation: isolate;
+}
+
+.result[data-first] {
+  border-color: color-mix(in srgb, var(--perf-gold) 45%, transparent);
 }
 
 .resultArt {
   position: absolute;
   z-index: -1;
-  top: 0;
-  right: 0;
-  width: 55%;
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 15%;
-  opacity: 0.5;
-  mask-image: linear-gradient(90deg, transparent 0%, var(--surface-base) 70%);
-}
-
-.rank {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--tile-md);
-  height: var(--tile-md);
-  border-radius: var(--radius-md);
-  background: var(--glass-fill);
-  font: var(--type-tile);
-  color: var(--ink-muted);
+  object-position: 60% 20%;
+  opacity: 0.35;
+  filter: blur(var(--blur-art));
 }
 
 .resultHead {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-3);
 }
-
-.carry {
-  width: var(--stat-icon);
-  height: var(--stat-icon);
-  border-radius: var(--radius-sm);
-  border: var(--border-thick) solid var(--cost-1);
-}
-
-.carry[data-cost='2'] { border-color: var(--cost-2); }
-.carry[data-cost='3'] { border-color: var(--cost-3); }
-.carry[data-cost='4'] { border-color: var(--cost-4); }
-.carry[data-cost='5'] { border-color: var(--cost-5); }
-.carry[data-cost='7'] { border-color: var(--cost-7); }
 
 .resultTitles {
   display: flex;
@@ -307,70 +203,48 @@
 }
 
 .resultName {
-  font: var(--type-body);
+  font: var(--type-title);
   font-weight: 700;
 }
 
-.resultStyle {
-  font: var(--type-label);
+.resultMeta {
+  font: var(--type-micro);
   color: var(--ink-subtle);
 }
 
-.numbers {
+.resultNumbers {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4);
-  font: var(--type-label);
-  color: var(--ink-muted);
-}
-
-.numbers b {
-  font-family: var(--font-display);
-  font-weight: 700;
-}
-
-.numbers b:not([class]) {
-  color: var(--ink);
-}
-
-/* Fiabilité : sens neutre (pas l'échelle de performance). */
-.reliability {
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-pill);
-  border: var(--border-hairline) solid var(--divider);
-  font: var(--type-micro);
-  font-weight: 600;
-}
-
-.reliability[data-level='high'] {
-  color: var(--ink);
-  border-color: var(--ink-soft);
-}
-
-.reliability[data-level='medium'] {
-  color: var(--ink-muted);
-}
-
-.reliability[data-level='low'] {
-  color: var(--ink-faint);
-}
-
-.basis {
+  flex-direction: column;
+  align-items: flex-end;
   font: var(--type-micro);
   color: var(--ink-subtle);
+  white-space: nowrap;
 }
 
-/* Le texte reste sur le fond plein, à gauche de l'illustration. */
-.basis,
-.holders {
-  max-width: 65%;
+.resultAvg {
+  font: var(--type-stat);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.result {
+  --board-full: var(--unit-card);
+}
+
+/* Le plateau tient sur une ligne comme dans la maquette : les portraits rétrécissent avec la largeur de la carte
+   (--units, nombre d'unités, vient de la page). */
+.board {
+  container-type: inline-size;
+  display: flex;
+  gap: var(--space-1);
+  --unit-card: min(var(--board-full), calc((100cqi - (var(--units) - 1) * var(--space-1)) / var(--units)));
+  --unit-item: calc((var(--unit-card) - var(--border-thick) * 2) / 3);
 }
 
 .holders {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -387,13 +261,11 @@
 .holderIcon {
   width: var(--tile-sm);
   height: var(--tile-sm);
+  border-radius: var(--radius-xs);
 }
 
 .link {
   align-self: flex-start;
-  min-height: var(--touch-target);
-  display: inline-flex;
-  align-items: center;
   font: var(--type-label);
   font-weight: 600;
 }

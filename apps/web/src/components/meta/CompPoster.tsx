@@ -10,8 +10,6 @@ const TEXT = { gold: perf.textGold, violet: perf.textViolet, blue: perf.textBlue
 type Props = {
   href: string;
   name: string;
-  /** Style de jeu court, ex. « Reroll niveau 6 ». */
-  style: string;
   tier: Tier;
   average: number;
   /** Illustration nette du carry. */
@@ -19,7 +17,7 @@ type Props = {
 };
 
 /** Affiche d'une compo (maquette accueil, « Top compos du patch ») : illustration du carry, tier, nom, place moyenne. */
-export function CompPoster({ href, name, style, tier, average, art }: Props) {
+export function CompPoster({ href, name, tier, average, art }: Props) {
   const format = useFormatter();
   const t = useTranslations('ui');
   return (
@@ -30,7 +28,6 @@ export function CompPoster({ href, name, style, tier, average, art }: Props) {
       </span>
       <span className={styles.body}>
         <span className={styles.name}>{name}</span>
-        <span className={styles.style}>{style}</span>
         <span className={styles.average}>
           <span className={`${styles.value} ${TEXT[averageTone(average)]}`}>
             {format.number(average, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}

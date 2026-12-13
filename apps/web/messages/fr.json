@@ -36,41 +36,32 @@
     "tools": {
       "planner": {
         "title": "Planificateur",
-        "text": "Compose ton équipe",
-        "stat": "{count} champions"
+        "text": "Compose ton équipe"
       },
       "items": {
         "title": "Objets",
-        "text": "Recettes de tous les objets",
-        "stat": "{count} recettes"
+        "text": "Recettes de tous les objets"
       },
       "reroll": {
         "title": "Calculateur de reroll",
-        "text": "Chances de trouver une unité",
-        "stat": "Niveaux 1 à {max}"
+        "text": "Chances de trouver une unité"
       },
       "encounters": {
         "title": "Rencontres",
-        "text": "Ce que fait chaque rencontre",
-        "stat": "{count} rencontres"
+        "text": "Ce que fait chaque rencontre"
       }
     },
     "patch": {
       "badge": "Patch en cours",
       "title": "Patch {patch}",
       "set": "Set {set} : {name}",
-      "facts": "{champions} champions, {traits} traits et {unlockables} champions à débloquer.",
-      "cta": "Composer une équipe",
-      "updated": "Données du jeu du {date}"
-    },
-    "unlocks": {
-      "title": "À débloquer ce set",
-      "more": "Voir les {count} déblocages",
-      "cost": "{cost} PO"
+      "released": "Sorti le {released}.",
+      "updated": "Sorti le {released}, mis à jour le {updated}.",
+      "cta": "Lire les notes de patch de Riot"
     },
     "topComps": {
-      "title": "Top compos",
-      "more": "Toute la méta"
+      "title": "Top compos du patch",
+      "more": "Voir toute la méta"
     }
   },
   "soon": {
@@ -309,7 +300,6 @@
   "metaPage": {
     "title": "Méta",
     "intro": "Patch {patch} : {games} parties classées analysées, du {from} au {to}.",
-    "filtersLabel": "Échantillon",
     "rank": "Émeraude et plus",
     "region": "EUW",
     "queue": "Classé",
@@ -323,11 +313,6 @@
       "B": "Jouables dans le bon lobby",
       "C": "À garder pour un bon départ",
       "D": "Rarement payantes"
-    },
-    "styles": {
-      "reroll": "Reroll niveau {level}",
-      "level": "Niveau {level}",
-      "hybrid": "Reroll niveau {reroll}, puis niveau {level}"
     },
     "dataTitle": "Comment ces compos sont calculées",
     "dataSample": "Échantillon : {games} parties classées du serveur EUW, jouées du {from} au {to} par des joueurs Émeraude, Diamant, Maître et plus. L'API de Riot ne donne pas le patch de chaque partie.",
@@ -413,7 +398,6 @@
     "unlocksTitle": "Champions à débloquer",
     "unlocksNote": "présence dans la compo",
     "smallSample": "Moins de {count} parties : chiffres encore peu fiables.",
-    "metaLink": "Voir toutes les compos",
     "tabsLabel": "Sections de la compo",
     "tabs": {
       "overview": "Aperçu",
@@ -481,7 +465,6 @@
       "other": "Autres"
     },
     "games": "{count} parties",
-    "unlockCondition": "Condition : {text}",
     "traitTier": "{unit, select, stars {{units} niveaux d'étoiles} other {{units} unités}}",
     "traitTierRange": "{unit, select, stars {{from} à {to} niveaux d'étoiles} other {{from} à {to} unités}}",
     "noResult": "Aucun résultat.",
@@ -509,36 +492,33 @@
   },
   "emblemsPage": {
     "title": "Emblèmes",
-    "intro": "Touche les emblèmes que tu as, de 1 à 4. On te montre les compos qui ont le mieux marché avec eux, et sur qui les mettre. À toi de choisir.",
+    "intro": "Touche les emblèmes que tu as, de 1 à 4. On te montre les compos qui ont le mieux marché avec, à toi de choisir.",
     "pickTitle": "Tes emblèmes",
-    "picked": "{count} sur 4",
+    "picked": "{count} sur 4 choisis",
     "clear": "Tout enlever",
     "full": "4 emblèmes au maximum.",
     "resultsTitle": "Compos conseillées",
     "resultsNote": "parties avec ces emblèmes",
     "slotsLabel": "Emblèmes choisis",
     "remove": "Enlever {name}",
-    "startTitle": "Pour commencer",
-    "startNote": "emblèmes qui rapportent le plus, {count} parties minimum",
-    "startLead": "Touche un emblème ici ou dans la grille : les compos conseillées s'afficheront à la place.",
-    "startOn": "souvent sur {unit}",
-    "games": "{count} parties",
     "noData": "Aucune compo n'a encore assez de parties avec ces emblèmes.",
-    "exact": "{count} parties avec exactement ces emblèmes",
-    "estimated": "Estimation : chaque emblème compté seul ({count} apparitions ; une partie avec deux de ces emblèmes compte deux fois)",
+    "exact": "{count} parties",
+    "estimated": "estimation sur {count} parties avec un de ces emblèmes",
     "missing": "Pas de données pour : {names}",
     "placeOn": "{emblem} sur {unit}",
     "reliability": {
-      "high": "fiable",
-      "medium": "à confirmer",
-      "low": "peu fiable"
+      "high": "fiabilité haute",
+      "medium": "fiabilité moyenne",
+      "low": "fiabilité faible"
     },
     "compLink": "Voir la compo",
-    "rules": "Tu choisis toi-même tes emblèmes : l'outil ne lit pas ta partie en cours, et ses chiffres viennent de parties déjà jouées. Il propose toujours plusieurs compos.",
+    "rules": "Tu choisis toi-même tes emblèmes : l'outil ne lit pas ta partie en cours (règles de Riot), et ses chiffres viennent de parties déjà jouées. Il propose toujours plusieurs compos.",
     "dataTitle": "Comment c'est calculé",
-    "dataMethod": "Base : les plateaux de fin de partie où ces emblèmes étaient portés. Quand la combinaison exacte est trop rare, le classement combine les résultats de chaque emblème seul, et le dit.",
+    "dataMethod": "Base : les plateaux de fin de partie où ces emblèmes étaient portés. Quand la combinaison exacte est trop rare, le classement combine les résultats de chaque emblème seul, et le dit. Ordre : combinaisons exactes, puis fiabilité (haute à partir de 50 parties, moyenne à partir de 15), puis place moyenne.",
     "dataLimit": "L'historique de partie montre les emblèmes portés en fin de partie : il ne dit pas comment ni quand le joueur les a obtenus.",
     "avg": "place moy.",
-    "top4": "top 4"
+    "top4": "top 4",
+    "empty": "Choisis au moins un emblème : les compos qui ont le mieux marché avec lui s'afficheront ici.",
+    "rank": "{rank, selectordinal, one {#re} other {#e}} compo conseillée"
   }
 }

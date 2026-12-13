@@ -1,24 +1,24 @@
 'use client';
 
 import { useFormatter, useTranslations } from 'next-intl';
-import { useMemo, useState } from 'react';
-import { GradeBadge } from '@/components/charte/GradeBadge';
+import { useMemo, useState, type CSSProperties } from 'react';
+import { PlacementTile } from '@/components/charte/PlacementTile';
+import { UnitIcon, type UnitIconProps } from '@/components/charte/UnitIcon';
 import perf from '@/components/charte/perf.module.css';
 import { Link } from '@/i18n/navigation';
-import { averageTone, type Tier } from '@/lib/perf';
+import { averageTone, type Place } from '@/lib/perf';
 import styles from './EmblemPicker.module.css';
 
 export type PickerEmblem = { id: string; name: string; icon: string; trait: string };
+export type PickerUnit = Omit<UnitIconProps, 'size'> & { id: string };
 export type PickerComp = {
   id: string;
   href: string;
   name: string;
-  style: string;
-  tier: Tier | null;
-  icon: string;
-  /** Illustration nette du carry (fond de la carte de résultat). */
+  /** Illustration nette du carry (fond de la première carte de résultat). */
   art: string | null;
-  cost: number;
+  /** Plateau type, du moins cher au plus cher, avec les objets les plus fréquents. */
+  units: PickerUnit[];
   /** Résultats de la compo avec chaque emblème porté (au moins 5 plateaux). */
   emblems: { id: string; n: number; avg: number; top4: number; holder: string | null }[];
 };
@@ -26,9 +26,6 @@ export type PickerSet = {
   key: string;
   comps: { comp: string; n: number; avg: number; top4: number; holders: Record<string, string> }[];
 };
-
-/** Emblème proposé avant tout choix : les plus rentables sur l'échantillon. */
-export type PickerStarter = { id: string; n: number; avg: number; top4: number; holder: string | null };
 
 type Result = {
   comp: PickerComp;
@@ -44,29 +41,23 @@ type Result = {
 
 const MAX = 4;
 const TEXT = { gold: perf.textGold, violet: perf.textViolet, blue: perf.textBlue, faint: perf.textFaint };
-/** Rapproche les petits échantillons de 4,5 pour classer (même idée que le tier des compos). */
-const shrunk = (n: number, avg: number, k = 10) => (n * avg + k * 4.5) / (n + k);
+const LEVELS = ['high', 'medium', 'low'] as const;
 const reliability = (n: number) => (n >= 50 ? 'high' : n >= 15 ? 'medium' : 'low');
 
 /**
- * Outil Emblèmes : le joueur choisit lui-même 1 à 4 emblèmes (aucune lecture de partie en cours) ;
- * on montre plusieurs compos qui ont réussi avec eux, d'après des parties déjà jouées.
+ * Outil Emblèmes (maquette emblemes) : le joueur choisit lui-même 1 à 4 emblèmes (aucune lecture de partie
+ * en cours) ; on montre plusieurs compos qui ont réussi avec eux, d'après des parties déjà jouées.
  */
 export function EmblemPicker({
   emblems,
   comps,
   sets,
-  starters,
   unitNames,
-  reliable,
 }: {
   emblems: PickerEmblem[];
   comps: PickerComp[];
   sets: PickerSet[];
-  starters: PickerStarter[];
   unitNames: Record<string, string>;
-  /** Seuil de parties d'un chiffre fiable, rappelé dans l'état de départ. */
-  reliable: number;
 }) {
   const t = useTranslations('emblemsPage');
   const format = useFormatter();
@@ -111,8 +102,11 @@ export function EmblemPicker({
         };
       })
       .filter((r) => r.covered > 0);
+    // Ordre lisible : combinaison exacte d'abord, puis le plus d'emblèmes couverts, puis la fiabilité,
+    // puis la place moyenne affichée (une petite base ne passe jamais devant une grande).
+    const level = (r: Result) => LEVELS.indexOf(reliability(r.basis));
     const rank = (a: Result, b: Result) =>
-      Number(b.exact) - Number(a.exact) || b.covered - a.covered || shrunk(a.n, a.avg) - shrunk(b.n, b.avg);
+      Number(b.exact) - Number(a.exact) || b.covered - a.covered || level(a) - level(b) || a.avg - b.avg;
     const all = [...exact, ...estimated].sort(rank).slice(0, 5);
     const known = new Set(comps.flatMap((c) => c.emblems.map((e) => e.id)));
     return { results: all, missing: picked.filter((id) => !known.has(id)) };
@@ -123,38 +117,32 @@ export function EmblemPicker({
   const full = picked.length >= MAX;
   const two = { minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
 
+  /** Plateau de la compo, l'emblème posé sous l'unité qui le porte (avant ses objets, 3 icônes au plus). */
+  const boardOf = (r: Result) =>
+    r.comp.units.map((u) => {
+      const held = r.holders.filter((h) => h.unit === u.id).map((h) => emblemById.get(h.emblem));
+      const icons = held.filter((e) => e != null).map((e) => ({ src: e.icon, name: e.name }));
+      return { ...u, items: [...icons, ...(u.items ?? [])].slice(0, 3) };
+    });
+
   return (
     <div className={styles.tool}>
       <section aria-labelledby="pick-title">
         <div className={styles.head}>
           <h2 id="pick-title" className={styles.heading}>
             {t('pickTitle')}
-            <span className={styles.headingNote} aria-live="polite">
-              {t('picked', { count: picked.length })}
-            </span>
           </h2>
-          {picked.length ? (
-            <button type="button" className={styles.clear} onClick={() => setPicked([])}>
-              {t('clear')}
-            </button>
-          ) : null}
+          <span className={styles.headingNote} aria-live="polite">
+            {t('picked', { count: picked.length })}
+          </span>
         </div>
         <ul className={styles.slots} aria-label={t('slotsLabel')}>
           {Array.from({ length: MAX }, (_, index) => picked[index]).map((id, index) => {
             const e = id ? emblemById.get(id) : undefined;
             return e ? (
               <li key={e.id}>
-                <button
-                  type="button"
-                  className={styles.slot}
-                  onClick={() => toggle(e.id)}
-                  aria-label={t('remove', { name: e.name })}
-                >
+                <button type="button" className={styles.slot} onClick={() => toggle(e.id)} aria-label={t('remove', { name: e.name })}>
                   <img src={e.icon} alt="" className={styles.slotIcon} />
-                  <span className={styles.slotName}>{e.trait}</span>
-                  <span className={styles.slotRemove} aria-hidden="true">
-                    ×
-                  </span>
                 </button>
               </li>
             ) : (
@@ -184,84 +172,54 @@ export function EmblemPicker({
           })}
         </ul>
         {full ? <p className={styles.note}>{t('full')}</p> : null}
+        {picked.length ? (
+          <button type="button" className={styles.clear} onClick={() => setPicked([])}>
+            {t('clear')}
+          </button>
+        ) : null}
       </section>
 
       <section className={styles.results} aria-labelledby="results-title" aria-live="polite">
-        {picked.length ? (
+        <div className={styles.head}>
           <h2 id="results-title" className={styles.heading}>
             {t('resultsTitle')}
-            <span className={styles.headingNote}>{t('resultsNote')}</span>
           </h2>
-        ) : (
-          <>
-            <h2 id="results-title" className={styles.heading}>
-              {t('startTitle')}
-              <span className={styles.headingNote}>{t('startNote', { count: reliable })}</span>
-            </h2>
-            <p className={styles.note}>{t('startLead')}</p>
-            <ol className={styles.starters}>
-              {starters.map((s) => {
-                const e = emblemById.get(s.id);
-                if (!e) return null;
-                return (
-                  <li key={s.id}>
-                    <button type="button" className={styles.starter} onClick={() => toggle(s.id)}>
-                      <img src={e.icon} alt="" className={styles.starterIcon} loading="lazy" decoding="async" />
-                      <span className={styles.starterText}>
-                        <span className={styles.starterName}>{e.name}</span>
-                        <span className={styles.starterMeta}>
-                          {s.holder ? `${t('startOn', { unit: s.holder })} · ` : ''}
-                          {t('games', { count: format.number(s.n) })}
-                        </span>
-                      </span>
-                      <span className={styles.starterNumbers}>
-                        <b className={TEXT[averageTone(s.avg)]}>{format.number(s.avg, two)}</b>
-                        <span>
-                          {t('top4')} {format.number(s.top4, { style: 'percent' })}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </>
-        )}
+          <span className={styles.headingNote}>{t('resultsNote')}</span>
+        </div>
+        {!picked.length ? <p className={styles.note}>{t('empty')}</p> : null}
         {picked.length && !results.length ? <p className={styles.note}>{t('noData')}</p> : null}
-        {missing.length ? (
-          <p className={styles.note}>{t('missing', { names: missing.map(emblemName).join(', ') })}</p>
-        ) : null}
+        {missing.length ? <p className={styles.note}>{t('missing', { names: missing.map(emblemName).join(', ') })}</p> : null}
         <ol className={styles.list}>
           {results.map((r, index) => {
             const level = reliability(r.basis);
             return (
-              <li key={r.comp.id} className={styles.result}>
-                {r.comp.art ? <img src={r.comp.art} alt="" className={styles.resultArt} loading="lazy" decoding="async" /> : null}
+              <li key={r.comp.id} className={styles.result} data-first={index === 0 ? '' : undefined}>
+                {index === 0 && r.comp.art ? (
+                  <img src={r.comp.art} alt="" className={styles.resultArt} loading="lazy" decoding="async" />
+                ) : null}
                 <div className={styles.resultHead}>
-                  <span className={styles.rank}>{index + 1}</span>
-                  <img src={r.comp.icon} alt="" className={styles.carry} data-cost={r.comp.cost} loading="lazy" decoding="async" />
+                  <PlacementTile place={(index + 1) as Place} size="md" label={t('rank', { rank: index + 1 })} />
                   <div className={styles.resultTitles}>
                     <span className={styles.resultName}>{r.comp.name}</span>
-                    <span className={styles.resultStyle}>{r.comp.style}</span>
+                    <span className={styles.resultMeta}>
+                      {t(r.exact ? 'exact' : 'estimated', { count: format.number(r.n) })}, {t(`reliability.${level}`)}
+                    </span>
                   </div>
-                  {r.comp.tier ? <GradeBadge kind="tier" value={r.comp.tier} size="sm" /> : null}
+                  <div className={styles.resultNumbers}>
+                    <b className={`${styles.resultAvg} ${TEXT[averageTone(r.avg)]}`}>
+                      <span className="sr-only">{t('avg')} </span>
+                      {format.number(r.avg, two)}
+                    </b>
+                    <span>
+                      {t('top4')} {format.number(r.top4, { style: 'percent' })}
+                    </span>
+                  </div>
                 </div>
-                <div className={styles.numbers}>
-                  <span>
-                    <b className={TEXT[averageTone(r.avg)]}>{format.number(r.avg, two)}</b> {t('avg')}
-                  </span>
-                  <span>
-                    <b>{format.number(r.top4, { style: 'percent' })}</b> {t('top4')}
-                  </span>
-                  <span className={styles.reliability} data-level={level}>
-                    {t(`reliability.${level}`)}
-                  </span>
+                <div className={styles.board} style={{ '--units': r.comp.units.length } as CSSProperties}>
+                  {boardOf(r).map((u) => (
+                    <UnitIcon key={u.id} {...u} size="card" />
+                  ))}
                 </div>
-                <p className={styles.basis}>
-                  {r.exact
-                    ? t('exact', { count: format.number(r.n) })
-                    : t('estimated', { count: format.number(r.n) })}
-                </p>
                 {r.holders.length ? (
                   <ul className={styles.holders}>
                     {r.holders.map((h) => (
@@ -269,7 +227,7 @@ export function EmblemPicker({
                         {emblemById.get(h.emblem) ? (
                           <img src={emblemById.get(h.emblem)!.icon} alt="" className={styles.holderIcon} />
                         ) : null}
-                        {t('placeOn', { emblem: emblemName(h.emblem), unit: unitNames[h.unit] ?? h.unit })}
+                        {t('placeOn', { emblem: emblemById.get(h.emblem)?.trait ?? emblemName(h.emblem), unit: unitNames[h.unit] ?? h.unit })}
                       </li>
                     ))}
                   </ul>

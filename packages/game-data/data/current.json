@@ -1,6 +1,17 @@
 {
  "meta": {
   "patch": "19.1",
+  "patchNotes": {
+   "released": "2026-12-01",
+   "updates": [
+    "2026-12-08"
+   ],
+   "url": {
+    "fr": "https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-1/",
+    "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/"
+   },
+   "checkedAt": "2026-12-13"
+  },
   "set": 19,
   "setName": {
    "fr": "Prismatic Tour",

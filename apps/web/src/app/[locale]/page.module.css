@@ -71,6 +71,19 @@
   font: var(--type-heading);
 }
 
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sectionNote {
+  font: var(--type-label);
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
 .tools {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -141,57 +154,28 @@
   }
 }
 
-/* Carte du patch : illustration du set sous un voile, texte à gauche (maquette d'accueil). */
+/* Carte du patch (maquette accueil) : verre sombre bordé d'or, badge, numéro, dates, lien vers les notes. */
 .patch {
   position: relative;
-  display: block;
-  min-height: calc(var(--touch-target) * 4.5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-4);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  border: var(--border-hairline) solid color-mix(in srgb, var(--perf-gold) 45%, transparent);
+  border: var(--border-hairline) solid color-mix(in srgb, var(--perf-gold) 55%, transparent);
   box-shadow: var(--shadow-glass-active), var(--shadow-float);
-  background: var(--surface-hero);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--perf-gold) 14%, transparent), transparent 55%),
+    var(--surface-hero);
   color: var(--ink);
   text-decoration: none;
-  isolation: isolate;
 }
 
 .patch:hover {
   color: var(--ink);
   border-color: var(--perf-gold);
-}
-
-.patchArt {
-  position: absolute;
-  z-index: -2;
-  top: 0;
-  right: 0;
-  width: 62%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 60% 20%;
-}
-
-.patch::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    var(--surface-hero) 38%,
-    color-mix(in srgb, var(--surface-hero) 75%, transparent) 55%,
-    color-mix(in srgb, var(--surface-hero) 0%, transparent) 85%
-  );
-}
-
-.patchBody {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1);
-  max-width: 62%;
-  padding: var(--space-4);
 }
 
 .badge {
@@ -210,7 +194,8 @@
 }
 
 .patchSet {
-  font: var(--type-title);
+  font: var(--type-body);
+  font-weight: 600;
   color: var(--perf-gold-pale);
 }
 
@@ -220,15 +205,10 @@
 }
 
 .patchCta {
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
   font: var(--type-label);
   font-weight: 600;
   color: var(--link);
-}
-
-.patchDate {
-  font: var(--type-micro);
-  color: var(--ink-subtle);
 }
 
 /* Rangée d'illustrations qui défile à l'horizontale, jusqu'aux bords de l'écran sur mobile. */
@@ -277,105 +257,8 @@
   }
 }
 
-.unlock {
-  --c: var(--cost-1);
-
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  height: calc(var(--touch-target) * 4.6);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  border: var(--border-hairline) solid color-mix(in srgb, var(--c) 55%, transparent);
-  box-shadow: var(--shadow-glass);
-  color: var(--ink);
-  text-decoration: none;
-  isolation: isolate;
-}
-
-.unlock[data-cost='2'] { --c: var(--cost-2); }
-.unlock[data-cost='3'] { --c: var(--cost-3); }
-.unlock[data-cost='4'] { --c: var(--cost-4); }
-.unlock[data-cost='5'],
-.unlock[data-cost='7'] { --c: var(--cost-5); }
-
-.unlock:hover {
-  color: var(--ink);
-  border-color: var(--c);
-}
-
-.unlockArt {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 15%;
-}
-
-.unlock::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 25%,
-    color-mix(in srgb, var(--surface-base) 92%, transparent) 72%
-  );
-}
-
-.cost {
-  position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--c);
-  color: var(--surface-base);
-  font: var(--type-label);
-  font-weight: 700;
-  box-shadow: var(--shadow-tile);
-}
-
-.unlock[data-cost='7'] .cost {
-  background: var(--cost-7);
-}
-
-.unlockBody {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3);
-}
-
-.unlockName {
-  font: var(--type-body);
-  font-weight: 700;
-}
-
-.unlockText {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  font: var(--type-micro);
-  color: var(--ink-soft);
-}
-
 .more {
   display: inline-block;
   margin-top: var(--space-2);
   font: var(--type-label);
-}
-
-.toolStat {
-  margin-top: auto;
-  padding-top: var(--space-2);
-  font: var(--type-label);
-  font-weight: 600;
-  color: var(--perf-violet-pale);
 }

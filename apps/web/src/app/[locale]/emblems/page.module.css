@@ -1,6 +1,0 @@
-.rules {
-  max-width: 60ch;
-  margin-top: var(--space-4);
-  font: var(--type-label);
-  color: var(--ink-subtle);
-}
