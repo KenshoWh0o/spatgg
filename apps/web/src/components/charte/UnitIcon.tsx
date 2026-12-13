@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl';
 import styles from './UnitIcon.module.css';
 
 export type UnitItem = { src: string; name: string };
-export type UnitSize = 'board' | 'card' | 'history' | 'hero';
+export type UnitSize = 'board' | 'card' | 'history' | 'hero' | 'carry';
 
 export type UnitIconProps = {
   /** Image du champion (Data Dragon, copie locale à chaque patch). */

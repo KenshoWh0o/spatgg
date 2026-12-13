@@ -11,7 +11,8 @@ type Props = {
   title: string;
   /** Illustration nette du carry (charte : « En-tête de compo : son carry »). */
   art: string;
-  tier: Tier;
+  /** null : trop peu de parties pour un tier (la pastille disparaît). */
+  tier: Tier | null;
   tierLabel: string;
   back: { href: string; label: string };
   /** Pastilles sous le titre : style de jeu, nombre de parties… */
@@ -35,7 +36,7 @@ export function CompHero({ title, art, tier, tierLabel, back, pills, stats }: Pr
           <Icon name="back" />
         </Link>
         <div className={styles.heading}>
-          <GradeBadge kind="tier" value={tier} size="lg" />
+          {tier ? <GradeBadge kind="tier" value={tier} size="lg" /> : null}
           <div className={styles.titles}>
             <h1 className={styles.title}>
               <span className="sr-only">{tierLabel}, </span>

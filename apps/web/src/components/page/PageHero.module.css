@@ -1,0 +1,139 @@
+/*
+ * Maquette meta-mobile : illustration de 340 px de haut derrière l'en-tête du site, titre posé sur son bas.
+ * Maquette meta-ordinateur : illustration à droite, fondue vers la gauche et vers le bas.
+ */
+.hero {
+  --hero-art-height: calc(var(--touch-target) * 7.75);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding-top: calc(var(--touch-target) * 2.6);
+}
+
+/* Positionnée par rapport à la page (comme AmbientArt) : elle passe sous l'en-tête du site. */
+.art {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--hero-art-height);
+  overflow: hidden;
+  background: var(--surface-hero);
+  pointer-events: none;
+}
+
+.image {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 12%;
+}
+
+.art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface-base) 55%, transparent) 0%,
+    color-mix(in srgb, var(--surface-base) 5%, transparent) 30%,
+    color-mix(in srgb, var(--surface-base) 55%, transparent) 62%,
+    var(--surface-base) 100%
+  );
+}
+
+.title {
+  font: var(--type-display-xl);
+  letter-spacing: var(--type-display-xl-tracking);
+}
+
+.kicker {
+  font: var(--type-body);
+  color: var(--ink-soft);
+}
+
+.intro {
+  display: none;
+}
+
+/* Mobile : une seule rangée de puces qui défile jusqu'au bord de l'écran (maquette meta-mobile). */
+.filters {
+  display: flex;
+  align-self: stretch;
+  gap: var(--space-2);
+  margin: var(--space-3) calc(var(--gutter) * -1) 0;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    --hero-art-height: calc(var(--touch-target) * 9.5);
+
+    gap: var(--space-3);
+    padding-top: calc(var(--touch-target) * 1.6);
+  }
+
+  /*
+   * L'illustration fait 384 px de côté : on la garde à droite, à peine agrandie, au lieu de l'étirer
+   * sur toute la largeur (elle deviendrait floue).
+   */
+  .art {
+    left: auto;
+    width: calc(var(--hero-art-height) * 1.35);
+    background: none;
+  }
+
+  .image {
+    object-position: 60% 10%;
+  }
+
+  .art::after {
+    background:
+      linear-gradient(90deg, var(--surface-base) 0%, color-mix(in srgb, var(--surface-base) 40%, transparent) 45%, transparent 100%),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--surface-base) 60%, transparent) 0%,
+        transparent 25%,
+        transparent 60%,
+        var(--surface-base) 100%
+      );
+  }
+
+  /* Ordinateur : l'échantillon passe en pastille au-dessus du titre. */
+  .kicker {
+    order: -1;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--glass-fill-strong);
+    backdrop-filter: blur(var(--blur-glass));
+    font: var(--type-label);
+    font-size: var(--type-body-size);
+    color: var(--ink);
+  }
+
+  .title {
+    font-size: calc(var(--type-display-xl-size) * 1.4);
+    line-height: 1;
+  }
+
+  .intro {
+    display: block;
+    max-width: 52ch;
+    font-size: var(--type-title-size);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .filters {
+    flex-wrap: wrap;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+}

@@ -352,7 +352,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
         title={name}
         art={art}
         tier={comp.tier}
-        tierLabel={tm('tierTitle', { tier: comp.tier })}
+        tierLabel={comp.tier ? tm('tierTitle', { tier: comp.tier }) : tm('noTier')}
         back={{ href: '/meta', label: t('back') }}
         pills={[style, t('games', { count: format.number(comp.n) })]}
         stats={[

@@ -1,35 +1,71 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import type { Comp } from '@spatgg/stats';
 import { GradeBadge } from '@/components/charte/GradeBadge';
 import { CompRow } from '@/components/meta/CompRow';
-import { AmbientArt } from '@/components/page/AmbientArt';
 import { ComingSoon } from '@/components/page/ComingSoon';
 import { DataNotes } from '@/components/page/DataNotes';
-import { PageIntro } from '@/components/page/PageIntro';
-import { StatsSample } from '@/components/stats/StatsSample';
+import { PageHero } from '@/components/page/PageHero';
+import perf from '@/components/charte/perf.module.css';
 import { Link } from '@/i18n/navigation';
-import { championById, game } from '@/lib/game';
-import { TIERS, type Tier } from '@/lib/perf';
+import { championById, game, itemById, traitById, tr } from '@/lib/game';
+import { averageTone, TIERS, type Tier } from '@/lib/perf';
 import { compCardProps, compName, compSlug, RELIABLE, stats, statsVisible, styleValues } from '@/lib/stats';
 import styles from './page.module.css';
 
-/** Filtres de style : une clé par case à cocher, lue par le CSS de la page (aucun script). */
+const TEXT = { gold: perf.textGold, violet: perf.textViolet, blue: perf.textBlue, faint: perf.textFaint };
+
+/** Filtres de style : une clé par bouton radio, lue par le CSS de la page (aucun script). */
 const FILTERS = ['all', 'level8', 'level9', 'reroll', 'hybrid'] as const;
 type StyleKey = Exclude<(typeof FILTERS)[number], 'all'>;
 
 const styleKey = (comp: Comp): StyleKey =>
   comp.style === 'level' ? (comp.level >= 9 ? 'level9' : 'level8') : comp.style;
 
-/** Tiers dépliés à l'arrivée ; les autres se déplient au clic (charte : « les détails se déplient »). */
-const OPEN: Tier[] = ['S', 'A'];
+/** Tris proposés par les en-têtes de colonnes (cahier des charges : placement moyen, top 4, victoire, popularité). */
+const SORTS = ['avg', 'top4', 'win', 'play'] as const;
+
+/** Groupes affichés à l'arrivée : S, A et B (maquette). C, D et les compos trop rares s'affichent au clic. */
+type Group = Tier | 'rare';
+const LOW: Group[] = ['C', 'D', 'rare'];
+
+type Row =
+  | { kind: 'tier'; tier: Group; styles: string; order: number }
+  | { kind: 'comp'; comp: Comp; order: number; ranks: Record<string, number> };
+
+/**
+ * Lignes de la liste dans l'ordre des tiers, avec pour chaque compo son rang selon chaque tri.
+ * Le CSS lit ces rangs (propriété order) quand un autre tri est coché : la liste se réordonne sans script.
+ */
+function buildRows(comps: Comp[]): Row[] {
+  const rank = (score: (c: Comp) => number) =>
+    new Map([...comps].sort((a, b) => score(b) - score(a)).map((c, index) => [c.id, index + 1]));
+  const byTop4 = rank((c) => c.top4);
+  const byWin = rank((c) => c.win);
+  const byPlay = rank((c) => c.pick);
+  const rows: Row[] = [];
+  for (const tier of [...TIERS, 'rare'] as Group[]) {
+    const list = comps.filter((c) => (c.tier ?? 'rare') === tier);
+    if (!list.length) continue;
+    rows.push({ kind: 'tier', tier, styles: [...new Set(list.map(styleKey))].join(' '), order: rows.length });
+    for (const comp of list)
+      rows.push({
+        kind: 'comp',
+        comp,
+        order: rows.length,
+        ranks: { '--by-top4': byTop4.get(comp.id)!, '--by-win': byWin.get(comp.id)!, '--by-play': byPlay.get(comp.id)! },
+      });
+  }
+  return rows;
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('metaPage');
   return { title: t('title') };
 }
 
-/** Méta : les compos détectées dans nos parties, une ligne chacune, classées par tier (maquette meta-ordinateur). */
+/** Méta : les compos détectées dans nos parties, classées par tier (maquettes meta-mobile et meta-ordinateur). */
 export default async function Page() {
   const t = await getTranslations('metaPage');
   if (!statsVisible) return <ComingSoon title={t('title')} />;
@@ -37,135 +73,197 @@ export default async function Page() {
   const format = await getFormatter();
   const comps = stats.comps;
   const top = comps[0];
-  const art = (top?.carry ? championById.get(top.carry)?.art : null) ?? game.champions[0].splash;
-  const tiers = TIERS.map((tier) => ({ tier, list: comps.filter((c) => c.tier === tier) })).filter((s) => s.list.length);
-  const popular = [...comps].sort((a, b) => b.pick - a.pick).slice(0, 5);
-  const maxPick = popular[0]?.pick ?? 1;
+  const topCarry = top?.carry ? championById.get(top.carry) : undefined;
+  const heroArt = topCarry?.art ?? topCarry?.splash ?? game.champions[0].splash;
+  const rows = buildRows(comps);
+  const low = comps.filter((c) => LOW.includes(c.tier ?? 'rare'));
+  const popular = [...comps].sort((a, b) => b.pick - a.pick).slice(0, 3);
   const date = (iso: string) => format.dateTime(new Date(iso), { day: 'numeric', month: 'long' });
-  const styleOf = (comp: Comp) =>
-    t('cardStyle', { style: t(`styles.${comp.style}`, styleValues(comp)), games: format.number(comp.n) });
-  const countOf = (list: Comp[], key: (typeof FILTERS)[number]) =>
-    key === 'all' ? list.length : list.filter((c) => styleKey(c) === key).length;
+  const pct = (x: number, digits = 0) => format.number(x, { style: 'percent', maximumFractionDigits: digits });
+  const two = { minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
+
+  // Emblèmes du moment : à la place des « Augments du moment » de la maquette, que l'API de Riot ne donne plus.
+  const emblems = stats.items
+    .filter((i) => itemById.get(i.id)?.kind === 'emblem' && i.n >= RELIABLE)
+    .sort((a, b) => a.avg - b.avg)
+    .slice(0, 4)
+    .map((i) => ({ ...i, item: itemById.get(i.id)! }));
+
+  const pill = (comp: Comp) => t(`stylePill.${comp.style}`, styleValues(comp));
+  const subtitle = (comp: Comp) => {
+    const style = pill(comp);
+    const carry = comp.carry ? championById.get(comp.carry) : undefined;
+    if (!carry) return style;
+    const name = tr(carry.name, locale);
+    return comp.style === 'reroll' ? t('subtitleReroll', { style, carry: name }) : t('subtitleCarry', { style, carry: name });
+  };
 
   return (
-    <>
-      <AmbientArt src={art} />
-      <PageIntro
+    <div className={styles.page}>
+      <PageHero
+        art={heroArt}
         title={t('title')}
-        intro={t('intro', {
-          patch: game.meta.patch,
-          games: format.number(stats.meta.games),
-          from: date(stats.meta.from),
-          to: date(stats.meta.to),
-        })}
-        size="hero"
-      />
+        kicker={t('kicker', { patch: game.meta.patch, games: format.number(stats.meta.games) })}
+        intro={t('lead')}
+      >
+        <span className="sr-only">{t('sampleLabel')}</span>
+        <span className={styles.info}>{t('rank')}</span>
+        <span className={styles.info}>{t('queue')}</span>
+        <span className={styles.info}>{t('region')}</span>
+        <fieldset className={styles.filter}>
+          <legend className="sr-only">{t('styleFilter')}</legend>
+          {FILTERS.map((key) => (
+            <label key={key} className={styles.filterOption}>
+              <input type="radio" name="style" value={key} defaultChecked={key === 'all'} className={styles.filterInput} />
+              <span className={styles.filterChip}>{t(`styleFilters.${key}`)}</span>
+            </label>
+          ))}
+        </fieldset>
+      </PageHero>
 
       {comps.length === 0 ? <p className={styles.empty}>{t('empty')}</p> : null}
 
+      {popular.length ? (
+        <section className={styles.popularMobile} aria-labelledby="popular-mobile">
+          <h2 id="popular-mobile" className={styles.heading}>
+            {t('popularTitle')}
+            <span className={styles.headingNote}>{t('popularNote')}</span>
+          </h2>
+          <ul className={styles.cards}>
+            {popular.map((comp) => {
+              const carry = comp.carry ? championById.get(comp.carry) : undefined;
+              return (
+                <li key={comp.id}>
+                  <Link href={`/meta/${compSlug(comp)}`} className={styles.card}>
+                    {carry ? <img src={carry.art ?? carry.splash} alt="" className={styles.cardArt} loading="lazy" decoding="async" /> : null}
+                    {comp.tier ? (
+                      <span className={styles.cardBadge}>
+                        <GradeBadge kind="tier" value={comp.tier} size="sm" />
+                      </span>
+                    ) : null}
+                    <span className={styles.cardName}>{compName(comp, locale)}</span>
+                    <span className={styles.cardValue}>{t('playedShare', { value: pct(comp.pick, 1) })}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
       <div className={styles.layout}>
-        <div className={styles.meta}>
-          <fieldset className={styles.filter}>
-            <legend className="sr-only">{t('styleFilter')}</legend>
-            {FILTERS.map((key) => (
-              <label key={key} className={styles.filterOption}>
-                <input type="radio" name="style" value={key} defaultChecked={key === 'all'} className={styles.filterInput} />
-                <span className={styles.filterChip}>
-                  {t(`styleFilters.${key}`)}
-                  <span className={styles.filterCount}>{countOf(comps, key)}</span>
-                </span>
+        <div className={styles.list}>
+          <fieldset className={styles.columns}>
+            <legend className="sr-only">{t('sortLabel')}</legend>
+            <span aria-hidden="true">{t('columns.comp')}</span>
+            <span aria-hidden="true">{t('columns.units')}</span>
+            {SORTS.map((key) => (
+              <label key={key} className={styles.sortOption}>
+                <input type="radio" name="sort" value={key} defaultChecked={key === 'avg'} className={styles.sortInput} />
+                <span className={styles.sortLabel}>{t(`columns.${key}`)}</span>
               </label>
             ))}
+            <span aria-hidden="true">{t('columns.games')}</span>
           </fieldset>
 
-          <div className={styles.columns} aria-hidden="true">
-            <span>{t('columns.comp')}</span>
-            <span>{t('columns.units')}</span>
-            <span>{t('columns.avg')}</span>
-            <span>{t('columns.top4')}</span>
-            <span>{t('columns.top1')}</span>
-            <span>{t('columns.play')}</span>
-          </div>
-
-          {tiers.map(({ tier, list }) => (
-            <details key={tier} id={`tier-${tier}`} className={styles.tier} open={OPEN.includes(tier)}>
-              <summary className={styles.tierHead}>
-                <GradeBadge kind="tier" value={tier} />
-                <h2 className={styles.tierName}>
-                  {t('tierTitle', { tier })}
-                  <span className={styles.count}>
-                    {FILTERS.map((key) => (
-                      <span key={key} data-for={key}>
-                        {t('tierCount', { count: countOf(list, key) })}
-                      </span>
-                    ))}
+          <ul className={styles.rows}>
+            {rows.map((row) =>
+              row.kind === 'tier' ? (
+                <li
+                  key={`tier-${row.tier}`}
+                  id={`tier-${row.tier}`}
+                  className={styles.tierRow}
+                  data-tier={row.tier}
+                  data-styles={row.styles}
+                  style={{ '--by-avg': row.order } as CSSProperties}
+                >
+                  {row.tier === 'rare' ? null : <GradeBadge kind="tier" value={row.tier} size="sm" />}
+                  <span className={styles.tierText}>
+                    <h2 className={styles.tierName}>
+                      {row.tier === 'rare' ? t('rareTitle') : t('tierTitle', { tier: row.tier })}
+                    </h2>
+                    <span className={styles.tierNote}>
+                      {row.tier === 'rare' ? t('rareNote') : t(`tierNote.${row.tier}`)}
+                    </span>
                   </span>
-                </h2>
-                <span className={styles.tierNote}>{t(`tierNote.${tier}`)}</span>
-                <span className={styles.toggle} aria-hidden="true">
-                  <span className={styles.toggleShow}>{t('tierShow')}</span>
-                  <span className={styles.toggleHide}>{t('tierHide')}</span>
-                </span>
-              </summary>
-              <ul className={styles.rows}>
-                {list.map((comp) => {
-                  const card = compCardProps(comp, locale, styleOf(comp));
-                  return (
-                    <li key={comp.id} data-style={styleKey(comp)} className={styles.item}>
-                      <CompRow
-                        href={card.href}
-                        name={card.name}
-                        style={card.style}
-                        tier={card.tier}
-                        average={card.average}
-                        top4={card.top4}
-                        top1={card.top1}
-                        play={card.play}
-                        small={comp.n < RELIABLE}
-                        splashSrc={card.splashSrc}
-                        units={card.units}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            </details>
-          ))}
+                </li>
+              ) : (
+                <li
+                  key={row.comp.id}
+                  className={styles.item}
+                  data-tier={row.comp.tier ?? 'rare'}
+                  data-style={styleKey(row.comp)}
+                  style={{ '--by-avg': row.order, ...row.ranks } as CSSProperties}
+                >
+                  <CompRow
+                    {...compCardProps(row.comp, locale)}
+                    style={pill(row.comp)}
+                    contest={t(`contest.${row.comp.contest}`)}
+                    subtitle={subtitle(row.comp)}
+                    small={row.comp.n < RELIABLE}
+                  />
+                </li>
+              ),
+            )}
+          </ul>
+
+          {low.length ? (
+            <label className={styles.more}>
+              <input type="checkbox" className={styles.moreInput} />
+              <span className={styles.moreShow}>{t('lowShow', { count: low.length })}</span>
+              <span className={styles.moreHide}>{t('lowHide')}</span>
+            </label>
+          ) : null}
         </div>
 
         <aside className={styles.aside}>
-          <StatsSample />
           {popular.length ? (
-            <section aria-labelledby="popular-title">
-              <h2 id="popular-title" className={styles.heading}>
+            <section className={styles.panel} aria-labelledby="popular-title">
+              <h2 id="popular-title" className={styles.panelTitle}>
                 {t('popularTitle')}
-                <span className={styles.headingNote}>{t('popularNote')}</span>
               </h2>
-              <ol className={styles.popular}>
-                {popular.map((comp, index) => {
+              <ul className={styles.panelList}>
+                {popular.map((comp) => {
                   const carry = comp.carry ? championById.get(comp.carry) : undefined;
                   return (
                     <li key={comp.id}>
-                      <Link href={`/meta/${compSlug(comp)}`} className={styles.popularRow}>
-                        <span className={styles.popularRank}>{index + 1}</span>
+                      <Link href={`/meta/${compSlug(comp)}`} className={styles.panelRow}>
                         {carry ? (
-                          <img src={carry.icon} alt="" className={styles.popularIcon} data-cost={carry.cost} loading="lazy" decoding="async" />
+                          <img src={carry.icon} alt="" className={styles.panelIcon} data-cost={carry.cost} loading="lazy" decoding="async" />
                         ) : null}
-                        <span className={styles.popularMain}>
-                          <span className={styles.popularName}>{compName(comp, locale)}</span>
-                          <span className={styles.popularTrack} aria-hidden="true">
-                            <span className={styles.popularBar} style={{ inlineSize: `${Math.round((comp.pick / maxPick) * 100)}%` }} />
-                          </span>
-                        </span>
-                        <GradeBadge kind="tier" value={comp.tier} size="sm" />
-                        <span className={styles.popularValue}>
-                          {format.number(comp.pick, { style: 'percent', maximumFractionDigits: 1 })}
-                        </span>
+                        <span className={styles.panelName}>{compName(comp, locale)}</span>
+                        <span className={styles.panelValue}>{pct(comp.pick, 1)}</span>
                       </Link>
                     </li>
                   );
                 })}
-              </ol>
+              </ul>
+            </section>
+          ) : null}
+
+          {emblems.length ? (
+            <section className={styles.panel} aria-labelledby="emblems-title">
+              <h2 id="emblems-title" className={styles.panelTitle}>
+                {t('emblemsTitle')}
+                <span className={styles.panelNote}>{t('emblemsNote')}</span>
+              </h2>
+              <ul className={styles.panelList}>
+                {emblems.map((emblem) => {
+                  const trait = emblem.item.trait ? traitById.get(emblem.item.trait) : undefined;
+                  return (
+                    <li key={emblem.id}>
+                      <Link href="/emblems" className={styles.panelRow}>
+                        <img src={emblem.item.icon} alt="" className={styles.panelEmblem} loading="lazy" decoding="async" />
+                        <span className={styles.panelName}>{trait ? tr(trait.name, locale) : tr(emblem.item.name, locale)}</span>
+                        <span className={`${styles.panelValue} ${TEXT[averageTone(emblem.avg)]}`}>{format.number(emblem.avg, two)}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <Link href="/emblems" className={styles.panelLink}>
+                {t('emblemsLink')}
+              </Link>
             </section>
           ) : null}
         </aside>
@@ -179,12 +277,14 @@ export default async function Page() {
             from: date(stats.meta.from),
             to: date(stats.meta.to),
           }),
+          t('privateNote'),
           t('dataMethod'),
           t('dataScore'),
+          t('dataContest'),
           t('dataStyle'),
           t('dataLimits'),
         ]}
       />
-    </>
+    </div>
   );
 }

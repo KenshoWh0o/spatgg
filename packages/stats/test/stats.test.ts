@@ -12,7 +12,7 @@ import {
   playStyleOf,
   shrunk,
   subsets,
-  tierOf,
+  tiersByRank,
   toBoard,
   type Board,
   type RawMatch,
@@ -69,12 +69,16 @@ describe('score et tier', () => {
     expect(shrunk({ n: 3, avg: 1 }, 30)).toBeCloseTo(4.182, 3);
     expect(shrunk({ n: 3000, avg: 3 }, 30)).toBeCloseTo(3.015, 3);
   });
-  it('donne un tier selon le score', () => {
-    expect(tierOf(3.5)).toBe('S');
-    expect(tierOf(4)).toBe('A');
-    expect(tierOf(4.3)).toBe('B');
-    expect(tierOf(4.6)).toBe('C');
-    expect(tierOf(5)).toBe('D');
+  it('donne des tiers relatifs au rang : une poignée de S, le gros de la liste en B, C et D', () => {
+    const scores = Array.from({ length: 100 }, (_, i) => 3 + i * 0.01);
+    const tiers = tiersByRank(scores);
+    const count = (t: string) => tiers.filter((x) => x === t).length;
+    expect([count('S'), count('A'), count('B'), count('C'), count('D')]).toEqual([6, 12, 22, 25, 35]);
+    expect(tiers[0]).toBe('S');
+    expect(tiers[99]).toBe('D');
+  });
+  it('ne met jamais en S, A ou B une compo qui ne bat pas la moyenne', () => {
+    expect(tiersByRank([4.6, 4.7, 4.8])).toEqual(['C', 'C', 'D']);
   });
 });
 
@@ -223,6 +227,16 @@ describe('computeStats', () => {
     expect(first.units[0].builds[0].items).toEqual(['Blade', 'Bow', 'Shield']);
     expect(first.emblems[0]).toMatchObject({ id: 'T1_Emblem', holder: 'A', n: 8 });
     expect(second.units.find((u) => u.id === 'D')?.threeStar).toBe(1);
+  });
+  it('ne donne un tier qu’aux compos assez jouées', () => {
+    expect(stats.comps.map((c) => c.tier)).toEqual(['B', 'D']);
+    const strict = computeStats([{ match: lobby('M1') }, { match: lobby('M2') }], game, {
+      region: 'euw1',
+      rank: 'emerald_plus',
+      thresholds: { comp: 2, unitItem: 1, build: 1, emblemSet: 1, tierPick: 0.6 },
+    });
+    expect(strict.comps.map((c) => c.tier)).toEqual([null, null]);
+    expect(strict.comps.map((c) => c.contest)).toEqual(['low', 'low']);
   });
   it('donne les combinaisons d’emblèmes', () => {
     expect(stats.emblemSets).toEqual([

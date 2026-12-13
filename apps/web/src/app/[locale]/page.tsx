@@ -37,7 +37,7 @@ export default async function HomePage() {
   // carry pour ne pas montrer deux fois la même illustration (la page Méta les liste toutes).
   const seen = new Set<string>();
   const topComps = statsVisible
-    ? stats.comps.filter((c) => (c.carry && seen.has(c.carry) ? false : (seen.add(c.carry ?? c.id), true))).slice(0, 8)
+    ? stats.comps.filter((c) => c.tier !== null && (c.carry && seen.has(c.carry) ? false : (seen.add(c.carry ?? c.id), true))).slice(0, 8)
     : [];
 
   return (
@@ -101,7 +101,7 @@ export default async function HomePage() {
                     href={`/meta/${compSlug(comp)}`}
                     name={compName(comp, locale)}
                     style={tm(`styles.${comp.style}`, styleValues(comp))}
-                    tier={comp.tier}
+                    tier={comp.tier!}
                     average={comp.avg}
                     art={carry?.art ?? carry?.splash ?? game.champions[0].splash}
                   />

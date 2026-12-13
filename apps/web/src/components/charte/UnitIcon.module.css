@@ -20,6 +20,12 @@
   --unit-item: var(--unit-hero-item);
 }
 
+/* Carry d'une carte de compo (maquette meta-mobile : portrait de 58 px, objets de 16 px). */
+.carry {
+  --unit-size: calc(var(--unit-hero) + var(--space-1) + var(--border-thick));
+  --unit-item: calc(var(--unit-hero-item) + var(--border-hairline));
+}
+
 .stars {
   min-height: var(--unit-star-font);
   font-size: var(--unit-star-font);

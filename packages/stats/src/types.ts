@@ -93,7 +93,16 @@ export type Comp = Agg & {
   trait: string | null;
   /** Place moyenne corrigée vers 4,5 pour les petits échantillons ; sert au classement et au tier. */
   score: number;
-  tier: 'S' | 'A' | 'B' | 'C' | 'D';
+  /**
+   * Tier relatif : rang du score parmi les compos assez jouées (voir tiersByRank).
+   * null : la compo est sur moins de thresholds.tierPick des plateaux, trop rare pour un tier.
+   */
+  tier: 'S' | 'A' | 'B' | 'C' | 'D' | null;
+  /**
+   * Concurrence dans un lobby : tiers des compos classées triées par taux de jeu (high = le tiers le plus joué).
+   * Une compo sans tier est « low ».
+   */
+  contest: 'high' | 'medium' | 'low';
   /** Style déduit des carrys visés (voir playStyleOf). */
   style: PlayStyle;
   /** Niveau où la compo cherche son carry principal (niveau de reroll pour un reroll). */
@@ -114,6 +123,8 @@ export type Comp = Agg & {
   units: CompUnit[];
   traits: (Agg & { id: string; units: number; style: number; freq: number })[];
   emblems: (Agg & { id: string; holder: string | null })[];
+  /** Plateaux les plus joués de la compo (mêmes unités habituelles), 4 au plus, avec leurs stats. */
+  variants: (Agg & { units: string[] })[];
 };
 
 /** Statistiques d'une combinaison d'emblèmes dans une compo (outil Emblèmes). */
@@ -133,7 +144,15 @@ export type StatsFile = {
     /** Parties par palier du joueur qui a servi de point de départ. */
     seeds: Record<string, number>;
     /** Seuils utilisés (plateaux minimum). */
-    thresholds: { comp: number; unitItem: number; build: number; emblemSet: number; shrink: number };
+    thresholds: {
+      comp: number;
+      unitItem: number;
+      build: number;
+      emblemSet: number;
+      shrink: number;
+      variant: number;
+      tierPick: number;
+    };
   };
   units: UnitStats[];
   items: ItemStats[];

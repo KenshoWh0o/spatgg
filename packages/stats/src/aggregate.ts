@@ -55,11 +55,35 @@ export function shrunk(agg: Pick<Agg, 'n' | 'avg'>, k: number): number {
   return round((agg.n * agg.avg + k * 4.5) / (agg.n + k), 3);
 }
 
-/** Tier d'une compo selon son score (place moyenne rétrécie). */
-export function tierOf(score: number): 'S' | 'A' | 'B' | 'C' | 'D' {
-  if (score <= 3.75) return 'S';
-  if (score <= 4.05) return 'A';
-  if (score <= 4.35) return 'B';
-  if (score <= 4.65) return 'C';
-  return 'D';
+export type Tier = 'S' | 'A' | 'B' | 'C' | 'D';
+
+/**
+ * Part des compos dans chaque tier, de la meilleure à la plus faible (le reste va en D).
+ * Les tiers sont relatifs, comme dans toute tier list : S réunit une poignée de compos, pas le quart de la liste.
+ * Avec 116 compos : 7 en S, 14 en A, 26 en B, 29 en C, 40 en D.
+ */
+export const TIER_SHARE: [Tier, number][] = [
+  ['S', 0.06],
+  ['A', 0.12],
+  ['B', 0.22],
+  ['C', 0.25],
+];
+
+/**
+ * Tier de chaque compo d'une liste déjà triée du meilleur score au moins bon (place moyenne rétrécie).
+ * Garde-fou : une compo dont le score ne bat pas la moyenne (4,5) ne peut pas être S, A ou B.
+ */
+export function tiersByRank(scores: number[]): Tier[] {
+  const count = scores.length;
+  const bounds: [Tier, number][] = [];
+  let acc = 0;
+  for (const [tier, share] of TIER_SHARE) {
+    acc += share;
+    bounds.push([tier, Math.round(count * acc)]);
+  }
+  return scores.map((score, i) => {
+    const byRank = bounds.find(([, end]) => i < end)?.[0] ?? 'D';
+    if (score >= 4.5 && (byRank === 'S' || byRank === 'A' || byRank === 'B')) return 'C';
+    return byRank;
+  });
 }

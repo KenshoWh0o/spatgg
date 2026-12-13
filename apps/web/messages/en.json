@@ -116,7 +116,9 @@
     "stage": "stage {stage}",
     "hexagonLabel": "Play style: {grades}",
     "items": "Items: {items}",
-    "played": "played"
+    "played": "played",
+    "win": "win",
+    "games": "{count, plural, one {# game} other {# games}}"
   },
   "notFound": {
     "title": "Page not found",
@@ -313,27 +315,26 @@
     "queue": "Ranked",
     "privateNote": "Early version: these numbers come from a sample of games fetched with a Riot development key, updated by hand. They will change as the sample grows.",
     "popularTitle": "Most played",
-    "popularNote": "share of boards",
+    "popularNote": "play rate",
     "tierTitle": "Tier {tier}",
     "tierNote": {
-      "S": "Adjusted average placement of 3.75 or better",
-      "A": "Adjusted average placement from 3.76 to 4.05",
-      "B": "Adjusted average placement from 4.06 to 4.35",
-      "C": "Adjusted average placement from 4.36 to 4.65",
-      "D": "Adjusted average placement above 4.65"
+      "S": "Strongest of the patch",
+      "A": "Solid and consistent",
+      "B": "Playable in the right lobby",
+      "C": "Keep for a good start",
+      "D": "Rarely pays off"
     },
     "styles": {
       "reroll": "Reroll level {level}",
       "level": "Level {level}",
       "hybrid": "Reroll level {reroll}, then level {level}"
     },
-    "cardStyle": "{style}, {games} games",
     "dataTitle": "How these comps are computed",
     "dataSample": "Sample: {games} ranked games on the EUW server, played from {from} to {to} by Emerald, Diamond, Master and higher players. The Riot API does not give the patch of each game.",
     "dataMethod": "A comp groups the end-of-game boards that share the same carry and the same main trait. The carry is the unit holding the most offensive items (at least 2 completed items): a tank full of defensive items is not taken for the carry. The main trait is the active trait at the highest tier, unique traits excluded.",
-    "dataScore": "The tier comes from the adjusted average placement: rarely played comps are pulled towards 4.5, so a small sample cannot look excellent by chance. The card shows the real average placement.",
+    "dataScore": "Tiers are relative: comps are ranked by adjusted average placement (rarely played comps are pulled towards 4.5, so a small sample cannot look excellent by chance), then the top 6% are S, the next 12% A, then 22% B, 25% C and the rest D. A comp that does no better than 4.5 cannot be S, A or B. The card shows the real average placement.",
     "dataStyle": "The style comes from the carry the comp aims for. A 1, 2 or 3-gold carry that ends 3-star in at least half the games: reroll at level 5, 6 or 7 (level 5 for a 1-gold carry is disputed: some guides say to stay at level 4). Otherwise you level up: level 8 for a carry costing 4 gold or less, 9 above; an unlock that requires a level is a floor (Smeech 9, Sona 10). Hybrid: the comp levels up for its carry, but other item holders costing 3 gold or less often end 3-star (reroll first, level later). These are the conventions of player guides (Dignitas, Kakao GG, BunnyMuffins, TFTComps), not a measure of when each player leveled.",
-    "dataLimits": "Limits: the API only gives the final board (no early game, no hex positions) and no longer gives the chosen augments. A well-ranked comp is not always the best one to play: it is often picked by players who already had a strong start.",
+    "dataLimits": "Limits: the API only gives the final board (no early game, no hex positions) and no longer gives the chosen augments. A level 9 comp, or one that needs a level 9 unlock, is favoured: you only reach that board by surviving long. A well-ranked comp is not always the best one to force: it is often played by those who already had a strong start. Comps seen on fewer than 0.5% of boards get no tier: on so few games, the average placement mostly measures how lucky the final board was.",
     "empty": "Not enough games yet to rank comps.",
     "styleFilter": "Play style",
     "styleFilters": {
@@ -348,12 +349,36 @@
       "units": "Units and items",
       "avg": "place",
       "top4": "top 4",
-      "top1": "top 1",
-      "play": "played"
+      "win": "win",
+      "play": "played",
+      "games": "games"
     },
-    "tierCount": "{count, plural, one {# comp} other {# comps}}",
-    "tierShow": "Show",
-    "tierHide": "Hide"
+    "kicker": "Patch {patch}, {games} games analysed",
+    "lead": "The comps doing best right now, ranked by average placement. Pick from your opening, not the other way round.",
+    "sampleLabel": "Sample:",
+    "playedShare": "{value} played",
+    "stylePill": {
+      "reroll": "Reroll level {level}",
+      "level": "Level {level}",
+      "hybrid": "Reroll {reroll} then level {level}"
+    },
+    "subtitleCarry": "{style}, {carry} carry",
+    "subtitleReroll": "{style}, {carry} 3-star",
+    "contest": {
+      "high": "High contest",
+      "medium": "Medium contest",
+      "low": "Low contest"
+    },
+    "emblemsTitle": "Emblems right now",
+    "emblemsNote": "avg. place",
+    "emblemsLink": "All emblems",
+    "dataContest": "High, medium or low contest: the comp’s play rate compared with the others (thirds of the ranking). A very popular comp is more likely to be contested in your lobby, since other players look for the same units.",
+    "sortLabel": "Sort by",
+    "lowShow": "{count, plural, one {Show the tier C, D and rare comp} other {Show the # tier C, D and rare comps}}",
+    "lowHide": "Hide tiers C, D and rare comps",
+    "noTier": "No tier: too few games",
+    "rareTitle": "Too rarely played for a tier",
+    "rareNote": "Under 0.5% of boards: unreliable numbers"
   },
   "compPage": {
     "back": "Back to the meta",

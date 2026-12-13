@@ -88,7 +88,7 @@ export function reliability(n: number): 'high' | 'medium' | 'low' {
 }
 
 /** Une compo prête pour CompCard : plateau type trié par coût, objets des porteurs, 3 étoiles si fréquent. */
-export function compCardProps(comp: Comp, locale: string, style: string) {
+export function compCardProps(comp: Comp, locale: string) {
   const carry = comp.carry ? championById.get(comp.carry) : undefined;
   const units = comp.board
     .map((id) => ({ champion: championById.get(id), unit: comp.units.find((u) => u.id === id) }))
@@ -100,16 +100,32 @@ export function compCardProps(comp: Comp, locale: string, style: string) {
       cost: champion!.cost,
       stars: (unit && unit.threeStar >= 0.5 ? 3 : 1) as 1 | 3,
       items: unitItems(comp, champion!.id, locale),
+      carry: champion!.id === comp.carry,
     }));
+  // Traits actifs : pour chaque trait, le palier le plus fréquent, s'il est présent dans au moins 40 % des parties.
+  const seen = new Set<string>();
+  const traits = comp.traits
+    .filter((x) => !seen.has(x.id) && (seen.add(x.id), true))
+    .filter((x) => x.freq >= 0.4 && x.style > 0 && traitById.get(x.id)?.unique === false)
+    .sort((a, b) => b.style - a.style || b.units - a.units)
+    .slice(0, 5)
+    .map((x) => {
+      const trait = traitById.get(x.id)!;
+      return { src: trait.icon, name: tr(trait.name, locale), units: x.units, style: x.style };
+    })
+    .filter((x) => x.src);
   return {
     href: `/meta/${compSlug(comp)}`,
     name: compName(comp, locale),
-    style,
+    traits,
+    carryName: carry ? tr(carry.name, locale) : null,
     tier: comp.tier,
     average: comp.avg,
     top4: comp.top4,
-    top1: comp.win,
+    win: comp.win,
     play: comp.pick,
+    games: comp.n,
+    art: carry?.art ?? carry?.splash ?? game.champions[0].splash,
     splashSrc: carry?.splash ?? game.champions[0].splash,
     units,
   };

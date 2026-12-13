@@ -1,26 +1,33 @@
 /*
- * Colonnes partagées avec l'en-tête de la liste (page Méta) : nom, plateau, puis quatre chiffres.
- * Elles ne servent qu'à partir de 1024 px.
+ * Mobile (maquette meta-mobile) : carte, carry à gauche, texte au milieu, place moyenne à droite,
+ * puis les autres unités sous un trait fin.
  */
 .row {
-  --row-name: calc(var(--touch-target) * 4.5);
-  --row-number: calc(var(--touch-target) * 1.3);
-
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas:
-    'head average'
-    'units units'
-    'foot foot';
-  gap: var(--space-3);
+    'carry main average'
+    'units units units';
+  column-gap: var(--space-3);
+  row-gap: var(--space-3);
   overflow: hidden;
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-3) var(--space-3);
   border-radius: var(--radius-xl);
   border: var(--border-hairline) solid var(--glass-border);
   background: var(--surface-hero);
+  box-shadow: var(--shadow-glass);
   color: var(--ink);
   text-decoration: none;
+}
+
+/* Bordure teintée par le tier (maquette : or pour S, violet pour A). */
+.row[data-tier='S'] {
+  border-color: color-mix(in srgb, var(--perf-gold) 45%, transparent);
+}
+
+.row[data-tier='A'] {
+  border-color: color-mix(in srgb, var(--perf-violet) 40%, transparent);
 }
 
 .row:hover {
@@ -28,9 +35,7 @@
   border-color: var(--glass-highlight);
 }
 
-/* Tout le texte au-dessus du voile (les cellules aussi : leur parent disparaît sur ordinateur). */
-.row > :not(.art, .veil),
-.cell {
+.row > :not(.art, .veil) {
   position: relative;
 }
 
@@ -42,138 +47,284 @@
   height: calc(100% + var(--blur-art) * 3);
   object-fit: cover;
   object-position: 60% 30%;
-  filter: blur(var(--blur-art)) saturate(1.2);
+  filter: blur(var(--blur-art)) saturate(1.3);
   opacity: 0.75;
 }
 
-/* Voile plein à gauche : les chiffres restent lisibles sur l'illustration (charte). */
+/* Voile plus dense à gauche : les chiffres restent lisibles sur l'illustration (charte). */
 .veil {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--surface-base) 92%, transparent) 30%,
-    color-mix(in srgb, var(--surface-base) 60%, transparent)
+    100deg,
+    color-mix(in srgb, var(--surface-base) 94%, transparent) 0%,
+    color-mix(in srgb, var(--surface-base) 78%, transparent) 50%,
+    color-mix(in srgb, var(--surface-base) 50%, transparent) 100%
   );
 }
 
-.head {
-  grid-area: head;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-width: 0;
+.badge {
+  display: none;
 }
 
-.titles {
+.carry {
+  grid-area: carry;
+}
+
+.main {
+  grid-area: main;
   display: flex;
   flex-direction: column;
+  gap: var(--space-1);
   min-width: 0;
 }
 
 .name {
+  overflow: hidden;
   font: var(--type-title);
+  font-size: calc(var(--type-title-size) + var(--border-thick));
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.style {
+.subtitle {
+  display: none;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.pill {
+  padding: var(--border-thick) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--glass-fill-strong);
+  font: var(--type-micro);
+  color: var(--ink-soft);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--border-thick) var(--space-3);
+  margin-top: var(--border-thick);
   font: var(--type-label);
-  color: var(--ink-subtle);
+  color: var(--ink-muted);
+}
+
+.line b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.average {
+  grid-area: average;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.averageValue {
+  font: var(--type-stat-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.averageLabel {
+  font: var(--type-micro);
+  font-weight: 400;
+  color: var(--ink-muted);
 }
 
 .units {
   grid-area: units;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-1);
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: var(--border-hairline) solid var(--divider);
 }
 
-.average {
-  grid-area: average;
-  align-items: flex-end;
-}
-
-.foot {
-  grid-area: foot;
+/* Traits actifs : pastille teintée par le palier (même code que le planificateur), puis le nombre d'unités. */
+.traits {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--border-thick);
 }
 
-.cell {
-  display: flex;
-  flex-direction: column;
-}
+.trait {
+  --tc: var(--glass-fill-strong);
+  --glyph: none;
 
-.foot .cell {
-  flex-direction: row;
-  align-items: baseline;
-  gap: var(--space-1);
-}
-
-.value {
-  font: var(--type-label);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--border-thick);
+  font: var(--type-micro);
   font-weight: 700;
+  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 
-.average .value {
-  font: var(--type-stat);
-  font-weight: 800;
+.trait[data-style='1'] { --tc: var(--perf-slate-1); }
+.trait[data-style='2'] { --tc: var(--perf-blue); --glyph: brightness(0.15); }
+.trait[data-style='3'] { --tc: var(--perf-violet); --glyph: brightness(0.15); }
+.trait[data-style='4'] { --tc: var(--perf-gold); --glyph: brightness(0.15); }
+.trait[data-style='5'] { --tc: var(--gradient-brand); --glyph: brightness(0.15); }
+
+.traitIcon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tile-sm);
+  height: var(--tile-sm);
+  border-radius: var(--radius-sm);
+  background: var(--tc);
 }
 
-.label {
-  font: var(--type-label);
-  color: var(--ink-subtle);
+.traitIcon img {
+  width: 72%;
+  height: 72%;
+  filter: var(--glyph);
 }
 
-/* Moins de 50 parties : la ligne reste lisible mais passe au second plan. */
-.small .value,
-.small .name {
-  color: var(--ink-subtle);
+/* Objets sous chaque unité : trois tiennent dans la largeur du portrait (maquette : 11 px pour 36 px). */
+.unit {
+  --unit-item: calc((var(--unit-card) - var(--border-thick) * 2) / 3);
 }
 
+/* Le carry est déjà en grand à gauche sur mobile. */
+.unit[data-carry] {
+  display: none;
+}
+
+.cell {
+  display: none;
+}
+
+/* Peu de parties : la carte reste lisible mais passe au second plan. */
+.small .averageValue,
+.small .line b {
+  color: var(--ink-faint);
+}
+
+/*
+ * Ordinateur (maquette meta-ordinateur) : colonnes de 210 px pour le nom, puis le plateau, puis
+ * place, top 4, victoire, jouée et parties, alignées sur l'en-tête de la liste.
+ */
 @media (min-width: 1024px) {
   .row {
-    grid-template-columns: var(--row-name) minmax(0, 1fr) repeat(4, var(--row-number));
-    grid-template-areas: 'head units average top4 win play';
+    grid-template-columns: var(--meta-columns);
+    grid-template-areas: none;
     align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
+    column-gap: var(--space-3);
+    min-height: calc(var(--touch-target) * 2.1);
+    padding: 0 var(--space-4);
+    border-radius: calc(var(--radius-xl) - var(--border-thick));
   }
 
-  .foot {
-    display: contents;
+  .veil {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--surface-base) 96%, transparent) 0%,
+      color-mix(in srgb, var(--surface-base) 90%, transparent) 65%,
+      color-mix(in srgb, var(--surface-base) 55%, transparent) 100%
+    );
   }
 
-  .cell {
-    align-items: flex-end;
+  .art {
+    inset: auto 0 auto auto;
+    top: calc(var(--space-7) * -1);
+    width: 30%;
+    height: calc(100% + var(--space-7) * 2);
+    filter: blur(var(--space-2)) saturate(1.2);
+    opacity: 0.6;
   }
 
-  .foot .cell {
-    flex-direction: column;
-    align-items: flex-end;
+  .badge {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
   }
 
-  .foot .cell:nth-child(1) { grid-area: top4; }
-  .foot .cell:nth-child(2) { grid-area: win; }
-  .foot .cell:nth-child(3) { grid-area: play; }
-
-  .value {
-    font: var(--type-title);
+  .carry,
+  .pills,
+  .line,
+  .averageLabel {
+    display: none;
   }
 
-  .average .value {
+  .main {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 0;
+    padding-left: calc(var(--tile-md) + var(--space-3));
+  }
+
+  .name {
+    font-size: var(--type-title-size);
+    white-space: normal;
+  }
+
+  .subtitle {
+    display: block;
+    overflow: hidden;
+    font: var(--type-label);
+    color: var(--ink-subtle);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Une seule rangée de traits : ceux qui ne tiennent pas passent à la ligne, masquée. */
+  .traits {
+    max-height: var(--tile-sm);
+    overflow: hidden;
+    margin-top: var(--space-1);
+  }
+
+  .units {
+    grid-column: 2;
+    grid-row: 1;
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+    padding: var(--space-2) 0 0;
+    border-top: 0;
+  }
+
+  .unit[data-carry] {
+    display: block;
+  }
+
+  .average {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .averageValue {
     font: var(--type-stat);
     font-weight: 800;
   }
 
-  /* L'en-tête de la liste nomme les colonnes : libellés gardés pour les lecteurs d'écran seulement. */
-  .label {
-    position: absolute;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    width: var(--border-hairline);
-    height: var(--border-hairline);
+  .cell {
+    display: block;
+    text-align: right;
+    font: var(--type-title);
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .cell:last-child {
+    font: var(--type-label);
+    color: var(--ink-subtle);
+  }
+
+  .small .cell {
+    color: var(--ink-faint);
   }
 }

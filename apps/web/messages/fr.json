@@ -116,7 +116,9 @@
     "stage": "stage {stage}",
     "hexagonLabel": "Empreinte de jeu : {grades}",
     "items": "Objets : {items}",
-    "played": "jouée"
+    "played": "jouée",
+    "win": "victoire",
+    "games": "{count, plural, one {# partie} other {# parties}}"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -313,27 +315,26 @@
     "queue": "Classé",
     "privateNote": "Version d'essai : ces chiffres viennent d'un échantillon de parties récupérées avec une clé de développement Riot, mis à jour à la main. Ils changeront à mesure que l'échantillon grandit.",
     "popularTitle": "Les plus jouées",
-    "popularNote": "part des plateaux",
+    "popularNote": "taux de jeu",
     "tierTitle": "Tier {tier}",
     "tierNote": {
-      "S": "Place moyenne corrigée de 3,75 ou moins",
-      "A": "Place moyenne corrigée de 3,76 à 4,05",
-      "B": "Place moyenne corrigée de 4,06 à 4,35",
-      "C": "Place moyenne corrigée de 4,36 à 4,65",
-      "D": "Place moyenne corrigée au-delà de 4,65"
+      "S": "Les plus fortes du patch",
+      "A": "Solides et régulières",
+      "B": "Jouables dans le bon lobby",
+      "C": "À garder pour un bon départ",
+      "D": "Rarement payantes"
     },
     "styles": {
       "reroll": "Reroll niveau {level}",
       "level": "Niveau {level}",
       "hybrid": "Reroll niveau {reroll}, puis niveau {level}"
     },
-    "cardStyle": "{style}, {games} parties",
     "dataTitle": "Comment ces compos sont calculées",
     "dataSample": "Échantillon : {games} parties classées du serveur EUW, jouées du {from} au {to} par des joueurs Émeraude, Diamant, Maître et plus. L'API de Riot ne donne pas le patch de chaque partie.",
     "dataMethod": "Une compo regroupe les plateaux de fin de partie qui ont le même carry et le même trait principal. Le carry est l'unité qui porte le plus d'objets offensifs (au moins 2 objets complets) : un tank couvert d'objets défensifs n'est pas pris pour le carry. Le trait principal est le trait actif au palier le plus haut, hors traits uniques.",
-    "dataScore": "Le tier vient de la place moyenne corrigée : les compos peu jouées sont rapprochées de 4,5, pour qu'un petit échantillon ne paraisse pas excellent par hasard. La carte affiche la vraie place moyenne.",
+    "dataScore": "Le tier est relatif : on classe les compos par place moyenne corrigée (les compos peu jouées sont rapprochées de 4,5, pour qu'un petit échantillon ne paraisse pas excellent par hasard), puis les 6 % du haut sont en S, les 12 % suivants en A, puis 22 % en B, 25 % en C et le reste en D. Une compo qui ne fait pas mieux que 4,5 ne peut pas être S, A ou B. La carte affiche la vraie place moyenne.",
     "dataStyle": "Le style vient du carry que la compo vise. Carry à 1, 2 ou 3 PO qui finit 3 étoiles dans au moins la moitié des parties : reroll au niveau 5, 6 ou 7 (le niveau 5 pour un carry à 1 PO est contesté : certains guides conseillent de rester niveau 4). Sinon on monte : niveau 8 pour un carry à 4 PO ou moins, 9 au-delà ; un déblocage qui exige un niveau sert de plancher (Smeech 9, Sona 10). Hybride : la compo monte pour son carry, mais d'autres unités à 3 PO ou moins qui portent des objets finissent souvent 3 étoiles (reroll d'abord, montée ensuite). Ce sont les conventions des guides de joueurs (Dignitas, Kakao GG, BunnyMuffins, TFTComps), pas une mesure du moment où chaque joueur a monté.",
-    "dataLimits": "Limites : l'API donne seulement le plateau final (ni le début de partie, ni le placement sur les cases) et ne donne plus les augments choisis. Une compo bien classée n'est pas forcément la meilleure à jouer : elle est souvent prise par ceux qui ont déjà un bon départ.",
+    "dataLimits": "Limites : l'API donne seulement le plateau final (ni le début de partie, ni le placement sur les cases) et ne donne plus les augments choisis. Une compo de niveau 9, ou qui demande un déblocage au niveau 9, est avantagée : on n'atteint ce plateau qu'en survivant longtemps. Une compo bien classée n'est pas forcément la meilleure à forcer : elle est souvent jouée par ceux qui ont déjà un bon départ. Les compos vues sur moins de 0,5 % des plateaux n'ont pas de tier : sur si peu de parties, la place moyenne mesure surtout la chance du plateau final.",
     "empty": "Pas encore assez de parties pour classer des compos.",
     "styleFilter": "Style de jeu",
     "styleFilters": {
@@ -348,12 +349,36 @@
       "units": "Unités et objets",
       "avg": "place",
       "top4": "top 4",
-      "top1": "top 1",
-      "play": "jouée"
+      "win": "victoire",
+      "play": "jouée",
+      "games": "parties"
     },
-    "tierCount": "{count, plural, one {# compo} other {# compos}}",
-    "tierShow": "Afficher",
-    "tierHide": "Masquer"
+    "kicker": "Patch {patch}, {games} parties analysées",
+    "lead": "Les compos qui marchent le mieux en ce moment, classées par place moyenne. Choisis selon ton début de partie, pas l'inverse.",
+    "sampleLabel": "Échantillon :",
+    "playedShare": "{value} jouée",
+    "stylePill": {
+      "reroll": "Reroll niveau {level}",
+      "level": "Niveau {level}",
+      "hybrid": "Reroll {reroll} puis niveau {level}"
+    },
+    "subtitleCarry": "{style}, {carry} carry",
+    "subtitleReroll": "{style}, {carry} 3 étoiles",
+    "contest": {
+      "high": "Concurrence forte",
+      "medium": "Concurrence moyenne",
+      "low": "Concurrence faible"
+    },
+    "emblemsTitle": "Emblèmes du moment",
+    "emblemsNote": "place moy.",
+    "emblemsLink": "Tous les emblèmes",
+    "dataContest": "Concurrence forte, moyenne ou faible : le taux de jeu de la compo comparé aux autres (tiers du classement). Une compo très jouée a plus de chances d'être disputée dans ton lobby, puisque d'autres joueurs cherchent les mêmes unités.",
+    "sortLabel": "Trier par",
+    "lowShow": "{count, plural, one {Afficher la compo des tiers C, D et peu jouée} other {Afficher les # compos des tiers C, D et peu jouées}}",
+    "lowHide": "Masquer les tiers C, D et les compos peu jouées",
+    "noTier": "Sans tier : trop peu de parties",
+    "rareTitle": "Trop peu jouées pour un tier",
+    "rareNote": "Moins de 0,5 % des plateaux : chiffres peu fiables"
   },
   "compPage": {
     "back": "Retour à la méta",

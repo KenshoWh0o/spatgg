@@ -1,12 +1,26 @@
 /** Calcul de toutes les stats à partir des parties collectées. Fonction pure : pas de fichier, pas de réseau. */
 import type { GameData } from '@spatgg/game-data';
-import { Acc, AccMap, round, shrunk, tierOf } from './aggregate';
+import { Acc, AccMap, round, shrunk, tiersByRank } from './aggregate';
 import { indexGame, keepMatch, toBoard } from './board';
 import { clusterBoards, playStyleOf } from './comps';
 import type { Agg, Board, Comp, CompUnit, EmblemSet, RawMatch, StatsFile, TraitStats, UnitStats, ItemStats } from './types';
 
 export type Thresholds = StatsFile['meta']['thresholds'];
-export const DEFAULT_THRESHOLDS: Thresholds = { comp: 30, unitItem: 10, build: 8, emblemSet: 5, shrink: 30 };
+/**
+ * tierPick : part des plateaux en dessous de laquelle une compo n'a pas de tier (0,5 %). Sur un petit
+ * échantillon, une compo rare se résume souvent aux parties où le plateau final a tout réussi (5 unités
+ * 3 étoiles, niveau 9) : sa place moyenne mesure la chance du plateau, pas la force de la compo.
+ * Les sites de stats (MetaTFT, tactics.tools) masquent de même les compos sous un taux de jeu minimum.
+ */
+export const DEFAULT_THRESHOLDS: Thresholds = {
+  comp: 30,
+  unitItem: 10,
+  build: 8,
+  emblemSet: 5,
+  shrink: 30,
+  variant: 8,
+  tierPick: 0.005,
+};
 
 export type MatchInput = { match: RawMatch; seed?: string };
 
@@ -203,6 +217,22 @@ export function computeStats(
       })
       .sort((a, b) => b.freq - a.freq || a.avg - b.avg);
     const boardSize = Math.round(unitsOnBoard / n);
+    // Variantes : plateaux de la compo qui ont exactement le même ensemble d'unités habituelles (présentes dans au
+    // moins 10 % de ses plateaux ; une unité de passage ne crée pas de variante). Les plus jouées d'abord.
+    const usual = new Set(compUnits.filter((u) => u.freq >= 0.1).map((u) => u.id));
+    const byBoard = new AccMap<string>();
+    for (const b of list) {
+      const key = [...new Set(b.units.map((u) => u.id).filter((id) => usual.has(id)))].sort().join('+');
+      byBoard.add(key, b.placement);
+    }
+    const variantMin = Math.max(th.variant, Math.ceil(n * 0.05));
+    const variants = top(
+      byBoard
+        .entries()
+        .filter(([, a]) => a.n >= variantMin)
+        .map(([key, a]) => ({ units: key.split('+'), ...a.result(total) })),
+      4,
+    );
     const info = (u: CompUnit) => ({
       cost: gi.cost.get(u.id) ?? 4,
       threeStar: u.threeStar,
@@ -219,7 +249,8 @@ export function computeStats(
       trait,
       ...agg,
       score,
-      tier: tierOf(score),
+      tier: null,
+      contest: 'low',
       style: plan.style,
       level: plan.level,
       rerollLevel: plan.rerollLevel,
@@ -245,9 +276,19 @@ export function computeStats(
           return { id, holder: holders[0]?.[0] ?? null, ...a.result(total) };
         })
         .sort((a, b) => a.avg - b.avg),
+      variants,
     });
   }
   comps.sort((a, b) => a.score - b.score || b.n - a.n);
+  const ranked = comps.filter((c) => c.n >= Math.max(th.comp, Math.ceil(total * th.tierPick)));
+  const tiers = tiersByRank(ranked.map((c) => c.score));
+  ranked.forEach((c, i) => (c.tier = tiers[i]));
+  // Concurrence : les compos les plus jouées sont les plus disputées dans un lobby (cahier : « indicateur de
+  // difficulté et de concurrence »). Tiers de la liste des compos classées, triée par taux de jeu.
+  const byPick = [...ranked].sort((a, b) => b.pick - a.pick);
+  byPick.forEach((c, i) => (c.contest = i < byPick.length / 3 ? 'high' : i < (byPick.length * 2) / 3 ? 'medium' : 'low'));
+  // Les compos classées d'abord (par score), puis les autres (par score aussi).
+  comps.sort((a, b) => Number(a.tier === null) - Number(b.tier === null));
 
   const emblemSets: EmblemSet[] = [];
   for (const [key, byComp] of emblemSetAcc) {

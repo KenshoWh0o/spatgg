@@ -14,7 +14,7 @@ export type PickerComp = {
   href: string;
   name: string;
   style: string;
-  tier: Tier;
+  tier: Tier | null;
   icon: string;
   /** Illustration nette du carry (fond de la carte de résultat). */
   art: string | null;
@@ -244,7 +244,7 @@ export function EmblemPicker({
                     <span className={styles.resultName}>{r.comp.name}</span>
                     <span className={styles.resultStyle}>{r.comp.style}</span>
                   </div>
-                  <GradeBadge kind="tier" value={r.comp.tier} size="sm" />
+                  {r.comp.tier ? <GradeBadge kind="tier" value={r.comp.tier} size="sm" /> : null}
                 </div>
                 <div className={styles.numbers}>
                   <span>
