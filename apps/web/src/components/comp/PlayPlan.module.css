@@ -1,0 +1,92 @@
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+}
+
+/* Fil vertical entre deux niveaux : la suite des étapes se lit d'un coup d'œil. */
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: var(--tile-lg);
+  bottom: 0;
+  left: calc(var(--tile-lg) / 2 - var(--border-hairline));
+  width: var(--border-thick);
+  background: var(--divider);
+}
+
+.level {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--tile-lg);
+  height: calc(var(--tile-lg) + var(--space-3));
+  border-radius: var(--radius-md);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--surface-raised);
+}
+
+.main {
+  border-color: var(--perf-gold);
+  background: var(--perf-gold);
+  color: var(--on-gold);
+  box-shadow: var(--shadow-tile);
+}
+
+.levelLabel {
+  font: var(--type-micro);
+  font-weight: 400;
+  color: var(--ink-subtle);
+}
+
+.main .levelLabel {
+  color: var(--on-gold);
+}
+
+.levelValue {
+  font-family: var(--font-display);
+  font-size: var(--level-font);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-top: var(--space-1);
+}
+
+.text {
+  font: var(--type-body);
+  color: var(--ink-soft);
+}
+
+.units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-2);
+}
+
+.note {
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}

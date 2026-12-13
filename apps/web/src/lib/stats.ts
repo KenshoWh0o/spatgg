@@ -35,7 +35,10 @@ export const compById = new Map(stats.comps.map((c) => [c.id, c]));
 export function compName(comp: Pick<Comp, 'carry' | 'trait'>, locale: string): string {
   const trait = comp.trait ? traitById.get(comp.trait) : null;
   const carry = comp.carry ? championById.get(comp.carry) : null;
-  return [trait ? tr(trait.name, locale) : null, carry ? tr(carry.name, locale) : null].filter(Boolean).join(' ');
+  const traitLabel = trait ? tr(trait.name, locale) : null;
+  // « K/DA Akali (K/DA) » se lit « K/DA Akali » : la précision entre parenthèses répète déjà le trait.
+  const carryLabel = carry ? tr(carry.name, locale).replace(` (${traitLabel})`, '') : null;
+  return [traitLabel, carryLabel].filter(Boolean).join(' ');
 }
 
 export const championName = (id: string, locale: string) => {

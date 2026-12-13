@@ -15,6 +15,11 @@
   --unit-size: var(--unit-history);
 }
 
+.hero {
+  --unit-size: var(--unit-hero);
+  --unit-item: var(--unit-hero-item);
+}
+
 .stars {
   min-height: var(--unit-star-font);
   font-size: var(--unit-star-font);
@@ -60,4 +65,15 @@
   height: var(--unit-item);
   border-radius: calc(var(--radius-xs) / 2);
   border: var(--border-hairline) solid var(--surface-base);
+}
+
+/* Nom sous l'unité : déjà lu dans le texte alternatif du portrait, donc caché aux lecteurs d'écran. */
+.name {
+  max-width: calc(var(--unit-size) + var(--space-5));
+  overflow: hidden;
+  font: var(--type-label);
+  color: var(--ink-muted);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

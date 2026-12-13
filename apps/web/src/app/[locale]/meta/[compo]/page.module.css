@@ -1,24 +1,3 @@
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  height: var(--chip-height);
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-pill);
-  border: var(--border-hairline) solid var(--glass-border);
-  background: var(--glass-fill);
-  font: var(--type-label);
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
 .warning {
   max-width: 60ch;
   margin-top: var(--space-4);
@@ -28,60 +7,62 @@
   color: var(--ink-muted);
 }
 
-/* Les quatre chiffres clés, sur fond plein. */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.tabs {
   margin-top: var(--space-5);
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
 }
 
-.stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-4) var(--space-2);
-}
-
-.stat + .stat {
-  border-left: var(--border-hairline) solid var(--divider);
-}
-
-.statValue {
-  font: var(--type-stat);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.statLabel {
-  font: var(--type-label);
-  color: var(--ink-subtle);
-}
-
-.layout {
+/* Aperçu : une colonne sur mobile ; plateau et plan à gauche, chiffres à droite sur ordinateur. */
+.overview {
   display: grid;
   gap: var(--space-4);
-  margin-top: var(--space-4);
 }
 
 @media (min-width: 1024px) {
-  .layout {
+  .overview {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     align-items: start;
   }
 }
 
-.main,
-.aside {
+.column {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
 }
 
-/* Plateau et répartition : verre sur l'illustration ; listes chiffrées : fond plein (charte). */
+/* Unités et objets : deux colonnes dès qu'il y a la place. */
+.unitGroups,
+.holders {
+  display: grid;
+  gap: var(--space-5) var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .unitGroups,
+  .holders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--touch-target) * 8)), 1fr));
+  column-gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font: var(--type-label);
+  font-weight: 600;
+}
+
 .panel,
 .solid {
   padding: var(--space-4);
@@ -121,13 +102,14 @@
 }
 
 .board {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-2);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--unit-hero) + var(--space-5)), 1fr));
+  gap: var(--space-4) var(--space-2);
+  justify-items: center;
 }
 
-.group + .group {
-  margin-top: var(--space-4);
+.group {
+  min-width: 0;
 }
 
 .rows,

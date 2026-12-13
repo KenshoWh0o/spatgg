@@ -9,6 +9,8 @@ type Props = {
   items: TabItem[];
   label: string;
   defaultValue?: string;
+  /** Onglet choisi, si le parent le pilote (sinon Tabs garde son propre état). */
+  value?: string;
   onChange?: (id: string) => void;
   /** Préfixe des id des panneaux (aria-controls) ; le consommateur rend les panneaux. */
   panelIdPrefix?: string;
@@ -18,15 +20,16 @@ type Props = {
  * Onglets en verre (charte : Tabs). 2 à 5 onglets, libellés d'un mot.
  * Clavier : flèches gauche/droite, Début, Fin. État exposé par aria-selected.
  */
-export function Tabs({ items, label, defaultValue, onChange, panelIdPrefix }: Props) {
-  const [value, setValue] = useState(defaultValue ?? items[0]?.id);
+export function Tabs({ items, label, defaultValue, value: controlled, onChange, panelIdPrefix }: Props) {
+  const [inner, setInner] = useState(defaultValue ?? items[0]?.id);
+  const value = controlled ?? inner;
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const base = useId();
 
   const select = (index: number) => {
     const item = items[index];
     if (!item) return;
-    setValue(item.id);
+    setInner(item.id);
     onChange?.(item.id);
     refs.current[index]?.focus();
   };

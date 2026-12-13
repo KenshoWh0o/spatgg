@@ -31,6 +31,11 @@ html {
 }
 
 body {
+  /*
+   * Contexte d'empilement propre au body : les illustrations d'ambiance (z-index négatif) se
+   * peignent alors au-dessus de son fond plein. Sans cela, ce fond les recouvrait entièrement.
+   */
+  isolation: isolate;
   margin: 0;
   background: var(--surface-base);
   color: var(--ink);

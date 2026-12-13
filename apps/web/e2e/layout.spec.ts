@@ -9,6 +9,7 @@ const PAGES = [
   '/tools/reroll',
   '/tools/encounters',
   '/meta',
+  '/meta/jazz-smeech',
   '/stats',
   '/profile',
   '/emblems',

@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl';
 import styles from './UnitIcon.module.css';
 
 export type UnitItem = { src: string; name: string };
-export type UnitSize = 'board' | 'card' | 'history';
+export type UnitSize = 'board' | 'card' | 'history' | 'hero';
 
 export type UnitIconProps = {
   /** Image du champion (Data Dragon, copie locale à chaque patch). */
@@ -14,12 +14,14 @@ export type UnitIconProps = {
   /** Jusqu'à 3 objets, toujours sous l'unité qui les porte. */
   items?: UnitItem[];
   size?: UnitSize;
+  /** Nom écrit sous l'unité (plateau final d'une fiche compo). */
+  showName?: boolean;
 };
 
 const costClass = (cost: number) => (cost > 5 ? styles.c7 : styles[`c${Math.max(1, cost)}`]);
 
 /** Portrait d'unité bordé de la couleur de son coût, étoiles au-dessus, objets dessous (charte : UnitIcon). */
-export function UnitIcon({ src, name, cost, stars = 1, items = [], size = 'board' }: UnitIconProps) {
+export function UnitIcon({ src, name, cost, stars = 1, items = [], size = 'board', showName = false }: UnitIconProps) {
   const t = useTranslations('ui');
   const shown = items.slice(0, 3);
   return (
@@ -57,6 +59,11 @@ export function UnitIcon({ src, name, cost, stars = 1, items = [], size = 'board
       ) : (
         <span className={styles.itemsEmpty} />
       )}
+      {showName ? (
+        <span className={styles.name} aria-hidden="true">
+          {name}
+        </span>
+      ) : null}
     </span>
   );
 }

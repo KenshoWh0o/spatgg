@@ -1,0 +1,194 @@
+.hero {
+  /* Hauteur de l'illustration sur mobile : huit cibles tactiles, comme la maquette compo (350 px environ). */
+  --hero-art: calc(var(--touch-target) * 8);
+
+  display: grid;
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.art,
+.content {
+  grid-area: 1 / 1;
+}
+
+.art {
+  position: relative;
+  height: var(--hero-art);
+  overflow: hidden;
+  background: var(--surface-hero);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* Fondu vers le fond en haut (sous l'en-tête du site) et surtout en bas, sous le texte (charte). */
+.art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--surface-hero) 0%,
+    transparent 18%,
+    color-mix(in srgb, var(--surface-base) 20%, transparent) 50%,
+    color-mix(in srgb, var(--surface-base) 90%, transparent) 82%,
+    var(--surface-base) 100%
+  );
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: calc(var(--hero-art) + var(--space-6));
+  padding: var(--space-4) var(--gutter) 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: color-mix(in srgb, var(--surface-base) 30%, transparent);
+  backdrop-filter: blur(var(--blur-glass));
+  box-shadow: var(--shadow-glass-active);
+  color: var(--ink);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.title {
+  font: var(--type-display-l);
+  letter-spacing: var(--type-display-l-tracking);
+  text-wrap: balance;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Pastilles posées sur l'illustration : verre (charte, principe 2). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--glass-fill-strong);
+  backdrop-filter: blur(var(--blur-glass));
+  font: var(--type-label);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Les quatre chiffres clés en verre sur le bas de l'illustration (maquette compo). */
+.band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: var(--space-3) var(--space-1);
+  border-radius: var(--radius-xl);
+  border: var(--border-hairline) solid var(--glass-border);
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--blur-glass));
+  box-shadow: var(--shadow-glass);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.stat + .stat {
+  border-left: var(--border-hairline) solid var(--divider);
+}
+
+.statValue {
+  margin: 0;
+  font: var(--type-stat);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font: var(--type-micro);
+  font-weight: 400;
+  color: var(--ink-subtle);
+}
+
+/*
+ * Ordinateur : texte à gauche, illustration en portrait à droite, fondue sur ses bords dans
+ * l'ambiance floutée. Plus de débord sur les marges.
+ */
+@media (min-width: 1024px) {
+  .hero {
+    --hero-art: calc(var(--touch-target) * 9);
+
+    grid-template-columns: minmax(0, 1fr) var(--hero-art);
+    align-items: end;
+    gap: var(--space-8);
+    margin-inline: 0;
+    margin-top: var(--space-4);
+  }
+
+  .art {
+    grid-area: 1 / 2;
+    width: var(--hero-art);
+    background: none;
+    mask-image: radial-gradient(closest-side, var(--surface-base) 62%, transparent 100%);
+  }
+
+  .art::after {
+    content: none;
+  }
+
+  /* Le texte occupe toute la hauteur de l'illustration : retour en haut, titre et chiffres en bas. */
+  .content {
+    grid-area: 1 / 1;
+    align-self: stretch;
+    min-height: auto;
+    padding: var(--space-6) 0;
+  }
+
+  .title {
+    font: var(--type-display-xl);
+    letter-spacing: var(--type-display-xl-tracking);
+  }
+
+  .band {
+    max-width: calc(var(--content-narrow) + var(--space-8) * 2);
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .statValue {
+    font: var(--type-stat-xl);
+  }
+
+  .statLabel {
+    font: var(--type-label);
+  }
+}
