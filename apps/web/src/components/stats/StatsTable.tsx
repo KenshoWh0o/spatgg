@@ -7,6 +7,7 @@ import perf from '@/components/charte/perf.module.css';
 import { Icon } from '@/components/icons/Icon';
 import { averageTone } from '@/lib/perf';
 import styles from './StatsTable.module.css';
+import { matchesSearch } from '@/lib/search';
 
 export type StatsRow = {
   id: string;
@@ -65,9 +66,8 @@ export function StatsTable({
   const [query, setQuery] = useState('');
 
   const shown = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase();
     const list = rows.filter(
-      (r) => (filter == null || r.group === filter) && (!q || r.name.toLocaleLowerCase().includes(q)),
+      (r) => (filter == null || r.group === filter) && matchesSearch(r.name, query),
     );
     // Lignes fiables d'abord, puis tri ; la place se trie du meilleur (plus petit) au moins bon.
     return list.sort(
@@ -185,7 +185,7 @@ export function StatsTable({
                       <span className={styles.nameMain}>{r.name}</span>
                       <span className={styles.sub}>
                         {r.sub ? `${r.sub}, ` : ''}
-                        {t('games', { count: format.number(r.n) })}
+                        {t('games', { count: r.n })}
                       </span>
                       <span className={styles.track} aria-hidden="true">
                         <span className={`${styles.bar} ${BAR[tone]}`} style={{ inlineSize: `${Math.round(bar(r.avg) * 100)}%` }} />

@@ -238,6 +238,27 @@ describe('computeStats', () => {
     expect(strict.comps.map((c) => c.tier)).toEqual([null, null]);
     expect(strict.comps.map((c) => c.contest)).toEqual(['low', 'low']);
   });
+  it('compte une seule fois par plateau un emblème porté par deux unités', () => {
+    const doubled = (id: string) =>
+      match(
+        id,
+        [1, 2, 3, 4, 5, 6, 7, 8].map((p) =>
+          p <= 4
+            ? participant(p, [unit('B', ['Blade', 'Bow', 'Shield'], 2), unit('A', ['T1_Emblem']), unit('D', ['T1_Emblem'])], [
+                { name: 'T1', num_units: 3, style: 1, tier_current: 1 },
+              ])
+            : participant(p, [unit('C', ['Blade', 'Bow']), unit('D', [], 3)], [{ name: 'T2', num_units: 2, style: 1, tier_current: 1 }]),
+        ),
+      );
+    const s = computeStats([{ match: doubled('M1') }, { match: doubled('M2') }], game, {
+      region: 'euw1',
+      rank: 'emerald_plus',
+      thresholds: { comp: 2, unitItem: 1, build: 1, emblemSet: 1 },
+      now: new Date(Date.UTC(2026, 11, 12)),
+    });
+    const comp = s.comps.find((c) => c.id === 'B|T1')!;
+    expect(comp.emblems.find((e) => e.id === 'T1_Emblem')).toMatchObject({ n: 8 });
+  });
   it('donne les combinaisons d’emblèmes', () => {
     expect(stats.emblemSets).toEqual([
       {

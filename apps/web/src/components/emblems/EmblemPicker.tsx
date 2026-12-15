@@ -8,6 +8,7 @@ import perf from '@/components/charte/perf.module.css';
 import { Link } from '@/i18n/navigation';
 import { averageTone, type Place } from '@/lib/perf';
 import styles from './EmblemPicker.module.css';
+import { reliability } from '@/lib/reliability';
 
 export type PickerEmblem = { id: string; name: string; icon: string; trait: string };
 export type PickerUnit = Omit<UnitIconProps, 'size'> & { id: string };
@@ -60,7 +61,6 @@ function subsets<T>(list: T[], size: number): T[][] {
   if (size === 0) return [[]];
   return list.flatMap((x, i) => subsets(list.slice(i + 1), size - 1).map((rest) => [x, ...rest]));
 }
-const reliability = (n: number) => (n >= 50 ? 'high' : n >= 15 ? 'medium' : 'low');
 
 /**
  * Outil Emblèmes (maquette emblemes) : le joueur choisit lui-même 1 à 4 emblèmes (aucune lecture de partie
@@ -233,7 +233,7 @@ export function EmblemPicker({
                   <div className={styles.resultTitles}>
                     <span className={styles.resultName}>{r.comp.name}</span>
                     <span className={styles.resultMeta}>
-                      {t(r.kind, { count: format.number(r.n), covered: r.covered, total: picked.length })}, {t(`reliability.${level}`)}
+                      {t(r.kind, { count: r.n, covered: r.covered, total: picked.length })}, {t(`reliability.${level}`)}
                     </span>
                   </div>
                   <div className={styles.resultNumbers}>

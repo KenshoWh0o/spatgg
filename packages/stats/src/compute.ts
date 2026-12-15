@@ -10,7 +10,6 @@ export type Thresholds = StatsFile['meta']['thresholds'];
  * tierPick : part des plateaux en dessous de laquelle une compo n'a pas de tier (0,5 %). Sur un petit
  * échantillon, une compo rare se résume souvent aux parties où le plateau final a tout réussi (5 unités
  * 3 étoiles, niveau 9) : sa place moyenne mesure la chance du plateau, pas la force de la compo.
- * Les sites de stats (MetaTFT, tactics.tools) masquent de même les compos sous un taux de jeu minimum.
  */
 export const DEFAULT_THRESHOLDS: Thresholds = {
   comp: 30,
@@ -27,7 +26,6 @@ export type MatchInput = { match: RawMatch; seed?: string };
 const top = <T extends { n: number }>(list: T[], count: number) =>
   list.sort((a, b) => b.n - a.n || 0).slice(0, count);
 
-/** Sous-ensembles non vides d'une liste triée, jusqu'à `max` éléments. */
 /** Nombre d'unités du trait donné par un emblème sur ce plateau (0 si le trait n'est pas actif). */
 function traitUnits(b: Board, trait: string | null): number {
   return trait ? (b.traits.find((t) => t.id === trait)?.units ?? 0) : 0;
@@ -44,6 +42,7 @@ function mostCommon(map: Map<number, number> | undefined): number {
   return [...(map ?? new Map<number, number>()).entries()].sort((x, y) => y[1] - x[1] || y[0] - x[0])[0]?.[0] ?? 0;
 }
 
+/** Sous-ensembles non vides d'une liste triée, jusqu'à `max` éléments. */
 export function subsets<T>(list: T[], max: number): T[][] {
   const out: T[][] = [];
   const walk = (start: number, current: T[]) => {
@@ -190,12 +189,14 @@ export function computeStats(
         ctStyle.set(key, t.style);
       }
       const emblemItems = [...new Set(b.emblems.map((e) => e.item))].sort();
-      for (const e of b.emblems) {
-        ce.add(e.item, b.placement);
-        const h = ceHolder.get(e.item) ?? new Map<string, number>();
+      // Un même emblème porté par deux unités compte pour un plateau : n reste un nombre de plateaux.
+      for (const item of emblemItems) {
+        const e = b.emblems.find((x) => x.item === item)!;
+        ce.add(item, b.placement);
+        const h = ceHolder.get(item) ?? new Map<string, number>();
         h.set(e.holder, (h.get(e.holder) ?? 0) + 1);
-        ceHolder.set(e.item, h);
-        count(ceLevel, e.item, traitUnits(b, e.trait));
+        ceHolder.set(item, h);
+        count(ceLevel, item, traitUnits(b, e.trait));
       }
       for (const set of subsets(emblemItems, 4)) {
         const key = set.join('+');
@@ -245,7 +246,7 @@ export function computeStats(
     const byBoard = new AccMap<string>();
     for (const b of list) {
       const key = [...new Set(b.units.map((u) => u.id).filter((id) => usual.has(id)))].sort().join('+');
-      byBoard.add(key, b.placement);
+      if (key) byBoard.add(key, b.placement);
     }
     const variantMin = Math.max(th.variant, Math.ceil(n * 0.05));
     const variants = top(

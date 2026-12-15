@@ -60,7 +60,8 @@ export type Tier = 'S' | 'A' | 'B' | 'C' | 'D';
 /**
  * Part des compos dans chaque tier, de la meilleure à la plus faible (le reste va en D).
  * Les tiers sont relatifs, comme dans toute tier list : S réunit une poignée de compos, pas le quart de la liste.
- * Avec 116 compos : 7 en S, 14 en A, 26 en B, 29 en C, 40 en D.
+ * Appliquées aux compos qui ont un tier (62 sur 116 dans l'échantillon du 12 décembre 2026) : 4 en S, 7 en A,
+ * 14 en B, 15 en C, 22 en D.
  */
 export const TIER_SHARE: [Tier, number][] = [
   ['S', 0.06],

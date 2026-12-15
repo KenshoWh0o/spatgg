@@ -121,7 +121,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
           <span className={styles.rowName}>{item ? tr(item.name, locale) : e.id}</span>
           <span className={styles.rowSub}>
             {e.holder ? `${t('emblemOn', { unit: label(e.holder) })}, ` : ''}
-            {t('games', { count: format.number(e.n) })}
+            {t('games', { count: e.n })}
           </span>
         </span>
         <span className={`${styles.rowValue} ${TEXT[averageTone(e.avg)]}`}>{format.number(e.avg, two)}</span>
@@ -318,7 +318,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
                       </span>
                       <span className={styles.buildText}>
                         <span className={styles.rowName}>{t('buildTitle')}</span>
-                        <span className={styles.rowSub}>{t('games', { count: format.number(build.n) })}</span>
+                        <span className={styles.rowSub}>{t('games', { count: build.n })}</span>
                       </span>
                       <span className={`${styles.rowValue} ${TEXT[averageTone(build.avg)]}`}>{format.number(build.avg, two)}</span>
                     </div>
@@ -333,7 +333,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
                           {item ? <img src={item.icon} alt="" className={styles.itemIcon} loading="lazy" decoding="async" /> : null}
                           <span className={styles.rowMain}>
                             <span className={styles.itemName}>{item ? tr(item.name, locale) : i.id}</span>
-                            <span className={styles.rowSub}>{t('games', { count: format.number(i.n) })}</span>
+                            <span className={styles.rowSub}>{t('games', { count: i.n })}</span>
                           </span>
                           <span className={`${styles.itemValue} ${TEXT[averageTone(i.avg)]}`}>{format.number(i.avg, two)}</span>
                         </li>
@@ -374,7 +374,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
                         ].join(', ') || t('variantMain')}
                   </span>
                   <span className={styles.rowSub}>
-                    {t('games', { count: format.number(v.n) })}, {t('variantTop4', { rate: pct(v.top4) })}
+                    {t('games', { count: v.n })}, {t('variantTop4', { rate: pct(v.top4) })}
                   </span>
                 </span>
                 <span className={`${styles.rowValue} ${TEXT[averageTone(v.avg)]}`}>{format.number(v.avg, two)}</span>
@@ -407,7 +407,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
         pills={[
           tm(`stylePill.${comp.style}`, styleValues(comp)),
           tm(`contest.${comp.contest}`),
-          t('games', { count: format.number(comp.n) }),
+          t('games', { count: comp.n }),
         ]}
         stats={[
           { value: format.number(comp.avg, two), label: t('avg'), tone: TEXT[averageTone(comp.avg)] },

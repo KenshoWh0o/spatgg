@@ -1,3 +1,4 @@
+import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import en from '../messages/en.json';
 import fr from '../messages/fr.json';
@@ -35,5 +36,17 @@ describe('textes FR et EN', () => {
   it('affichent le texte légal de Riot en anglais dans les deux langues', () => {
     expect(f.get('footer.legal')).toBe(e.get('footer.legal'));
     expect(f.get('footer.legal')).toMatch(/Riot Games/);
+  });
+
+  it('accordent « partie » au nombre (1 partie, 2 parties)', () => {
+    const tf = createTranslator({ locale: 'fr', messages: fr });
+    const te = createTranslator({ locale: 'en', messages: en });
+    for (const key of ['statsPage.games', 'compPage.games', 'emblemsPage.exact'] as const) {
+      expect(tf(key, { count: 1 })).toBe('1 partie');
+      expect(tf(key, { count: 2 })).toBe('2 parties');
+      expect(te(key, { count: 1 })).toBe('1 game');
+    }
+    expect(tf('compPage.placementLabel', { place: 1, count: 1 })).toBe('1re place : 1 partie');
+    expect(tf('emblemsPage.partial', { count: 1, covered: 2, total: 3 })).toBe('1 partie avec 2 de tes 3 emblèmes');
   });
 });

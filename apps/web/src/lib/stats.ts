@@ -14,8 +14,7 @@ export const stats = raw as unknown as StatsFile;
  */
 export const statsVisible = process.env.SPATGG_STATS !== 'off';
 
-/** En dessous de ce nombre de plateaux, un chiffre est grisé (peu fiable). */
-export const RELIABLE = 50;
+export { RELIABLE } from './reliability';
 
 const short = (id: string) =>
   id
@@ -80,12 +79,6 @@ export function statsDate(locale: string): string {
 /** Condition de déblocage d'un champion (premier texte des conditions), par identifiant. */
 export const unlockById = new Map(game.unlocks.map((u) => [u.champion, u]));
 
-/** Fiabilité d'un échantillon : au moins 50 plateaux fiable, 15 à confirmer, sinon peu fiable. */
-export function reliability(n: number): 'high' | 'medium' | 'low' {
-  if (n >= RELIABLE) return 'high';
-  if (n >= 15) return 'medium';
-  return 'low';
-}
 
 /** Une compo prête pour CompCard : plateau type trié par coût, objets des porteurs, 3 étoiles si fréquent. */
 export function compCardProps(comp: Comp, locale: string) {
