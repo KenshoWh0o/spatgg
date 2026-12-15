@@ -70,7 +70,7 @@
 
 ---
 
-### Tâche 1 : corrections de la relecture
+### Task 1: corrections de la relecture
 
 **Fichiers :**
 - Créer : `apps/web/src/lib/search.ts`, `apps/web/src/lib/reliability.ts`, `apps/web/test/search.test.ts`
@@ -100,7 +100,7 @@
 - [ ] Recalculer les stats avec `MATCHES_DIR=/tmp/claude-0/s/900779311127/scratchpad/riot/matches pnpm -s stats:compute`. Vérifier que le diff ne touche que les emblèmes portés en double et `generatedAt`.
 - [ ] `pnpm -s lint && pnpm -s typecheck && pnpm test` au vert, puis commit.
 
-### Tâche 2 : charte « Prisme 2 » (tokens et polices)
+### Task 2: charte « Prisme 2 » (tokens et polices)
 
 **Fichiers :**
 - Modifier : `docs/tokens.json` (version 2), `packages/tokens/test/build.test.ts`, `apps/web/src/app/fonts.ts`, `apps/web/src/styles/global.css`, `apps/web/src/components/meta/CompRow.module.css` (paliers de traits)
@@ -163,7 +163,7 @@ Nouveaux tokens de taille :
   - colorer les paliers de traits : `data-style` 1 = bronze, 2 = argent, 3 = unique, 4 = or, 5 = chromatique.
 - [ ] Contrôles au vert. Faire des captures 390 et 1440 de `/`, `/meta` et `/stats` (vérifier qu'aucune page n'est cassée). Commit.
 
-### Tâche 3 : coquille (en-tête, navigation, pied de page)
+### Task 3: coquille (en-tête, navigation, pied de page)
 
 **Fichiers :**
 - Modifier : `apps/web/src/components/layout/{nav-items.ts,SiteHeader.tsx,SiteHeader.module.css,TopNav.module.css,BottomNav.module.css,SiteFooter.module.css}`, `apps/web/test/nav-items.test.ts`, `apps/web/e2e/layout.spec.ts`, et les messages si besoin
@@ -181,7 +181,7 @@ Nouveaux tokens de taille :
 - [ ] **e2e :** l'en-tête et la barre du bas ne recouvrent pas le pied de page. « Profil » n'apparaît plus dans les menus.
 - [ ] Contrôles au vert. Commit, puis **push A** (tâches 1 à 3). Vérifier le site en ligne avec Playwright.
 
-### Tâche 4 : données client et palette de recherche (Ctrl+K)
+### Task 4: données client et palette de recherche (Ctrl+K)
 
 **Fichiers :**
 - Créer :
@@ -246,7 +246,7 @@ searchEntries(entries: SearchEntry[], query: string, limit = 12): SearchEntry[] 
   - Échap ferme et rend le focus.
 - [ ] Contrôles au vert. Commit.
 
-### Tâche 5 : infobulles (survol, focus, appui long)
+### Task 5: infobulles (survol, focus, appui long)
 
 **Fichiers :**
 - Créer : `apps/web/src/components/tips/TipLayer.tsx` et son `.module.css`, `apps/web/src/lib/tips.ts`, `apps/web/test/tips.test.ts`, `apps/web/e2e/tips.spec.ts`
@@ -279,7 +279,7 @@ searchEntries(entries: SearchEntry[], query: string, limit = 12): SearchEntry[] 
   - avec `hasTouch`, un appui long de 600 ms affiche l'infobulle sans changer d'adresse.
 - [ ] Contrôles au vert. Commit.
 
-### Tâche 6 : page Méta
+### Task 6: page Méta
 
 **Fichiers :**
 - Modifier : `apps/web/src/components/meta/CompRow.tsx` et son `.module.css`, `apps/web/src/app/[locale]/meta/page.tsx` et son `.module.css`, `apps/web/src/lib/stats.ts` (+ `compTeamCode`), les messages, `apps/web/e2e/meta.spec.ts`
@@ -318,7 +318,7 @@ searchEntries(entries: SearchEntry[], query: string, limit = 12): SearchEntry[] 
 - [ ] Écrire le code.
 - [ ] Contrôles au vert. Faire des captures 390 et 1440 et les critiquer, puis commit et **push B** (tâches 4 à 6), et vérifier en ligne.
 
-### Tâche 7 : fiche compo
+### Task 7: fiche compo
 
 **Fichiers :**
 - Modifier : `apps/web/src/app/[locale]/meta/[compo]/page.tsx`, `apps/web/src/components/comp/CompHero.tsx` et son `.module.css`, `apps/web/e2e/comp.spec.ts`
@@ -337,7 +337,7 @@ searchEntries(entries: SearchEntry[], query: string, limit = 12): SearchEntry[] 
 - [ ] Écrire le code.
 - [ ] Contrôles au vert. Commit.
 
-### Tâche 8 : Stats
+### Task 8: Stats
 
 **Fichiers :**
 - Modifier : `apps/web/src/components/stats/StatsView.tsx`, `StatsTable.tsx` et leurs `.module.css`, `apps/web/e2e/stats.spec.ts`
@@ -357,7 +357,7 @@ searchEntries(entries: SearchEntry[], query: string, limit = 12): SearchEntry[] 
 - [ ] Écrire le code.
 - [ ] Contrôles au vert. Commit.
 
-### Tâche 9 : accueil
+### Task 9: accueil
 
 **Fichiers :**
 - Modifier : `apps/web/src/app/[locale]/page.tsx` et son `.module.css`, les messages `home.*`, `apps/web/e2e/home.spec.ts`
@@ -378,7 +378,7 @@ searchEntries(entries: SearchEntry[], query: string, limit = 12): SearchEntry[] 
 - [ ] Écrire le code.
 - [ ] Contrôles au vert. Commit, puis **push C** (tâches 7 à 9), et vérifier en ligne.
 
-### Tâche 10 : Emblèmes, outils et charte
+### Task 10: Emblèmes, outils et charte
 
 **Fichiers :**
 - Modifier :
@@ -388,7 +388,7 @@ searchEntries(entries: SearchEntry[], query: string, limit = 12): SearchEntry[] 
 
 - [ ] Faire des captures 390 et 1440 de chaque page d'outil. Corriger, puis contrôles au vert, puis commit.
 
-### Tâche 11 : vérification finale et documents
+### Task 11: vérification finale et documents
 
 - [ ] Faire tourner tous les contrôles et tout l'e2e.
 - [ ] Faire des captures 390 et 1440 de toutes les pages, et une critique écrite de chacune.
