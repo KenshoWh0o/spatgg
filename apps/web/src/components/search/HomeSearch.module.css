@@ -1,0 +1,64 @@
+/*
+ * Grand champ de l'accueil : fond plein, bord fin, loupe à gauche, texte d'exemple, raccourci clavier à droite
+ * sur ordinateur. Sur un écran étroit, le texte d'exemple se coupe sur une ligne (le nom accessible reste entier).
+ */
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--content-narrow);
+  min-height: calc(var(--touch-target) + var(--space-3));
+  margin-top: var(--space-5);
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border: var(--border-hairline) solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-panel);
+  box-shadow: var(--shadow-glass-active);
+  color: var(--ink-subtle);
+  font: var(--type-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.field:hover {
+  border-color: var(--glass-highlight);
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+}
+
+.icon {
+  flex: none;
+  color: var(--ink-muted);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shortcut {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .field {
+    font: var(--type-title);
+    font-weight: 400;
+  }
+}
+
+@media (min-width: 1024px) {
+  .shortcut {
+    display: block;
+    flex: none;
+    padding: var(--border-thick) var(--space-2);
+    border: var(--border-hairline) solid var(--glass-border);
+    border-radius: var(--radius-xs);
+    font: var(--type-label);
+    color: var(--ink-subtle);
+  }
+}

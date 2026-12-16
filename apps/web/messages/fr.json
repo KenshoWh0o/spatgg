@@ -26,13 +26,27 @@
     "legalTranslation": "spatgg n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc."
   },
   "home": {
-    "title": "Cherche un joueur",
-    "intro": "Riot ID et région, comme dans le client. Profils de toutes les régions.",
-    "searchLabel": "Riot ID",
-    "searchPlaceholder": "Nom#TAG",
-    "regionLabel": "Région",
-    "searchButton": "Rechercher",
-    "searchSoon": "La recherche de joueurs arrive avec les profils.",
+    "title": "Méta et stats de TFT",
+    "intro": "Compos, objets, champions et emblèmes, mesurés sur {count, plural, one {# partie classée} other {# parties classées}} Émeraude et plus sur EUW.",
+    "search": "Cherche une compo, un champion, un objet…",
+    "patch": {
+      "badge": "Patch en cours",
+      "title": "Patch {patch}",
+      "set": "Set {set} : {name}",
+      "published": "Notes publiées par Riot le {date}.",
+      "updates": "{count, plural, one {Mise à jour de mi-patch le {last}.} other {# mises à jour de mi-patch, la dernière le {last}.}}",
+      "statsOn": "Les stats de spatgg portent encore sur le patch {patch} ({dates}).",
+      "cta": "Lire les notes de patch de Riot"
+    },
+    "topComps": {
+      "title": "Top compos du patch {patch}",
+      "more": "Voir toute la méta"
+    },
+    "emblems": {
+      "title": "Emblèmes du moment",
+      "note": "Place moyenne, patch {patch}",
+      "link": "Quelle compo jouer avec tes emblèmes"
+    },
     "toolsTitle": "Outils",
     "tools": {
       "planner": {
@@ -51,18 +65,6 @@
         "title": "Rencontres",
         "text": "Ce que fait chaque rencontre"
       }
-    },
-    "patch": {
-      "badge": "Patch en cours",
-      "title": "Patch {patch}",
-      "set": "Set {set} : {name}",
-      "released": "Sorti le {released}.",
-      "updated": "Sorti le {released}, mis à jour le {updated}.",
-      "cta": "Lire les notes de patch de Riot"
-    },
-    "topComps": {
-      "title": "Top compos du patch",
-      "more": "Voir toute la méta"
     }
   },
   "soon": {

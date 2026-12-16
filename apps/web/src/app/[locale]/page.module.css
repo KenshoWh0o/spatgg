@@ -1,66 +1,21 @@
-.search {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  max-width: var(--content-narrow);
-  margin-top: var(--space-5);
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
-  border-radius: var(--radius-xl);
-  background: var(--glass-fill);
-  border: var(--border-hairline) solid var(--glass-border);
-  box-shadow: var(--shadow-glass-active);
+/* Haut de page : titre et grand champ de recherche ; sur ordinateur, la carte du patch à droite. */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 
-.input {
-  flex-grow: 1;
-  min-width: 0;
-  height: var(--touch-target);
-  border: 0;
-  background: transparent;
-  font: var(--type-title);
-  outline: none;
-}
+/* Sur ordinateur, la carte descend comme le titre (PageIntro hero) : les deux colonnes partent de la même ligne. */
+@media (min-width: 1024px) {
+  .top {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: var(--space-8);
+  }
 
-.input::placeholder {
-  color: var(--ink-subtle);
-}
-
-.region {
-  height: var(--tab-height);
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
-  border: var(--border-hairline) solid var(--glass-border);
-  background: var(--glass-fill);
-  font: var(--type-label);
-  font-weight: 600;
-}
-
-.go {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--perf-gold);
-  color: var(--on-gold);
-  box-shadow: var(--shadow-tile);
-}
-
-.search :disabled {
-  cursor: not-allowed;
-}
-
-.go:disabled,
-.region:disabled {
-  opacity: 0.55;
-}
-
-.soon {
-  margin-top: var(--space-2);
-  font: var(--type-label);
-  color: var(--ink-subtle);
+  .patchBlock {
+    margin-top: var(--space-8);
+  }
 }
 
 .section {
@@ -73,88 +28,34 @@
 
 .sectionHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-1) var(--space-3);
 }
 
 .sectionNote {
   font: var(--type-label);
   color: var(--ink-subtle);
-  white-space: nowrap;
 }
 
-.tools {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 1024px) {
-  .tools {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.tool {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  height: 100%;
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--glass-fill);
-  border: var(--border-hairline) solid var(--glass-border);
-  box-shadow: var(--shadow-glass);
-  text-decoration: none;
-  color: var(--ink);
-}
-
-.tool:hover {
-  color: var(--ink);
-  background: var(--glass-fill-strong);
-}
-
-.toolIcon {
-  display: flex;
+/* Lien de fin de section : cible tactile pleine hauteur. */
+.more {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: var(--unit-card);
-  height: var(--unit-card);
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--perf-violet) 16%, transparent);
-  color: var(--perf-violet-pale);
-}
-
-.toolTitle {
-  font: var(--type-body);
-  font-weight: 700;
-}
-
-.toolText {
+  min-height: var(--touch-target);
+  margin-top: var(--space-1);
   font: var(--type-label);
-  color: var(--ink-subtle);
-}
-
-/* Haut de page : sur ordinateur, la recherche à gauche et la carte du patch à droite. */
-.top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-}
-
-@media (min-width: 1024px) {
-  .top {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
-    gap: var(--space-8);
-  }
+  font-weight: 600;
 }
 
 /* Carte du patch (maquette accueil) : verre sombre bordé d'or, badge, numéro, dates, lien vers les notes. */
+.patchBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
 .patch {
   position: relative;
   display: flex;
@@ -211,54 +112,230 @@
   color: var(--link);
 }
 
-/* Rangée d'illustrations qui défile à l'horizontale, jusqu'aux bords de l'écran sur mobile. */
-.rail {
-  display: flex;
-  gap: var(--space-3);
-  margin: var(--space-3) calc(var(--gutter) * -1) 0;
-  padding: 0 var(--gutter) var(--space-2);
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding: 0 var(--gutter);
-  scrollbar-width: none;
-}
-
-.railItem {
-  flex: 0 0 calc(var(--touch-target) * 3.5);
-  scroll-snap-align: start;
+/* Sous la carte : sur quel patch portent nos stats, quand Riot a déjà publié le suivant. */
+.patchNote {
+  margin: 0;
+  padding: 0 var(--space-4);
+  font: var(--type-label);
+  color: var(--ink-soft);
 }
 
 /*
- * Sur ordinateur, plus de défilement : une grille qui garde autant d'affiches qu'il en tient
- * sur une ligne (6, puis 8 sur grand écran), au lieu d'une rangée coupée au bord de l'écran.
+ * Top compos : les lignes de la page Méta (CompRow), chacune précédée de sa lettre de tier. Mobile : pastille
+ * sur le coin du portrait. Ordinateur : colonne des lettres à gauche, en-tête des colonnes au-dessus des lignes.
  */
+.topComps {
+  --home-tier: var(--touch-target);
+}
+
+.columns {
+  display: none;
+}
+
+.comps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comp {
+  position: relative;
+}
+
+.comp[data-tier='S'] { --tier-ink: var(--perf-gold); }
+.comp[data-tier='A'] { --tier-ink: var(--perf-violet); }
+.comp[data-tier='B'] { --tier-ink: var(--perf-blue); }
+.comp[data-tier='C'] { --tier-ink: var(--ink-muted); }
+
+.tier {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: var(--tile-sm);
+  height: var(--tile-sm);
+  border: var(--border-hairline) solid var(--divider);
+  border-radius: var(--radius-sm);
+  background: var(--surface-base);
+  font: var(--type-tile);
+  color: var(--tier-ink, var(--ink-subtle));
+  pointer-events: none;
+}
+
 @media (min-width: 1024px) {
-  .rail {
+  .columns {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    margin-inline: 0;
-    padding: 0;
-    overflow: visible;
+    grid-template-columns: var(--meta-columns);
+    grid-template-areas: var(--meta-head);
+    column-gap: var(--space-3);
+    margin: var(--space-3) 0 0 calc(var(--home-tier) + var(--space-4));
+    padding: 0 var(--space-3);
+    border: var(--border-hairline) solid transparent;
+    font: var(--type-label);
+    color: var(--ink-subtle);
   }
 
-  .railItem:nth-child(n + 7) {
-    display: none;
+  .columns [data-area='main'] { grid-area: main; }
+  .columns [data-area='units'] { display: none; grid-area: units; }
+  .columns [data-area='average'] { grid-area: average; text-align: right; }
+  .columns [data-area='top4'] { grid-area: top4; text-align: right; }
+  .columns [data-area='win'] { grid-area: win; text-align: right; }
+  .columns [data-area='play'] { grid-area: play; text-align: right; }
+  .columns [data-area='copy'] { grid-area: copy; text-align: center; }
+
+  .comps {
+    margin-top: var(--space-2);
+  }
+
+  .comp {
+    display: grid;
+    grid-template-columns: var(--home-tier) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-4);
+  }
+
+  .tier {
+    position: static;
+    display: block;
+    min-width: 0;
+    height: auto;
+    border: 0;
+    background: none;
+    font: var(--type-display-l);
+    letter-spacing: var(--type-display-l-tracking);
+    text-align: center;
   }
 }
 
-@media (min-width: 1400px) {
-  .rail {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
-
-  .railItem:nth-child(n + 7) {
+@media (min-width: 1280px) {
+  .columns [data-area='units'] {
     display: block;
   }
 }
 
-.more {
-  display: inline-block;
-  margin-top: var(--space-2);
+/* Emblèmes et outils : l'un sous l'autre, côte à côte sur ordinateur. */
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .lower:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+/* Emblèmes du moment : icône (infobulle de l'objet), trait et porteur habituel, place moyenne. */
+.emblems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emblem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--border-hairline) solid var(--divider);
+  background: var(--surface-panel);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.emblem:hover {
+  color: var(--ink);
+  background: var(--surface-raised);
+}
+
+.emblemIcon {
+  width: var(--stat-icon);
+  height: var(--stat-icon);
+  border-radius: var(--radius-sm);
+}
+
+.emblemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.emblemName {
+  overflow: hidden;
+  font: var(--type-body);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.emblemSub {
   font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
+.emblemValue {
+  font: var(--type-stat);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Outils : deux colonnes de cartes. */
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--glass-fill);
+  border: var(--border-hairline) solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.tool:hover {
+  color: var(--ink);
+  background: var(--glass-fill-strong);
+}
+
+.toolIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--unit-card);
+  height: var(--unit-card);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--perf-violet) 16%, transparent);
+  color: var(--perf-violet-pale);
+}
+
+.toolTitle {
+  font: var(--type-body);
+  font-weight: 700;
+}
+
+.toolText {
+  font: var(--type-label);
+  color: var(--ink-subtle);
 }

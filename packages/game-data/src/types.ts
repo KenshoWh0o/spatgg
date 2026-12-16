@@ -15,8 +15,20 @@ export type Status = 'official' | 'derived' | 'community' | 'unknown';
 
 export type Source = { label: string; url: string; status: Status; checkedAt: string };
 
-/** Notes de patch officielles de Riot (dates au format AAAA-MM-JJ). */
-export type PatchNotes = { released: string; updates: string[]; url: Localized; checkedAt: string };
+/**
+ * Notes de patch officielles de Riot (dates au format AAAA-MM-JJ).
+ * - published : date de publication des notes (horodatage de l'article de Riot), qui précède en général
+ *   la mise en ligne du patch ; Riot ne l'écrit pas dans l'article.
+ * - updates : mises à jour de mi-patch, d'après les intertitres datés en tête des notes.
+ * - newer : patch suivant déjà publié par Riot, quand les données du site portent encore sur ce patch-ci.
+ */
+export type PatchNotes = {
+  published: string;
+  updates: string[];
+  url: Localized;
+  checkedAt: string;
+  newer?: { patch: string; published: string; url: Localized };
+};
 
 /**
  * Palier d'un trait. `minUnits` est le seuil retenu ; si `exact` est faux, le seuil réel est quelque part

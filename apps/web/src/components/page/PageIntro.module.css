@@ -29,9 +29,11 @@
   letter-spacing: var(--type-display-l-tracking);
 }
 
+/* Titre géant : sur deux lignes, des lignes de longueur proche plutôt qu'un mot seul en bas. */
 .hero .title {
   font: var(--type-display-xl);
   letter-spacing: var(--type-display-xl-tracking);
+  text-wrap: balance;
 }
 
 .text {

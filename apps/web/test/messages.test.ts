@@ -49,4 +49,15 @@ describe('textes FR et EN', () => {
     expect(tf('compPage.placementLabel', { place: 1, count: 1 })).toBe('1re place : 1 partie');
     expect(tf('emblemsPage.partial', { count: 1, covered: 2, total: 3 })).toBe('1 partie avec 2 de tes 3 emblèmes');
   });
+
+  it('accordent les mises à jour de mi-patch au nombre (carte du patch de l’accueil)', () => {
+    const tf = createTranslator({ locale: 'fr', messages: fr });
+    const te = createTranslator({ locale: 'en', messages: en });
+    expect(tf('home.patch.updates', { count: 1, last: '8 décembre' })).toBe('Mise à jour de mi-patch le 8 décembre.');
+    expect(tf('home.patch.updates', { count: 3, last: '8 décembre' })).toBe(
+      '3 mises à jour de mi-patch, la dernière le 8 décembre.',
+    );
+    expect(te('home.patch.updates', { count: 1, last: 'December 8' })).toBe('Mid-patch update on December 8.');
+    expect(te('home.patch.updates', { count: 3, last: 'December 8' })).toBe('3 mid-patch updates, the latest on December 8.');
+  });
 });

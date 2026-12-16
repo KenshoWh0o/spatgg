@@ -1,28 +1,6 @@
-/*
- * Colonnes du tableau sur ordinateur, partagées par l'en-tête des colonnes et chaque ligne (CompRow lit
- * --meta-columns et --meta-areas) : de 1024 à 1279 px, les unités passent sous la ligne ; à partir de
- * 1280 px, elles tiennent dans la ligne, entre le nom et les chiffres.
- */
+/* Colonne des lettres de tier sur ordinateur ; les colonnes du tableau viennent de CompRow (compTableClass). */
 .page {
   --tier-column: calc(var(--touch-target) * 1.75);
-  --meta-name: calc(var(--touch-target) * 4.5);
-  --meta-number: calc(var(--touch-target) * 1.5);
-}
-
-@media (min-width: 1024px) {
-  .page {
-    --meta-columns: minmax(0, 1fr) repeat(4, var(--meta-number)) var(--touch-target);
-    --meta-areas: 'main average top4 win play copy' 'units units units units units units';
-    --meta-head: 'main average top4 win play copy';
-  }
-}
-
-@media (min-width: 1280px) {
-  .page {
-    --meta-columns: var(--meta-name) minmax(0, 1fr) repeat(4, var(--meta-number)) var(--touch-target);
-    --meta-areas: 'main units average top4 win play copy';
-    --meta-head: 'main units average top4 win play copy';
-  }
 }
 
 .empty {

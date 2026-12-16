@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import type { Comp } from '@spatgg/stats';
-import { CompRow } from '@/components/meta/CompRow';
+import { CompRow, compTableClass } from '@/components/meta/CompRow';
 import { MetaSearch } from '@/components/meta/MetaSearch';
 import { ComingSoon } from '@/components/page/ComingSoon';
 import { DataNotes } from '@/components/page/DataNotes';
@@ -74,7 +74,7 @@ export default async function Page() {
     t('rowMeta', { style: t(`stylePill.${comp.style}`, styleValues(comp)), contest: t(`contestInline.${comp.contest}`) });
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${compTableClass}`}>
       <PageIntro title={t('title')} intro={t('scope', { count: stats.meta.games, dates })} />
 
       <div className={styles.toolbar}>

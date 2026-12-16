@@ -8,6 +8,12 @@ import styles from './CompRow.module.css';
 
 const TEXT = { gold: perf.textGold, violet: perf.textViolet, blue: perf.textBlue, faint: perf.textFaint };
 
+/**
+ * Classe à poser sur l'élément qui contient l'en-tête des colonnes et les lignes (CompRow) : elle définit les
+ * colonnes du tableau sur ordinateur (--meta-columns, --meta-areas, --meta-head).
+ */
+export const compTableClass = styles.table;
+
 export type CompRowUnit = Omit<UnitIconProps, 'size'> & { carry?: boolean };
 
 /** Trait actif du plateau type : identifiant (infobulle), icône, nombre d'unités, palier atteint (1 bronze … 5 chromatique). */
@@ -41,7 +47,7 @@ export type CompRowProps = {
  * un appui court ouvre la fiche.
  * Mobile : carte, carry en grand à gauche, nom, style, traits et chiffres, place moyenne à droite, puis les
  * autres unités sur une seule ligne, qui rétrécissent pour tenir (unit-row-min à unit-row).
- * Ordinateur : ligne de tableau alignée sur l'en-tête des colonnes (--meta-columns, --meta-areas de la page) ;
+ * Ordinateur : ligne de tableau alignée sur l'en-tête des colonnes (--meta-columns, --meta-areas de compTableClass) ;
  * les unités, avec leur nom dessous, sont sous la ligne (1024 px) ou dans la ligne (1280 px et plus).
  */
 export function CompRow(props: CompRowProps) {
