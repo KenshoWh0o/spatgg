@@ -71,11 +71,14 @@ export function EmblemPicker({
   comps,
   sets,
   unitNames,
+  patch,
 }: {
   emblems: PickerEmblem[];
   comps: PickerComp[];
   sets: PickerSet[];
   unitNames: Record<string, string>;
+  /** Patch des parties comptées, dit à côté du titre des compos conseillées. */
+  patch: string;
 }) {
   const t = useTranslations('emblemsPage');
   const format = useFormatter();
@@ -223,7 +226,7 @@ export function EmblemPicker({
           <h2 id="results-title" className={styles.heading}>
             {t('resultsTitle')}
           </h2>
-          <span className={styles.headingNote}>{t('resultsNote')}</span>
+          <span className={styles.headingNote}>{t('resultsNote', { patch })}</span>
         </div>
         {!picked.length ? <p className={styles.note}>{t('empty')}</p> : null}
         {picked.length && !results.length ? <p className={styles.note}>{t('noData')}</p> : null}

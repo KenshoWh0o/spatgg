@@ -7,6 +7,7 @@ import { MetaSearch } from '@/components/meta/MetaSearch';
 import { ComingSoon } from '@/components/page/ComingSoon';
 import { DataNotes } from '@/components/page/DataNotes';
 import { PageIntro } from '@/components/page/PageIntro';
+import { game } from '@/lib/game';
 import { TIERS, type Tier } from '@/lib/perf';
 import { normalizeSearch } from '@/lib/search';
 import { compCardProps, compTeamCode, RELIABLE, stats, statsVisible, styleValues } from '@/lib/stats';
@@ -75,7 +76,7 @@ export default async function Page() {
 
   return (
     <div className={`${styles.page} ${compTableClass}`}>
-      <PageIntro title={t('title')} intro={t('scope', { count: stats.meta.games, dates })} />
+      <PageIntro title={t('title')} intro={t('scope', { patch: game.meta.patch, count: stats.meta.games, dates })} />
 
       <div className={styles.toolbar}>
         <MetaSearch />

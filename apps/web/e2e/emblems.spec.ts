@@ -2,6 +2,13 @@ import { expect, test } from '@playwright/test';
 
 /** Emblèmes : cases d'emblèmes choisis, grille, compos conseillées (maquette emblemes). */
 test.describe('emblèmes', () => {
+  test('la note des compos conseillées dit sur quel patch portent les chiffres', async ({ page }) => {
+    await page.goto('/emblems');
+    await expect(page.getByText('parties du patch 19.1 avec ces emblèmes', { exact: true })).toBeVisible();
+    await page.goto('/en/emblems');
+    await expect(page.getByText('games on patch 19.1 with these emblems', { exact: true })).toBeVisible();
+  });
+
   test('toucher un emblème affiche des compos, la case pleine l’enlève', async ({ page }) => {
     await page.goto('/emblems');
     await expect(page.getByText('0 sur 4 choisis')).toBeVisible();

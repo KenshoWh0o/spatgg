@@ -30,8 +30,8 @@ Vérifié le 13 décembre 2026 sur nos 3 000 parties brutes (24 000 fiches de jo
 - 2 999 parties classées (file 1100), serveur EUW, joueurs Émeraude et plus, jouées du 6 au 12 décembre 2026 ; 23 992 plateaux.
 - Parties par jour : 1 le 6, 1 le 7, 26 le 8, 58 le 9, 291 le 10, 778 le 11 et 1 844 le 12 décembre.
 - Patch 19.1 : notes publiées par Riot le 1er décembre 2026 ; mise en ligne le 2 décembre d'après Liquipedia (source secondaire). Les notes officielles datent trois mises à jour de mi-patch : le 2, le 7 (corrections de bugs seulement) et le 8 décembre (partie « Mises à jour de mi-patch », [FR](https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-1/) et [EN](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/)). Au plus 28 parties (0,9 %) datent du 6 au 8 décembre et peuvent être antérieures à la mise à jour du 8 décembre. Nous jugeons l'effet négligeable et ne le corrigeons pas.
-- Patch 19.2 : notes publiées par Riot le 15 décembre 2026 ([FR](https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-2/) et [EN](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/)) ; mise en ligne le 16 décembre d'après Liquipedia (source secondaire, non confirmée par Riot). **Toutes les stats du site portent encore sur le 19.1.** L'accueil le dit sous la carte du patch et la page Stats l'affiche ; la page Méta ne le dit pas (partie 6).
-- Comme il n'y a qu'un rang, une région, une file et un patch, ils sont affichés comme informations, et non comme filtres. Depuis Prisme 2, la Méta écrit la file, la région et le rang dans une phrase ; la page Stats montre le patch et le rang dans une pastille (partie 6).
+- Patch 19.2 : notes publiées par Riot le 15 décembre 2026 ([FR](https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-2/) et [EN](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/)) ; mise en ligne le 16 décembre d'après Liquipedia (source secondaire, non confirmée par Riot). **Toutes les stats du site portent encore sur le 19.1.** L'accueil le dit sous la carte du patch ; la Méta, la fiche compo, les Emblèmes et les Stats écrivent le numéro de patch à côté de leurs chiffres (ajouté sur les trois premières après la relecture, partie 6).
+- Comme il n'y a qu'un rang, une région, une file et un patch, ils sont affichés comme informations, et non comme filtres. Depuis Prisme 2, la Méta écrit le patch, la file, la région et le rang dans une phrase, et la page Stats écrit le patch et le rang en simple texte à côté de son titre.
 
 ## 3. Choix de méthode de spatgg
 
@@ -57,7 +57,7 @@ Vérifié le 13 décembre 2026 sur nos 3 000 parties brutes (24 000 fiches de jo
 Les 10 maquettes sont dessinées avec la charte « Prisme » d'origine : fond violet très sombre (`#17142E`), verre dépoli sur la barre de navigation et sur des cartes et des panneaux (de 2 à 11 éléments en verre par maquette), Bricolage Grotesque pour les titres et les chiffres. Le site suit depuis le 15 décembre 2026 la charte « Prisme 2 » (décision dans le cahier, « Décisions validées ») :
 
 - fond plus sombre et moins violet (`surface-base` : `#13121B`), avec des surfaces pleines pour les panneaux ;
-- verre dépoli seulement sur les barres de navigation et les en-têtes illustrés ; les chiffres sont toujours sur fond plein ;
+- verre dépoli seulement sur les barres de navigation et les en-têtes illustrés ; les chiffres sont toujours sur fond plein (une exception reste : le panneau du plateau du planificateur, partie 6) ;
 - rayons plus petits, selon la taille de l'élément ;
 - Archivo en largeur resserrée (axe de largeur à 75 %) pour les titres, les chiffres et les lettres de tier, au lieu de Bricolage Grotesque ; le logotype reste en Bricolage Grotesque ;
 - paliers de traits aux couleurs du jeu (bronze, argent, unique, or, chromatique), au lieu de l'échelle de performance.
@@ -98,9 +98,8 @@ Conforme : filtre de style, lignes regroupées par tier, colonnes avec tri, tier
 
 | Écart | Statut |
 | --- | --- |
-| Pas d'en-tête illustré : un titre, une phrase de portée (nombre de parties, file, région, rang, dates), puis la liste. | Choix de spatgg (Prisme 2 : liste d'abord, aucun bandeau décoratif au-dessus des données). |
-| File, région et rang sont écrits dans cette phrase, et non en pastilles. | Choix de spatgg : des pastilles qui ne filtrent rien sont de faux boutons. |
-| Le numéro de patch n'apparaît plus sur la page ; il était dans l'ancien en-tête. | Pas encore fait : retiré à la tâche 6 de Prisme 2, à remettre (partie 6). |
+| Pas d'en-tête illustré : un titre, une phrase de portée (patch, nombre de parties, file, région, rang, dates), puis la liste. | Choix de spatgg (Prisme 2 : liste d'abord, aucun bandeau décoratif au-dessus des données). |
+| Patch, file, région et rang sont écrits dans cette phrase, et non en pastilles. | Choix de spatgg : des pastilles qui ne filtrent rien sont de faux boutons. |
 | Pas de « Les plus jouées » ni de colonne latérale ; « Emblèmes du moment » est passé sur l'accueil. | Choix de spatgg (Prisme 2 : liste d'abord). |
 | Lettres de tier géantes dans une colonne collante à gauche sur ordinateur ; en-tête de tier collant sur mobile. | Choix de spatgg : l'élément marquant de Prisme 2. |
 | Un champ « Filtrer les compos » (unité, trait ou compo) remplace la loupe de la maquette. | Choix de spatgg : le champ est visible tout de suite. |
@@ -121,7 +120,7 @@ Conforme : en-tête illustré, onglets Aperçu, Objets, Unités et Variantes, pl
 | La montée de niveau vient de modèles, pas de parties mesurées. | Impossible (partie 1) ; la page le dit. |
 | Bouton « Copier le code d'équipe », absent de la maquette. | Demande du porteur du projet (« faut le code d'équipe officiel pour pouvoir importer dans le jeu »). |
 
-Changements de Prisme 2 sur cette page (choix de spatgg) : style, concurrence et nombre de parties en une ligne de texte au lieu de pastilles ; bloc « Objets des carrys » dans l'aperçu, avec un lien vers l'onglet Objets ; emblèmes utiles dans la colonne de droite sur ordinateur ; plateau à 5 unités par rangée dès 360 pixels de large ; plus d'illustration floutée derrière la page (le bandeau garde celle du carry) ; sections sur fond plein ; infobulles sur chaque unité et chaque objet.
+Changements de Prisme 2 sur cette page (choix de spatgg) : style, concurrence, nombre de parties et patch (ajouté après la relecture, partie 6) en une ligne de texte au lieu de pastilles ; bloc « Objets des carrys » dans l'aperçu, avec un lien vers l'onglet Objets ; emblèmes utiles dans la colonne de droite sur ordinateur ; plateau à 5 unités par rangée dès 360 pixels de large ; plus d'illustration floutée derrière la page (le bandeau garde celle du carry) ; sections sur fond plein ; infobulles sur chaque unité et chaque objet.
 
 ### Stats (`stats-mobile`)
 
@@ -132,7 +131,7 @@ Conforme : catégories, recherche, filtres de type, tableau avec place moyenne, 
 | Pas de podium de trois. | Choix de spatgg (Prisme 2) : il répétait les 3 premières lignes du tableau. |
 | Les éléments vus dans moins de 50 parties sont regroupés en bas du tableau, sous l'intertitre « Moins de 50 parties : chiffres peu fiables ». | Choix de spatgg : l'explication est là où les chiffres peu fiables apparaissent. |
 | Sur ordinateur, catégories et filtres sont dans une colonne collante à gauche ; sur mobile, dans des rangées qui défilent en largeur. L'en-tête du tableau reste visible au défilement. | Mise en page (la maquette est mobile seulement). |
-| La pastille « Patch 19.1, Émeraude et plus » a l'air d'un bouton et n'en est pas un. | Pas encore fait (partie 6). |
+| « Patch 19.1, Émeraude et plus » est écrit en simple texte à côté du titre, et non dans une pastille. | Choix de spatgg : une pastille qui ne filtre rien a l'air d'un bouton (même règle que la Méta ; corrigé après la relecture, partie 6). |
 | Pas de catégorie Augments. | Impossible (partie 1). |
 | Pas de page détail par élément ni de comparateur. | Pas encore fait. |
 | Pas de courbe d'évolution au fil des patchs. | Impossible pour l'instant : version masquée et un seul patch collecté. |
@@ -182,7 +181,7 @@ Conforme : plateau en hexagones avec niveau, liste des traits et paliers, filtre
 
 ## 6. Relecture des pages (16 décembre 2026)
 
-Méthode : 17 adresses capturées en entier, à 390 pixels de large (écran tactile) et à 1 440 pixels, sur une version de production lancée en local (code du commit `f0b4fba`). Chaque page répond (code 200, et 404 pour l'adresse inexistante, comme prévu) et aucune ne défile en largeur. Le reste est mon jugement à la lecture des captures, pas une mesure, sauf quand un chiffre est donné. Les points « à revoir » ne sont pas corrigés dans la refonte : ils ont le statut « Pas encore fait », sauf mention.
+Méthode : 17 adresses capturées en entier, à 390 pixels de large (écran tactile) et à 1 440 pixels, sur une version de production lancée en local (code du commit `f0b4fba`). Chaque page répond (code 200, et 404 pour l'adresse inexistante, comme prévu) et aucune ne défile en largeur. Le reste est mon jugement à la lecture des captures, pas une mesure, sauf quand un chiffre est donné. Les points « à revoir » ne sont pas corrigés dans la refonte : ils ont le statut « Pas encore fait », sauf mention. Les points « Corrigé après la relecture » l'ont été le 16 décembre 2026, avec un test chacun, puis vérifiés par des captures de la Méta, d'une fiche compo, des Emblèmes et des Stats aux mêmes largeurs.
 
 **Accueil, en français et en anglais**
 
@@ -192,32 +191,35 @@ Méthode : 17 adresses capturées en entier, à 390 pixels de large (écran tact
 **Méta**
 
 - Bien : sur mobile, la liste commence vers 350 pixels du haut, après le champ de filtre, les filtres de style et la ligne de tri. Sur ordinateur, les lettres de tier géantes collent à gauche et chaque compo tient sur une ligne (unités, chiffres, code).
-- À revoir : le numéro de patch n'apparaît nulle part sur la page, alors que le 19.2 est sorti et que les chiffres portent sur le 19.1. Il était dans l'en-tête avant la tâche 6 de Prisme 2.
+- Corrigé après la relecture : le numéro de patch n'apparaissait nulle part sur la page, alors que le 19.2 est sorti et que les chiffres portent sur le 19.1 (il était dans l'en-tête avant la tâche 6 de Prisme 2). La phrase de portée commence maintenant par « Patch 19.1 : ».
 
 **Fiche compo**
 
 - Bien : bandeau avec l'illustration du carry, lettre de tier, 4 chiffres, bouton de copie du code, onglets. Sur ordinateur, plateau final, objets des carrys et montée de niveau à gauche ; répartition des places, emblèmes utiles et déblocages à droite.
-- À revoir : sur mobile, le plateau n'est visible qu'en partie sur le premier écran. La fiche ne dit pas non plus le patch (elle ne l'a jamais dit).
+- À revoir : sur mobile, le plateau n'est visible qu'en partie sur le premier écran.
+- Corrigé après la relecture : la fiche ne disait pas le patch (elle ne l'avait jamais dit) ; le bandeau finit maintenant par « … parties du patch 19.1 ». Détail restant : sur mobile, « 19.1 » peut tomber seul sur la ligne suivante (vu à 390 pixels de large).
 
 **Stats** (objets, champions, traits, emblèmes, à débloquer)
 
 - Bien : en-tête du tableau collant ; sur ordinateur, catégories et filtres dans une colonne collante ; recherche et filtres de coût ou de type ; lignes peu fiables regroupées sous un intertitre.
 - À revoir :
-  - la pastille « Patch 19.1, Émeraude et plus » a l'air d'un bouton (bordure, hauteur de pastille, fond en verre) mais ne fait rien. C'est contraire au principe « aucun faux bouton » de Prisme 2, appliqué à la Méta mais pas ici, et Prisme 2 réserve le verre aux barres de navigation et aux en-têtes illustrés ;
   - sur mobile, les rangées de catégories et de filtres défilent en largeur et coupent le dernier libellé visible (« À débloq… », « Radie… ») : c'est voulu pour montrer qu'il y a une suite, mais personne ne l'a vérifié auprès de joueurs ;
   - sur mobile, les noms d'emblèmes sont coupés (« Emblème de Garde du c… ») : le préfixe « Emblème de » prend la place du nom utile ;
   - « À débloquer » : la condition de déblocage est coupée à une ligne, sur mobile comme sur ordinateur ;
   - sur ordinateur, la page est limitée en largeur : à 1 440 pixels, une bande vide d'environ 220 pixels (lu sur la capture) reste à droite, alors que la Méta occupe toute la largeur.
+- Corrigé après la relecture : la pastille « Patch 19.1, Émeraude et plus » avait l'air d'un bouton (bordure, hauteur de pastille, fond en verre) mais ne faisait rien, contre le principe « aucun faux bouton » de Prisme 2 (appliqué à la Méta mais pas ici) et contre sa règle du verre. C'est maintenant du simple texte gris, sans bordure ni fond.
 
 **Emblèmes**
 
 - Bien : quatre cases, grille de 21 emblèmes avec infobulles, compte « x sur 4 choisis », explication « Comment c'est calculé » repliée. Sur ordinateur, choix à gauche et compos conseillées à droite.
 - À revoir : sur mobile, le choix des emblèmes occupe tout le premier écran et les compos conseillées arrivent loin dessous : après chaque choix, il faut descendre pour voir l'effet.
+- Corrigé après la relecture : la note à côté de « Compos conseillées » ne disait pas le patch ; elle dit maintenant « parties du patch 19.1 avec ces emblèmes ».
 
 **Planificateur**
 
 - Bien : sur ordinateur, plateau et champions côte à côte ; traits ; bouton de copie du code désactivé tant que le plateau est vide, avec une phrase qui le dit ; champ pour coller un code du jeu.
 - À revoir : sur mobile, le plateau et la grille de champions ne tiennent pas ensemble sur l'écran : en touchant un champion dans la grille, on ne voit pas où il se pose.
+- À revoir : le panneau du plateau garde le verre dépoli de la première charte (fond translucide et flou), alors que Prisme 2 réserve le verre aux barres de navigation et aux en-têtes illustrés (relevé à la relecture finale).
 
 **Objets**
 

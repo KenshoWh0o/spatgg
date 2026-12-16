@@ -472,6 +472,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
           style: tm(`stylePill.${comp.style}`, styleValues(comp)),
           contest: tm(`contestInline.${comp.contest}`),
           count: comp.n,
+          patch: game.meta.patch,
         })}
         stats={[
           { value: format.number(comp.avg, two), label: t('avg'), tone: TEXT[averageTone(comp.avg)] },

@@ -12,7 +12,10 @@
   }
 }
 
-/* En-tête de la maquette stats : titre à gauche, échantillon en pastille à droite. */
+/*
+ * En-tête : titre à gauche, échantillon (patch et rang) à droite, en simple texte : il ne filtre rien,
+ * donc rien ne doit lui donner l'air d'un bouton (Prisme 2 : aucun faux bouton).
+ */
 .head {
   display: flex;
   flex-wrap: wrap;
@@ -27,15 +30,9 @@
 }
 
 .sample {
-  display: inline-flex;
-  align-items: center;
-  height: var(--chip-height);
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-sm);
-  border: var(--border-hairline) solid var(--glass-border);
-  background: var(--glass-fill-strong);
   font: var(--type-label);
   font-weight: 600;
+  color: var(--ink-muted);
   white-space: nowrap;
 }
 

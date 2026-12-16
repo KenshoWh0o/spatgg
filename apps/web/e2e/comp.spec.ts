@@ -13,6 +13,14 @@ async function compHref(page: Page, withCode: boolean) {
 }
 
 test.describe('fiche compo', () => {
+  test('le bandeau dit sur quel patch portent les chiffres de la compo', async ({ page }) => {
+    const href = await compHref(page, true);
+    await page.goto(href);
+    await expect(page.getByRole('main').getByText(/\d parties du patch 19\.1$/)).toBeVisible();
+    await page.goto(`/en${href}`);
+    await expect(page.getByRole('main').getByText(/\d games on patch 19\.1$/)).toBeVisible();
+  });
+
   test('l’en-tête copie le code d’équipe et le plateau tient dans le premier écran', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     const href = await compHref(page, true);

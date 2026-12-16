@@ -74,7 +74,7 @@ export default async function Page() {
   return (
     <>
       <PageIntro title={t('title')} intro={t('intro')} />
-      <EmblemPicker emblems={emblems} comps={comps} sets={sets} unitNames={unitNames} />
+      <EmblemPicker emblems={emblems} comps={comps} sets={sets} unitNames={unitNames} patch={game.meta.patch} />
       <DataNotes
         title={t('dataTitle')}
         notes={[t('rules'), tm('dataSample', sample), tm('privateNote'), t('dataMethod'), t('dataLimit')]}

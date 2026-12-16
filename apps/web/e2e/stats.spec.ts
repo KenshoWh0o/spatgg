@@ -14,6 +14,17 @@ const rows = (page: Page) => page.locator('tbody tr:has(td)');
 const games = (text: string) => Number(text.match(/([\d\s]+) parties?/)![1].replace(/\D/g, ''));
 
 test.describe('stats', () => {
+  test('le patch et le rang de l’échantillon sont du texte, pas une pastille qui a l’air d’un bouton', async ({ page }) => {
+    await page.goto('/stats');
+    const sample = page.getByText('Patch 19.1, Émeraude et plus', { exact: true });
+    await expect(sample).toBeVisible();
+    const look = await sample.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { border: style.borderTopWidth, background: style.backgroundColor };
+    });
+    expect(look).toEqual({ border: '0px', background: 'rgba(0, 0, 0, 0)' });
+  });
+
   test('les objets s’ouvrent par défaut, et aucune catégorie n’a de podium', async ({ page }) => {
     for (const path of ['/stats', '/stats/champions', '/stats/traits']) {
       await page.goto(path);
