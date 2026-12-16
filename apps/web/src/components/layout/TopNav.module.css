@@ -2,25 +2,20 @@
   display: none;
 }
 
+/* Liens posés directement sur le verre de l'en-tête (plus de capsule autour). */
 @media (min-width: 1024px) {
   .nav {
     display: flex;
     gap: var(--space-1);
-    padding: var(--space-1);
-    border-radius: var(--radius-xl);
-    background: var(--surface-nav);
-    border: var(--border-hairline) solid var(--glass-border);
-    box-shadow: var(--shadow-glass);
-    backdrop-filter: blur(var(--blur-nav));
   }
 }
 
 .link {
   display: flex;
   align-items: center;
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-pill);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
   text-decoration: none;
   font: var(--type-body);
   font-weight: 500;
@@ -29,11 +24,11 @@
 
 .link:hover {
   color: var(--ink);
+  background: var(--glass-fill);
 }
 
 .link[aria-current='page'] {
   font-weight: 600;
   color: var(--ink);
   background: var(--glass-fill-strong);
-  box-shadow: var(--shadow-glass-active);
 }

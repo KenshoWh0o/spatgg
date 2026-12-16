@@ -1,15 +1,15 @@
+/* Barre collée au bas de l'écran sur mobile, pleine largeur, en verre presque opaque. */
 .nav {
   position: fixed;
-  z-index: 10;
-  left: var(--space-4);
-  right: var(--space-4);
-  bottom: var(--space-6);
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
-  padding: var(--space-1);
-  border-radius: var(--radius-2xl);
+  height: var(--bottom-nav);
+  padding: var(--space-1) var(--space-2);
   background: var(--surface-nav);
-  border: var(--border-hairline) solid var(--glass-border);
-  box-shadow: var(--shadow-glass), var(--shadow-float);
+  border-top: var(--border-hairline) solid var(--divider);
   backdrop-filter: blur(var(--blur-nav));
 }
 
@@ -19,20 +19,30 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
+  gap: var(--border-thick);
   min-height: var(--touch-target);
-  padding: var(--space-2) 0;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
   text-decoration: none;
   font: var(--type-nav);
   color: var(--ink-muted);
 }
 
+/* Onglet actif : pastille derrière l'icône, libellé en blanc. */
+.link > svg {
+  box-sizing: content-box;
+  padding: var(--border-hairline) var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
 .link[aria-current='page'],
 .current {
   color: var(--ink);
+  font-weight: 600;
+}
+
+.link[aria-current='page'] > svg,
+.current > svg {
   background: var(--glass-fill-strong);
-  box-shadow: var(--shadow-glass-active);
 }
 
 @media (min-width: 1024px) {
@@ -47,4 +57,6 @@
   position: static;
   display: flex;
   max-width: var(--content-narrow);
+  border: var(--border-hairline) solid var(--divider);
+  border-radius: var(--radius-lg);
 }

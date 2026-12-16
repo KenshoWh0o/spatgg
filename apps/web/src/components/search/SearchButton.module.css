@@ -1,0 +1,59 @@
+/* Mobile : loupe seule, cible tactile de 44 px. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0;
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--ink);
+  background: var(--glass-fill);
+}
+
+.label,
+.shortcut {
+  display: none;
+}
+
+/* Ordinateur : faux champ « Rechercher … Ctrl K » posé sur le verre de l'en-tête. */
+@media (min-width: 1024px) {
+  .button {
+    justify-content: flex-start;
+    width: var(--search-width);
+    min-height: var(--control-height);
+    padding: 0 var(--space-2) 0 var(--space-3);
+    border-color: var(--glass-border);
+    background: var(--glass-fill);
+    font: var(--type-body);
+  }
+
+  .button:hover {
+    border-color: var(--glass-highlight);
+    background: var(--glass-fill-strong);
+  }
+
+  .label {
+    display: block;
+    flex: 1;
+    text-align: left;
+    color: var(--ink-subtle);
+  }
+
+  .shortcut {
+    display: block;
+    padding: var(--border-thick) var(--space-2);
+    border: var(--border-hairline) solid var(--glass-border);
+    border-radius: var(--radius-xs);
+    font: var(--type-micro);
+    color: var(--ink-subtle);
+  }
+}

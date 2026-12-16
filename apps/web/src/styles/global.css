@@ -11,6 +11,12 @@
   /* Marge latérale commune à l'en-tête, au contenu et au pied de page (alignés sur le même bord). */
   --gutter: var(--space-5);
 
+  /* Haut des éléments collants et des ancres : juste sous l'en-tête collant du site. */
+  --sticky-top: calc(var(--header-height) + var(--space-3));
+
+  /* Barre de navigation du bas (mobile) : une cible tactile et un peu d'air, plus son trait du haut. */
+  --bottom-nav: calc(var(--touch-target) + 2 * var(--space-1) + var(--border-hairline));
+
   color-scheme: dark;
 }
 
@@ -28,6 +34,8 @@
 
 html {
   background: var(--surface-base);
+  /* Une ancre (#section) ne s'arrête pas sous l'en-tête collant. */
+  scroll-padding-top: var(--sticky-top);
 }
 
 body {

@@ -218,7 +218,7 @@
 
   .aside {
     position: sticky;
-    top: var(--space-6);
+    top: var(--sticky-top);
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }

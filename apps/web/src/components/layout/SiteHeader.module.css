@@ -1,14 +1,22 @@
+/* Collé en haut de l'écran ; le verre laisse deviner l'illustration de la page qui passe dessous. */
 .header {
-  position: relative;
-  z-index: 2;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--header-height);
+  background: var(--surface-nav);
+  border-bottom: var(--border-hairline) solid var(--divider);
+  backdrop-filter: blur(var(--blur-nav));
+}
+
+.inner {
   display: flex;
   align-items: center;
   gap: var(--space-6);
-  width: 100%;
+  height: 100%;
   max-width: calc(var(--content-max) + 2 * var(--gutter));
-  min-height: var(--touch-target);
   margin: 0 auto;
-  padding: var(--space-4) var(--gutter) 0;
+  padding: 0 var(--gutter);
 }
 
 .logo {
@@ -20,4 +28,10 @@
 .lockup {
   width: auto;
   height: var(--logo-height);
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
 }

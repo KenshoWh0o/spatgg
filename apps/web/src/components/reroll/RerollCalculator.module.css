@@ -33,7 +33,7 @@
 @media (max-width: 1023px) {
   .hero {
     position: sticky;
-    top: 0;
+    top: var(--header-height);
     z-index: 2;
     flex-direction: row;
     align-items: center;
@@ -67,7 +67,7 @@
 
   .controls {
     position: sticky;
-    top: var(--space-6);
+    top: var(--sticky-top);
   }
 }
 

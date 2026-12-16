@@ -36,16 +36,80 @@ for (const width of WIDTHS) {
   });
 }
 
+/** Compte les demandes de recherche (événement « spatgg:search » écouté par la palette). */
+async function countSearches(page: import('@playwright/test').Page) {
+  await page.evaluate(() => {
+    const w = window as unknown as { searches: number };
+    w.searches = 0;
+    window.addEventListener('spatgg:search', () => (w.searches += 1));
+  });
+  return () => page.evaluate(() => (window as unknown as { searches: number }).searches);
+}
+
 test.describe('mobile', () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  test('la barre du bas ne cache pas la fin du texte légal', async ({ page }) => {
+  test("l'en-tête et la barre du bas laissent voir tout le pied de page", async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const header = await page.getByRole('banner').boundingBox();
+    const first = await page.locator('footer > *').first().boundingBox();
     const legal = await page.locator('footer p').last().boundingBox();
     const nav = await page.getByRole('navigation', { name: 'Navigation principale' }).boundingBox();
-    expect(legal && nav).toBeTruthy();
+    expect(header && first && legal && nav).toBeTruthy();
+    expect(first!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
     expect(legal!.y + legal!.height).toBeLessThanOrEqual(nav!.y);
+  });
+
+  test('la barre du bas propose Méta, Stats, Emblèmes et Outils, sans Profil', async ({ page }) => {
+    await page.goto('/meta');
+    const nav = page.getByRole('navigation', { name: 'Navigation principale' });
+    await expect(nav.getByRole('link')).toHaveText(['Méta', 'Stats', 'Emblèmes', 'Outils']);
+    await expect(nav.getByRole('link', { name: 'Méta' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test("la loupe de l'en-tête demande la recherche", async ({ page }) => {
+    await page.goto('/');
+    const searches = await countSearches(page);
+    const button = page.getByRole('banner').getByRole('button', { name: 'Rechercher' });
+    const box = await button.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    await expect(async () => {
+      await button.click();
+      expect(await searches()).toBeGreaterThan(0);
+    }).toPass();
+  });
+});
+
+test.describe('ordinateur', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('la barre du haut propose Accueil, Méta, Stats, Emblèmes et Outils, sans Profil', async ({ page }) => {
+    await page.goto('/tools/reroll');
+    const nav = page.getByRole('banner').getByRole('navigation', { name: 'Navigation principale' });
+    await expect(nav.getByRole('link')).toHaveText(['Accueil', 'Méta', 'Stats', 'Emblèmes', 'Outils']);
+    await expect(nav.getByRole('link', { name: 'Outils' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test("l'en-tête reste en haut de l'écran quand on fait défiler", async ({ page }) => {
+    await page.goto('/stats');
+    await page.mouse.wheel(0, 1500);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    const header = await page.getByRole('banner').boundingBox();
+    expect(header!.y).toBe(0);
+  });
+
+  test('le bouton Rechercher montre le raccourci clavier et demande la recherche', async ({ page }) => {
+    await page.goto('/');
+    const searches = await countSearches(page);
+    const button = page.getByRole('banner').getByRole('button', { name: 'Rechercher' });
+    await expect(button).toContainText('Ctrl K');
+    await expect(button).toHaveAttribute('aria-keyshortcuts', 'Control+K Meta+K');
+    await expect(async () => {
+      await button.click();
+      expect(await searches()).toBeGreaterThan(0);
+    }).toPass();
   });
 });
 
