@@ -1,14 +1,21 @@
+/*
+ * Mobile : bandeau illustré de quatre cibles tactiles (176 px) avec le retour en haut et le titre posé sur
+ * son bas, puis les chiffres et le bouton de code sous le bandeau, sur fond plein.
+ */
 .hero {
-  /* Hauteur de l'illustration sur mobile : huit cibles tactiles, comme la maquette compo (350 px environ). */
-  --hero-art: calc(var(--touch-target) * 8);
+  --hero-art: calc(var(--touch-target) * 4);
 
   display: grid;
+  grid-template-areas:
+    'banner'
+    'facts';
   margin-inline: calc(-1 * var(--gutter));
 }
 
 .art,
-.content {
-  grid-area: 1 / 1;
+.back,
+.heading {
+  grid-area: banner;
 }
 
 .art {
@@ -22,39 +29,33 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 20%;
+  object-position: 50% 25%;
 }
 
-/* Fondu vers le fond en haut (sous l'en-tête du site) et surtout en bas, sous le texte (charte). */
+/* Fondu vers le fond sous le titre (charte : en-tête de compo, son carry). */
 .art::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    var(--surface-hero) 0%,
-    transparent 18%,
-    color-mix(in srgb, var(--surface-base) 20%, transparent) 50%,
-    color-mix(in srgb, var(--surface-base) 90%, transparent) 82%,
+    transparent 25%,
+    color-mix(in srgb, var(--surface-base) 70%, transparent) 70%,
     var(--surface-base) 100%
   );
 }
 
-.content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  min-height: calc(var(--hero-art) + var(--space-6));
-  padding: var(--space-4) var(--gutter) 0;
-}
-
+/* Verre permis ici : le bouton est posé sur l'illustration. */
 .back {
+  position: relative;
   display: inline-flex;
+  align-self: start;
   align-items: center;
   justify-content: center;
+  justify-self: start;
   width: var(--touch-target);
   height: var(--touch-target);
+  margin: var(--space-3) var(--gutter);
   border-radius: var(--radius-pill);
   border: var(--border-hairline) solid var(--glass-border);
   background: color-mix(in srgb, var(--surface-base) 30%, transparent);
@@ -64,16 +65,18 @@
 }
 
 .heading {
+  position: relative;
   display: flex;
+  align-self: end;
   align-items: center;
   gap: var(--space-3);
-  margin-top: auto;
+  padding: 0 var(--gutter);
 }
 
 .titles {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -83,36 +86,29 @@
   text-wrap: balance;
 }
 
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-/* Pastilles posées sur l'illustration : verre (charte, principe 2). */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--glass-fill-strong);
-  backdrop-filter: blur(var(--blur-glass));
+.meta {
+  margin: 0;
   font: var(--type-label);
-  font-weight: 600;
   color: var(--ink-soft);
 }
 
-/* Les quatre chiffres clés en verre sur le bas de l'illustration (maquette compo). */
+.facts {
+  display: flex;
+  grid-area: facts;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--gutter) 0;
+}
+
+/* Les quatre chiffres clés sur fond plein : jamais de verre sous un chiffre (Prisme 2). */
 .band {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: var(--space-3) var(--space-1);
-  border-radius: var(--radius-xl);
-  border: var(--border-hairline) solid var(--glass-border);
-  background: var(--glass-fill);
-  backdrop-filter: blur(var(--blur-glass));
-  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-lg);
+  border: var(--border-hairline) solid var(--divider);
+  background: var(--surface-panel);
 }
 
 .stat {
@@ -141,37 +137,57 @@
 }
 
 /*
- * Ordinateur : texte à gauche, illustration en portrait à droite, fondue sur ses bords dans
- * l'ambiance floutée. Plus de débord sur les marges.
+ * Ordinateur : un seul bandeau plein, retour et titre sur la première ligne, chiffres et code sur la
+ * seconde ; l'illustration occupe la droite, fondue sur sa gauche. Elle garde au plus sa taille réelle
+ * (384 px), donc reste nette.
  */
 @media (min-width: 1024px) {
   .hero {
-    --hero-art: calc(var(--touch-target) * 9);
+    --hero-art: calc(var(--touch-target) * 8);
 
-    grid-template-columns: minmax(0, 1fr) var(--hero-art);
-    align-items: end;
-    gap: var(--space-8);
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'back heading'
+      '. facts';
+    align-items: center;
+    gap: var(--space-4);
     margin-inline: 0;
     margin-top: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    overflow: hidden;
+    border: var(--border-hairline) solid var(--divider);
+    border-radius: var(--radius-xl);
+    background: var(--surface-hero);
   }
 
   .art {
-    grid-area: 1 / 2;
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    z-index: -1;
+    grid-area: auto;
     width: var(--hero-art);
+    height: auto;
     background: none;
-    mask-image: radial-gradient(closest-side, var(--surface-base) 62%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent, var(--surface-base) 60%);
   }
 
   .art::after {
     content: none;
   }
 
-  /* Le texte occupe toute la hauteur de l'illustration : retour en haut, titre et chiffres en bas. */
-  .content {
-    grid-area: 1 / 1;
-    align-self: stretch;
-    min-height: auto;
-    padding: var(--space-6) 0;
+  .back {
+    grid-area: back;
+    align-self: center;
+    margin: 0;
+  }
+
+  .heading {
+    grid-area: heading;
+    align-self: center;
+    padding: 0;
   }
 
   .title {
@@ -179,9 +195,16 @@
     letter-spacing: var(--type-display-xl-tracking);
   }
 
+  .facts {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 0;
+  }
+
   .band {
-    max-width: calc(var(--content-narrow) + var(--space-8) * 2);
-    padding: var(--space-4) var(--space-2);
+    flex: 0 1 calc(var(--touch-target) * 12);
+    padding: var(--space-3) var(--space-2);
   }
 
   .statValue {

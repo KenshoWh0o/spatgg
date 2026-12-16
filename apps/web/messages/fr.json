@@ -339,11 +339,6 @@
       "level": "Niveau {level}",
       "hybrid": "Reroll {reroll} puis niveau {level}"
     },
-    "contest": {
-      "high": "Concurrence forte",
-      "medium": "Concurrence moyenne",
-      "low": "Concurrence faible"
-    },
     "dataContest": "Concurrence forte, moyenne ou faible : le taux de jeu de la compo comparé aux autres (tiers du classement). Une compo très jouée a plus de chances d'être disputée dans ton lobby, puisque d'autres joueurs cherchent les mêmes unités.",
     "sortLabel": "Trier par",
     "lowShow": "{count, plural, one {Afficher la compo des tiers C, D et peu jouée} other {Afficher les # compos des tiers C, D et peu jouées}}",
@@ -423,7 +418,12 @@
     "variantTop4": "top 4 {rate}",
     "noVariants": "Pas assez de parties pour comparer des variantes.",
     "dataLevels": "Montée de niveau : repères des guides de joueurs (TFTComps, BunnyMuffins, Dignitas, Kakao GG) choisis selon le style de la compo. L'API de Riot ne donne que le niveau final : ces stages ne sont pas mesurés et n'ont pas encore été relus par un joueur de haut niveau.",
-    "dataAugments": "Pas d'onglet Augments : depuis fin 2024, l'API de Riot ne donne plus les augments choisis dans une partie (annonce de Mortdog, game designer de TFT). Aucune stat d'augment n'est donc possible à partir de nos données."
+    "dataAugments": "Pas d'onglet Augments : depuis fin 2024, l'API de Riot ne donne plus les augments choisis dans une partie (annonce de Mortdog, game designer de TFT). Aucune stat d'augment n'est donc possible à partir de nos données.",
+    "heroMeta": "{style}, {contest}, {count, plural, one {# partie} other {# parties}}",
+    "carryItemsTitle": "Objets des carrys",
+    "carryItemsNote": "build complet le plus joué",
+    "allItems": "Tous les objets",
+    "carryTopItems": "Objets les plus portés"
   },
   "statsPage": {
     "title": "Stats",

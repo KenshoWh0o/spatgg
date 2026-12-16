@@ -9,48 +9,44 @@ export type HeroStat = { value: string; label: string; tone?: string };
 
 type Props = {
   title: string;
-  /** Illustration nette du carry (charte : « En-tête de compo : son carry »). */
+  /** Illustration du carry (384 px de côté) : bandeau sous le titre sur mobile, à droite sur ordinateur. */
   art: string;
   /** null : trop peu de parties pour un tier (la pastille disparaît). */
   tier: Tier | null;
   tierLabel: string;
   back: { href: string; label: string };
-  /** Pastilles sous le titre : style de jeu, nombre de parties… */
-  pills: ReactNode[];
+  /** Ligne de portée en texte simple (aucun faux bouton) : style, concurrence, nombre de parties. */
+  meta: string;
   stats: HeroStat[];
+  /** À côté des chiffres : le bouton « Copier le code d'équipe ». */
+  action: ReactNode;
 };
 
 /**
- * En-tête d'une fiche compo (maquette compo-mobile) : illustration du carry, pastille de tier et
- * titre posés dessus, puis les quatre chiffres clés dans un bandeau en verre. Sur ordinateur,
- * l'illustration passe à droite en portrait : elle ne fait que 512 px, l'étirer la rendrait floue.
+ * En-tête compact d'une fiche compo : le portrait du carry en bandeau, le tier, le nom et la ligne de
+ * portée, puis les quatre chiffres clés sur fond plein et le code d'équipe. Sur ordinateur, le tout tient
+ * dans un bandeau d'environ 200 px de haut : le plateau reste visible sans défiler.
  */
-export function CompHero({ title, art, tier, tierLabel, back, pills, stats }: Props) {
+export function CompHero({ title, art, tier, tierLabel, back, meta, stats, action }: Props) {
   return (
     <header className={styles.hero}>
       <div className={styles.art} aria-hidden="true">
         <img src={art} alt="" className={styles.image} decoding="async" fetchPriority="high" />
       </div>
-      <div className={styles.content}>
-        <Link href={back.href} className={styles.back} aria-label={back.label}>
-          <Icon name="back" />
-        </Link>
-        <div className={styles.heading}>
-          {tier ? <GradeBadge kind="tier" value={tier} size="lg" /> : null}
-          <div className={styles.titles}>
-            <h1 className={styles.title}>
-              <span className="sr-only">{tierLabel}, </span>
-              {title}
-            </h1>
-            <div className={styles.pills}>
-              {pills.map((pill, index) => (
-                <span key={index} className={styles.pill}>
-                  {pill}
-                </span>
-              ))}
-            </div>
-          </div>
+      <Link href={back.href} className={styles.back} aria-label={back.label}>
+        <Icon name="back" />
+      </Link>
+      <div className={styles.heading}>
+        {tier ? <GradeBadge kind="tier" value={tier} size="lg" /> : null}
+        <div className={styles.titles}>
+          <h1 className={styles.title}>
+            <span className="sr-only">{tierLabel}, </span>
+            {title}
+          </h1>
+          <p className={styles.meta}>{meta}</p>
         </div>
+      </div>
+      <div className={styles.facts}>
         <dl className={styles.band}>
           {stats.map((stat) => (
             <div key={stat.label} className={styles.stat}>
@@ -59,6 +55,7 @@ export function CompHero({ title, art, tier, tierLabel, back, pills, stats }: Pr
             </div>
           ))}
         </dl>
+        <div className={styles.action}>{action}</div>
       </div>
     </header>
   );

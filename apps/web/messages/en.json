@@ -339,11 +339,6 @@
       "level": "Level {level}",
       "hybrid": "Reroll {reroll} then level {level}"
     },
-    "contest": {
-      "high": "High contest",
-      "medium": "Medium contest",
-      "low": "Low contest"
-    },
     "dataContest": "High, medium or low contest: the comp’s play rate compared with the others (thirds of the ranking). A very popular comp is more likely to be contested in your lobby, since other players look for the same units.",
     "sortLabel": "Sort by",
     "lowShow": "{count, plural, one {Show the tier C, D and rare comp} other {Show the # tier C, D and rare comps}}",
@@ -423,7 +418,12 @@
     "variantTop4": "top 4 {rate}",
     "noVariants": "Not enough games to compare variants.",
     "dataLevels": "Leveling: player-guide benchmarks (TFTComps, BunnyMuffins, Dignitas, Kakao GG) chosen from the comp’s style. The Riot API only gives the final level: these stages are not measured and have not yet been reviewed by a high-level player.",
-    "dataAugments": "No Augments tab: since late 2024 the Riot API no longer gives the augments picked in a game (announced by Mortdog, TFT game designer). No augment stat can be computed from our data."
+    "dataAugments": "No Augments tab: since late 2024 the Riot API no longer gives the augments picked in a game (announced by Mortdog, TFT game designer). No augment stat can be computed from our data.",
+    "heroMeta": "{style}, {contest}, {count, plural, one {# game} other {# games}}",
+    "carryItemsTitle": "Carry items",
+    "carryItemsNote": "most played full build",
+    "allItems": "All items",
+    "carryTopItems": "Most worn items"
   },
   "statsPage": {
     "title": "Stats",

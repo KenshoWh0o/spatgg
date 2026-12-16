@@ -46,12 +46,25 @@
   height: calc(var(--icon-ui) - var(--space-1));
 }
 
-/* Variante avec texte (fiche compo) : un vrai bouton bordé. */
+/*
+ * Variante avec texte (fiche compo) : un vrai bouton bordé sur fond plein, qui prend la largeur de son
+ * conteneur (toute la largeur sur mobile, celle de son texte à côté des chiffres sur ordinateur).
+ */
+.full {
+  display: flex;
+}
+
 .full .button {
+  flex: 1;
   padding: 0 var(--space-4);
   border-color: var(--glass-border);
-  background: var(--glass-fill);
+  background: var(--surface-raised);
   color: var(--ink);
+}
+
+.full .button:not([aria-disabled='true']):hover {
+  border-color: var(--glass-highlight);
+  box-shadow: var(--shadow-glass-active);
 }
 
 .full .button[aria-disabled='true'] {

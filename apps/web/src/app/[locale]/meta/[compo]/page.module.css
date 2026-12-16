@@ -55,6 +55,7 @@
   list-style: none;
 }
 
+/* Lien vers un autre onglet (« Tous les objets ») : une vraie cible tactile. */
 .more {
   display: inline-flex;
   align-items: center;
@@ -63,20 +64,12 @@
   font-weight: 600;
 }
 
-.panel,
-.solid {
+/* Chaque section sur fond plein, comme les lignes de la page Méta (Prisme 2 : pas de verre sous les chiffres). */
+.panel {
   padding: var(--space-4);
   border-radius: var(--radius-lg);
-}
-
-.panel {
-  background: var(--glass-fill);
-  border: var(--border-hairline) solid var(--glass-border);
-  box-shadow: var(--shadow-glass);
-}
-
-.solid {
-  background: var(--surface-raised);
+  border: var(--border-hairline) solid var(--divider);
+  background: var(--surface-panel);
 }
 
 .heading {
@@ -102,11 +95,21 @@
   color: var(--ink-soft);
 }
 
+/*
+ * Plateau : colonnes d'au moins un portrait et un peu d'air (56 px), réparties sur toute la largeur. Cinq
+ * unités par rangée dès 360 px, neuf sur une rangée sur ordinateur. Chaque unité prend sa colonne et son nom
+ * s'arrête à la largeur de la colonne (points de suspension, l'infobulle donne le reste).
+ */
 .board {
+  --unit-name-width: 100%;
+
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(calc(var(--unit-hero) + var(--space-3)), 1fr));
-  gap: var(--space-4) var(--space-2);
-  justify-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--unit-hero) + var(--space-1)), 1fr));
+  gap: var(--space-3) 0;
+}
+
+.board > * {
+  width: 100%;
 }
 
 .group {
@@ -201,6 +204,12 @@
   width: var(--tile-md);
   height: var(--tile-md);
   border-radius: var(--radius-sm);
+}
+
+/* Place moyenne du build d'un carry (aperçu) : colonne alignée à droite, de même largeur d'une ligne à l'autre. */
+.carryValue {
+  min-width: calc(var(--touch-target) * 0.75);
+  text-align: end;
 }
 
 .buildText {
@@ -352,6 +361,30 @@
   font-stretch: var(--display-stretch);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Cartes étroites (téléphone, et colonne de droite de 1024 à 1279 px) : l'icône passe au-dessus, le nom a
+ * toute la largeur de la carte et deux lignes au plus.
+ */
+@media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) {
+  .emblemCard {
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-3) var(--space-1);
+    text-align: center;
+  }
+
+  .emblemText {
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .emblemName {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
 }
 
 /* Variantes : ce qui change par rapport au plateau type, ses chiffres, puis le plateau. */

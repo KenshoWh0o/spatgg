@@ -7,7 +7,7 @@ import { TabPanels } from '@/components/charte/TabPanels';
 import { UnitIcon } from '@/components/charte/UnitIcon';
 import perf from '@/components/charte/perf.module.css';
 import { CompHero } from '@/components/comp/CompHero';
-import { AmbientArt } from '@/components/page/AmbientArt';
+import { CopyCode } from '@/components/comp/CopyCode';
 import { ComingSoon } from '@/components/page/ComingSoon';
 import { DataNotes } from '@/components/page/DataNotes';
 import { PlacementChart } from '@/components/stats/PlacementChart';
@@ -18,6 +18,7 @@ import {
   compBySlug,
   compName,
   compSlug,
+  compTeamCode,
   RELIABLE,
   stats,
   statsVisible,
@@ -88,6 +89,51 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
     .map((id) => unitOf(id))
     .filter((u) => u != null && (u.items.length > 0 || u.builds.length > 0))
     .slice(0, 4);
+
+  const carryRow = (u: (typeof comp.units)[number]) => {
+    const c = champ(u.id);
+    const build = u.builds[0];
+    const ids = build ? build.items : u.items.slice(0, 3).map((i) => i.id);
+    return (
+      <li key={u.id} className={styles.row}>
+        {c ? (
+          <img
+            src={c.icon}
+            alt=""
+            className={styles.rowIcon}
+            data-cost={c.cost}
+            data-tip={`unit:${c.id}`}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : null}
+        <span className={styles.rowMain}>
+          <span className={styles.rowName}>{label(u.id)}</span>
+          <span className={styles.rowSub}>{build ? t('games', { count: build.n }) : t('carryTopItems')}</span>
+        </span>
+        <span className={styles.buildItems}>
+          {ids.map((id, index) => {
+            const item = itemById.get(id);
+            return item ? (
+              <img
+                key={`${id}-${index}`}
+                src={item.icon}
+                alt={tr(item.name, locale)}
+                data-tip={`item:${id}`}
+                className={styles.buildIcon}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : null;
+          })}
+        </span>
+        {/* Colonne gardée même vide : les objets restent alignés d'une ligne à l'autre. */}
+        <span className={`${styles.rowValue} ${styles.carryValue} ${build ? TEXT[averageTone(build.avg)] : ''}`}>
+          {build ? format.number(build.avg, two) : null}
+        </span>
+      </li>
+    );
+  };
 
   const traits = comp.traits.filter((x) => x.freq >= 0.3).slice(0, 10);
   const emblems = [...comp.emblems].sort((a, b) => b.n - a.n);
@@ -161,12 +207,29 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
           </div>
         </section>
 
-        <section aria-labelledby="level-title">
+        {holders.length ? (
+          <section className={styles.panel} aria-labelledby="carry-items-title">
+            {heading('carry-items-title', t('carryItemsTitle'), t('carryItemsNote'))}
+            <ul className={styles.rows}>{holders.slice(0, 3).map((u) => carryRow(u!))}</ul>
+            <a href="#objets" className={styles.more}>
+              {t('allItems')}
+            </a>
+          </section>
+        ) : null}
+
+        <section className={styles.panel} aria-labelledby="level-title">
           {heading('level-title', t('levelTitle'), t('levelNote'))}
           <LevelStrip steps={plan.steps} rolldownLevel={plan.rolldown} note={planNote} />
         </section>
+      </div>
 
-        <section aria-labelledby="top-emblems-title">
+      <div className={styles.column}>
+        <section className={styles.panel} aria-labelledby="placements-title">
+          {heading('placements-title', t('placementsTitle'), t('placementsNote'))}
+          <PlacementChart placements={comp.placements} />
+        </section>
+
+        <section className={styles.panel} aria-labelledby="top-emblems-title">
           {heading('top-emblems-title', t('emblemsTop'), t('emblemsTopNote'))}
           {emblems.length ? (
             <ul className={styles.emblemCards}>
@@ -191,16 +254,9 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
             <p className={styles.rowSub}>{t('noEmblems')}</p>
           )}
         </section>
-      </div>
-
-      <div className={styles.column}>
-        <section className={styles.solid} aria-labelledby="placements-title">
-          {heading('placements-title', t('placementsTitle'), t('placementsNote'))}
-          <PlacementChart placements={comp.placements} />
-        </section>
 
         {unlocks.length ? (
-          <section className={styles.solid} aria-labelledby="unlocks-title">
+          <section className={styles.panel} aria-labelledby="unlocks-title">
             {heading('unlocks-title', t('unlocksTitle'), t('unlocksNote'))}
             <ul className={styles.rows}>
               {unlocks.map(({ u, c, unlock }) => (
@@ -243,7 +299,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
 
   const unitsPanel = (
     <div className={styles.overview}>
-      <section className={styles.solid} aria-labelledby="units-title">
+      <section className={styles.panel} aria-labelledby="units-title">
         {heading('units-title', t('unitsTitle'), t('unitsNote'))}
         <div className={styles.unitGroups}>
           {[
@@ -260,7 +316,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
         </div>
       </section>
 
-      <section className={styles.solid} aria-labelledby="traits-title">
+      <section className={styles.panel} aria-labelledby="traits-title">
         {heading(
           'traits-title',
           t('traitsTitle'),
@@ -287,7 +343,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
   const itemsPanel = (
     <div className={styles.stack}>
       {holders.length ? (
-        <section className={styles.solid} aria-labelledby="items-title">
+        <section className={styles.panel} aria-labelledby="items-title">
           {heading('items-title', t('itemsTitle'), t('itemsNote'))}
           <div className={styles.holders}>
             {holders.map((u) => {
@@ -350,7 +406,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
         <p className={styles.rowSub}>{t('noBuild')}</p>
       )}
 
-      <section className={styles.solid} aria-labelledby="emblems-title">
+      <section className={styles.panel} aria-labelledby="emblems-title">
         {heading('emblems-title', t('emblemsTitle'), t('emblemsNote'))}
         {emblems.length ? <ul className={styles.columns}>{emblems.map(emblemRow)}</ul> : <p className={styles.rowSub}>{t('noEmblems')}</p>}
       </section>
@@ -358,7 +414,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
   );
 
   const variantsPanel = (
-    <section className={styles.solid} aria-labelledby="variants-title">
+    <section className={styles.panel} aria-labelledby="variants-title">
       {heading('variants-title', t('variantsTitle'), t('variantsNote'))}
       {variants.length ? (
         <ul className={styles.variants}>
@@ -406,24 +462,24 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
 
   return (
     <>
-      <AmbientArt src={art} />
       <CompHero
         title={name}
         art={art}
         tier={comp.tier}
         tierLabel={comp.tier ? tm('tierTitle', { tier: comp.tier }) : tm('noTier')}
         back={{ href: '/meta', label: t('back') }}
-        pills={[
-          tm(`stylePill.${comp.style}`, styleValues(comp)),
-          tm(`contest.${comp.contest}`),
-          t('games', { count: comp.n }),
-        ]}
+        meta={t('heroMeta', {
+          style: tm(`stylePill.${comp.style}`, styleValues(comp)),
+          contest: tm(`contestInline.${comp.contest}`),
+          count: comp.n,
+        })}
         stats={[
           { value: format.number(comp.avg, two), label: t('avg'), tone: TEXT[averageTone(comp.avg)] },
           { value: pct(comp.top4), label: t('top4') },
           { value: pct(comp.win), label: t('win') },
           { value: format.number(comp.pick, { style: 'percent', maximumFractionDigits: 1 }), label: t('play') },
         ]}
+        action={<CopyCode code={compTeamCode(comp)} variant="full" />}
       />
 
       {comp.n < RELIABLE ? (
