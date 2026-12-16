@@ -6,7 +6,9 @@
  * - une valeur peut citer un autre token entre accolades : `{cost-5}` → `var(--cost-5)` en CSS,
  *   et la valeur réelle dans le JSON résolu ;
  * - chaque style de texte donne 5 variables : `--type-heading` (raccourci `font`),
- *   `--type-heading-size`, `-line`, `-weight`, `-tracking`.
+ *   `--type-heading-size`, `-line`, `-weight`, `-tracking` ;
+ * - un groupe de styles peut fixer une largeur de police (`stretch`) : elle entre dans le raccourci
+ *   `font`, qui n'accepte que les mots-clés (`condensed`…), jamais un pourcentage.
  * Le fichier produit n'est jamais modifié à la main : on modifie tokens.json et on relance.
  */
 
@@ -26,7 +28,7 @@ export type TokensFile = {
   color: { tokens: TokenEntry[] };
   type: {
     families: Record<string, string>;
-    groups: { name: string; family: string; styles: TypeStyle[] }[];
+    groups: { name: string; family: string; stretch?: string; styles: TypeStyle[] }[];
   };
   [group: string]: unknown;
 };
@@ -44,6 +46,19 @@ const SIMPLE_GROUPS = [
 ] as const;
 
 const REF = /\{([a-z0-9-]+)\}/g;
+
+/** Largeurs que le raccourci `font` comprend (CSS Fonts 4, <font-width-css3>). */
+const FONT_WIDTHS = [
+  'normal',
+  'ultra-condensed',
+  'extra-condensed',
+  'condensed',
+  'semi-condensed',
+  'semi-expanded',
+  'expanded',
+  'extra-expanded',
+  'ultra-expanded',
+];
 const NAME = /^[a-z][a-z0-9-]*$/;
 
 export type BuildResult = {
@@ -76,13 +91,14 @@ export function buildTokens(file: TokensFile): BuildResult {
 
   for (const group of file.type.groups) {
     const familyVar = `{font-${group.family}}`;
+    const stretch = group.stretch ? `${group.stretch} ` : '';
     for (const style of group.styles) {
       const base = `type-${style.name}`;
       add(`${base}-size`, style.fontSize);
       add(`${base}-line`, style.lineHeight);
       add(`${base}-weight`, String(style.fontWeight));
       add(`${base}-tracking`, style.letterSpacing ?? '0px');
-      add(base, `${style.fontWeight} ${style.fontSize}/${style.lineHeight} ${familyVar}`);
+      add(base, `${style.fontWeight} ${stretch}${style.fontSize}/${style.lineHeight} ${familyVar}`);
     }
   }
 
@@ -100,6 +116,17 @@ export function buildTokens(file: TokensFile): BuildResult {
     const value = raw.get(name)!;
     return value.replace(REF, (_, ref: string) => resolve(ref, [...seen, name]));
   };
+
+  // Une largeur invalide rendrait tout le raccourci `font` invalide : le navigateur l'ignorerait.
+  for (const group of file.type.groups) {
+    if (!group.stretch) continue;
+    const width = group.stretch.replace(REF, (_, ref: string) => resolve(ref));
+    if (!FONT_WIDTHS.includes(width)) {
+      throw new Error(
+        `Le groupe « ${group.name} » a une largeur « ${width} » : le raccourci font n'accepte que ${FONT_WIDTHS.join(', ')}`,
+      );
+    }
+  }
 
   const resolved: Record<string, string> = {};
   const lines: string[] = [];

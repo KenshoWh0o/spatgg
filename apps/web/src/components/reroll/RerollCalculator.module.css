@@ -48,6 +48,7 @@
     flex-shrink: 0;
     font: var(--type-display-l);
     font-family: var(--font-display);
+    font-stretch: var(--display-stretch);
   }
 
   .hero .heroText {
@@ -213,6 +214,7 @@
 
 .goldValue {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   font-size: var(--type-title-size);
   font-weight: 700;
   color: var(--ink);
@@ -239,6 +241,7 @@
 .heroValue {
   font: var(--type-display-xl);
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   color: var(--ink);
 }
 
@@ -279,6 +282,7 @@
 .levelChance {
   font: var(--type-stat);
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   color: var(--ink);
 }
 
@@ -292,6 +296,7 @@
   margin: 0;
   font: var(--type-title);
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   font-weight: 700;
 }
 

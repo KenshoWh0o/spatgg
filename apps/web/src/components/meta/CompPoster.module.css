@@ -76,6 +76,7 @@
 
 .value {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   font-size: var(--type-title-size);
   font-weight: 800;
   font-variant-numeric: tabular-nums;

@@ -493,6 +493,7 @@
 
 .panelValue {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

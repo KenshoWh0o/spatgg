@@ -26,6 +26,7 @@
 
 .level {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   font-size: var(--level-font);
   font-weight: 800;
   line-height: 1.2;

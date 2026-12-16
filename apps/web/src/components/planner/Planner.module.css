@@ -55,6 +55,7 @@
 .level {
   font: var(--type-title);
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -331,11 +332,12 @@
   color: var(--ink);
 }
 
-.trait[data-style='1'] { --tc: var(--perf-slate-1); }
-.trait[data-style='2'] { --tc: var(--perf-blue); --glyph: brightness(0.15); }
-.trait[data-style='3'] { --tc: var(--perf-violet); --glyph: brightness(0.15); }
-.trait[data-style='4'] { --tc: var(--perf-gold); --glyph: brightness(0.15); }
-.trait[data-style='5'] { --tc: var(--gradient-brand); --glyph: brightness(0.15); }
+/* Paliers aux couleurs du jeu : 1 bronze, 2 argent, 3 unique, 4 or, 5 chromatique (style Riot). */
+.trait[data-style='1'] { --tc: var(--trait-bronze); --glyph: brightness(0.15); }
+.trait[data-style='2'] { --tc: var(--trait-silver); --glyph: brightness(0.15); }
+.trait[data-style='3'] { --tc: var(--trait-unique); --glyph: brightness(0.15); }
+.trait[data-style='4'] { --tc: var(--trait-gold); --glyph: brightness(0.15); }
+.trait[data-style='5'] { --tc: var(--trait-chromatic); --glyph: brightness(0.15); }
 
 .traitIcon {
   display: flex;
@@ -358,6 +360,7 @@
   min-width: var(--space-5);
   font: var(--type-title);
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   font-weight: 800;
 }
 

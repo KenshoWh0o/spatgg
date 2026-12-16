@@ -36,7 +36,7 @@ Le texte posé sur ces couleurs utilise `on-gold`, `on-violet` ou `on-blue` sur 
 
 Deux familles, chargées depuis Google Fonts :
 
-- **Bricolage Grotesque** (`display`) : titres, Riot ID, chiffres clés, lettres de notes et de tiers. Graisse 700 à 800, approche resserrée sur les grands titres.
+- **Archivo** (`display`), en largeur resserrée (`display-stretch`, axe de largeur à 75 %) : titres, Riot ID, chiffres clés, lettres de notes et de tiers. Graisse 700 à 900. Elle remplace Bricolage Grotesque depuis la charte « Prisme 2 » (15 décembre 2026) ; le logotype reste dessiné en Bricolage Grotesque.
 - **Geist** (`sans`) : tout le reste. Chiffres toujours en `font-variant-numeric: tabular-nums` pour que les colonnes s'alignent.
 
 Pas de capitales pour les libellés, pas de police monospace pour les petites données.

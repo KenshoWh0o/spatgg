@@ -12,7 +12,7 @@ type Props = {
   children?: ReactNode;
 };
 
-/** Titre de page en Bricolage, phrase d'introduction et, si besoin, bouton rond « Retour ». */
+/** Titre de page en police de titre (Archivo resserrée), phrase d'introduction et, si besoin, bouton rond « Retour ». */
 export function PageIntro({ title, intro, back, size = 'page', children }: Props) {
   return (
     <div className={`${styles.intro} ${size === 'hero' ? styles.hero : ''}`}>

@@ -76,6 +76,12 @@ input {
   outline-offset: var(--border-thick);
 }
 
+/* Police des titres et des chiffres (Archivo resserrée), pour un texte qui n'a pas de style de la charte. */
+.display {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+}
+
 /* Texte lu par les lecteurs d'écran mais invisible à l'œil. */
 .sr-only {
   position: absolute;
