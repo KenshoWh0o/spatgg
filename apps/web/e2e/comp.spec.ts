@@ -80,4 +80,22 @@ test.describe('fiche compo', () => {
     await expect(tabs.getByRole('tab', { name: 'Variantes' })).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByRole('tabpanel', { name: 'Variantes' })).toBeVisible();
   });
+
+  test('l’onglet suit la navigation même si l’adresse a été réécrite avant l’événement hashchange', async ({ page }) => {
+    await page.goto('/meta');
+    const href = await page.getByRole('main').locator('li a[href^="/meta/"]').first().getAttribute('href');
+    await page.goto(`${href}#unites`);
+    const tabs = page.getByRole('tablist', { name: 'Sections de la compo' });
+    await expect(tabs.getByRole('tab', { name: 'Unités' })).toHaveAttribute('aria-selected', 'true');
+
+    // La course observée : navigation vers #variantes, puis Next.js remet l'adresse à #unites (synchronisation
+    // différée d'un replaceState précédent) avant que l'événement hashchange ne soit traité.
+    await page.evaluate(() => {
+      const target = new URL(window.location.href);
+      target.hash = 'variantes';
+      window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: window.location.href, newURL: target.href }));
+    });
+    await expect(tabs.getByRole('tab', { name: 'Variantes' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page).toHaveURL(/#variantes$/);
+  });
 });

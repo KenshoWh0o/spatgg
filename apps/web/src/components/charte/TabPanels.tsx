@@ -12,6 +12,10 @@ type Props = {
   children: ReactNode;
 };
 
+/** Écrit l'onglet choisi dans l'adresse (#objets) ; le premier onglet n'y figure pas. */
+const writeHash = (id: string, first: string | undefined) =>
+  window.history.replaceState(null, '', id === first ? window.location.pathname : `#${id}`);
+
 /**
  * Onglets de la charte avec leurs panneaux. L'onglet choisi s'écrit dans l'adresse (#objets) :
  * un lien peut ouvrir directement un onglet, et le retour arrière garde le choix.
@@ -22,18 +26,24 @@ export function TabPanels({ items, label, children }: Props) {
   const panels = Children.toArray(children);
 
   useEffect(() => {
-    const fromHash = () => {
-      const hash = decodeURIComponent(window.location.hash.slice(1));
-      if (items.some((item) => item.id === hash)) setValue(hash);
+    const select = (hash: string) => {
+      const id = decodeURIComponent(hash.slice(1));
+      if (!items.some((item) => item.id === id)) return;
+      setValue(id);
+      // L'adresse suit l'onglet affiché : Next.js applique en différé un replaceState précédent et peut avoir
+      // remis l'ancien onglet dans l'adresse entre la navigation et cet événement.
+      if (window.location.hash !== hash) writeHash(id, items[0]?.id);
     };
-    fromHash();
-    window.addEventListener('hashchange', fromHash);
-    return () => window.removeEventListener('hashchange', fromHash);
+    // La cible de la navigation est newURL : l'adresse courante a pu être réécrite depuis.
+    const onHashChange = (event: HashChangeEvent) => select(new URL(event.newURL).hash);
+    select(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, [items]);
 
   const change = (id: string) => {
     setValue(id);
-    window.history.replaceState(null, '', id === items[0]?.id ? window.location.pathname : `#${id}`);
+    writeHash(id, items[0]?.id);
   };
 
   return (
