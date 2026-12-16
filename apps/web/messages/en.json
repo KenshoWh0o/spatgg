@@ -444,13 +444,13 @@
       "unlocks": "Search an unlockable champion"
     },
     "sortLabel": "Sort by",
+    "filterTitle": "{category, select, items {Item type} other {Cost}}",
     "sort": {
       "avg": "place",
       "top4": "top 4",
       "win": "win",
       "pick": "played"
     },
-    "filterLabel": "Filter",
     "all": "All",
     "cost": "{cost} gold",
     "kinds": {
@@ -471,8 +471,6 @@
     "dataBias": "Average placement of an end-of-game board: expensive units and late unlocks are mostly seen on players who survive long, which improves their average. A good average describes what happens, not necessarily what wins.",
     "dataAugments": "No augment stats: the Riot API no longer gives the chosen augments.",
     "sample": "Patch {patch}, {rank}",
-    "podiumLabel": "Podium: the 3 best average placements shown, {count} games minimum",
-    "place": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place",
     "shown": {
       "items": "{count, plural, one {# item shown} other {# items shown}}",
       "champions": "{count, plural, one {# champion shown} other {# champions shown}}",
@@ -482,7 +480,8 @@
     },
     "nameColumn": "Element",
     "impact": "impact",
-    "greyNote": "Grey = fewer than {count} games. Impact = gap with the 4.5 average placement.",
+    "lowTitle": "Fewer than {count, plural, one {# game} other {# games}}: unreliable numbers",
+    "impactNote": "Impact: average placement minus 4.5. Negative = better than average.",
     "dataImpact": "Impact: average placement minus 4.5, the average placement of a random player. Negative = better than average.",
     "dataMissing": "No per-element detail page, comparison tool or patch history yet: the sample covers a single patch, and these pages will come with the automatic collector.",
     "holder": "mostly on {unit}"

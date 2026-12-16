@@ -444,13 +444,13 @@
       "unlocks": "Rechercher un champion à débloquer"
     },
     "sortLabel": "Trier par",
+    "filterTitle": "{category, select, items {Type d'objet} other {Coût}}",
     "sort": {
       "avg": "place",
       "top4": "top 4",
       "win": "victoire",
       "pick": "jouée"
     },
-    "filterLabel": "Filtrer",
     "all": "Tous",
     "cost": "{cost} PO",
     "kinds": {
@@ -471,8 +471,6 @@
     "dataBias": "Place moyenne d'un plateau de fin de partie : les unités chères et les déblocages tardifs sont surtout vus chez les joueurs qui survivent longtemps, ce qui améliore leur moyenne. Une bonne moyenne décrit ce qui se passe, pas forcément ce qui fait gagner.",
     "dataAugments": "Pas de stats d'augments : l'API de Riot ne donne plus les augments choisis.",
     "sample": "Patch {patch}, {rank}",
-    "podiumLabel": "Podium : les 3 meilleures places moyennes affichées, {count} parties minimum",
-    "place": "{place, selectordinal, one {#re} other {#e}} place",
     "shown": {
       "items": "{count, plural, one {# objet affiché} other {# objets affichés}}",
       "champions": "{count, plural, one {# champion affiché} other {# champions affichés}}",
@@ -482,7 +480,8 @@
     },
     "nameColumn": "Élément",
     "impact": "impact",
-    "greyNote": "Gris = moins de {count} parties. Impact = écart avec la place moyenne de 4,5.",
+    "lowTitle": "Moins de {count, plural, one {# partie} other {# parties}} : chiffres peu fiables",
+    "impactNote": "Impact : place moyenne moins 4,5. Négatif = mieux que la moyenne.",
     "dataImpact": "Impact : place moyenne moins 4,5, la place moyenne d'un joueur au hasard. Négatif = mieux que la moyenne.",
     "dataMissing": "Pas encore de page détail par élément, de comparateur ni d'évolution par patch : l'échantillon ne couvre qu'un patch, et ces pages viendront avec le collecteur automatique.",
     "holder": "surtout sur {unit}"

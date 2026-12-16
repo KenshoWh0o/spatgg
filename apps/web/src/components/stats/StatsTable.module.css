@@ -1,44 +1,57 @@
-.wrap {
+/*
+ * Mobile : catégories, filtres, recherche et tableau les uns sous les autres. Ordinateur : catégories et
+ * filtres dans une colonne collante à gauche ; le tableau, à droite, garde une largeur de lecture (la page
+ * est bornée dans StatsView.module.css : colonne + écart + tableau).
+ */
+.layout {
+  --stats-side: calc(var(--touch-target) * 5);
+
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   margin-top: var(--space-4);
 }
 
-/* Recherche pleine largeur (maquette stats), loupe à gauche. */
-.search {
-  position: relative;
-  display: block;
-  max-width: calc(var(--touch-target) * 12);
+.side,
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
-.searchIcon {
-  position: absolute;
-  top: 50%;
-  left: var(--space-4);
-  display: inline-flex;
-  color: var(--ink-subtle);
-  transform: translateY(-50%);
-  pointer-events: none;
+@media (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-columns: var(--stats-side) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-8);
+    margin-top: var(--space-6);
+  }
+
+  /* Collée à la hauteur de l'en-tête du tableau : en faisant défiler, catégories et filtres restent à portée. */
+  .side {
+    position: sticky;
+    top: var(--header-height);
+    gap: var(--space-6);
+  }
 }
 
-.input {
-  width: 100%;
-  height: calc(var(--touch-target) + var(--space-1));
-  padding: 0 var(--space-4) 0 calc(var(--space-4) + var(--space-6));
-  border-radius: var(--radius-lg);
-  border: var(--border-hairline) solid var(--glass-border);
-  background: var(--glass-fill);
-  box-shadow: var(--shadow-glass);
-  color: var(--ink);
-  font: var(--type-body);
+/* Titre des filtres (« Coût », « Type d'objet ») : il nomme le groupe ; visible dans la colonne de gauche. */
+.filterTitle {
+  display: none;
 }
 
-.input::placeholder {
-  color: var(--ink-subtle);
+@media (min-width: 1024px) {
+  .filterTitle {
+    display: block;
+    margin-bottom: var(--space-2);
+    font: var(--type-label);
+    color: var(--ink-subtle);
+  }
 }
 
-/* Sous-filtres : une rangée qui défile sur mobile, à la ligne sur ordinateur. */
+/* Sous-filtres : une rangée qui défile sur mobile, à la ligne dans la colonne de gauche. */
 .filters {
   display: flex;
   gap: var(--space-2);
@@ -60,95 +73,83 @@
   }
 }
 
-/* Podium compact : trois cartes, case de rang, icône, nom, place moyenne (maquette stats). */
-.podium {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-  max-width: calc(var(--touch-target) * 14);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.step {
-  position: relative;
+/* Recherche, et le nombre de lignes affichées à côté dès que la largeur le permet. */
+.tools {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  min-width: 0;
-  padding: var(--space-4) var(--space-2) var(--space-3);
-  border-radius: var(--radius-xl);
-  border: var(--border-hairline) solid color-mix(in srgb, var(--perf-violet) 35%, transparent);
-  background: var(--glass-fill);
-  box-shadow: var(--shadow-glass);
-  text-align: center;
+  gap: var(--space-3);
 }
 
-.step[data-place='1'] {
-  border-color: color-mix(in srgb, var(--perf-gold) 50%, transparent);
+@media (min-width: 640px) {
+  .tools {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
-.place {
+.search {
+  position: relative;
+  display: block;
+  flex: 1;
+  max-width: calc(var(--touch-target) * 12);
+}
+
+.searchIcon {
   position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
-  display: inline-grid;
-  place-items: center;
-  width: var(--tile-sm);
-  height: var(--tile-sm);
-  border-radius: var(--radius-sm);
-  background: var(--perf-violet-pale);
-  color: var(--surface-base);
-  font: var(--type-micro);
-  font-weight: 800;
+  top: 50%;
+  left: var(--space-4);
+  display: inline-flex;
+  color: var(--ink-subtle);
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
-.step[data-place='1'] .place {
-  background: var(--perf-gold);
+.input {
+  width: 100%;
+  height: calc(var(--touch-target) + var(--space-1));
+  padding: 0 var(--space-4) 0 calc(var(--space-4) + var(--space-6));
+  border-radius: var(--radius-lg);
+  border: var(--border-hairline) solid var(--divider);
+  background: var(--surface-panel);
+  color: var(--ink);
+  font: var(--type-body);
 }
 
-.stepIcon {
-  width: calc(var(--touch-target) + var(--space-3));
-  height: calc(var(--touch-target) + var(--space-3));
-  border-radius: var(--radius-md);
-}
-
-.stepName {
-  display: -webkit-box;
-  overflow: hidden;
-  font: var(--type-label);
-  font-weight: 600;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.stepValue {
-  font: var(--type-stat);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+.input::placeholder {
+  color: var(--ink-subtle);
 }
 
 .meta {
   font: var(--type-label);
   color: var(--ink-subtle);
+  white-space: nowrap;
 }
 
-/* Liste de chiffres : lignes séparées d'un trait, sans cadre (maquette stats). */
+/* Liste de chiffres : lignes séparées d'un trait, sans cadre. Bordures portées par les cellules (modèle
+   « separate ») : celle de l'en-tête suit l'en-tête quand il colle. */
 .table {
   width: 100%;
-  margin-top: calc(var(--space-4) * -1);
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 
+/* En-tête collé sous celui du site : les tris restent à portée. Fond plein, aucun chiffre ne passe dessous. */
 .table thead th {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 2;
   padding: 0 var(--space-1);
   border-bottom: var(--border-hairline) solid var(--divider);
+  background: var(--surface-base);
   font: var(--type-micro);
   font-weight: 500;
   color: var(--ink-subtle);
+}
+
+.table tbody > tr > * {
+  border-bottom: var(--border-hairline) solid var(--divider);
 }
 
 .nameHead {
@@ -177,6 +178,18 @@
   cursor: pointer;
 }
 
+/* Ordinateur : colonnes de chiffres régulières et plus aérées (largeur minimale portée par l'en-tête). */
+@media (min-width: 1024px) {
+  .sort,
+  .plain {
+    min-width: calc(var(--touch-target) * 1.75);
+  }
+}
+
+.sort:hover {
+  color: var(--ink);
+}
+
 .sort[aria-pressed='true'] {
   color: var(--ink);
   font-weight: 700;
@@ -186,15 +199,11 @@
   content: ' ▾';
 }
 
-.table tbody tr {
-  border-bottom: var(--border-hairline) solid var(--divider);
-}
-
 /* max-width: 0 laisse la colonne du nom prendre la place restante et couper les noms longs (… ) sans déborder. */
 .name {
   width: 100%;
   max-width: 0;
-  padding: var(--space-3) var(--space-2) var(--space-3) 0;
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
   text-align: left;
   font-weight: 400;
 }
@@ -213,18 +222,12 @@
   border-radius: var(--radius-sm);
 }
 
-.icon[data-cost],
-.stepIcon[data-cost] { border: var(--border-thick) solid var(--cost-1); }
-.icon[data-cost='2'],
-.stepIcon[data-cost='2'] { border-color: var(--cost-2); }
-.icon[data-cost='3'],
-.stepIcon[data-cost='3'] { border-color: var(--cost-3); }
-.icon[data-cost='4'],
-.stepIcon[data-cost='4'] { border-color: var(--cost-4); }
-.icon[data-cost='5'],
-.stepIcon[data-cost='5'] { border-color: var(--cost-5); }
-.icon[data-cost='7'],
-.stepIcon[data-cost='7'] { border-color: var(--cost-7); }
+.icon[data-cost] { border: var(--border-thick) solid var(--cost-1); }
+.icon[data-cost='2'] { border-color: var(--cost-2); }
+.icon[data-cost='3'] { border-color: var(--cost-3); }
+.icon[data-cost='4'] { border-color: var(--cost-4); }
+.icon[data-cost='5'] { border-color: var(--cost-5); }
+.icon[data-cost='7'] { border-color: var(--cost-7); }
 
 .nameText {
   display: flex;
@@ -260,6 +263,12 @@
   background: var(--divider);
 }
 
+@media (min-width: 1024px) {
+  .track {
+    max-width: calc(var(--touch-target) * 5);
+  }
+}
+
 .bar {
   display: block;
   height: 100%;
@@ -272,7 +281,7 @@
 .barFaint { background: var(--ink-faint); }
 
 .num {
-  padding: var(--space-3) 0 var(--space-3) var(--space-3);
+  padding: var(--space-2) 0 var(--space-2) var(--space-3);
   text-align: right;
   font: var(--type-label);
   color: var(--ink-muted);
@@ -291,6 +300,15 @@
   color: var(--ink-faint);
 }
 
+/* Intertitre des lignes peu fiables : il ouvre leur groupe en fin de liste et tient lieu de légende du gris. */
+.divider {
+  padding: var(--space-6) 0 var(--space-2);
+  font: var(--type-label);
+  font-weight: 600;
+  color: var(--ink-subtle);
+  text-align: left;
+}
+
 .wide {
   display: none;
 }
@@ -301,8 +319,21 @@
   }
 }
 
+.empty {
+  padding: var(--space-4) 0;
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
+/* Explication de la colonne impact, qui n'apparaît qu'à partir de 640 px. */
 .foot {
+  display: none;
   font: var(--type-micro);
   color: var(--ink-subtle);
-  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .foot {
+    display: block;
+  }
 }

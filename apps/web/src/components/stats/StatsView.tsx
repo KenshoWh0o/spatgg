@@ -30,6 +30,7 @@ async function rowsFor(category: Category, locale: string) {
           id: u.id,
           name: tr(c!.name, locale),
           icon: c!.icon,
+          tip: `unit:${u.id}`,
           cost: c!.cost,
           group: String(c!.cost),
           sub:
@@ -73,9 +74,8 @@ async function rowsFor(category: Category, locale: string) {
           id: `${s.id}-${from}`,
           name: `${tr(trait.name, locale)}${trait.unique ? '' : ` ${from}`}`,
           icon: trait.icon,
+          tip: `trait:${s.id}`,
           group: trait.unique ? 'unique' : 'team',
-          podiumKey: s.id,
-          podium: !trait.unique,
           sub: trait.unique
             ? undefined
             : from === to
@@ -107,6 +107,7 @@ async function rowsFor(category: Category, locale: string) {
         id: i.id,
         name: item ? tr(item.name, locale) : i.id,
         icon: item?.icon ?? '',
+        tip: `item:${i.id}`,
         group: kindOf(i.id),
         sub: parts.join(', ') || undefined,
         n: i.n,
@@ -125,7 +126,10 @@ async function rowsFor(category: Category, locale: string) {
   return { rows, filters };
 }
 
-/** Page Stats d'une catégorie (maquette stats) : catégories, recherche, podium compact, classement. */
+/**
+ * Page Stats d'une catégorie : titre et échantillon, puis le classement (StatsTable) avec, à sa gauche sur
+ * ordinateur, les catégories et les filtres ; les notes sur les données sous le tableau.
+ */
 export async function StatsView({ category }: { category: Category }) {
   const t = await getTranslations('statsPage');
   const tm = await getTranslations('metaPage');
@@ -141,34 +145,35 @@ export async function StatsView({ category }: { category: Category }) {
         <p className={styles.sample}>{t('sample', { patch: game.meta.patch, rank: tm('rank') })}</p>
       </header>
 
-      <nav className={styles.categories} aria-label={t('categoriesLabel')}>
-        {CATEGORIES.map((c) => (
-          <Link key={c} href={categoryHref(c)} className={styles.category} aria-current={c === category ? 'page' : undefined}>
-            {t(`categories.${c}`)}
-          </Link>
-        ))}
-      </nav>
-
       <StatsTable
         category={category}
         rows={rows}
         filters={filters}
         defaultFilter={category === 'items' ? 'standard' : null}
         reliable={RELIABLE}
-      />
-
-      <DataNotes
-        title={t('dataTitle')}
-        notes={[
-          t('dataSample', { games: format.number(stats.meta.games), from: date(stats.meta.from), to: date(stats.meta.to) }),
-          tm('privateNote'),
-          t('dataCount'),
-          t('dataImpact'),
-          t('dataBias'),
-          t('dataAugments'),
-          t('dataMissing'),
-        ]}
-      />
+        nav={
+          <nav className={styles.categories} aria-label={t('categoriesLabel')}>
+            {CATEGORIES.map((c) => (
+              <Link key={c} href={categoryHref(c)} className={styles.category} aria-current={c === category ? 'page' : undefined}>
+                {t(`categories.${c}`)}
+              </Link>
+            ))}
+          </nav>
+        }
+      >
+        <DataNotes
+          title={t('dataTitle')}
+          notes={[
+            t('dataSample', { games: format.number(stats.meta.games), from: date(stats.meta.from), to: date(stats.meta.to) }),
+            tm('privateNote'),
+            t('dataCount'),
+            t('dataImpact'),
+            t('dataBias'),
+            t('dataAugments'),
+            t('dataMissing'),
+          ]}
+        />
+      </StatsTable>
     </div>
   );
 }
