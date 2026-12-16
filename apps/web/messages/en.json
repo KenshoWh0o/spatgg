@@ -523,5 +523,42 @@
     "top4": "top 4",
     "empty": "Pick at least one emblem: the comps that did best with it will show here.",
     "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} suggested comp"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search for a comp, champion, trait, item or page",
+    "placeholder": "Comp, champion, trait, item…",
+    "loading": "Loading…",
+    "error": "Search unavailable, try again.",
+    "retry": "Try again",
+    "empty": "No results for “{query}”.",
+    "suggestions": "Suggestions",
+    "close": "Close search",
+    "hint": "↑ ↓ to choose, Enter to open, Esc to close",
+    "kindLabels": {
+      "comp": "Comp",
+      "champion": "Champion",
+      "trait": "Trait",
+      "item": "Item",
+      "page": "Page"
+    },
+    "compTier": "Tier {tier}, avg. place {avg}",
+    "comp": "Unranked comp, avg. place {avg}",
+    "champion": "{cost}-cost champion",
+    "trait": "Trait, tiers {tiers}",
+    "uniqueTrait": "Unique trait",
+    "kinds": {
+      "standard": "Completed item",
+      "emblem": "Emblem",
+      "radiant": "Radiant item",
+      "artifact": "Artifact",
+      "component": "Component",
+      "other": "Item"
+    },
+    "pages": {
+      "meta": "This patch’s comps, ranked",
+      "stats": "Items, champions, traits and emblems",
+      "emblems": "Which comp to play with your emblems"
+    }
   }
 }

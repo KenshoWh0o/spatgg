@@ -38,6 +38,11 @@ html {
   scroll-padding-top: var(--sticky-top);
 }
 
+/* Fenêtre ouverte (palette de recherche) : la page derrière ne défile plus. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   /*
    * Contexte d'empilement propre au body : les illustrations d'ambiance (z-index négatif) se

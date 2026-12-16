@@ -1,7 +1,8 @@
 'use client';
 
 import { useFormatter, useTranslations } from 'next-intl';
-import { useMemo, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import chip from '@/components/charte/Chip.module.css';
 import perf from '@/components/charte/perf.module.css';
 import { Icon } from '@/components/icons/Icon';
@@ -46,6 +47,19 @@ const BAR_BEST = 3;
  * parmi les lignes affichées, puis la liste triable (place, top 4, victoire, jouée) avec une barre de
  * performance sous chaque nom. Les lignes sous le seuil de fiabilité restent visibles mais grisées.
  */
+/**
+ * Applique au tableau la recherche portée par l'adresse (?q=…, posée par la palette de recherche), au
+ * chargement comme après une navigation vers la même page. Isolé dans son Suspense : lire l'adresse ne
+ * retire pas le tableau de la page prérendue.
+ */
+function UrlQuery({ onQuery }: { onQuery: (query: string) => void }) {
+  const query = useSearchParams().get('q');
+  useEffect(() => {
+    if (query != null) onQuery(query);
+  }, [query, onQuery]);
+  return null;
+}
+
 export function StatsTable({
   category,
   rows,
@@ -64,6 +78,11 @@ export function StatsTable({
   const [sort, setSort] = useState<SortKey>('avg');
   const [filter, setFilter] = useState<string | null>(defaultFilter);
   const [query, setQuery] = useState('');
+  // Une recherche venue de la palette vise une ligne précise : aucun filtre ne doit la cacher.
+  const applyUrlQuery = useCallback((q: string) => {
+    setQuery(q);
+    setFilter(null);
+  }, []);
 
   const shown = useMemo(() => {
     const list = rows.filter(
@@ -98,6 +117,9 @@ export function StatsTable({
 
   return (
     <div className={styles.wrap}>
+      <Suspense fallback={null}>
+        <UrlQuery onQuery={applyUrlQuery} />
+      </Suspense>
       <label className={styles.search}>
         <span className="sr-only">{t('searchLabel')}</span>
         <span className={styles.searchIcon} aria-hidden="true">

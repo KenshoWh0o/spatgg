@@ -523,5 +523,42 @@
     "top4": "top 4",
     "empty": "Choisis au moins un emblème : les compos qui ont le mieux marché avec lui s'afficheront ici.",
     "rank": "{rank, selectordinal, one {#re} other {#e}} compo conseillée"
+  },
+  "search": {
+    "title": "Recherche",
+    "label": "Rechercher une compo, un champion, un trait, un objet ou une page",
+    "placeholder": "Compo, champion, trait, objet…",
+    "loading": "Chargement…",
+    "error": "Recherche indisponible, réessaie.",
+    "retry": "Réessayer",
+    "empty": "Aucun résultat pour « {query} ».",
+    "suggestions": "Suggestions",
+    "close": "Fermer la recherche",
+    "hint": "↑ ↓ pour choisir, Entrée pour ouvrir, Échap pour fermer",
+    "kindLabels": {
+      "comp": "Compo",
+      "champion": "Champion",
+      "trait": "Trait",
+      "item": "Objet",
+      "page": "Page"
+    },
+    "compTier": "Tier {tier}, place moy. {avg}",
+    "comp": "Compo sans tier, place moy. {avg}",
+    "champion": "Champion à {cost} PO",
+    "trait": "Trait, paliers {tiers}",
+    "uniqueTrait": "Trait unique",
+    "kinds": {
+      "standard": "Objet complet",
+      "emblem": "Emblème",
+      "radiant": "Objet radieux",
+      "artifact": "Artefact",
+      "component": "Composant",
+      "other": "Objet"
+    },
+    "pages": {
+      "meta": "Les compos du patch, classées",
+      "stats": "Objets, champions, traits et emblèmes",
+      "emblems": "Quelle compo jouer avec tes emblèmes"
+    }
   }
 }

@@ -1,0 +1,195 @@
+/* Fenêtre posée en haut de l'écran, au-dessus de tout (couche supérieure du <dialog> modal). */
+.dialog {
+  width: min(100% - 2 * var(--space-2), var(--content-narrow));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--space-2));
+  margin: var(--space-2) auto auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .dialog {
+    max-height: calc(100dvh - 2 * var(--header-height));
+    margin-top: var(--header-height);
+  }
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--surface-base) 72%, transparent);
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-panel);
+  box-shadow: var(--shadow-float);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: var(--border-hairline) solid var(--divider);
+}
+
+.fieldIcon {
+  flex: none;
+  color: var(--ink-subtle);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch-target);
+  border: none;
+  background: none;
+  font: var(--type-title);
+  font-weight: 500;
+}
+
+/* Le champ est le seul élément actif de la palette, son curseur suffit : pas de cadre de focus en plus. */
+.input:focus-visible {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--ink-subtle);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--ink);
+  background: var(--glass-fill);
+}
+
+.body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-2);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  color: var(--ink-muted);
+}
+
+.retry {
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: var(--border-hairline) solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.heading {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.option[aria-selected='true'] {
+  background: var(--surface-raised);
+}
+
+.image,
+.glyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--stat-icon);
+  height: var(--stat-icon);
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.glyph {
+  background: var(--glass-fill);
+  color: var(--ink-muted);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label {
+  overflow: hidden;
+  font: var(--type-body);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sub {
+  overflow: hidden;
+  font: var(--type-label);
+  color: var(--ink-subtle);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kind {
+  flex: none;
+  font: var(--type-micro);
+  color: var(--ink-subtle);
+}
+
+.hint {
+  padding: var(--space-2) var(--space-4);
+  border-top: var(--border-hairline) solid var(--divider);
+  font: var(--type-micro);
+  color: var(--ink-subtle);
+}
+
+/* Sans clavier physique (écran tactile), les touches ne servent à rien : on n'en parle pas. */
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
