@@ -1,0 +1,95 @@
+.copy {
+  position: relative;
+  display: inline-flex;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  margin: 0;
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-muted);
+  font: var(--type-label);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--glass-fill-strong);
+  color: var(--ink);
+}
+
+.button:focus-visible {
+  outline: var(--border-thick) solid var(--perf-violet);
+  outline-offset: var(--border-hairline);
+}
+
+/* Sans code connu : visible, mais éteint ; la raison reste dans l'infobulle native et au clavier. */
+.button[aria-disabled='true'] {
+  color: var(--ink-faint);
+  cursor: not-allowed;
+}
+
+.button[aria-disabled='true']:hover {
+  background: transparent;
+  color: var(--ink-faint);
+}
+
+.glyph {
+  width: calc(var(--icon-ui) - var(--space-1));
+  height: calc(var(--icon-ui) - var(--space-1));
+}
+
+/* Variante avec texte (fiche compo) : un vrai bouton bordé. */
+.full .button {
+  padding: 0 var(--space-4);
+  border-color: var(--glass-border);
+  background: var(--glass-fill);
+  color: var(--ink);
+}
+
+.full .button[aria-disabled='true'] {
+  background: transparent;
+  color: var(--ink-faint);
+}
+
+/*
+ * Bulle de résultat, à gauche du bouton : vide, elle reste dans la page (la région est déjà là quand le
+ * texte arrive, donc les lecteurs d'écran l'annoncent) mais ne se voit pas.
+ */
+.status {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--space-1));
+  z-index: 2;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-float);
+  color: var(--ink);
+  font: var(--type-label);
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.status:not(:empty) {
+  opacity: 1;
+}
+
+/* La variante avec texte montre la bulle au-dessus de son bouton, aligné à gauche. */
+.full .status {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + var(--space-1));
+  left: 0;
+  transform: none;
+}

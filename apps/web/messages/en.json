@@ -300,13 +300,8 @@
   },
   "metaPage": {
     "title": "Meta",
-    "intro": "Patch {patch}: {games} ranked games analysed, from {from} to {to}.",
     "rank": "Emerald and above",
-    "region": "EUW",
-    "queue": "Ranked",
     "privateNote": "Early version: these numbers come from a sample of games fetched with a Riot development key, updated by hand. They will change as the sample grows.",
-    "popularTitle": "Most played",
-    "popularNote": "play rate",
     "tierTitle": "Tier {tier}",
     "tierNote": {
       "S": "Strongest of the patch",
@@ -337,34 +332,35 @@
       "top4": "top 4",
       "win": "win",
       "play": "played",
-      "games": "games"
+      "code": "Code"
     },
-    "kicker": "Patch {patch}, {games} games analysed",
-    "lead": "The comps doing best right now, ranked by average placement. Pick from your opening, not the other way round.",
-    "sampleLabel": "Sample:",
-    "playedShare": "{value} played",
     "stylePill": {
       "reroll": "Reroll level {level}",
       "level": "Level {level}",
       "hybrid": "Reroll {reroll} then level {level}"
     },
-    "subtitleCarry": "{style}, {carry} carry",
-    "subtitleReroll": "{style}, {carry} 3-star",
     "contest": {
       "high": "High contest",
       "medium": "Medium contest",
       "low": "Low contest"
     },
-    "emblemsTitle": "Emblems right now",
-    "emblemsNote": "avg. place",
-    "emblemsLink": "All emblems",
     "dataContest": "High, medium or low contest: the comp’s play rate compared with the others (thirds of the ranking). A very popular comp is more likely to be contested in your lobby, since other players look for the same units.",
     "sortLabel": "Sort by",
     "lowShow": "{count, plural, one {Show the tier C, D and rare comp} other {Show the # tier C, D and rare comps}}",
     "lowHide": "Hide tiers C, D and rare comps",
     "noTier": "No tier: too few games",
-    "rareTitle": "Too rarely played for a tier",
-    "rareNote": "Under 0.5% of boards: unreliable numbers"
+    "rareNote": "Under 0.5% of boards: unreliable numbers",
+    "scope": "{count, plural, one {# ranked game} other {# ranked games}} on EUW, Emerald and above, {dates}.",
+    "searchLabel": "Filter comps",
+    "searchPlaceholder": "Unit, trait or comp",
+    "searchCount": "{count, plural, =0 {No comp matches “{query}”.} one {# comp} other {# comps}}",
+    "rowMeta": "{style}, {contest}",
+    "contestInline": {
+      "high": "high contest",
+      "medium": "medium contest",
+      "low": "low contest"
+    },
+    "rareShort": "Rarely played"
   },
   "compPage": {
     "back": "Back to the meta",
@@ -566,5 +562,12 @@
     "unlock": "Unlock: {condition}",
     "tiers": "Breakpoints",
     "unique": "Unique trait"
+  },
+  "copy": {
+    "label": "Copy team code",
+    "done": "Code copied",
+    "unavailable": "Code unavailable",
+    "unavailableHint": "Code unavailable: the in-game code of a champion in this comp isn't known yet.",
+    "failed": "Your browser refused the copy"
   }
 }

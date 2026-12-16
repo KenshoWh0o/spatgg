@@ -300,13 +300,8 @@
   },
   "metaPage": {
     "title": "Méta",
-    "intro": "Patch {patch} : {games} parties classées analysées, du {from} au {to}.",
     "rank": "Émeraude et plus",
-    "region": "EUW",
-    "queue": "Classé",
     "privateNote": "Version d'essai : ces chiffres viennent d'un échantillon de parties récupérées avec une clé de développement Riot, mis à jour à la main. Ils changeront à mesure que l'échantillon grandit.",
-    "popularTitle": "Les plus jouées",
-    "popularNote": "taux de jeu",
     "tierTitle": "Tier {tier}",
     "tierNote": {
       "S": "Les plus fortes du patch",
@@ -337,34 +332,35 @@
       "top4": "top 4",
       "win": "victoire",
       "play": "jouée",
-      "games": "parties"
+      "code": "Code"
     },
-    "kicker": "Patch {patch}, {games} parties analysées",
-    "lead": "Les compos qui marchent le mieux en ce moment, classées par place moyenne. Choisis selon ton début de partie, pas l'inverse.",
-    "sampleLabel": "Échantillon :",
-    "playedShare": "{value} jouée",
     "stylePill": {
       "reroll": "Reroll niveau {level}",
       "level": "Niveau {level}",
       "hybrid": "Reroll {reroll} puis niveau {level}"
     },
-    "subtitleCarry": "{style}, {carry} carry",
-    "subtitleReroll": "{style}, {carry} 3 étoiles",
     "contest": {
       "high": "Concurrence forte",
       "medium": "Concurrence moyenne",
       "low": "Concurrence faible"
     },
-    "emblemsTitle": "Emblèmes du moment",
-    "emblemsNote": "place moy.",
-    "emblemsLink": "Tous les emblèmes",
     "dataContest": "Concurrence forte, moyenne ou faible : le taux de jeu de la compo comparé aux autres (tiers du classement). Une compo très jouée a plus de chances d'être disputée dans ton lobby, puisque d'autres joueurs cherchent les mêmes unités.",
     "sortLabel": "Trier par",
     "lowShow": "{count, plural, one {Afficher la compo des tiers C, D et peu jouée} other {Afficher les # compos des tiers C, D et peu jouées}}",
     "lowHide": "Masquer les tiers C, D et les compos peu jouées",
     "noTier": "Sans tier : trop peu de parties",
-    "rareTitle": "Trop peu jouées pour un tier",
-    "rareNote": "Moins de 0,5 % des plateaux : chiffres peu fiables"
+    "rareNote": "Moins de 0,5 % des plateaux : chiffres peu fiables",
+    "scope": "{count, plural, one {# partie classée} other {# parties classées}} sur EUW, Émeraude et plus, {dates}.",
+    "searchLabel": "Filtrer les compos",
+    "searchPlaceholder": "Unité, trait ou compo",
+    "searchCount": "{count, plural, =0 {Aucune compo ne correspond à « {query} ».} one {# compo} other {# compos}}",
+    "rowMeta": "{style}, {contest}",
+    "contestInline": {
+      "high": "concurrence forte",
+      "medium": "concurrence moyenne",
+      "low": "concurrence faible"
+    },
+    "rareShort": "Peu jouées"
   },
   "compPage": {
     "back": "Retour à la méta",
@@ -566,5 +562,12 @@
     "unlock": "À débloquer : {condition}",
     "tiers": "Paliers",
     "unique": "Trait unique"
+  },
+  "copy": {
+    "label": "Copier le code d'équipe",
+    "done": "Code copié",
+    "unavailable": "Code indisponible",
+    "unavailableHint": "Code indisponible : le code du jeu d'un champion de cette compo n'est pas encore connu.",
+    "failed": "Copie refusée par le navigateur"
   }
 }

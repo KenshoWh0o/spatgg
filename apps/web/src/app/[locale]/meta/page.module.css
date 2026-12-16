@@ -1,10 +1,28 @@
 /*
- * Colonnes du tableau sur ordinateur (maquette meta-ordinateur : 210 px, plateau, puis 70 / 64 / 64 / 64 / 70 px),
- * partagées par l'en-tête et chaque ligne (CompRow lit --meta-columns).
+ * Colonnes du tableau sur ordinateur, partagées par l'en-tête des colonnes et chaque ligne (CompRow lit
+ * --meta-columns et --meta-areas) : de 1024 à 1279 px, les unités passent sous la ligne ; à partir de
+ * 1280 px, elles tiennent dans la ligne, entre le nom et les chiffres.
  */
 .page {
-  --meta-columns: calc(var(--touch-target) * 4.75) minmax(0, 1fr) calc(var(--touch-target) * 1.6)
-    repeat(3, calc(var(--touch-target) * 1.45)) calc(var(--touch-target) * 1.75);
+  --tier-column: calc(var(--touch-target) * 1.75);
+  --meta-name: calc(var(--touch-target) * 4.5);
+  --meta-number: calc(var(--touch-target) * 1.5);
+}
+
+@media (min-width: 1024px) {
+  .page {
+    --meta-columns: minmax(0, 1fr) repeat(4, var(--meta-number)) var(--touch-target);
+    --meta-areas: 'main average top4 win play copy' 'units units units units units units';
+    --meta-head: 'main average top4 win play copy';
+  }
+}
+
+@media (min-width: 1280px) {
+  .page {
+    --meta-columns: var(--meta-name) minmax(0, 1fr) repeat(4, var(--meta-number)) var(--touch-target);
+    --meta-areas: 'main units average top4 win play copy';
+    --meta-head: 'main units average top4 win play copy';
+  }
 }
 
 .empty {
@@ -12,37 +30,45 @@
   color: var(--ink-muted);
 }
 
-/* Puces d'échantillon : fixes (une seule valeur possible aujourd'hui), donc sans état cliquable. */
-.info {
-  display: inline-flex;
-  align-items: center;
-  height: var(--chip-height);
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-pill);
-  border: var(--border-hairline) solid var(--glass-border);
-  background: var(--glass-fill-strong);
-  box-shadow: var(--shadow-glass-active);
-  color: var(--ink);
-  font: var(--type-body);
-  font-size: var(--chip-font);
-  font-weight: 500;
-  white-space: nowrap;
+/* Recherche, puis le filtre de style ; sur ordinateur, sur une seule ligne. */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
 }
 
-/* Filtre de style : des boutons radio habillés en puces (charte : Chip). */
+@media (min-width: 1024px) {
+  .toolbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Puces de filtre : de vrais boutons radio (charte : Chip), qui défilent en largeur si l'écran est étroit. */
 .filter {
-  display: contents;
+  display: flex;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.filterOption {
+.chipOption,
+.sortOption {
   position: relative;
   display: inline-flex;
   flex: none;
-  min-height: var(--touch-target);
   align-items: center;
+  min-height: var(--touch-target);
 }
 
-.filterInput {
+.chipInput {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -50,14 +76,14 @@
   cursor: pointer;
 }
 
-.filterChip {
+.chip,
+.sortLabel {
   display: inline-flex;
   align-items: center;
   height: var(--chip-height);
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
   border: var(--border-hairline) solid var(--glass-border);
-  background: transparent;
   color: var(--ink-muted);
   font: var(--type-body);
   font-size: var(--chip-font);
@@ -66,236 +92,225 @@
   pointer-events: none;
 }
 
-.filterInput:checked + .filterChip {
+.chipInput:checked + .chip,
+.chipInput:checked + .sortLabel {
+  border-color: var(--glass-highlight);
   background: var(--glass-fill-strong);
-  box-shadow: var(--shadow-glass-active);
   color: var(--ink);
 }
 
-.filterInput:focus-visible + .filterChip {
+.chipInput:focus-visible + .chip,
+.chipInput:focus-visible + .sortLabel {
   outline: var(--border-thick) solid var(--perf-violet);
   outline-offset: var(--border-thick);
-}
-
-.heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-  font: var(--type-heading);
-}
-
-.headingNote {
-  font: var(--type-label);
-  font-weight: 400;
-  color: var(--ink-subtle);
-}
-
-/* Mobile : « Les plus jouées » en trois cartes illustrées (maquette : 108 × 120 px). */
-.popularMobile {
-  margin-top: var(--space-6);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--border-thick);
-  overflow: hidden;
-  aspect-ratio: 108 / 120;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-lg);
-  border: var(--border-hairline) solid var(--glass-border);
-  background: var(--surface-hero);
-  box-shadow: var(--shadow-glass);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.card:hover {
-  color: var(--ink);
-  border-color: var(--glass-highlight);
-}
-
-.card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 20%,
-    color-mix(in srgb, var(--surface-base) 85%, transparent) 75%
-  );
-}
-
-.card > :not(.cardArt) {
-  position: relative;
-  z-index: 1;
-}
-
-.cardArt {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 20%;
-}
-
-.card > .cardBadge {
-  position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
-}
-
-.cardName {
-  overflow: hidden;
-  font: var(--type-label);
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cardValue {
-  font: var(--type-micro);
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
-@media (min-width: 1024px) {
-  .popularMobile {
-    display: none;
-  }
-}
-
-/* Liste des compos, puis la colonne latérale (300 px) là où le tableau garde toute sa largeur. */
-.layout {
-  display: grid;
-  gap: var(--space-8);
-  margin-top: var(--space-6);
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  min-width: 0;
-}
-
-.aside {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .layout {
-    margin-top: var(--space-4);
-  }
-
-  .aside {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: var(--space-6);
-  }
-}
-
-@media (min-width: 1400px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr) calc(var(--touch-target) * 6.8);
-    align-items: start;
-    gap: var(--space-6);
-  }
-
-  .aside {
-    position: sticky;
-    top: var(--sticky-top);
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-  }
+  gap: var(--space-3);
+  margin-top: var(--space-4);
 }
 
 /*
- * En-tête des colonnes : mêmes largeurs que CompRow, seulement là où les colonnes existent.
- * Les en-têtes de chiffres sont des boutons radio : le tri coché réordonne la liste (cahier des charges).
+ * Tri. Mobile : « Trier par » puis quatre puces. Ordinateur : les mêmes boutons radio deviennent les en-têtes
+ * des colonnes de chiffres, alignés sur les lignes (mêmes colonnes, même marge que la colonne des tiers).
  */
 .columns {
-  display: none;
-}
-
-.sortOption {
-  position: relative;
-  display: inline-flex;
-  justify-content: flex-end;
-  min-height: var(--touch-target);
+  display: flex;
   align-items: center;
-}
-
-.sortInput {
-  position: absolute;
-  inset: 0;
+  gap: var(--space-2);
+  min-inline-size: 0;
   margin: 0;
-  opacity: 0;
-  cursor: pointer;
+  padding: 0;
+  border: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.sortLabel {
-  pointer-events: none;
+.sortTitle {
+  flex: none;
+  font: var(--type-label);
+  color: var(--ink-subtle);
 }
 
-.sortInput:checked + .sortLabel {
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.sortInput:checked + .sortLabel::after {
-  content: ' ▾';
-}
-
-.sortInput:focus-visible + .sortLabel {
-  outline: var(--border-thick) solid var(--perf-violet);
-  outline-offset: var(--border-thick);
+.headComp,
+.headUnits,
+.headCode {
+  display: none;
 }
 
 @media (min-width: 1024px) {
   .columns {
     display: grid;
     grid-template-columns: var(--meta-columns);
-    align-items: center;
+    grid-template-areas: var(--meta-head);
     column-gap: var(--space-3);
-    margin: 0;
-    padding: 0 var(--space-4);
-    border: 0;
+    overflow: visible;
+    margin-left: calc(var(--tier-column) + var(--space-4));
+    padding: 0 var(--space-3);
+    border: var(--border-hairline) solid transparent;
     font: var(--type-label);
     color: var(--ink-subtle);
   }
 
-  .columns > :last-child {
-    text-align: right;
+  .sortTitle {
+    display: none;
   }
+
+  .headComp {
+    display: block;
+    grid-area: main;
+  }
+
+  .headCode {
+    display: block;
+    grid-area: copy;
+    text-align: center;
+  }
+
+  .sortOption {
+    justify-content: flex-end;
+  }
+
+  .sortOption[data-sort='avg'] { grid-area: average; }
+  .sortOption[data-sort='top4'] { grid-area: top4; }
+  .sortOption[data-sort='win'] { grid-area: win; }
+  .sortOption[data-sort='play'] { grid-area: play; }
+
+  .sortLabel {
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font: var(--type-label);
+    color: var(--ink-subtle);
+  }
+
+  .chipInput:checked + .sortLabel {
+    background: none;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .chipInput:checked + .sortLabel::after {
+    content: ' ▾';
+  }
+}
+
+@media (min-width: 1280px) {
+  .headUnits {
+    display: block;
+    grid-area: units;
+  }
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.group {
+  scroll-margin-top: var(--sticky-top);
 }
 
 .rows {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Ordre par défaut : les tiers, puis les compos de chaque tier par place moyenne corrigée. */
-.rows > li {
-  order: var(--by-avg);
+/*
+ * L'élément marquant de la page : la lettre du tier, géante, en Archivo étroite. Mobile : en-tête de section
+ * collé sous l'en-tête du site, fond plein, sur toute la largeur de l'écran.
+ */
+.tierHead {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 calc(var(--gutter) * -1) var(--space-2);
+  padding: 0 var(--gutter);
+  border-bottom: var(--border-hairline) solid var(--divider);
+  background: var(--surface-base);
+}
+
+.tierTitle {
+  margin: 0;
+  font: var(--type-title);
+  color: var(--ink-soft);
+}
+
+.letter {
+  display: block;
+  font: var(--type-tier-xl);
+  letter-spacing: var(--type-tier-xl-tracking);
+  color: var(--ink-subtle);
+}
+
+.letter[data-tier='S'] { color: var(--perf-gold); }
+.letter[data-tier='A'] { color: var(--perf-violet); }
+.letter[data-tier='B'] { color: var(--perf-blue); }
+.letter[data-tier='C'] { color: var(--ink-muted); }
+
+.tierNote {
+  margin: 0;
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
+/* Ordinateur : colonne collante à gauche des compos du tier ; la lettre suit la lecture jusqu'au tier suivant. */
+@media (min-width: 1024px) {
+  .group {
+    display: grid;
+    grid-template-columns: var(--tier-column) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-4);
+  }
+
+  .tierHead {
+    top: var(--sticky-top);
+    z-index: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .tierNote {
+    font: var(--type-micro);
+  }
+}
+
+/*
+ * Trié par une autre colonne, la liste n'est plus rangée par tier : les groupes s'effacent (display: contents),
+ * les lettres aussi, et les rangs calculés par la page ordonnent les lignes.
+ */
+.page:has(input[name='sort']:not([value='avg']):checked) :is(.group, .rows) {
+  display: contents;
+}
+
+.page:has(input[name='sort']:not([value='avg']):checked) .tierHead {
+  display: none;
+}
+
+.page:has(input[name='sort']:not([value='avg']):checked) .groups {
+  gap: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  .page:has(input[name='sort']:not([value='avg']):checked) .groups {
+    padding-left: calc(var(--tier-column) + var(--space-4));
+  }
 }
 
 .page:has(input[name='sort'][value='top4']:checked) .item {
@@ -310,57 +325,64 @@
   order: var(--by-play);
 }
 
-/* Trié par une autre colonne, la liste n'est plus rangée par tier : les titres de tier s'effacent. */
-.page:has(input[name='sort']:not([value='avg']):checked) .tierRow {
+/*
+ * Sans les groupes, chaque ligne reprend la lettre de son tier (les compos rares n'en ont pas). Mobile : pastille
+ * sur le coin du portrait. Ordinateur : lettre dans la colonne des tiers, à gauche de la ligne. Les lecteurs
+ * d'écran entendent « Tier S » (texte de remplacement après « / »).
+ */
+.page:has(input[name='sort']:not([value='avg']):checked) .item[data-tier-label] {
+  position: relative;
+}
+
+.page:has(input[name='sort']:not([value='avg']):checked) .item[data-tier-label]::before {
+  content: attr(data-tier);
+  content: attr(data-tier) / attr(data-tier-label);
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: var(--tile-sm);
+  height: var(--tile-sm);
+  border: var(--border-hairline) solid var(--divider);
+  border-radius: var(--radius-sm);
+  background: var(--surface-base);
+  font: var(--type-tile);
+  color: var(--tier-ink, var(--ink-subtle));
+  pointer-events: none;
+}
+
+.item[data-tier='S'] { --tier-ink: var(--perf-gold); }
+.item[data-tier='A'] { --tier-ink: var(--perf-violet); }
+.item[data-tier='B'] { --tier-ink: var(--perf-blue); }
+.item[data-tier='C'] { --tier-ink: var(--ink-muted); }
+
+@media (min-width: 1024px) {
+  .page:has(input[name='sort']:not([value='avg']):checked) .item[data-tier-label]::before {
+    top: 50%;
+    right: calc(100% + var(--space-4));
+    left: auto;
+    display: block;
+    width: var(--tier-column);
+    height: auto;
+    border: 0;
+    background: none;
+    font: var(--type-display-l);
+    translate: 0 -50%;
+  }
+}
+
+/*
+ * Tiers C et D, compos trop rares : masqués jusqu'au clic sur le bouton sous la liste, ou pendant une
+ * recherche (le champ de MetaSearch n'est plus vide : son texte d'exemple n'est plus affiché).
+ */
+.page:not(:has(.moreInput:checked, input[data-meta-search]:not(:placeholder-shown)))
+  :is(.group, .item):is([data-tier='C'], [data-tier='D'], [data-tier='rare']) {
   display: none;
 }
 
-/* Tier : pastille, « Tier S », puis la phrase du tier en dessous (maquette mobile). */
-.tierRow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding-top: var(--space-4);
-  scroll-margin-top: var(--space-6);
-}
-
-.tierText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.tierName {
-  font: var(--type-title);
-  font-weight: 700;
-}
-
-.tierNote {
-  font: var(--type-label);
-  color: var(--ink-subtle);
-}
-
-/* Ordinateur : la ligne de tier se réduit à la pastille et au nom, comme la maquette. */
-@media (min-width: 1024px) {
-  .tierRow {
-    padding-top: var(--space-2);
-  }
-
-  .tierText {
-    flex-direction: row;
-    align-items: baseline;
-    gap: var(--space-3);
-  }
-
-  .tierName {
-    font: var(--type-label);
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
-}
-
-/* Tiers C et D, compos trop rares : masqués jusqu'au clic sur le bouton sous la liste. */
-.page:not(:has(.moreInput:checked)) :is(.item, .tierRow):is([data-tier='C'], [data-tier='D'], [data-tier='rare']) {
+.page:has(input[data-meta-search]:not(:placeholder-shown)) .more {
   display: none;
 }
 
@@ -369,13 +391,12 @@
   display: inline-flex;
   align-self: center;
   align-items: center;
-  height: var(--chip-height);
-  margin-top: var(--space-4);
+  min-height: var(--touch-target);
+  margin-top: var(--space-3);
   padding: 0 var(--space-5);
   border-radius: var(--radius-pill);
   border: var(--border-hairline) solid var(--glass-border);
   background: var(--glass-fill);
-  box-shadow: var(--shadow-glass);
   font: var(--type-label);
   font-weight: 600;
   color: var(--ink-soft);
@@ -400,108 +421,14 @@
   display: none;
 }
 
-/* Filtre sans script : le bouton coché masque les autres styles, puis les titres de tier restés vides. */
+/* Filtre sans script : le bouton coché masque les autres styles, puis les tiers restés vides. */
 .page:has(input[name='style'][value='level8']:checked) .item:not([data-style='level8']),
 .page:has(input[name='style'][value='level9']:checked) .item:not([data-style='level9']),
 .page:has(input[name='style'][value='reroll']:checked) .item:not([data-style='reroll']),
 .page:has(input[name='style'][value='hybrid']:checked) .item:not([data-style='hybrid']),
-.page:has(input[name='style'][value='level8']:checked) .tierRow:not([data-styles~='level8']),
-.page:has(input[name='style'][value='level9']:checked) .tierRow:not([data-styles~='level9']),
-.page:has(input[name='style'][value='reroll']:checked) .tierRow:not([data-styles~='reroll']),
-.page:has(input[name='style'][value='hybrid']:checked) .tierRow:not([data-styles~='hybrid']) {
+.page:has(input[name='style'][value='level8']:checked) .group:not([data-styles~='level8']),
+.page:has(input[name='style'][value='level9']:checked) .group:not([data-styles~='level9']),
+.page:has(input[name='style'][value='reroll']:checked) .group:not([data-styles~='reroll']),
+.page:has(input[name='style'][value='hybrid']:checked) .group:not([data-styles~='hybrid']) {
   display: none;
-}
-
-/* Panneaux de la colonne latérale (maquette : verre, 22 px d'arrondi, lignes séparées d'un trait). */
-.panel {
-  padding: var(--space-4);
-  border-radius: var(--radius-xl);
-  border: var(--border-hairline) solid var(--glass-border);
-  background: var(--glass-fill);
-  box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(var(--blur-glass));
-}
-
-.panelTitle {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding-bottom: var(--space-2);
-  font: var(--type-title);
-  font-weight: 700;
-}
-
-.panelNote {
-  font: var(--type-label);
-  font-weight: 400;
-  color: var(--ink-subtle);
-}
-
-.panelList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.panelList li {
-  border-top: var(--border-hairline) solid var(--divider);
-}
-
-.panelRow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: calc(var(--touch-target) * 1.3);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.panelRow:hover {
-  color: var(--ink);
-}
-
-.panelRow:hover .panelName {
-  text-decoration: underline;
-}
-
-.panelIcon {
-  width: calc(var(--stat-icon) + var(--space-1));
-  height: calc(var(--stat-icon) + var(--space-1));
-  border-radius: var(--radius-sm);
-  border: var(--border-thick) solid var(--cost-1);
-}
-
-.panelIcon[data-cost='2'] { border-color: var(--cost-2); }
-.panelIcon[data-cost='3'] { border-color: var(--cost-3); }
-.panelIcon[data-cost='4'] { border-color: var(--cost-4); }
-.panelIcon[data-cost='5'] { border-color: var(--cost-5); }
-.panelIcon[data-cost='7'] { border-color: var(--cost-7); }
-
-.panelEmblem {
-  width: var(--stat-icon);
-  height: var(--stat-icon);
-}
-
-.panelName {
-  flex: 1;
-  overflow: hidden;
-  font: var(--type-body);
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.panelValue {
-  font-family: var(--font-display);
-  font-stretch: var(--display-stretch);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.panelLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  font: var(--type-label);
-  font-weight: 600;
 }

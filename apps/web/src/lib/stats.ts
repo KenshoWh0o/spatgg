@@ -4,7 +4,8 @@
  */
 import raw from '@spatgg/stats/stats.json';
 import type { Comp, StatsFile } from '@spatgg/stats';
-import { championById, game, itemById, traitById, tr } from './game';
+import { encodeTeamCode, TEAM_CODE_SLOTS } from '@spatgg/game-data/team-code';
+import { championById, game, itemById, traitById, tr, type Champion } from './game';
 
 export const stats = raw as unknown as StatsFile;
 
@@ -80,13 +81,16 @@ export function statsDate(locale: string): string {
 export const unlockById = new Map(game.unlocks.map((u) => [u.champion, u]));
 
 
+/** Ordre d'affichage des unités d'une compo : coût, puis identifiant. */
+const byCost = (a: Pick<Champion, 'cost' | 'id'>, b: Pick<Champion, 'cost' | 'id'>) => a.cost - b.cost || a.id.localeCompare(b.id);
+
 /** Une compo prête pour CompCard : plateau type trié par coût, objets des porteurs, 3 étoiles si fréquent. */
 export function compCardProps(comp: Comp, locale: string) {
   const carry = comp.carry ? championById.get(comp.carry) : undefined;
   const units = comp.board
     .map((id) => ({ champion: championById.get(id), unit: comp.units.find((u) => u.id === id) }))
     .filter((u) => u.champion != null)
-    .sort((a, b) => a.champion!.cost - b.champion!.cost || a.champion!.id.localeCompare(b.champion!.id))
+    .sort((a, b) => byCost(a.champion!, b.champion!))
     .map(({ champion, unit }) => ({
       id: champion!.id,
       src: champion!.icon,
@@ -123,6 +127,20 @@ export function compCardProps(comp: Comp, locale: string) {
     splashSrc: carry?.splash ?? game.champions[0].splash,
     units,
   };
+}
+
+/**
+ * Code d'équipe du jeu pour une compo : ses champions distincts, dans l'ordre affiché (coût, puis identifiant).
+ * null si l'un d'eux n'a pas de code connu ou s'il y en a plus de 10 : jamais de code partiel.
+ */
+export function compTeamCode(comp: Pick<Comp, 'board'>): string | null {
+  const ids = [...new Set(comp.board)];
+  const champions = ids.flatMap((id) => {
+    const champion = championById.get(id);
+    return champion?.plannerCode != null ? [{ ...champion, code: champion.plannerCode }] : [];
+  });
+  if (ids.length === 0 || ids.length > TEAM_CODE_SLOTS || champions.length !== ids.length) return null;
+  return encodeTeamCode(champions.sort(byCost).map((c) => c.code), game.meta.setCoreName);
 }
 
 /** Valeurs du libellé de style (« Reroll niveau 6, puis niveau 9 ») ; règle : docs/tft/expertise-tft.md, 9.8. */

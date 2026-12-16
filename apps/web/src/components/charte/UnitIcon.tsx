@@ -3,7 +3,7 @@ import styles from './UnitIcon.module.css';
 
 /** Un objet porté : `id` sert à son infobulle (data-tip « item:<id> »). */
 export type UnitItem = { id: string; src: string; name: string };
-export type UnitSize = 'board' | 'card' | 'history' | 'hero' | 'carry';
+export type UnitSize = 'board' | 'card' | 'history' | 'hero' | 'carry' | 'row';
 
 export type UnitIconProps = {
   /** Identifiant du champion : son infobulle s'ouvre au survol, au focus et à l'appui long (data-tip). */

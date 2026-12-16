@@ -20,6 +20,14 @@
   --unit-item: var(--unit-hero-item);
 }
 
+/*
+ * Ligne de compo (page Méta) : la taille vient du parent (--unit-size, --unit-item), qui la calcule pour que
+ * toutes les unités tiennent sur une ligne, entre unit-row-min et unit-row.
+ */
+.row {
+  --unit-size: inherit;
+}
+
 /* Carry d'une carte de compo (maquette meta-mobile : portrait de 58 px, objets de 16 px). */
 .carry {
   --unit-size: calc(var(--unit-hero) + var(--space-1) + var(--border-thick));
@@ -73,9 +81,13 @@
   border: var(--border-hairline) solid var(--surface-base);
 }
 
-/* Nom sous l'unité : déjà lu dans le texte alternatif du portrait, donc caché aux lecteurs d'écran. */
+/*
+ * Nom sous l'unité : déjà lu dans le texte alternatif du portrait, donc caché aux lecteurs d'écran.
+ * Une ligne serrée peut le masquer (--unit-name-display) ou le borner à sa case (--unit-name-width).
+ */
 .name {
-  max-width: calc(var(--unit-size) + var(--space-5));
+  display: var(--unit-name-display, block);
+  max-width: var(--unit-name-width, calc(var(--unit-size) + var(--space-5)));
   overflow: hidden;
   font: var(--type-label);
   color: var(--ink-muted);

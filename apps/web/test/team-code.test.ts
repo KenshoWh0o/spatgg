@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { decodeTeamCode } from '@spatgg/game-data/team-code';
+import { championById, game } from '@/lib/game';
+import { compTeamCode, stats } from '@/lib/stats';
+
+const hasCode = (id: string) => championById.get(id)?.plannerCode != null;
+const complete = stats.comps.find((c) => c.board.length > 0 && c.board.every(hasCode))!;
+const incomplete = stats.comps.find((c) => c.board.some((id) => championById.has(id) && !hasCode(id)))!;
+
+describe("code d'équipe d'une compo", () => {
+  it('commence par « 02 » et finit par le nom du set', () => {
+    const code = compTeamCode(complete);
+    expect(code).not.toBeNull();
+    expect(code!.startsWith('02')).toBe(true);
+    expect(code!.endsWith(game.meta.setCoreName)).toBe(true);
+  });
+
+  it("suit l'ordre affiché : coût, puis identifiant", () => {
+    const expected = complete.board
+      .map((id) => championById.get(id)!)
+      .sort((a, b) => a.cost - b.cost || a.id.localeCompare(b.id))
+      .map((c) => c.plannerCode);
+    expect(decodeTeamCode(compTeamCode(complete)!).codes).toEqual(expected);
+  });
+
+  it('compte une seule fois un champion en double', () => {
+    expect(compTeamCode({ ...complete, board: [...complete.board, complete.board[0]] })).toBe(compTeamCode(complete));
+  });
+
+  it("renvoie null si un champion n'a pas de code du jeu", () => {
+    expect(incomplete).toBeDefined();
+    expect(compTeamCode(incomplete)).toBeNull();
+  });
+
+  it('renvoie null pour un champion inconnu, sans code partiel', () => {
+    expect(compTeamCode({ ...complete, board: [...complete.board.slice(0, 3), 'DA_Inconnu19'] })).toBeNull();
+  });
+
+  it('renvoie null au-delà de 10 champions', () => {
+    const eleven = game.champions.filter((c) => c.plannerCode != null).slice(0, 11).map((c) => c.id);
+    expect(eleven).toHaveLength(11);
+    expect(compTeamCode({ ...complete, board: eleven })).toBeNull();
+  });
+
+  it('renvoie null pour un plateau vide', () => {
+    expect(compTeamCode({ ...complete, board: [] })).toBeNull();
+  });
+});
