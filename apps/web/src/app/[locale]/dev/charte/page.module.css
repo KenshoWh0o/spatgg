@@ -15,6 +15,56 @@
   margin-top: var(--space-3);
 }
 
+.subheading {
+  margin-top: var(--space-4);
+  font: var(--type-title);
+  color: var(--ink-soft);
+}
+
+/* Pastilles de tokens : la couleur vient du token lui-même (var(--nom)), jamais d'une copie. */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sample {
+  width: calc(var(--touch-target) * 2);
+  height: var(--touch-target);
+  border: var(--border-hairline) solid var(--glass-border);
+  border-radius: var(--radius-md);
+}
+
+.swatchName {
+  font: var(--type-label);
+  font-weight: 600;
+}
+
+.token {
+  font: var(--type-micro);
+  color: var(--ink-muted);
+}
+
+.tierLetter {
+  font: var(--type-tier-xl);
+  letter-spacing: var(--type-tier-xl-tracking);
+  color: var(--ink-subtle);
+}
+
+.tierLetter[data-tier='S'] { color: var(--perf-gold); }
+.tierLetter[data-tier='A'] { color: var(--perf-violet); }
+.tierLetter[data-tier='B'] { color: var(--perf-blue); }
+.tierLetter[data-tier='C'] { color: var(--ink-muted); }
+
 .narrow {
   max-width: var(--content-narrow);
 }

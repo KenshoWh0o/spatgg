@@ -2,11 +2,11 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { useMemo, useState, type CSSProperties } from 'react';
-import { PlacementTile } from '@/components/charte/PlacementTile';
+import tile from '@/components/charte/Tile.module.css';
 import { UnitIcon, type UnitIconProps } from '@/components/charte/UnitIcon';
 import perf from '@/components/charte/perf.module.css';
 import { Link } from '@/i18n/navigation';
-import { averageTone, type Place } from '@/lib/perf';
+import { averageTone } from '@/lib/perf';
 import styles from './EmblemPicker.module.css';
 import { reliability } from '@/lib/reliability';
 
@@ -158,7 +158,8 @@ export function EmblemPicker({
 
   return (
     <div className={styles.tool}>
-      <section aria-labelledby="pick-title">
+      {/* Sur ordinateur, le choix reste à l'écran pendant qu'on lit les compos (colonne collante). */}
+      <section className={styles.picker} aria-labelledby="pick-title">
         <div className={styles.head}>
           <h2 id="pick-title" className={styles.heading}>
             {t('pickTitle')}
@@ -172,7 +173,13 @@ export function EmblemPicker({
             const e = id ? emblemById.get(id) : undefined;
             return e ? (
               <li key={e.id}>
-                <button type="button" className={styles.slot} onClick={() => toggle(e.id)} aria-label={t('remove', { name: e.name })}>
+                <button
+                  type="button"
+                  className={styles.slot}
+                  onClick={() => toggle(e.id)}
+                  aria-label={t('remove', { name: e.name })}
+                  data-tip={`item:${e.id}`}
+                >
                   <img src={e.icon} alt="" className={styles.slotIcon} />
                 </button>
               </li>
@@ -194,6 +201,7 @@ export function EmblemPicker({
                   aria-pressed={on}
                   aria-disabled={!on && full ? true : undefined}
                   onClick={() => (!on && full ? undefined : toggle(e.id))}
+                  data-tip={`item:${e.id}`}
                 >
                   <img src={e.icon} alt="" className={styles.emblemIcon} loading="lazy" decoding="async" />
                   <span className={styles.emblemName}>{e.trait}</span>
@@ -229,7 +237,10 @@ export function EmblemPicker({
                   <img src={r.comp.art} alt="" className={styles.resultArt} loading="lazy" decoding="async" />
                 ) : null}
                 <div className={styles.resultHead}>
-                  <PlacementTile place={(index + 1) as Place} size="md" label={t('rank', { rank: index + 1 })} />
+                  {/* Rang neutre : les couleurs de place (or, violet…) disent une place en partie, pas un rang de conseil. */}
+                  <span role="img" className={`${tile.tile} ${tile.md} ${styles.rank}`} aria-label={t('rank', { rank: index + 1 })}>
+                    {index + 1}
+                  </span>
                   <div className={styles.resultTitles}>
                     <span className={styles.resultName}>{r.comp.name}</span>
                     <span className={styles.resultMeta}>
@@ -256,7 +267,12 @@ export function EmblemPicker({
                     {r.holders.map((h) => (
                       <li key={h.emblem}>
                         {emblemById.get(h.emblem) ? (
-                          <img src={emblemById.get(h.emblem)!.icon} alt="" className={styles.holderIcon} />
+                          <img
+                            src={emblemById.get(h.emblem)!.icon}
+                            alt=""
+                            className={styles.holderIcon}
+                            data-tip={`item:${h.emblem}`}
+                          />
                         ) : null}
                         {t(h.traitUnits ? 'placeOnTier' : 'placeOn', {
                           emblem: emblemById.get(h.emblem)?.trait ?? emblemName(h.emblem),

@@ -31,6 +31,19 @@ const item = (id: string) => `${DD}/tft-item/${id}.png`;
 const EMBLEM =
   'https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-shared-components/global/default/emerald.png';
 
+/** Fonds pleins de Prisme 2 (le verre est réservé aux barres et aux en-têtes illustrés). */
+const SURFACES = ['surface-base', 'surface-hero', 'surface-panel', 'surface-raised', 'surface-nav'] as const;
+/** Paliers de traits aux couleurs du jeu, du plus bas au plus haut. */
+const TRAIT_TIERS = [
+  { token: 'trait-bronze', fr: 'Bronze', en: 'Bronze' },
+  { token: 'trait-silver', fr: 'Argent', en: 'Silver' },
+  { token: 'trait-unique', fr: 'Unique', en: 'Unique' },
+  { token: 'trait-gold', fr: 'Or', en: 'Gold' },
+  { token: 'trait-chromatic', fr: 'Chromatique', en: 'Chromatic' },
+] as const;
+/** Lettres de tier de la colonne collante de la Méta, avec leur couleur. */
+const TIER_LETTERS = ['S', 'A', 'B', 'C'] as const;
+
 const PLACES: Place[] = [1, 2, 3, 4, 5, 6, 7, 8];
 const GRADES: Grade[] = ['S++', 'S+', 'S', 'A+', 'A', 'B', 'C', 'D', 'F'];
 const TIERS: Tier[] = ['S', 'A', 'B', 'C', 'D'];
@@ -72,6 +85,40 @@ export default async function ChartePage() {
   return (
     <>
       <PageIntro title={t('title')} intro={t('intro')} />
+
+      <section className={styles.section} aria-labelledby="tokens-title">
+        <h2 id="tokens-title" className={styles.heading}>
+          Tokens
+        </h2>
+        <h3 className={styles.subheading}>{fr ? 'Surfaces pleines' : 'Solid surfaces'}</h3>
+        <ul className={styles.swatches}>
+          {SURFACES.map((token) => (
+            <li key={token} className={styles.swatch}>
+              <span className={styles.sample} style={{ background: `var(--${token})` }} />
+              <code className={styles.token}>{token}</code>
+            </li>
+          ))}
+        </ul>
+        <h3 className={styles.subheading}>{fr ? 'Paliers de traits' : 'Trait tiers'}</h3>
+        <ul className={styles.swatches}>
+          {TRAIT_TIERS.map((tier) => (
+            <li key={tier.token} className={styles.swatch}>
+              <span className={styles.sample} style={{ background: `var(--${tier.token})` }} />
+              <span className={styles.swatchName}>{fr ? tier.fr : tier.en}</span>
+              <code className={styles.token}>{tier.token}</code>
+            </li>
+          ))}
+        </ul>
+        <h3 className={styles.subheading}>{fr ? 'Lettre de tier de la Méta' : 'Meta tier letter'}</h3>
+        <div className={styles.row}>
+          {TIER_LETTERS.map((letter) => (
+            <span key={letter} className={styles.tierLetter} data-tier={letter}>
+              {letter}
+            </span>
+          ))}
+          <code className={styles.token}>tier-xl</code>
+        </div>
+      </section>
 
       <section className={styles.section}>
         <h2 className={styles.heading}>PlacementTile</h2>

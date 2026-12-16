@@ -94,7 +94,7 @@
     "inProgress": "Outil en cours de construction."
   },
   "charte": {
-    "title": "Charte : composants",
+    "title": "Charte : tokens et composants",
     "intro": "Page interne de contrôle, non indexée. Les valeurs affichées sont des exemples."
   },
   "ui": {

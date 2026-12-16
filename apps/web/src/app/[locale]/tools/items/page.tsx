@@ -64,7 +64,7 @@ export default async function Page() {
         name: name(i),
         icon: i.icon,
         recipe,
-        radiant: radiant ? { name: name(radiant), icon: radiant.icon } : null,
+        radiant: radiant ? { id: radiant.id, name: name(radiant), icon: radiant.icon } : null,
         description: i.description ? tr(i.description, locale) : null,
         emblemOf: trait ? name(trait) : null,
       };

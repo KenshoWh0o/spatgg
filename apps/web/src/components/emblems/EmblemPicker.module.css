@@ -12,6 +12,22 @@
   }
 }
 
+/*
+ * Sur ordinateur, le choix des emblèmes reste à l'écran pendant qu'on lit les compos. Plus haut que la fenêtre
+ * (1024 px de large : 5 rangées d'emblèmes), il défile en lui-même ; la marge intérieure garde l'anneau de focus
+ * entier, la marge négative garde l'alignement.
+ */
+@media (min-width: 1024px) {
+  .picker {
+    position: sticky;
+    top: var(--sticky-top);
+    max-height: calc(100dvh - var(--sticky-top));
+    margin: calc(var(--space-2) * -1);
+    padding: var(--space-2);
+    overflow-y: auto;
+  }
+}
+
 .head {
   display: flex;
   align-items: baseline;
@@ -40,7 +56,7 @@
   cursor: pointer;
 }
 
-/* Les 4 cases d'emblèmes choisis (maquette) : pleines, bord or ; vides, pointillés et « + ». */
+/* Les 4 cases d'emblèmes choisis (maquette) : pleines, bord or sur fond plein ; vides, pointillés et « + ». */
 /* Quatre cases carrées qui suivent la largeur sur mobile, plafonnées sur ordinateur. */
 .slots {
   display: grid;
@@ -63,8 +79,7 @@
   width: 100%;
   padding: var(--space-3);
   border: var(--border-hairline) solid color-mix(in srgb, var(--perf-gold) 70%, transparent);
-  background: color-mix(in srgb, var(--perf-gold) 10%, var(--glass-fill));
-  box-shadow: var(--shadow-glass);
+  background: color-mix(in srgb, var(--perf-gold) 10%, var(--surface-panel));
   cursor: pointer;
 }
 
@@ -109,14 +124,20 @@
   padding: var(--space-2) var(--space-1);
   border-radius: var(--radius-lg);
   border: var(--border-hairline) solid var(--glass-border);
-  background: var(--glass-fill);
+  background: var(--surface-panel);
   color: var(--ink-soft);
   cursor: pointer;
 }
 
+@media (hover: hover) {
+  .emblem[aria-pressed='false']:not([aria-disabled='true']):hover {
+    background: var(--surface-raised);
+  }
+}
+
 .emblem[aria-pressed='true'] {
   border-color: color-mix(in srgb, var(--perf-gold) 70%, transparent);
-  background: color-mix(in srgb, var(--perf-gold) 10%, var(--glass-fill));
+  background: color-mix(in srgb, var(--perf-gold) 10%, var(--surface-panel));
   color: var(--perf-gold-pale);
 }
 
@@ -158,7 +179,10 @@
   list-style: none;
 }
 
-/* Carte de compo conseillée (maquette) : verre, la première illustrée et bordée d'or. */
+/*
+ * Carte de compo conseillée (maquette) : fond plein, la première bordée d'or et illustrée à gauche ;
+ * l'illustration s'efface vers la droite pour que les chiffres restent sur fond plein (Prisme 2).
+ */
 .result {
   position: relative;
   display: flex;
@@ -168,9 +192,21 @@
   overflow: hidden;
   border-radius: var(--radius-xl);
   border: var(--border-hairline) solid var(--glass-border);
-  background: var(--surface-hero);
-  box-shadow: var(--shadow-glass);
+  background: var(--surface-panel);
   isolation: isolate;
+}
+
+.result[data-first]::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 20%, var(--surface-panel) 70%);
+}
+
+.rank {
+  background: var(--surface-raised);
+  color: var(--ink);
 }
 
 .result[data-first] {

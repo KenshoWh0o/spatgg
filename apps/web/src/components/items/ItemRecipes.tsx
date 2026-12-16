@@ -10,8 +10,8 @@ export type RecipeItem = {
   name: string;
   icon: string;
   recipe: [string, string];
-  /** Version « de la lumière » de l'objet, si elle existe (rattachée par son identifiant). */
-  radiant: { name: string; icon: string } | null;
+  /** Version « de la lumière » de l'objet, si elle existe (rattachée par son identifiant ; id : son infobulle). */
+  radiant: { id: string; name: string; icon: string } | null;
   /** Effet de l'objet (texte du jeu), si connu. */
   description: string | null;
   /** Pour un emblème : le nom du type qu'il donne. */
@@ -123,7 +123,7 @@ export function ItemRecipes({ components, items }: Props) {
                   <img
                     src={item.radiant.icon}
                     alt={t('radiantOf', { name: item.radiant.name })}
-                    title={item.radiant.name}
+                    data-tip={`item:${item.radiant.id}`}
                     className={styles.radiant}
                     loading="lazy"
                     decoding="async"
@@ -140,7 +140,8 @@ export function ItemRecipes({ components, items }: Props) {
         ) : null}
       </div>
 
-      {/* Tableau des recettes : lignes et colonnes = composants, case = objet obtenu. */}
+      {/* Tableau des recettes : lignes et colonnes = composants, case = objet obtenu. Chaque icône s'explique par
+          l'infobulle du site (data-tip), au survol, au focus et à l'appui long : pas de title, qui la doublerait. */}
       <div className={styles.gridWrap}>
         <table className={styles.grid}>
           <caption className="sr-only">{t('gridCaption')}</caption>
@@ -149,7 +150,7 @@ export function ItemRecipes({ components, items }: Props) {
               <td />
               {components.map((c) => (
                 <th key={c.id} scope="col" className={selected.includes(c.id) ? styles.headOn : undefined}>
-                  <img src={c.icon} alt={c.name} title={c.name} className={styles.headIcon} />
+                  <img src={c.icon} alt={c.name} data-tip={`item:${c.id}`} className={styles.headIcon} />
                 </th>
               ))}
             </tr>
@@ -158,7 +159,7 @@ export function ItemRecipes({ components, items }: Props) {
             {components.map((row) => (
               <tr key={row.id}>
                 <th scope="row" className={selected.includes(row.id) ? styles.headOn : undefined}>
-                  <img src={row.icon} alt={row.name} title={row.name} className={styles.headIcon} />
+                  <img src={row.icon} alt={row.name} data-tip={`item:${row.id}`} className={styles.headIcon} />
                 </th>
                 {components.map((col) => {
                   const item = byPair.get(pairKey(row.id, col.id));
@@ -178,7 +179,7 @@ export function ItemRecipes({ components, items }: Props) {
                             ? t('cell', { a: row.name, b: col.name, item: item.name })
                             : t('cellUnknown', { a: row.name, b: col.name })
                         }
-                        title={item?.name}
+                        data-tip={item ? `item:${item.id}` : undefined}
                       >
                         {item ? (
                           <img src={item.icon} alt="" className={styles.cellIcon} loading="lazy" decoding="async" />
