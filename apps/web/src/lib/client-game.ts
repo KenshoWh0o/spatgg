@@ -32,8 +32,13 @@ export type ItemTip = {
 export type TraitTip = {
   name: string;
   icon: string;
-  /** Nombre d'unités de chaque palier connu, dans l'ordre. */
-  tiers: number[];
+  /** Trait d'un seul champion (palier unique, à 1 unité). */
+  unique: boolean;
+  /**
+   * Paliers dans l'ordre : nombre d'unités (« 6–7 » quand le seuil exact n'a pas été observé) et style
+   * Riot du palier (1 bronze, 2 argent, 3 unique, 4 or, 5 chromatique).
+   */
+  tiers: { count: string; style: number }[];
   note: string | null;
 };
 
@@ -184,7 +189,11 @@ export function buildClientGame(locale: AppLocale): ClientGame {
     traitTips[trait.id] = {
       name: tr(trait.name, locale),
       icon: trait.icon,
-      tiers: trait.tiers.map((x) => x.minUnits),
+      unique: trait.unique,
+      tiers: trait.tiers.map((x) => ({
+        count: x.exact ? String(x.minUnits) : `${x.range[0]}–${x.range[1]}`,
+        style: x.style,
+      })),
       note: trait.note ? tr(trait.note, locale) : null,
     };
   }

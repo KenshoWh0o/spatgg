@@ -43,6 +43,16 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
+/*
+ * Éléments à infobulle (TipLayer) : l'appui long ouvre la bulle, pas le menu du navigateur (iOS)
+ * ni la sélection du texte.
+ */
+[data-tip] {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 body {
   /*
    * Contexte d'empilement propre au body : les illustrations d'ambiance (z-index négatif) se

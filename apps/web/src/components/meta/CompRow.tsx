@@ -10,8 +10,8 @@ const TEXT = { gold: perf.textGold, violet: perf.textViolet, blue: perf.textBlue
 
 export type CompRowUnit = Omit<UnitIconProps, 'size'> & { carry?: boolean };
 
-/** Trait actif du plateau type : icône, nombre d'unités, palier atteint (1 bronze … 4 or, 5 prismatique). */
-export type CompRowTrait = { src: string; name: string; units: number; style: number };
+/** Trait actif du plateau type : identifiant (infobulle), icône, nombre d'unités, palier atteint (1 bronze … 5 chromatique). */
+export type CompRowTrait = { id: string; src: string; name: string; units: number; style: number };
 
 export type CompRowProps = {
   href: string;
@@ -76,7 +76,7 @@ export function CompRow(props: CompRowProps) {
         {traits.length ? (
           <span className={styles.traits}>
             {traits.map((trait) => (
-              <span key={trait.name} className={styles.trait} data-style={trait.style} title={`${trait.units} ${trait.name}`}>
+              <span key={trait.id} className={styles.trait} data-style={trait.style} data-tip={`trait:${trait.id}`}>
                 <span className={styles.traitIcon}>
                   <img src={trait.src} alt="" loading="lazy" decoding="async" />
                 </span>

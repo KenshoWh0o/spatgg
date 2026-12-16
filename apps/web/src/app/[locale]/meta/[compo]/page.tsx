@@ -148,6 +148,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
             {board.map((c) => (
               <UnitIcon
                 key={c.id}
+                id={c.id}
                 src={c.icon}
                 name={tr(c.name, locale)}
                 cost={c.cost}
@@ -269,7 +270,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
           {traits.map((x) => {
             const trait = traitById.get(x.id);
             return (
-              <li key={`${x.id}-${x.units}`} className={styles.trait} data-style={x.style}>
+              <li key={`${x.id}-${x.units}`} className={styles.trait} data-style={x.style} data-tip={`trait:${x.id}`}>
                 {trait ? <img src={trait.icon} alt="" className={styles.traitIcon} loading="lazy" decoding="async" /> : null}
                 <span className={styles.traitName}>
                   {x.units} {trait ? tr(trait.name, locale) : x.id}
@@ -308,7 +309,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
                               key={`${id}-${index}`}
                               src={item.icon}
                               alt={tr(item.name, locale)}
-                              title={tr(item.name, locale)}
+                              data-tip={`item:${id}`}
                               className={styles.buildIcon}
                               loading="lazy"
                               decoding="async"
@@ -382,7 +383,15 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
               <div className={styles.variantUnits}>
                 {byCost(v.units).map((c) => (
                   <span key={c.id} className={styles.variantUnit} data-new={v.added.includes(c.id) ? '' : undefined}>
-                    <UnitIcon src={c.icon} name={tr(c.name, locale)} cost={c.cost} stars={stars(c.id)} size="card" showName />
+                    <UnitIcon
+                      id={c.id}
+                      src={c.icon}
+                      name={tr(c.name, locale)}
+                      cost={c.cost}
+                      stars={stars(c.id)}
+                      size="card"
+                      showName
+                    />
                   </span>
                 ))}
               </div>

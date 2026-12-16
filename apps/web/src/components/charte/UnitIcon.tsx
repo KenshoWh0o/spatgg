@@ -1,10 +1,13 @@
 import { useTranslations } from 'next-intl';
 import styles from './UnitIcon.module.css';
 
-export type UnitItem = { src: string; name: string };
+/** Un objet porté : `id` sert à son infobulle (data-tip « item:<id> »). */
+export type UnitItem = { id: string; src: string; name: string };
 export type UnitSize = 'board' | 'card' | 'history' | 'hero' | 'carry';
 
 export type UnitIconProps = {
+  /** Identifiant du champion : son infobulle s'ouvre au survol, au focus et à l'appui long (data-tip). */
+  id: string;
   /** Image du champion (Data Dragon, copie locale à chaque patch). */
   src: string;
   name: string;
@@ -21,7 +24,7 @@ export type UnitIconProps = {
 const costClass = (cost: number) => (cost > 5 ? styles.c7 : styles[`c${Math.max(1, cost)}`]);
 
 /** Portrait d'unité bordé de la couleur de son coût, étoiles au-dessus, objets dessous (charte : UnitIcon). */
-export function UnitIcon({ src, name, cost, stars = 1, items = [], size = 'board', showName = false }: UnitIconProps) {
+export function UnitIcon({ id, src, name, cost, stars = 1, items = [], size = 'board', showName = false }: UnitIconProps) {
   const t = useTranslations('ui');
   const shown = items.slice(0, 3);
   return (
@@ -34,7 +37,8 @@ export function UnitIcon({ src, name, cost, stars = 1, items = [], size = 'board
           </>
         ) : null}
       </span>
-      <span className={`${styles.frame} ${costClass(cost)}`} title={`${name} · ${t('cost', { cost })}`}>
+      {/* Le nom, le coût et les traits sont dans l'infobulle (TipLayer) : pas de title, qui doublerait la bulle. */}
+      <span className={`${styles.frame} ${costClass(cost)}`} data-tip={`unit:${id}`}>
         <img src={src} alt={name} className={styles.face} loading="lazy" decoding="async" />
       </span>
       {shown.length > 0 ? (
@@ -46,10 +50,10 @@ export function UnitIcon({ src, name, cost, stars = 1, items = [], size = 'board
         >
           {shown.map((item, index) => (
             <img
-              key={`${item.name}-${index}`}
+              key={`${item.id}-${index}`}
               src={item.src}
               alt=""
-              title={item.name}
+              data-tip={`item:${item.id}`}
               className={styles.item}
               loading="lazy"
               decoding="async"

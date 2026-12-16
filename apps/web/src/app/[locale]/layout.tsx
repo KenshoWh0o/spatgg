@@ -8,6 +8,7 @@ import { BottomNav } from '@/components/layout/BottomNav';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { CommandPalette } from '@/components/search/CommandPalette';
+import { TipLayer } from '@/components/tips/TipLayer';
 import { routing } from '@/i18n/routing';
 import { fontDisplay, fontSans } from '../fonts';
 import '@/styles/global.css';
@@ -53,6 +54,7 @@ export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'
           <SiteFooter />
           <BottomNav />
           <CommandPalette />
+          <TipLayer />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -308,6 +308,7 @@ export function Planner({ champions, traits, set, setCoreName, frontlineTraits }
                   key={s.trait.id}
                   className={`${styles.trait} ${s.active >= 0 ? styles.on : ''}`}
                   data-style={s.style}
+                  data-tip={`trait:${s.trait.id}`}
                 >
                   <span className={styles.traitIcon}>
                     <img src={s.trait.icon} alt="" />
@@ -386,7 +387,7 @@ export function Planner({ champions, traits, set, setCoreName, frontlineTraits }
                   onDragStart={(e) => e.dataTransfer.setData('text/plain', `add:${c.id}`)}
                   onClick={() => add(c)}
                   aria-label={`${t('add', { name: c.name })}${placed.has(c.id) ? `, ${t('onBoard')}` : ''}`}
-                  title={c.name}
+                  data-tip={`unit:${c.id}`}
                 >
                   <img src={c.icon} alt="" className={styles.poolFace} loading="lazy" decoding="async" />
                   <span className={styles.poolName}>{c.name}</span>

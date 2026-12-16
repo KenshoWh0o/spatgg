@@ -560,5 +560,11 @@
       "stats": "Items, champions, traits and emblems",
       "emblems": "Which comp to play with your emblems"
     }
+  },
+  "tips": {
+    "recipe": "Recipe",
+    "unlock": "Unlock: {condition}",
+    "tiers": "Breakpoints",
+    "unique": "Unique trait"
   }
 }

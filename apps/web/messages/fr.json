@@ -560,5 +560,11 @@
       "stats": "Objets, champions, traits et emblèmes",
       "emblems": "Quelle compo jouer avec tes emblèmes"
     }
+  },
+  "tips": {
+    "recipe": "Recette",
+    "unlock": "À débloquer : {condition}",
+    "tiers": "Paliers",
+    "unique": "Trait unique"
   }
 }

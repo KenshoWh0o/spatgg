@@ -36,22 +36,23 @@ const GRADES: Grade[] = ['S++', 'S+', 'S', 'A+', 'A', 'B', 'C', 'D', 'F'];
 const TIERS: Tier[] = ['S', 'A', 'B', 'C', 'D'];
 
 const UNITS = [
-  { src: champ('DA_Kennen19'), name: 'Kennen', cost: 1, stars: 3 as const },
-  { src: champ('DA_Ezreal19'), name: 'Ezreal', cost: 2, stars: 2 as const },
-  { src: champ('DA_Bard19'), name: 'Bard', cost: 3, stars: 2 as const },
+  { id: 'DA_Kennen19', src: champ('DA_Kennen19'), name: 'Kennen', cost: 1, stars: 3 as const },
+  { id: 'DA_Ezreal19', src: champ('DA_Ezreal19'), name: 'Ezreal', cost: 2, stars: 2 as const },
+  { id: 'DA_Bard19', src: champ('DA_Bard19'), name: 'Bard', cost: 3, stars: 2 as const },
   {
+    id: 'DA_19_Ahri',
     src: champ('DA_19_Ahri'),
     name: 'Ahri',
     cost: 4,
     stars: 2 as const,
     items: [
-      { src: item('DA_ArchangelsStaff'), name: "Bâton de l'archange" },
-      { src: item('DA_AdaptiveHelm'), name: 'Casque adaptatif' },
-      { src: item('DA_Arcanist19_Emblem'), name: "Emblème d'Arcaniste" },
+      { id: 'DA_ArchangelsStaff', src: item('DA_ArchangelsStaff'), name: "Bâton de l'archange" },
+      { id: 'DA_AdaptiveHelm', src: item('DA_AdaptiveHelm'), name: 'Casque adaptatif' },
+      { id: 'DA_Arcanist19_Emblem', src: item('DA_Arcanist19_Emblem'), name: "Emblème d'Arcaniste" },
     ],
   },
-  { src: champ('DA_Aphelios19'), name: 'Aphelios', cost: 5 },
-  { src: champ('DA_Sona19'), name: 'Sona', cost: 7 },
+  { id: 'DA_Aphelios19', src: champ('DA_Aphelios19'), name: 'Aphelios', cost: 5 },
+  { id: 'DA_Sona19', src: champ('DA_Sona19'), name: 'Sona', cost: 7 },
 ];
 
 export default async function ChartePage() {

@@ -1,0 +1,207 @@
+/*
+ * Infobulle (TipLayer) : panneau plein, sans verre (charte Prisme 2 : les chiffres sont toujours sur fond plein).
+ * Position fixe posée en JS (placeTip) ; --tip-gap est l'écart avec l'élément et avec les bords de l'écran.
+ */
+.tip {
+  --tip-gap: var(--space-2);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  display: grid;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: min(var(--tip-width), 100% - 2 * var(--tip-gap));
+  padding: var(--space-3);
+  border: var(--border-hairline) solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-panel);
+  box-shadow: var(--shadow-float);
+  color: var(--ink-soft);
+  font: var(--type-label);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.title {
+  display: grid;
+  gap: var(--border-thick);
+  min-width: 0;
+}
+
+.name {
+  color: var(--ink);
+  font: var(--type-title);
+}
+
+.sub {
+  color: var(--ink-subtle);
+}
+
+/* Portrait bordé de la couleur du coût (dégradé pour le coût 7), comme UnitIcon. */
+.portrait {
+  --cost: var(--cost-1);
+
+  flex: none;
+  padding: var(--border-thick);
+  border-radius: var(--radius-sm);
+  background: var(--cost);
+}
+
+.portrait[data-cost='2'] {
+  --cost: var(--cost-2);
+}
+
+.portrait[data-cost='3'] {
+  --cost: var(--cost-3);
+}
+
+.portrait[data-cost='4'] {
+  --cost: var(--cost-4);
+}
+
+.portrait[data-cost='5'] {
+  --cost: var(--cost-5);
+}
+
+.portrait[data-cost='7'] {
+  --cost: var(--cost-7);
+}
+
+.portrait img {
+  display: block;
+  width: var(--unit-card);
+  height: var(--unit-card);
+  border-radius: calc(var(--radius-sm) - var(--border-thick));
+  object-fit: cover;
+}
+
+.icon,
+.badge {
+  flex: none;
+  width: var(--unit-card);
+  height: var(--unit-card);
+  border-radius: var(--radius-sm);
+}
+
+/* Icône de trait : glyphe blanc sur un fond neutre (le palier atteint n'a pas de sens hors d'un plateau). */
+.badge {
+  display: grid;
+  place-items: center;
+  background: var(--surface-raised);
+}
+
+.badge img {
+  width: 70%;
+  height: 70%;
+}
+
+.chips,
+.tiers {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips {
+  gap: var(--space-1) var(--space-3);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink-muted);
+}
+
+.chipIcon,
+.part {
+  width: var(--unit-item);
+  height: var(--unit-item);
+}
+
+.recipe {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink-subtle);
+}
+
+.text {
+  margin: 0;
+  color: var(--ink-muted);
+  font-weight: var(--type-body-weight);
+}
+
+/* Paliers d'un trait, aux couleurs du jeu : 1 bronze, 2 argent, 3 unique, 4 or, 5 chromatique. */
+.tiers {
+  gap: var(--space-1);
+}
+
+.tier {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-xs);
+  background: var(--glass-fill-strong);
+  color: var(--ink);
+  font-weight: var(--type-title-weight);
+}
+
+.tier[data-style='1'],
+.tier[data-style='2'],
+.tier[data-style='3'],
+.tier[data-style='4'],
+.tier[data-style='5'] {
+  color: var(--surface-base);
+}
+
+.tier[data-style='1'] {
+  background: var(--trait-bronze);
+}
+
+.tier[data-style='2'] {
+  background: var(--trait-silver);
+}
+
+.tier[data-style='3'] {
+  background: var(--trait-unique);
+}
+
+.tier[data-style='4'] {
+  background: var(--trait-gold);
+}
+
+.tier[data-style='5'] {
+  background: var(--trait-chromatic);
+}
+
+/* Apparition courte qui part de l'élément (vers le bas, ou vers le haut si la bulle est au-dessus). */
+@media (prefers-reduced-motion: no-preference) {
+  .tip {
+    animation: tip-in 120ms ease-out;
+  }
+
+  .tip[data-side='above'] {
+    animation-name: tip-in-above;
+  }
+}
+
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-1));
+  }
+}
+
+@keyframes tip-in-above {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-1);
+  }
+}

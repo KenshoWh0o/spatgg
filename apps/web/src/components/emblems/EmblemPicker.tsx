@@ -152,7 +152,7 @@ export function EmblemPicker({
   const boardOf = (r: Result) =>
     r.comp.units.map((u) => {
       const held = r.holders.filter((h) => h.unit === u.id).map((h) => emblemById.get(h.emblem));
-      const icons = held.filter((e) => e != null).map((e) => ({ src: e.icon, name: e.name }));
+      const icons = held.filter((e) => e != null).map((e) => ({ id: e.id, src: e.icon, name: e.name }));
       return { ...u, items: [...icons, ...(u.items ?? [])].slice(0, 3) };
     });
 

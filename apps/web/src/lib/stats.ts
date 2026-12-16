@@ -68,7 +68,7 @@ export function unitItems(comp: Comp, unitId: string, locale: string, count = 3)
   return build
     .map((id) => itemById.get(id))
     .filter((i) => i != null)
-    .map((i) => ({ src: i.icon, name: tr(i.name, locale) }));
+    .map((i) => ({ id: i.id, src: i.icon, name: tr(i.name, locale) }));
 }
 
 /** Date de la dernière partie de l'échantillon, dans la langue de la page. */
@@ -88,6 +88,7 @@ export function compCardProps(comp: Comp, locale: string) {
     .filter((u) => u.champion != null)
     .sort((a, b) => a.champion!.cost - b.champion!.cost || a.champion!.id.localeCompare(b.champion!.id))
     .map(({ champion, unit }) => ({
+      id: champion!.id,
       src: champion!.icon,
       name: tr(champion!.name, locale),
       cost: champion!.cost,
@@ -104,7 +105,7 @@ export function compCardProps(comp: Comp, locale: string) {
     .slice(0, 5)
     .map((x) => {
       const trait = traitById.get(x.id)!;
-      return { src: trait.icon, name: tr(trait.name, locale), units: x.units, style: x.style };
+      return { id: x.id, src: trait.icon, name: tr(trait.name, locale), units: x.units, style: x.style };
     })
     .filter((x) => x.src);
   return {

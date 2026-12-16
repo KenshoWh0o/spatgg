@@ -58,6 +58,19 @@ describe('buildClientGame (fichier de données du navigateur)', () => {
     expect(fr.items.DA_AdaptiveHelm.text).toMatch(/^Le porteur gagne 15%/);
     expect(fr.traits.DA_Pentakill19.tiers.length).toBeGreaterThan(0);
   });
+
+  it("donne la couleur de chaque palier d'un trait, une fourchette quand le seuil n'est pas sûr, et marque les traits uniques", () => {
+    // Pentakill : 3 bronze, 5 argent, puis l'or à 6 ou 7 unités (palier jamais observé exactement).
+    expect(fr.traits.DA_Pentakill19).toMatchObject({
+      unique: false,
+      tiers: [
+        { count: '3', style: 1 },
+        { count: '5', style: 2 },
+        { count: '6–7', style: 4 },
+      ],
+    });
+    expect(fr.traits.DA_Alistar19_UniqueTrait).toMatchObject({ unique: true, tiers: [{ count: '1', style: 3 }] });
+  });
 });
 
 describe('searchEntries sur les vraies données', () => {
