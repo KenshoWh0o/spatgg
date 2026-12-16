@@ -426,7 +426,7 @@ seulement côté serveur, et tu m'expliques simplement ce que tu fais à chaque 
 
 ## Décisions validées
 
-Ces décisions ont été validées le 12 décembre 2026 et s'appliquent à tout le cahier des charges.
+Ces décisions ont été validées le 12 décembre 2026, sauf quand une autre date est indiquée, et s'appliquent à tout le cahier des charges.
 
 | Sujet | Décision |
 | --- | --- |
@@ -436,7 +436,8 @@ Ces décisions ont été validées le 12 décembre 2026 et s'appliquent à tout 
 | Rang par défaut des stats | Émeraude et plus, modifiable par filtre |
 | Appli mobile | Reportée : d'abord le site, l'appli après sa mise en ligne et la clé de production Riot |
 | Technologie | Next.js pour le site, Supabase pour la base, React Native plus tard pour l'appli |
-| Direction artistique | Direction « Prisme » : fond violet très sombre, verre dépoli, illustrations du set en cours. Détails dans la charte graphique |
+| Direction artistique | Direction « Prisme » : fond violet très sombre, verre dépoli, illustrations du set en cours. Détails dans la charte graphique. Mise à jour le 15 décembre 2026 par « Prisme 2 » (ligne suivante) |
+| Direction artistique « Prisme 2 » | Option B, « faire évoluer Prisme », validée par le porteur du projet le 15 décembre 2026 (« vas-y go B »). Contenu, d'après le plan de mise en œuvre du même jour (`docs/superpowers/plans/2026-12-15-refonte-prisme-2.md`). Restent : nom, logo, dégradé or-violet-bleu, échelle de performance (or, violet, bleu, ardoise), couleurs de coût des unités, Geist pour le texte. Changent : fond plus sombre et moins violet ; verre dépoli seulement sur les barres de navigation et les en-têtes illustrés, chiffres toujours sur fond plein ; rayons plus petits ; Archivo étroit pour les titres et les chiffres au lieu de Bricolage Grotesque (le logotype reste en Bricolage Grotesque) ; paliers de traits aux couleurs du jeu (bronze, argent, unique, or, chromatique). Élément marquant : les lettres de tier en très grand, dans une colonne collante de la Méta. Principes : liste d'abord, une seule couleur forte par ligne (la place moyenne), chaque icône s'explique, aucun faux bouton, code d'équipe à un clic. Navigation : Méta, Stats, Emblèmes et Outils sur mobile ; Accueil en plus sur ordinateur ; Profil hors des menus tant que la page n'existe pas. Détails dans la charte graphique ; écarts avec les maquettes dans `docs/ecarts-maquettes.md` |
 | Budget | 30 € par mois maximum au départ |
 | Monétisation | Au lancement : gratuit sans pub, plus une option premium. Ensuite : pub dans la version gratuite, premium sans pub avec ses avantages |
 | Onglet Emblèmes | De 1 à 4 emblèmes |
