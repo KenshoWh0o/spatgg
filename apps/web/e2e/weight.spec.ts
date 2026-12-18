@@ -52,4 +52,17 @@ test.describe('poids des pages', () => {
     const response = await request.get('/');
     expect((await response.body()).length).toBeLessThan(250_000);
   });
+
+  // Audit : /emblems pesait 774 Ko. Chaque compo recopiait ses unités en entier (portrait, nom, coût, objets) :
+  // 899 portraits pour 87 unités, Galio 43 fois.
+  test('Emblèmes envoie chaque portrait d’unité une seule fois et pèse moins de 250 Ko', async ({ request }) => {
+    for (const path of ['/emblems', '/en/emblems']) {
+      const body = await (await request.get(path)).body();
+      const portraits = [...body.toString('utf8').matchAll(/\/game\/[^"\\/]+\/champions\/[\w-]+\.webp/g)].map((m) => m[0]);
+      expect(portraits.length, path).toBeGreaterThan(20);
+      const repeated = [...new Set(portraits.filter((portrait, index) => portraits.indexOf(portrait) !== index))];
+      expect(repeated.length, `${path} répète ${repeated.slice(0, 3).join(', ')}`).toBe(0);
+      expect(body.length, path).toBeLessThan(250_000);
+    }
+  });
 });

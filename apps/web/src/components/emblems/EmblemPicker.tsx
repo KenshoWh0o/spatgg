@@ -3,40 +3,13 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import { useMemo, useState, type CSSProperties } from 'react';
 import tile from '@/components/charte/Tile.module.css';
-import { UnitIcon, type UnitIconProps } from '@/components/charte/UnitIcon';
+import { UnitIcon } from '@/components/charte/UnitIcon';
 import perf from '@/components/charte/perf.module.css';
 import { Link } from '@/i18n/navigation';
+import { unpackPicker, type PackedPicker, type PickerComp } from '@/lib/emblem-pack';
 import { averageTone } from '@/lib/perf';
 import styles from './EmblemPicker.module.css';
 import { reliability } from '@/lib/reliability';
-
-export type PickerEmblem = { id: string; name: string; icon: string; trait: string };
-export type PickerUnit = Omit<UnitIconProps, 'size'> & { id: string };
-export type PickerComp = {
-  id: string;
-  href: string;
-  name: string;
-  /** Illustration nette du carry (fond de la première carte de résultat). */
-  art: string | null;
-  /** Plateau type, du moins cher au plus cher, avec les objets les plus fréquents. */
-  units: PickerUnit[];
-  /**
-   * Résultats de la compo avec chaque emblème porté (au moins 5 plateaux) ; traitUnits : palier le plus fréquent
-   * du trait de l'emblème quand il est porté (0 si le trait reste inactif).
-   */
-  emblems: { id: string; n: number; avg: number; top4: number; holder: string | null; traitUnits: number }[];
-};
-export type PickerSet = {
-  key: string;
-  comps: {
-    comp: string;
-    n: number;
-    avg: number;
-    top4: number;
-    holders: Record<string, string>;
-    traitUnits: Record<string, number>;
-  }[];
-};
 
 type Result = {
   comp: PickerComp;
@@ -67,22 +40,18 @@ function subsets<T>(list: T[], size: number): T[][] {
  * en cours) ; on montre plusieurs compos qui ont réussi avec eux, d'après des parties déjà jouées.
  */
 export function EmblemPicker({
-  emblems,
-  comps,
-  sets,
-  unitNames,
+  data,
   patch,
 }: {
-  emblems: PickerEmblem[];
-  comps: PickerComp[];
-  sets: PickerSet[];
-  unitNames: Record<string, string>;
+  /** Données compactées par le serveur (packPicker) : chaque unité, objet et emblème une seule fois. */
+  data: PackedPicker;
   /** Patch des parties comptées, dit à côté du titre des compos conseillées. */
   patch: string;
 }) {
   const t = useTranslations('emblemsPage');
   const format = useFormatter();
   const [picked, setPicked] = useState<string[]>([]);
+  const { emblems, comps, sets, unitNames } = useMemo(() => unpackPicker(data), [data]);
   const byId = useMemo(() => new Map(comps.map((c) => [c.id, c])), [comps]);
   const setByKey = useMemo(() => new Map(sets.map((s) => [s.key, s])), [sets]);
   const emblemById = useMemo(() => new Map(emblems.map((e) => [e.id, e])), [emblems]);
