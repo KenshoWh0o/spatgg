@@ -39,6 +39,8 @@ export type CompRowProps = {
   traits: CompRowTrait[];
   /** Code d'équipe du jeu ; null si un champion n'a pas de code connu (bouton désactivé). */
   code: string | null;
+  /** Champions sans code du jeu, nommés par le bouton désactivé. */
+  codeMissing?: string[];
 };
 
 /**
@@ -53,7 +55,7 @@ export type CompRowProps = {
  * les unités, avec leur nom dessous, sont sous la ligne (1024 px) ou dans la ligne (1280 px et plus).
  */
 export function CompRow(props: CompRowProps) {
-  const { href, name, meta, average, margin, top4, win, play, games, small, units, traits, code } = props;
+  const { href, name, meta, average, margin, top4, win, play, games, small, units, traits, code, codeMissing } = props;
   const format = useFormatter();
   const t = useTranslations('ui');
   const two = { minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
@@ -136,7 +138,7 @@ export function CompRow(props: CompRowProps) {
         </span>
       </Link>
       <span className={styles.copy}>
-        <CopyCode code={code} />
+        <CopyCode code={code} missing={codeMissing} />
       </span>
     </div>
   );

@@ -19,6 +19,7 @@ import {
   compName,
   compSlug,
   compTeamCode,
+  missingCodeNames,
   RELIABLE,
   stats,
   statsVisible,
@@ -486,7 +487,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
           { value: pct(comp.win), label: t('win') },
           { value: format.number(comp.pick, { style: 'percent', maximumFractionDigits: 1 }), label: t('play') },
         ]}
-        action={<CopyCode code={compTeamCode(comp)} variant="full" />}
+        action={<CopyCode code={compTeamCode(comp)} missing={missingCodeNames(comp, locale)} variant="full" />}
       />
 
       {comp.n < RELIABLE ? (

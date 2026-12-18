@@ -571,6 +571,9 @@
     "done": "Code copied",
     "unavailable": "Code unavailable",
     "unavailableHint": "Code unavailable: the in-game code of a champion in this comp isn't known yet.",
+    "missing": "{count, plural, one {{names} has no known in-game code yet.} other {{names} have no known in-game code yet.}}",
+    "missingHint": "Code unavailable: {count, plural, one {{names} has no known in-game code yet.} other {{names} have no known in-game code yet.}}",
+    "unknown": "The in-game code of a champion in this comp isn't known yet.",
     "failed": "Your browser refused the copy"
   }
 }

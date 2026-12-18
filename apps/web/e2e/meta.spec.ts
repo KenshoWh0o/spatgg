@@ -161,16 +161,23 @@ test.describe('méta', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^02[0-9a-f]{30}TFTSet19$/);
   });
 
-  test('une compo sans code connu : bouton désactivé « Code indisponible »', async ({ page }) => {
+  test('une compo sans code connu : le bouton éteint dit quel champion n’a pas de code', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/meta');
     await page.getByRole('checkbox', { name: /Afficher les \d+ compos des tiers C, D/ }).check();
     const row = visibleRows(page).filter({ has: page.locator('button[aria-disabled="true"]') }).first();
     const button = row.getByRole('button', { name: "Copier le code d'équipe" });
     await expect(button).toBeDisabled();
-    await expect(button).toHaveAccessibleDescription(/Code indisponible/);
+    const reason = /^Code indisponible : .+ (n'a|n'ont) pas encore de code connu dans le jeu\.$/;
+    await expect(button).toHaveAccessibleDescription(reason);
     await button.focus();
     await page.keyboard.press('Enter');
-    await expect(row.getByRole('status')).toHaveText('Code indisponible');
+    const status = row.getByRole('status');
+    await expect(status).toHaveText(reason);
+    // La phrase passe à la ligne dans sa bulle au lieu de sortir de l'écran.
+    const box = (await status.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
   });
 
   test('ordinateur : la lettre du tier reste visible quand on fait défiler ses compos', async ({ page }) => {

@@ -120,6 +120,7 @@ export function compCardProps(comp: Comp, locale: string) {
     tier: comp.tier,
     average: comp.avg,
     margin: comp.margin,
+    codeMissing: missingCodeNames(comp, locale),
     top4: comp.top4,
     win: comp.win,
     play: comp.pick,
@@ -142,6 +143,21 @@ export function compTeamCode(comp: Pick<Comp, 'board'>): string | null {
   });
   if (ids.length === 0 || ids.length > TEAM_CODE_SLOTS || champions.length !== ids.length) return null;
   return encodeTeamCode(champions.sort(byCost).map((c) => c.code), game.meta.setCoreName);
+}
+
+/**
+ * Noms des champions du plateau dont le code du jeu n'est pas connu, une fois chacun, dans l'ordre affiché
+ * (coût, puis identifiant) : c'est la raison donnée quand le bouton de copie est éteint. Un champion absent des
+ * données du jeu n'a pas de nom à donner ; il est ignoré ici (le bouton garde alors son explication générale).
+ */
+export function missingCodeNames(comp: Pick<Comp, 'board'>, locale: string): string[] {
+  return [...new Set(comp.board)]
+    .flatMap((id) => {
+      const champion = championById.get(id);
+      return champion && champion.plannerCode == null ? [champion] : [];
+    })
+    .sort(byCost)
+    .map((champion) => tr(champion.name, locale));
 }
 
 /** Valeurs du libellé de style (« Reroll niveau 6, puis niveau 9 ») ; règle : docs/tft/expertise-tft.md, 9.8. */

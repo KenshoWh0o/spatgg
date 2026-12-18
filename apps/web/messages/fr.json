@@ -571,6 +571,9 @@
     "done": "Code copié",
     "unavailable": "Code indisponible",
     "unavailableHint": "Code indisponible : le code du jeu d'un champion de cette compo n'est pas encore connu.",
+    "missing": "{count, plural, one {{names} n'a pas encore de code connu dans le jeu.} other {{names} n'ont pas encore de code connu dans le jeu.}}",
+    "missingHint": "Code indisponible : {count, plural, one {{names} n'a pas encore de code connu dans le jeu.} other {{names} n'ont pas encore de code connu dans le jeu.}}",
+    "unknown": "Le code du jeu d'un champion de cette compo n'est pas encore connu.",
     "failed": "Copie refusée par le navigateur"
   }
 }

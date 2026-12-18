@@ -49,12 +49,19 @@ test.describe('fiche compo', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^02[0-9a-f]{30}TFTSet19$/);
   });
 
-  test('une compo sans code du jeu le dit dans son en-tête', async ({ page }) => {
-    await page.goto(await compHref(page, false));
+  test('une compo sans code du jeu le dit dans son en-tête, en nommant le champion', async ({ page }) => {
+    const href = await compHref(page, false);
+    await page.goto(href);
     const button = page.getByRole('button', { name: 'Code indisponible' });
     await expect(button).toBeVisible();
     await expect(button).toBeDisabled();
-    await expect(button).toHaveAccessibleDescription(/le code du jeu d'un champion/);
+    const reason = /^.+ (n'a|n'ont) pas encore de code connu dans le jeu\.$/;
+    await expect(page.getByRole('main').getByText(reason)).toBeVisible();
+    await expect(button).toHaveAccessibleDescription(reason);
+    await page.goto(`/en${href}`);
+    await expect(
+      page.getByRole('main').getByText(/^.+ (has|have) no known in-game code yet\.$/),
+    ).toBeVisible();
   });
 
   test('l’aperçu montre les objets des carrys, avec leurs infobulles', async ({ page }) => {
