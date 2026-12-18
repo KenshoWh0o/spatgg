@@ -95,6 +95,7 @@ export default async function Page() {
         <p className={styles.empty}>{t('empty')}</p>
       ) : (
         <div className={styles.list}>
+          <p className={styles.legend}>{t('marginNote')}</p>
           <fieldset className={styles.columns}>
             <legend className="sr-only">{t('sortLabel')}</legend>
             <span className={styles.sortTitle} aria-hidden="true">

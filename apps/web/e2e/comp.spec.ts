@@ -21,6 +21,15 @@ test.describe('fiche compo', () => {
     await expect(page.getByRole('main').getByText(/\d games on patch 19\.1$/)).toBeVisible();
   });
 
+  test('l’en-tête donne la place moyenne avec sa marge d’erreur', async ({ page }) => {
+    const href = await compHref(page, true);
+    await page.goto(href);
+    // Premier chiffre de l'en-tête de la fiche : la place moyenne.
+    const average = page.getByRole('main').getByRole('definition').first();
+    await expect(average).toHaveText(/^\d,\d\d\s*marge d['’]erreur\s*±\s?0,\d\d$/);
+    await expect(page.getByRole('main').getByText(/Le ± qui suit la place moyenne est sa marge d['’]erreur/)).toBeAttached();
+  });
+
   test('l’en-tête copie le code d’équipe et le plateau tient dans le premier écran', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     const href = await compHref(page, true);

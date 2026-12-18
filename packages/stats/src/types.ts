@@ -91,10 +91,8 @@ export type Comp = Agg & {
   id: string;
   carry: string | null;
   trait: string | null;
-  /** Place moyenne corrigée vers 4,5 pour les petits échantillons ; sert au classement et au tier. */
-  score: number;
   /**
-   * Tier relatif : rang du score parmi les compos assez jouées (voir tiersByRank).
+   * Tier relatif : rang de la place moyenne affichée (avg) parmi les compos assez jouées (voir tiersByRank).
    * null : la compo est sur moins de thresholds.tierPick des plateaux, trop rare pour un tier.
    */
   tier: 'S' | 'A' | 'B' | 'C' | 'D' | null;
@@ -118,6 +116,11 @@ export type Comp = Agg & {
   avgLevel: number;
   /** Répartition des places de 1 à 8 (nombre de plateaux). */
   placements: number[];
+  /**
+   * Marge d'erreur à 95 % de la place moyenne (voir margin95) : la vraie moyenne de la compo est probablement
+   * entre avg − margin et avg + margin. null sous 2 plateaux.
+   */
+  margin: number | null;
   /** Plateau type : les unités les plus fréquentes, autant que la taille moyenne des plateaux. */
   board: string[];
   units: CompUnit[];
@@ -154,7 +157,6 @@ export type StatsFile = {
       unitItem: number;
       build: number;
       emblemSet: number;
-      shrink: number;
       variant: number;
       tierPick: number;
     };

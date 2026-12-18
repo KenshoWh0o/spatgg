@@ -90,6 +90,12 @@
   margin-top: var(--space-4);
 }
 
+/* Lecture des chiffres : ce que veut dire le ± qui suit chaque place moyenne. */
+.legend {
+  font: var(--type-label);
+  color: var(--ink-subtle);
+}
+
 /*
  * Tri. Mobile : « Trier par » puis quatre puces. Ordinateur : les mêmes boutons radio deviennent les en-têtes
  * des colonnes de chiffres, alignés sur les lignes (mêmes colonnes, même marge que la colonne des tiers).

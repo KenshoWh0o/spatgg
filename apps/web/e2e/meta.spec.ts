@@ -61,6 +61,35 @@ test.describe('méta', () => {
     expect(wins).toEqual([...wins].sort((a, b) => b - a));
   });
 
+  test('rangée par place, la liste suit la place moyenne affichée, d’un tier au suivant', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/meta');
+    await page.getByRole('checkbox', { name: /Afficher les \d+ compos des tiers C, D/ }).check();
+    // Compos classées, de haut en bas : la place moyenne affichée (premier nombre à deux décimales de la ligne)
+    // ne doit jamais redescendre, même au passage d'un tier au suivant.
+    const averages = await page.locator('main li[data-style]:not([data-tier="rare"]):visible').evaluateAll((items) =>
+      items
+        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
+        .map((item) => Number((item as HTMLElement).innerText.match(/(\d),(\d\d)/)?.slice(1).join('.'))),
+    );
+    expect(averages.length).toBeGreaterThan(10);
+    expect(averages.every((x) => Number.isFinite(x))).toBe(true);
+    expect(averages).toEqual([...averages].sort((a, b) => a - b));
+  });
+
+  test('chaque place moyenne montre sa marge d’erreur, expliquée au-dessus de la liste', async ({ page }) => {
+    await page.goto('/meta');
+    await expect(page.getByRole('main').getByText(/Le ± qui suit la place moyenne est sa marge d['’]erreur/)).toBeVisible();
+    const first = visibleRows(page).first();
+    await expect(first).toContainText(/\d,\d\d\s*marge d['’]erreur\s*±\s?0,\d\d/);
+    const snapshot = await first.ariaSnapshot();
+    expect(snapshot).toMatch(/place moy\.\s+\d,\d\d/);
+    expect(snapshot).toMatch(/marge d['’]erreur\s+±\s?0,\d\d/);
+    await page.goto('/en/meta');
+    await expect(page.getByRole('main').getByText(/The ± after the average placement is its margin of error/)).toBeVisible();
+    await expect(visibleRows(page).first()).toContainText(/\d\.\d\d\s*margin of error\s*±\s?0\.\d\d/);
+  });
+
   test('triée par une autre colonne, chaque ligne garde la lettre de son tier', async ({ page }) => {
     const mark = (row: ReturnType<typeof visibleRows>) =>
       row.evaluate((item) => getComputedStyle(item, '::before').content);

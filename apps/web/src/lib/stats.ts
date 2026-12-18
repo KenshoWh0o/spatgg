@@ -119,6 +119,7 @@ export function compCardProps(comp: Comp, locale: string) {
     carryName: carry ? tr(carry.name, locale) : null,
     tier: comp.tier,
     average: comp.avg,
+    margin: comp.margin,
     top4: comp.top4,
     win: comp.win,
     play: comp.pick,

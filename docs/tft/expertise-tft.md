@@ -637,7 +637,7 @@ Ces avis précèdent tous l'équilibrage du 8 décembre, qui a réduit Vayne. Il
 | `packages/stats/src/comps.ts` `playStyleOf` | Style de jeu d'une compo | 9.1, 9.8 |
 | `packages/stats/src/comps.ts` `carryOf` et `packages/stats/src/board.ts` `itemRole` | Carry = unité au plus d'objets offensifs (au moins 2 objets complets) ; classement des objets | 9.8 |
 | `packages/stats/src/comps.ts` `mainTraitOf` | Trait principal = trait non unique au palier le plus haut | 14 |
-| `packages/stats/src/aggregate.ts` `tierOf`, `shrunk` | Tiers S à D sur place moyenne corrigée vers 4,5 | 14 (choix de spatgg, aucune source) |
+| `packages/stats/src/aggregate.ts` `tiersByRank`, `margin95` | Tiers S à D sur la place moyenne affichée (parts 6, 12, 22 et 25 %, puis D ; aucune compo à 4,5 ou plus en S, A ou B) ; marge d'erreur à 95 % de chaque place moyenne | 14 (choix de spatgg, aucune source) |
 | `packages/stats/src/board.ts` | Objets complets = standard, radieux, artefacts ; emblèmes | 5 |
 | `apps/web/src/lib/reroll.ts` | Probabilités de boutique et réserve | 3.1, 3.2 |
 | `apps/web/src/lib/planner.ts` | Paliers de types | 13, fiche de référence |

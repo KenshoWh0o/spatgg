@@ -47,12 +47,17 @@ export const round = (x: number, digits: number): number => {
 };
 
 /**
- * Place moyenne « rétrécie » vers 4,5 : (n × moyenne + k × 4,5) ÷ (n + k).
- * Un petit échantillon ne peut pas afficher une moyenne extrême par hasard ; dès que n dépasse
- * largement k, le score rejoint la vraie moyenne. Sert au classement, pas à l'affichage.
+ * Marge d'erreur à 95 % d'une place moyenne : demi-largeur de l'intervalle de confiance, 1,96 × écart-type ÷ √n
+ * (approximation normale, écart-type de l'échantillon). `placements` : nombre de plateaux à la 1re, 2e … 8e place.
+ * Elle suppose des plateaux indépendants, ce qui n'est qu'approché : un même joueur peut compter plusieurs parties.
+ * null sous 2 plateaux (pas d'écart-type).
  */
-export function shrunk(agg: Pick<Agg, 'n' | 'avg'>, k: number): number {
-  return round((agg.n * agg.avg + k * 4.5) / (agg.n + k), 3);
+export function margin95(placements: number[]): number | null {
+  const n = placements.reduce((sum, count) => sum + count, 0);
+  if (n < 2) return null;
+  const mean = placements.reduce((sum, count, i) => sum + count * (i + 1), 0) / n;
+  const variance = placements.reduce((sum, count, i) => sum + count * (i + 1 - mean) ** 2, 0) / (n - 1);
+  return round(1.96 * Math.sqrt(variance / n), 3);
 }
 
 export type Tier = 'S' | 'A' | 'B' | 'C' | 'D';
@@ -71,20 +76,22 @@ export const TIER_SHARE: [Tier, number][] = [
 ];
 
 /**
- * Tier de chaque compo d'une liste déjà triée du meilleur score au moins bon (place moyenne rétrécie).
- * Garde-fou : une compo dont le score ne bat pas la moyenne (4,5) ne peut pas être S, A ou B.
+ * Tier de chaque compo d'une liste déjà triée de la meilleure place moyenne à la moins bonne : la place moyenne
+ * affichée, pour que l'ordre de la liste et les tiers suivent les chiffres que le joueur lit. L'incertitude n'est
+ * pas cachée dans un score corrigé : chaque compo affiche sa marge d'erreur (margin95).
+ * Garde-fou : une compo dont la place moyenne ne bat pas la moyenne (4,5) ne peut pas être S, A ou B.
  */
-export function tiersByRank(scores: number[]): Tier[] {
-  const count = scores.length;
+export function tiersByRank(averages: number[]): Tier[] {
+  const count = averages.length;
   const bounds: [Tier, number][] = [];
   let acc = 0;
   for (const [tier, share] of TIER_SHARE) {
     acc += share;
     bounds.push([tier, Math.round(count * acc)]);
   }
-  return scores.map((score, i) => {
+  return averages.map((average, i) => {
     const byRank = bounds.find(([, end]) => i < end)?.[0] ?? 'D';
-    if (score >= 4.5 && (byRank === 'S' || byRank === 'A' || byRank === 'B')) return 'C';
+    if (average >= 4.5 && (byRank === 'S' || byRank === 'A' || byRank === 'B')) return 'C';
     return byRank;
   });
 }

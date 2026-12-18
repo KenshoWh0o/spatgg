@@ -9,8 +9,8 @@ import {
   indexGame,
   itemRole,
   mainTraitOf,
+  margin95,
   playStyleOf,
-  shrunk,
   subsets,
   tiersByRank,
   toBoard,
@@ -64,14 +64,10 @@ describe('Acc', () => {
   });
 });
 
-describe('score et tier', () => {
-  it('rapproche les petits échantillons de 4,5', () => {
-    expect(shrunk({ n: 3, avg: 1 }, 30)).toBeCloseTo(4.182, 3);
-    expect(shrunk({ n: 3000, avg: 3 }, 30)).toBeCloseTo(3.015, 3);
-  });
+describe('tier et marge d’erreur', () => {
   it('donne des tiers relatifs au rang : une poignée de S, le gros de la liste en B, C et D', () => {
-    const scores = Array.from({ length: 100 }, (_, i) => 3 + i * 0.01);
-    const tiers = tiersByRank(scores);
+    const averages = Array.from({ length: 100 }, (_, i) => 3 + i * 0.01);
+    const tiers = tiersByRank(averages);
     const count = (t: string) => tiers.filter((x) => x === t).length;
     expect([count('S'), count('A'), count('B'), count('C'), count('D')]).toEqual([6, 12, 22, 25, 35]);
     expect(tiers[0]).toBe('S');
@@ -79,6 +75,13 @@ describe('score et tier', () => {
   });
   it('ne met jamais en S, A ou B une compo qui ne bat pas la moyenne', () => {
     expect(tiersByRank([4.6, 4.7, 4.8])).toEqual(['C', 'C', 'D']);
+  });
+  it('donne la marge d’erreur à 95 % d’une place moyenne, à partir du nombre de plateaux à chaque place', () => {
+    // Places 1, 2, 3, 4 deux fois chacune : moyenne 2,5, écart-type 1,195, marge 1,96 × 1,195 ÷ √8.
+    expect(margin95([2, 2, 2, 2, 0, 0, 0, 0])).toBeCloseTo(0.828, 3);
+    expect(margin95([0, 0, 0, 0, 5, 0, 0, 0])).toBe(0);
+    expect(margin95([0, 0, 0, 0, 0, 0, 0, 0])).toBeNull();
+    expect(margin95([1, 0, 0, 0, 0, 0, 0, 0])).toBeNull();
   });
 });
 
@@ -237,6 +240,38 @@ describe('computeStats', () => {
     });
     expect(strict.comps.map((c) => c.tier)).toEqual([null, null]);
     expect(strict.comps.map((c) => c.contest)).toEqual(['low', 'low']);
+  });
+  it('classe les compos et donne leur tier sur la place moyenne affichée, même avec peu de parties', () => {
+    // X (B|T1) : 4 parties, place moyenne 1,5 ; Y (C|T2) : 12 parties, 2,833 ; Z (D|T2) : 16 parties, 6,5.
+    // Un classement « corrigé vers 4,5 » mettrait Y devant X : la liste ne suivrait plus les chiffres affichés.
+    const boards = {
+      X: participant(0, [unit('B', ['Blade', 'Bow', 'Shield'], 2), unit('A', ['T1_Emblem'])], [
+        { name: 'T1', num_units: 2, style: 1, tier_current: 1 },
+      ]),
+      Y: participant(0, [unit('C', ['Blade', 'Bow']), unit('D', [], 3)], [{ name: 'T2', num_units: 2, style: 1, tier_current: 1 }]),
+      Z: participant(0, [unit('D', ['Blade', 'Bow']), unit('A')], [{ name: 'T2', num_units: 2, style: 1, tier_current: 1 }]),
+    };
+    const lobbyOf = (id: string, order: (keyof typeof boards)[]) =>
+      match(
+        id,
+        order.map((key, index) => ({ ...boards[key], placement: index + 1 })),
+      );
+    const first = ['X', 'Y', 'Y', 'Y', 'Z', 'Z', 'Z', 'Z'] as const;
+    const second = ['Y', 'X', 'Y', 'Y', 'Z', 'Z', 'Z', 'Z'] as const;
+    const s = computeStats(
+      [lobbyOf('M1', [...first]), lobbyOf('M2', [...first]), lobbyOf('M3', [...second]), lobbyOf('M4', [...second])].map((m) => ({ match: m })),
+      game,
+      { region: 'euw1', rank: 'emerald_plus', thresholds: { comp: 2, unitItem: 1, build: 1, emblemSet: 1 } },
+    );
+    expect(s.comps.map((c) => [c.id, c.n, c.avg])).toEqual([
+      ['B|T1', 4, 1.5],
+      ['C|T2', 12, 2.833],
+      ['D|T2', 16, 6.5],
+    ]);
+    expect(s.comps.map((c) => c.tier)).toEqual(['A', 'C', 'D']);
+  });
+  it('donne la marge d’erreur de chaque place moyenne', () => {
+    expect(stats.comps[0].margin).toBeCloseTo(0.828, 3);
   });
   it('compte une seule fois par plateau un emblème porté par deux unités', () => {
     const doubled = (id: string) =>

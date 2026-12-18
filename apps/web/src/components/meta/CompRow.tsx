@@ -25,6 +25,8 @@ export type CompRowProps = {
   /** Style de jeu et concurrence, en texte : « Reroll niveau 7, concurrence forte ». */
   meta: string;
   average: number;
+  /** Marge d'erreur à 95 % de la place moyenne (± sous le chiffre) ; null si elle n'est pas calculable. */
+  margin: number | null;
   top4: number;
   win: number;
   play: number;
@@ -51,7 +53,7 @@ export type CompRowProps = {
  * les unités, avec leur nom dessous, sont sous la ligne (1024 px) ou dans la ligne (1280 px et plus).
  */
 export function CompRow(props: CompRowProps) {
-  const { href, name, meta, average, top4, win, play, games, small, units, traits, code } = props;
+  const { href, name, meta, average, margin, top4, win, play, games, small, units, traits, code } = props;
   const format = useFormatter();
   const t = useTranslations('ui');
   const two = { minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
@@ -108,8 +110,16 @@ export function CompRow(props: CompRowProps) {
         </span>
 
         <span className={styles.average}>
+          <span className="sr-only">{t('avgPlacement')} </span>
           <span className={`${styles.averageValue} ${TEXT[averageTone(average)]}`}>{format.number(average, two)}</span>
-          <span className={styles.averageLabel}>{t('avgPlacement')}</span>
+          {margin !== null ? (
+            <span className={styles.averageMargin}>
+              <span className="sr-only"> {t('margin')} </span>±{format.number(margin, two)}
+            </span>
+          ) : null}
+          <span className={styles.averageLabel} aria-hidden="true">
+            {t('avgPlacement')}
+          </span>
         </span>
         <span className={`${styles.cell} ${styles.top4}`}>
           <span className="sr-only">{t('top4')} </span>

@@ -1,6 +1,6 @@
 /** Calcul de toutes les stats à partir des parties collectées. Fonction pure : pas de fichier, pas de réseau. */
 import type { GameData } from '@spatgg/game-data';
-import { Acc, AccMap, round, shrunk, tiersByRank } from './aggregate';
+import { Acc, AccMap, margin95, round, tiersByRank } from './aggregate';
 import { indexGame, keepMatch, toBoard } from './board';
 import { clusterBoards, playStyleOf } from './comps';
 import type { Agg, Board, Comp, CompUnit, EmblemSet, RawMatch, StatsFile, TraitStats, UnitStats, ItemStats } from './types';
@@ -16,7 +16,6 @@ export const DEFAULT_THRESHOLDS: Thresholds = {
   unitItem: 10,
   build: 8,
   emblemSet: 5,
-  shrink: 30,
   variant: 8,
   tierPick: 0.005,
 };
@@ -265,13 +264,11 @@ export function computeStats(
     const others = compUnits.filter((u) => u.id !== carry && u.carry >= 0.3);
     const plan = playStyleOf(carryUnit ? info(carryUnit) : null, others.map(info));
     const avgLevel = round(levels / n, 2);
-    const score = shrunk(agg, th.shrink);
     comps.push({
       id: sig,
       carry,
       trait,
       ...agg,
-      score,
       tier: null,
       contest: 'low',
       style: plan.style,
@@ -280,6 +277,7 @@ export function computeStats(
       carries: [...(carryUnit ? [carryUnit.id] : []), ...others.map((u) => u.id)],
       avgLevel,
       placements,
+      margin: margin95(placements),
       board: compUnits.slice(0, boardSize).map((u) => u.id),
       units: compUnits.filter((u) => u.freq >= 0.1),
       traits: ct
@@ -302,15 +300,15 @@ export function computeStats(
       variants,
     });
   }
-  comps.sort((a, b) => a.score - b.score || b.n - a.n);
+  comps.sort((a, b) => a.avg - b.avg || b.n - a.n);
   const ranked = comps.filter((c) => c.n >= Math.max(th.comp, Math.ceil(total * th.tierPick)));
-  const tiers = tiersByRank(ranked.map((c) => c.score));
+  const tiers = tiersByRank(ranked.map((c) => c.avg));
   ranked.forEach((c, i) => (c.tier = tiers[i]));
   // Concurrence : les compos les plus jouées sont les plus disputées dans un lobby (cahier : « indicateur de
   // difficulté et de concurrence »). Tiers de la liste des compos classées, triée par taux de jeu.
   const byPick = [...ranked].sort((a, b) => b.pick - a.pick);
   byPick.forEach((c, i) => (c.contest = i < byPick.length / 3 ? 'high' : i < (byPick.length * 2) / 3 ? 'medium' : 'low'));
-  // Les compos classées d'abord (par score), puis les autres (par score aussi).
+  // Les compos classées d'abord (par place moyenne), puis les autres (par place moyenne aussi).
   comps.sort((a, b) => Number(a.tier === null) - Number(b.tier === null));
 
   const emblemSets: EmblemSet[] = [];
@@ -324,7 +322,7 @@ export function computeStats(
         for (const [item, l] of e.levels) traitLevels[item] = mostCommon(l);
         return { comp, holders, traitUnits: traitLevels, ...e.acc.result(total) };
       })
-      .sort((a, b) => shrunk(a, th.shrink) - shrunk(b, th.shrink));
+      .sort((a, b) => a.avg - b.avg || b.n - a.n);
     if (list.length) emblemSets.push({ emblems: key.split('+'), comps: list });
   }
   emblemSets.sort((a, b) => a.emblems.length - b.emblems.length || a.emblems.join().localeCompare(b.emblems.join()));

@@ -136,6 +136,13 @@
   color: var(--ink-subtle);
 }
 
+/* Marge d'erreur à côté de la place moyenne (« ±0,24 »), dans la couleur des étiquettes. */
+.statDetail {
+  margin-left: var(--space-1);
+  font: var(--type-micro);
+  color: var(--ink-subtle);
+}
+
 /*
  * Ordinateur : un seul bandeau plein, retour et titre sur la première ligne, chiffres et code sur la
  * seconde ; l'illustration occupe la droite, fondue sur sa gauche. Elle garde au plus sa taille réelle

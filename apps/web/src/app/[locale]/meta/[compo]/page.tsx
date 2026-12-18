@@ -62,6 +62,7 @@ type TM = Awaited<ReturnType<typeof getTranslations<'metaPage'>>>;
 async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
   const locale = await getLocale();
   const format = await getFormatter();
+  const tu = await getTranslations('ui');
   const two = { minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
   const pct = (x: number) => format.number(x, { style: 'percent' });
   const name = compName(comp, locale);
@@ -475,7 +476,12 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
           patch: game.meta.patch,
         })}
         stats={[
-          { value: format.number(comp.avg, two), label: t('avg'), tone: TEXT[averageTone(comp.avg)] },
+          {
+            value: format.number(comp.avg, two),
+            label: t('avg'),
+            tone: TEXT[averageTone(comp.avg)],
+            detail: comp.margin !== null ? { label: tu('margin'), value: `±${format.number(comp.margin, two)}` } : undefined,
+          },
           { value: pct(comp.top4), label: t('top4') },
           { value: pct(comp.win), label: t('win') },
           { value: format.number(comp.pick, { style: 'percent', maximumFractionDigits: 1 }), label: t('play') },
@@ -508,7 +514,7 @@ async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
 
       <DataNotes
         title={tm('dataTitle')}
-        notes={[tm('dataMethod'), tm('dataScore'), tm('dataStyle'), t('dataLevels'), t('dataAugments'), tm('dataLimits')]}
+        notes={[tm('marginNote'), tm('dataMethod'), tm('dataScore'), tm('dataStyle'), t('dataLevels'), t('dataAugments'), tm('dataLimits')]}
       />
     </>
   );

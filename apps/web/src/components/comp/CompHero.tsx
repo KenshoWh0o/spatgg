@@ -5,7 +5,8 @@ import { Icon } from '@/components/icons/Icon';
 import { Link } from '@/i18n/navigation';
 import styles from './CompHero.module.css';
 
-export type HeroStat = { value: string; label: string; tone?: string };
+/** detail : précision en petit à côté du chiffre (la marge d'erreur de la place moyenne), avec son nom pour les lecteurs d'écran. */
+export type HeroStat = { value: string; label: string; tone?: string; detail?: { label: string; value: string } };
 
 type Props = {
   title: string;
@@ -51,7 +52,15 @@ export function CompHero({ title, art, tier, tierLabel, back, meta, stats, actio
           {stats.map((stat) => (
             <div key={stat.label} className={styles.stat}>
               <dt className={styles.statLabel}>{stat.label}</dt>
-              <dd className={`${styles.statValue} ${stat.tone ?? ''}`}>{stat.value}</dd>
+              <dd className={`${styles.statValue} ${stat.tone ?? ''}`}>
+                {stat.value}
+                {stat.detail ? (
+                  <span className={styles.statDetail}>
+                    <span className="sr-only"> {stat.detail.label} </span>
+                    {stat.detail.value}
+                  </span>
+                ) : null}
+              </dd>
             </div>
           ))}
         </dl>

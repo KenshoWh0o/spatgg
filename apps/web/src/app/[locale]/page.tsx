@@ -57,7 +57,7 @@ export default async function HomePage() {
     .replace(/–/g, '–⁠');
   const two = { minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
 
-  // Les premières compos de la page Méta, dans le même ordre (tier, puis place moyenne corrigée).
+  // Les premières compos de la page Méta, dans le même ordre (tier, puis place moyenne affichée).
   const topComps = statsVisible ? stats.comps.filter((c) => c.tier !== null).slice(0, TOP_COMPS) : [];
   const rowMeta = (comp: Comp) =>
     tm('rowMeta', { style: tm(`stylePill.${comp.style}`, styleValues(comp)), contest: tm(`contestInline.${comp.contest}`) });
