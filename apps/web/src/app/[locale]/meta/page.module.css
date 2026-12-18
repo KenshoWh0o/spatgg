@@ -359,7 +359,8 @@
 
 /*
  * Tiers C et D, compos trop rares : masqués jusqu'au clic sur le bouton sous la liste, ou pendant une
- * recherche (le champ de MetaSearch n'est plus vide : son texte d'exemple n'est plus affiché).
+ * recherche (le champ de MetaSearch n'est plus vide : son texte d'exemple n'est plus affiché). Ils ne sont
+ * dans la page qu'une fois demandés (LowTiers) ; ensuite, cette règle les cache et les montre.
  */
 .page:not(:has(.moreInput:checked, input[data-meta-search]:not(:placeholder-shown)))
   :is(.group, .item):is([data-tier='C'], [data-tier='D'], [data-tier='rare']) {
@@ -403,6 +404,53 @@
 .moreInput:checked ~ .moreShow,
 .moreInput:not(:checked) ~ .moreHide {
   display: none;
+}
+
+/*
+ * Tiers bas chargés à la demande (LowTiers) : leur conteneur ne compte pas dans la mise en page, leurs groupes
+ * se rangent comme ceux de S, A et B. La ligne de chargement ou d'échec vient après eux ; triée par une autre
+ * colonne, la liste la garde en bas (--rank-end : un rang de plus que la dernière compo).
+ */
+.lowTiers {
+  display: contents;
+}
+
+.lowStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font: var(--type-label);
+  color: var(--ink-muted);
+}
+
+.page:has(input[name='sort']:not([value='avg']):checked) .lowStatus {
+  order: var(--rank-end);
+}
+
+.retry {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: var(--border-hairline) solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  font: var(--type-label);
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.retry:focus-visible {
+  outline: var(--border-thick) solid var(--perf-violet);
+  outline-offset: var(--border-thick);
+}
+
+/* Sans JavaScript, rien ne peut charger les tiers bas : pas de bouton pour les afficher. */
+@media (scripting: none) {
+  .more {
+    display: none;
+  }
 }
 
 /* Filtre sans script : le bouton coché masque les autres styles, puis les tiers restés vides. */

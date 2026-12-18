@@ -1,49 +1,20 @@
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
-import type { Comp } from '@spatgg/stats';
-import { CompRow, compTableClass } from '@/components/meta/CompRow';
+import { compTableClass } from '@/components/meta/CompRow';
+import { LowTiers } from '@/components/meta/LowTiers';
+import { MetaGroup } from '@/components/meta/MetaGroup';
 import { MetaSearch } from '@/components/meta/MetaSearch';
 import { ComingSoon } from '@/components/page/ComingSoon';
 import { DataNotes } from '@/components/page/DataNotes';
 import { PageIntro } from '@/components/page/PageIntro';
 import { game } from '@/lib/game';
-import { TIERS, type Tier } from '@/lib/perf';
-import { normalizeSearch } from '@/lib/search';
-import { compCardProps, compTeamCode, RELIABLE, stats, statsVisible, styleValues } from '@/lib/stats';
+import { isLowGroup, metaGroups, metaTranslator, STYLE_FILTERS } from '@/lib/meta-list';
+import { stats, statsVisible } from '@/lib/stats';
 import styles from './page.module.css';
-
-/** Filtres de style : une clé par bouton radio, lue par le CSS de la page (aucun script). */
-const FILTERS = ['all', 'level8', 'level9', 'reroll', 'hybrid'] as const;
-type StyleKey = Exclude<(typeof FILTERS)[number], 'all'>;
-
-const styleKey = (comp: Comp): StyleKey =>
-  comp.style === 'level' ? (comp.level >= 9 ? 'level9' : 'level8') : comp.style;
 
 /** Tris proposés par les en-têtes de colonnes (cahier des charges : placement moyen, top 4, victoire, popularité). */
 const SORTS = ['avg', 'top4', 'win', 'play'] as const;
-
-/** Groupes de la liste : un par tier, puis les compos trop rares. C, D et rares s'affichent au clic ou en recherche. */
-type Group = Tier | 'rare';
-const LOW: Group[] = ['C', 'D', 'rare'];
-
-/**
- * Rang de chaque compo pour les tris autres que la place moyenne. Trié autrement, la liste n'est plus rangée
- * par tier : les groupes s'effacent (display: contents) et le CSS ordonne les lignes avec ces rangs.
- */
-function sortRanks(comps: Comp[]) {
-  const rank = (score: (c: Comp) => number) =>
-    new Map([...comps].sort((a, b) => score(b) - score(a)).map((c, index) => [c.id, index + 1]));
-  const byTop4 = rank((c) => c.top4);
-  const byWin = rank((c) => c.win);
-  const byPlay = rank((c) => c.pick);
-  return (comp: Comp) =>
-    ({
-      '--by-top4': byTop4.get(comp.id),
-      '--by-win': byWin.get(comp.id),
-      '--by-play': byPlay.get(comp.id),
-    }) as CSSProperties;
-}
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('metaPage');
@@ -53,7 +24,9 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Méta : les compos détectées dans nos parties. La liste d'abord : titre, portée de l'échantillon en une
  * phrase, recherche et filtres, puis les tiers, chacun sous sa lettre géante (colonne collante sur
- * ordinateur, en-tête collant sur mobile).
+ * ordinateur, en-tête collant sur mobile). La page n'envoie que S, A et B ; C, D et les compos peu jouées
+ * arrivent quand on les demande (LowTiers). Triée autrement que par place moyenne, la liste n'est plus rangée
+ * par tier : les groupes s'effacent (display: contents) et le CSS ordonne les lignes avec leurs rangs.
  */
 export default async function Page() {
   const t = await getTranslations('metaPage');
@@ -61,19 +34,13 @@ export default async function Page() {
   const locale = await getLocale();
   const format = await getFormatter();
   const comps = stats.comps;
-  const ranks = sortRanks(comps);
-  const groups = ([...TIERS, 'rare'] as Group[])
-    .map((tier) => ({ tier, comps: comps.filter((c) => (c.tier ?? 'rare') === tier) }))
-    .filter((group) => group.comps.length > 0);
-  const low = comps.filter((c) => LOW.includes(c.tier ?? 'rare'));
+  const groups = metaGroups(comps, locale, metaTranslator(locale));
+  const lowCount = groups.filter((group) => isLowGroup(group.tier)).reduce((sum, group) => sum + group.rows.length, 0);
   // Plage de dates d'un seul tenant (« 6–12 décembre ») : espaces insécables, et pas de coupure après le tiret.
   const dates = format
     .dateTimeRange(new Date(stats.meta.from), new Date(stats.meta.to), { day: 'numeric', month: 'long' })
     .replace(/\s/g, '\u00a0')
     .replace(/–/g, '–\u2060');
-  const meta = (comp: Comp) =>
-    t('rowMeta', { style: t(`stylePill.${comp.style}`, styleValues(comp)), contest: t(`contestInline.${comp.contest}`) });
-
   return (
     <div className={`${styles.page} ${compTableClass}`}>
       <PageIntro title={t('title')} intro={t('scope', { patch: game.meta.patch, count: stats.meta.games, dates })} />
@@ -82,7 +49,7 @@ export default async function Page() {
         <MetaSearch />
         <fieldset className={styles.filter}>
           <legend className="sr-only">{t('styleFilter')}</legend>
-          {FILTERS.map((key) => (
+          {STYLE_FILTERS.map((key) => (
             <label key={key} className={styles.chipOption}>
               <input type="radio" name="style" value={key} defaultChecked={key === 'all'} className={styles.chipInput} />
               <span className={styles.chip}>{t(`styleFilters.${key}`)}</span>
@@ -118,60 +85,21 @@ export default async function Page() {
             </span>
           </fieldset>
 
-          <div className={styles.groups}>
-            {groups.map((group) => (
-              <div
-                key={group.tier}
-                id={`tier-${group.tier}`}
-                className={styles.group}
-                data-group={group.tier}
-                data-tier={group.tier}
-                data-styles={[...new Set(group.comps.map(styleKey))].join(' ')}
-              >
-                <div className={styles.tierHead}>
-                  <h2 className={styles.tierTitle}>
-                    {group.tier === 'rare' ? (
-                      t('rareShort')
-                    ) : (
-                      <>
-                        <span className={styles.letter} data-tier={group.tier} aria-hidden="true">
-                          {group.tier}
-                        </span>
-                        <span className="sr-only">{t('tierTitle', { tier: group.tier })}</span>
-                      </>
-                    )}
-                  </h2>
-                  <p className={styles.tierNote}>{group.tier === 'rare' ? t('rareNote') : t(`tierNote.${group.tier}`)}</p>
-                </div>
-                <ul className={styles.rows}>
-                  {group.comps.map((comp) => {
-                    const row = compCardProps(comp, locale);
-                    const search = normalizeSearch(
-                      [row.name, ...row.units.map((u) => u.name), ...row.traits.map((x) => x.name)].join(' '),
-                    );
-                    return (
-                      <li
-                        key={comp.id}
-                        className={styles.item}
-                        data-tier={group.tier}
-                        data-tier-label={group.tier === 'rare' ? undefined : t('tierTitle', { tier: group.tier })}
-                        data-style={styleKey(comp)}
-                        data-search={search}
-                        style={ranks(comp)}
-                      >
-                        <CompRow {...row} meta={meta(comp)} small={comp.n < RELIABLE} code={compTeamCode(comp)} />
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
+          {/* --rank-end : un rang de plus que la dernière compo (la ligne de chargement des tiers bas reste en bas). */}
+          <div className={styles.groups} style={{ '--rank-end': comps.length + 1 } as CSSProperties}>
+            {groups
+              .filter((group) => !isLowGroup(group.tier))
+              .map((group) => (
+                <MetaGroup key={group.tier} group={group} />
+              ))}
+            {lowCount ? <LowTiers /> : null}
           </div>
 
-          {low.length ? (
-            <label className={styles.more}>
-              <input type="checkbox" className={styles.moreInput} />
-              <span className={styles.moreShow}>{t('lowShow', { count: low.length })}</span>
+          {lowCount ? (
+            // autoComplete="off" : le navigateur ne recoche pas la case au rechargement (les lignes ne seraient pas là).
+            <label className={styles.more} data-meta-more="">
+              <input type="checkbox" className={styles.moreInput} autoComplete="off" />
+              <span className={styles.moreShow}>{t('lowShow', { count: lowCount })}</span>
               <span className={styles.moreHide}>{t('lowHide')}</span>
             </label>
           ) : null}

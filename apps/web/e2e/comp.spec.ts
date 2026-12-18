@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { showLowTiers } from './meta-low';
 import { unitNameReport } from './unit-names';
 
 /** Fiche compo : en-tête (code d'équipe), plateau dans le premier écran, objets des carrys, onglets. */
@@ -68,7 +69,7 @@ test.describe('fiche compo', () => {
   test('le nom de chaque unité s’écrit en entier, sur le plateau comme dans les variantes', async ({ page }) => {
     // Compos rangées du plus long nom d'unité au plus court (texte alternatif des portraits), tiers bas compris.
     await page.goto('/meta');
-    await page.getByRole('checkbox', { name: /Afficher les \d+ compos des tiers C, D/ }).check();
+    await showLowTiers(page);
     const candidates = await page.locator('main li[data-style]').evaluateAll((rows) =>
       rows
         .map((row) => ({
