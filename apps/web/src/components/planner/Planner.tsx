@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
+import { useEarlyInput } from '@/lib/early-input';
 import {
   BOARD_COLS,
   BOARD_ROWS,
@@ -44,6 +45,10 @@ export function Planner({ champions, traits, set, setCoreName, frontlineTraits }
   const [status, setStatus] = useState('');
   const [importText, setImportText] = useState('');
   const codeRef = useRef<HTMLInputElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const importRef = useRef<HTMLInputElement>(null);
+  useEarlyInput(searchRef, query, setQuery);
+  useEarlyInput(importRef, importText, setImportText);
 
   // Équipe partagée par lien (?team=<code du jeu>).
   useEffect(() => {
@@ -366,6 +371,7 @@ export function Planner({ champions, traits, set, setCoreName, frontlineTraits }
         <div className={styles.searchBox}>
           <Icon name="search" />
           <input
+            ref={searchRef}
             id="pool-search"
             type="search"
             className={styles.searchInput}
@@ -442,6 +448,7 @@ export function Planner({ champions, traits, set, setCoreName, frontlineTraits }
               {t('importLabel')}
             </label>
             <input
+              ref={importRef}
               id="team-import"
               className={styles.importInput}
               placeholder={t('importLabel')}

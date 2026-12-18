@@ -1,7 +1,8 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { useEarlyInput } from '@/lib/early-input';
 import { chanceWithGold, computeReroll, expectedGold, type RerollResult } from '@/lib/reroll';
 import { RerollChart } from './RerollChart';
 import styles from './RerollCalculator.module.css';
@@ -29,6 +30,12 @@ type StepperProps = {
 function Stepper({ label, hint, value, min, max, onChange }: StepperProps) {
   const t = useTranslations('reroll');
   const id = useId();
+  const field = useRef<HTMLInputElement>(null);
+  const accept = (raw: string) => {
+    const n = Number(raw);
+    if (Number.isFinite(n)) onChange(Math.min(max, Math.max(min, Math.round(n))));
+  };
+  useEarlyInput(field, String(value), accept);
   return (
     <div className={styles.stepper}>
       <span className={styles.stepperText}>
@@ -48,6 +55,7 @@ function Stepper({ label, hint, value, min, max, onChange }: StepperProps) {
           −
         </button>
         <input
+          ref={field}
           id={id}
           type="number"
           inputMode="numeric"
@@ -55,10 +63,7 @@ function Stepper({ label, hint, value, min, max, onChange }: StepperProps) {
           value={value}
           min={min}
           max={max}
-          onChange={(e) => {
-            const n = Number(e.target.value);
-            if (Number.isFinite(n)) onChange(Math.min(max, Math.max(min, Math.round(n))));
-          }}
+          onChange={(e) => accept(e.target.value)}
         />
         <button
           type="button"
@@ -84,6 +89,8 @@ export function RerollCalculator({ shop }: { shop: ShopData }) {
   const [others, setOthers] = useState(0);
   const [otherSame, setOtherSame] = useState(0);
   const [gold, setGold] = useState(50);
+  const goldField = useRef<HTMLInputElement>(null);
+  useEarlyInput(goldField, String(gold), (value) => setGold(Number(value)));
 
   const copies = shop.copiesPerChampion[cost];
   const champions = shop.championsInPool[cost];
@@ -210,6 +217,7 @@ export function RerollCalculator({ shop }: { shop: ShopData }) {
             <span className={styles.goldValue}>{t('goldValue', { gold })}</span>
           </span>
           <input
+            ref={goldField}
             id="reroll-gold"
             type="range"
             className={styles.range}

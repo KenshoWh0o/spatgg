@@ -1,13 +1,14 @@
 'use client';
 
 import { useFormatter, useTranslations } from 'next-intl';
-import { Suspense, useCallback, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import chip from '@/components/charte/Chip.module.css';
 import perf from '@/components/charte/perf.module.css';
 import { Icon } from '@/components/icons/Icon';
 import { averageTone } from '@/lib/perf';
 import styles from './StatsTable.module.css';
+import { useEarlyInput } from '@/lib/early-input';
 import { matchesSearch } from '@/lib/search';
 
 export type StatsRow = {
@@ -86,6 +87,8 @@ export function StatsTable({
   const [sort, setSort] = useState<SortKey>('avg');
   const [filter, setFilter] = useState<string | null>(defaultFilter);
   const [query, setQuery] = useState('');
+  const searchInput = useRef<HTMLInputElement>(null);
+  useEarlyInput(searchInput, query, setQuery);
   // Une recherche venue de la palette vise une ligne précise : aucun filtre ne doit la cacher.
   const applyUrlQuery = useCallback((q: string) => {
     setQuery(q);
@@ -186,6 +189,7 @@ export function StatsTable({
               <Icon name="search" />
             </span>
             <input
+              ref={searchInput}
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}

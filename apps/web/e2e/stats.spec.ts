@@ -44,6 +44,19 @@ test.describe('stats', () => {
     await expect(rows(page)).toContainText('Séraphine');
   });
 
+  test('tapée avant que la page soit prête, la recherche filtre quand même le tableau', async ({ page }) => {
+    // Scripts retenus 2 s : le texte est tapé dans le champ rendu par le serveur, avant que React ne prenne la main.
+    await page.route('**/_next/static/chunks/*.js', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      await route.continue();
+    });
+    await page.goto('/stats/champions', { waitUntil: 'commit' });
+    await page.getByRole('searchbox').fill('seraphine');
+    await expect(rows(page)).toHaveCount(1, { timeout: 15_000 });
+    await expect(rows(page)).toContainText('Séraphine');
+    await expect(page.getByRole('searchbox')).toHaveValue('seraphine');
+  });
+
   test('/stats/champions?q=Kayle n’affiche qu’une ligne', async ({ page }) => {
     await page.goto('/stats/champions?q=Kayle');
     await expect(page.getByRole('searchbox')).toHaveValue('Kayle');
