@@ -150,6 +150,35 @@ test.describe('langues et adresses', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
   });
 
+  // Compo ou catégorie inconnue : notFound() dans la page. Sur Vercel, le statut est 404 dès la première visite
+  // (vérifié le 18 décembre 2026 sur des adresses neuves). Avec `next start`, la première visite d'une adresse
+  // inconnue répond 200 : le rendu avait commencé avant notFound() (doc Next.js : not-found.js, et loading.js
+  // « Status codes ») ; Next.js ajoute alors noindex, et la visite suivante répond 404.
+  test('une compo ou une catégorie de stats inconnue affiche la page introuvable traduite, jamais indexable', async ({
+    page,
+  }) => {
+    const stamp = Date.now();
+    for (const [path, title] of [
+      [`/meta/inconnue-${stamp}`, 'Page introuvable'],
+      [`/en/meta/unknown-${stamp}`, 'Page not found'],
+      [`/stats/inconnue-${stamp}`, 'Page introuvable'],
+    ] as const) {
+      const response = await page.goto(path);
+      expect([200, 404], path).toContain(response?.status());
+      const robots = await page
+        .locator('meta[name="robots"]')
+        .evaluateAll((tags) => tags.map((tag) => tag.getAttribute('content') ?? ''));
+      expect(robots.some((content) => content.includes('noindex')), path).toBe(true);
+      await expect(page.getByRole('heading', { level: 1 }), path).toHaveText(title);
+    }
+  });
+
+  test('sur le site en ligne, une compo inconnue répond 404 dès la première visite', async ({ request }) => {
+    test.skip(!/^https:/.test(process.env.BASE_URL ?? ''), 'statut propre à l’hébergement : voir le test précédent');
+    const response = await request.get(`/meta/inconnue-${Date.now()}`);
+    expect(response.status()).toBe(404);
+  });
+
   test('la mention légale de Riot est sur chaque page', async ({ page }) => {
     for (const path of ['/', '/en', '/tools/items', '/nimporte']) {
       await page.goto(path);

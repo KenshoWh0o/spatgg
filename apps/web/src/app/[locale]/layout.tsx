@@ -38,8 +38,9 @@ export const viewport: Viewport = {
 
 export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'>) {
   const locale = await rootLocale();
-  // Avec Cache Components, une langue inconnue (ex. /absent.txt) n'est pas refusée d'office :
-  // on renvoie la page 404 globale bilingue (app/global-not-found.tsx).
+  // Langue inconnue : seulement pour une adresse que le proxy ne réécrit pas, avec un point (ex. /absent.txt) ;
+  // les autres (/de, /de/meta) passent par la page 404 traduite. Aucune page 404 au-dessus de ce layout :
+  // Next.js montre la sienne, en anglais, avec le statut 404.
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations('nav');
   return (
