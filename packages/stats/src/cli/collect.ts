@@ -9,7 +9,8 @@
  *   de développement et personnelles. Une réponse 429 fait attendre le temps demandé par Riot.
  *
  * Variables : RIOT_API_KEY (ou clé ajoutée par le proxy), MATCHES_DIR, TARGET (nombre de parties visé),
- * PLATFORM (euw1), REGION (europe), TFT_SET (19), PER_PLAYER (5).
+ * PLATFORM (euw1), REGION (europe), TFT_SET (19), PER_PLAYER (5), SINCE (date ISO : seulement les parties
+ * jouées après, par exemple le lendemain de la sortie d'un patch, car l'API ne donne pas le numéro de patch).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +25,8 @@ const SET = Number(process.env.TFT_SET ?? 19);
 const TARGET = Number(process.env.TARGET ?? 3000);
 const PER_PLAYER = Number(process.env.PER_PLAYER ?? 5);
 const DIR = process.env.MATCHES_DIR ?? path.join(new URL('../../../../', import.meta.url).pathname, '.cache/matches');
+const SINCE = process.env.SINCE ? Date.parse(process.env.SINCE) : null;
+if (SINCE !== null && Number.isNaN(SINCE)) throw new Error(`SINCE invalide : ${process.env.SINCE}`);
 const RANKED_QUEUE = 1100;
 const SPACING_MS = 1300;
 
@@ -108,12 +111,12 @@ async function players(): Promise<Record<Bucket, string[]>> {
   return { master_plus: shuffle(master), diamond: shuffle(await lower('DIAMOND')), emerald: shuffle(await lower('EMERALD')) };
 }
 
-type Match = { info: { queue_id: number; tft_set_number: number } };
+type Match = { info: { queue_id: number; tft_set_number: number; game_datetime: number } };
 
 const pool = await players();
 console.log(
   `Joueurs : ${pool.master_plus.length} Maître+, ${pool.diamond.length} Diamant, ${pool.emerald.length} Émeraude. ` +
-    `Déjà ${kept} parties, objectif ${TARGET}.`,
+    `Déjà ${kept} parties, objectif ${TARGET}${SINCE === null ? '' : `, parties depuis ${new Date(SINCE).toISOString()}`}.`,
 );
 const order: Bucket[] = ['master_plus', 'diamond', 'emerald'];
 const cursor: Record<Bucket, number> = { master_plus: 0, diamond: 0, emerald: 0 };
@@ -126,12 +129,16 @@ outer: while (kept < TARGET) {
     const puuid = pool[bucket][cursor[bucket]++];
     if (!puuid) continue;
     progressed = true;
-    const ids = (await get<string[]>(`${matchBase}/by-puuid/${puuid}/ids?count=${PER_PLAYER}`)) ?? [];
+    const since = SINCE === null ? '' : `&startTime=${Math.floor(SINCE / 1000)}`;
+    const ids = (await get<string[]>(`${matchBase}/by-puuid/${puuid}/ids?count=${PER_PLAYER}${since}`)) ?? [];
     for (const id of ids) {
       if (index.has(id) || kept >= TARGET) continue;
       const match = await get<Match>(`${matchBase}/${id}`);
       if (!match) continue;
-      const ok = match.info.queue_id === RANKED_QUEUE && match.info.tft_set_number === SET;
+      const ok =
+        match.info.queue_id === RANKED_QUEUE &&
+        match.info.tft_set_number === SET &&
+        (SINCE === null || match.info.game_datetime >= SINCE);
       if (ok) {
         fs.writeFileSync(path.join(DIR, `${id}.json`), JSON.stringify(match));
         kept++;

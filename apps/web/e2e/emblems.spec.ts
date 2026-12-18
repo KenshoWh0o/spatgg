@@ -4,9 +4,9 @@ import { expect, test } from '@playwright/test';
 test.describe('emblèmes', () => {
   test('la note des compos conseillées dit sur quel patch portent les chiffres', async ({ page }) => {
     await page.goto('/emblems');
-    await expect(page.getByText('parties du patch 19.1 avec ces emblèmes', { exact: true })).toBeVisible();
+    await expect(page.getByText('parties du patch 19.2 avec ces emblèmes', { exact: true })).toBeVisible();
     await page.goto('/en/emblems');
-    await expect(page.getByText('games on patch 19.1 with these emblems', { exact: true })).toBeVisible();
+    await expect(page.getByText('games on patch 19.2 with these emblems', { exact: true })).toBeVisible();
   });
 
   test('toucher un emblème affiche des compos, la case pleine l’enlève', async ({ page }) => {
@@ -28,8 +28,9 @@ test.describe('emblèmes', () => {
 
   test('sans parties avec les trois emblèmes, la paire vue ensemble passe avant les emblèmes seuls', async ({ page }) => {
     await page.goto('/emblems');
-    // Hitmaker + Classique : vus ensemble dans l'échantillon ; avec Arcaniste, jamais tous les trois.
-    for (const name of ['Hitmaker', 'Classique', 'Arcaniste']) {
+    // Hitmaker + Classique : vus ensemble dans l'échantillon du 19.2 ; avec Garde du corps, jamais tous les trois
+    // (Arcaniste ne convient plus : les trois ont été vus ensemble dans une compo, 6 parties).
+    for (const name of ['Hitmaker', 'Classique', 'Garde du corps']) {
       await page.getByRole('button', { name, exact: true }).click();
     }
     await expect(page.getByText('3 sur 4 choisis')).toBeVisible();

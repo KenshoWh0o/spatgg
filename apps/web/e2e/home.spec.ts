@@ -21,7 +21,7 @@ test.describe('accueil', () => {
     await expect(dialog.getByRole('combobox')).toBeFocused();
   });
 
-  test('la carte du patch mène aux notes officielles du dernier patch, et l’accueil dit sur quel patch portent les stats', async ({ page }) => {
+  test('la carte du patch mène aux notes officielles du patch des stats, avec sa mise à jour de mi-patch', async ({ page }) => {
     await page.goto('/');
     const patch = page.getByRole('link', { name: /Patch en cours/ });
     await expect(patch).toHaveAttribute(
@@ -29,10 +29,9 @@ test.describe('accueil', () => {
       'https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-2/',
     );
     await expect(patch).toContainText('Patch 19.2');
-    await expect(patch).toContainText('Notes publiées par Riot le 15 décembre.');
-    // La précision porte sur les données du site, pas sur les notes de Riot : hors du lien, sous la carte.
-    await expect(patch).not.toContainText('spatgg');
-    await expect(page.getByRole('main').getByText(/Les stats de spatgg portent encore sur le patch 19\.1/)).toBeVisible();
+    await expect(patch).toContainText('Notes publiées par Riot le 15 décembre. Mise à jour de mi-patch le 18 décembre.');
+    // Stats et notes portent sur le même patch : pas de mention « stats encore sur le patch précédent ».
+    await expect(page.getByRole('main').getByText(/Les stats de spatgg portent encore/)).toHaveCount(0);
   });
 
   test('« Top compos du patch » : les 5 premières compos de la méta, avec leur fiche et leur code d’équipe', async ({ page }) => {

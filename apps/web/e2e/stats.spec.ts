@@ -16,7 +16,7 @@ const games = (text: string) => Number(text.match(/([\d\s]+) parties?/)![1].repl
 test.describe('stats', () => {
   test('le patch et le rang de l’échantillon sont du texte, pas une pastille qui a l’air d’un bouton', async ({ page }) => {
     await page.goto('/stats');
-    const sample = page.getByText('Patch 19.1, Émeraude et plus', { exact: true });
+    const sample = page.getByText('Patch 19.2, Émeraude et plus', { exact: true });
     await expect(sample).toBeVisible();
     const look = await sample.evaluate((el) => {
       const style = getComputedStyle(el);

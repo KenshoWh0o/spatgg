@@ -22,9 +22,9 @@ const rowTexts = (page: Page) =>
 test.describe('méta', () => {
   test('la phrase de portée dit sur quel patch portent les chiffres, en français et en anglais', async ({ page }) => {
     await page.goto('/meta');
-    await expect(page.getByRole('main').getByText(/^Patch 19\.1\s?: .+ parties classées sur EUW/)).toBeVisible();
+    await expect(page.getByRole('main').getByText(/^Patch 19\.2\s?: .+ parties classées sur EUW/)).toBeVisible();
     await page.goto('/en/meta');
-    await expect(page.getByRole('main').getByText(/^Patch 19\.1: .+ ranked games on EUW/)).toBeVisible();
+    await expect(page.getByRole('main').getByText(/^Patch 19\.2: .+ ranked games on EUW/)).toBeVisible();
   });
 
   test('le filtre Reroll ne garde que les compos reroll', async ({ page }) => {

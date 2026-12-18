@@ -1,25 +1,15 @@
 {
-  "patch": "19.1",
+  "patch": "19.2",
   "patchNotes": {
-    "published": "2026-12-01",
+    "published": "2026-12-15",
     "updates": [
-      "2026-12-02",
-      "2026-12-07",
-      "2026-12-08"
+      "2026-12-18"
     ],
     "url": {
-      "fr": "https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-1/",
-      "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/"
+      "fr": "https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-2/",
+      "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/"
     },
-    "checkedAt": "2026-12-16",
-    "newer": {
-      "patch": "19.2",
-      "published": "2026-12-15",
-      "url": {
-        "fr": "https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-2/",
-        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/"
-      }
-    }
+    "checkedAt": "2026-12-18"
   },
   "set": 19,
   "setCoreName": "TFTSet19",

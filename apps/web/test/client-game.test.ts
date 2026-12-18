@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildClientGame } from '@/lib/client-game';
 import { loadClientGame } from '@/lib/game-loader';
 import { normalizeSearch, searchEntries } from '@/lib/search';
+import { stats } from '@/lib/stats';
 
 describe('buildClientGame (fichier de données du navigateur)', () => {
   const fr = buildClientGame('fr');
@@ -43,7 +44,8 @@ describe('buildClientGame (fichier de données du navigateur)', () => {
   it('range les compos de la meilleure à la moins bonne (tier, puis place moyenne), le reste par ordre alphabétique', () => {
     const comps = fr.search.filter((e) => e.kind === 'comp');
     expect(comps[0].sub).toMatch(/^Tier S/);
-    expect(comps).toHaveLength(116);
+    // Toutes les compos de l'échantillon, quel qu'en soit le nombre (116 au 19.1, 138 au 19.2).
+    expect(comps).toHaveLength(stats.comps.length);
     const champions = fr.search.filter((e) => e.kind === 'champion').map((e) => e.label);
     expect(champions).toEqual([...champions].sort((a, b) => a.localeCompare(b, 'fr')));
   });
