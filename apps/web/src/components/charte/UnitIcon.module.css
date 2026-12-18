@@ -82,16 +82,19 @@
 }
 
 /*
- * Nom sous l'unité : déjà lu dans le texte alternatif du portrait, donc caché aux lecteurs d'écran.
+ * Nom sous l'unité : déjà lu dans le texte alternatif du portrait, donc caché aux lecteurs d'écran. Il s'écrit
+ * en entier, jamais coupé de points de suspension : police resserrée de la charte (font-display, display-stretch)
+ * au corps micro, où le plus long mot d'un nom du set 19 (Mordekaiser, 50 px) tient dans une case de ligne Méta
+ * élargie de son espacement ; un nom de plusieurs mots passe à la ligne (deux lignes au plus au set 19).
  * Une ligne serrée peut le masquer (--unit-name-display) ou le borner à sa case (--unit-name-width).
  */
 .name {
   display: var(--unit-name-display, block);
   max-width: var(--unit-name-width, calc(var(--unit-size) + var(--space-5)));
-  overflow: hidden;
-  font: var(--type-label);
+  font: var(--type-label-weight) var(--display-stretch) var(--type-micro-size) / var(--type-micro-line)
+    var(--font-display);
   color: var(--ink-muted);
   text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }

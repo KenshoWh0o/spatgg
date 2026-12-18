@@ -98,7 +98,7 @@
 /*
  * Plateau : colonnes d'au moins un portrait et un peu d'air (56 px), réparties sur toute la largeur. Cinq
  * unités par rangée dès 360 px, neuf sur une rangée sur ordinateur. Chaque unité prend sa colonne et son nom
- * s'arrête à la largeur de la colonne (points de suspension, l'infobulle donne le reste).
+ * passe à la ligne dans la largeur de la colonne.
  */
 .board {
   --unit-name-width: 100%;

@@ -3,16 +3,14 @@ import { DataNotes } from '@/components/page/DataNotes';
 import { Link } from '@/i18n/navigation';
 import { championById, game, itemById, traitById, tr } from '@/lib/game';
 import { championName, RELIABLE, stats, unlockById } from '@/lib/stats';
+import { CATEGORIES, categoryHref, DEFAULT_CATEGORY, type Category } from '@/lib/stats-categories';
 import { StatsTable, type StatsRow } from './StatsTable';
 import styles from './StatsView.module.css';
 
-/** Catégories dans l'ordre du cahier des charges et de la maquette : les objets d'abord (adresse /stats). */
-export const CATEGORIES = ['items', 'champions', 'traits', 'emblems', 'unlocks'] as const;
-export type Category = (typeof CATEGORIES)[number];
-export const DEFAULT_CATEGORY: Category = 'items';
+// Catégories et adresses : module à part, que le plan du site lit aussi (src/lib/site.ts).
+export { CATEGORIES, categoryHref, DEFAULT_CATEGORY, type Category };
 
 const ITEM_KINDS = ['standard', 'emblem', 'radiant', 'artifact', 'component', 'other'] as const;
-export const categoryHref = (c: Category) => (c === DEFAULT_CATEGORY ? '/stats' : `/stats/${c}`);
 
 /** Lignes du classement d'une catégorie et filtres proposés, dans la langue de la page. */
 async function rowsFor(category: Category, locale: string) {

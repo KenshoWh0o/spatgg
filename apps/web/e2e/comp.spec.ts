@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { unitNameReport } from './unit-names';
 
 /** Fiche compo : en-tête (code d'équipe), plateau dans le premier écran, objets des carrys, onglets. */
 
@@ -62,6 +63,49 @@ test.describe('fiche compo', () => {
     await expect(
       page.getByRole('main').getByText(/^.+ (has|have) no known in-game code yet\.$/),
     ).toBeVisible();
+  });
+
+  test('le nom de chaque unité s’écrit en entier, sur le plateau comme dans les variantes', async ({ page }) => {
+    // Compos rangées du plus long nom d'unité au plus court (texte alternatif des portraits), tiers bas compris.
+    await page.goto('/meta');
+    await page.getByRole('checkbox', { name: /Afficher les \d+ compos des tiers C, D/ }).check();
+    const candidates = await page.locator('main li[data-style]').evaluateAll((rows) =>
+      rows
+        .map((row) => ({
+          href: row.querySelector('a[href^="/meta/"]')?.getAttribute('href') ?? '',
+          rare: row.getAttribute('data-tier') === 'rare',
+          longest: Math.max(0, ...[...row.querySelectorAll<HTMLImageElement>('[data-tip^="unit:"] img')].map((i) => i.alt.length)),
+        }))
+        .filter((c) => c.href)
+        .sort((a, b) => b.longest - a.longest),
+    );
+    const tabs = page.getByRole('tablist', { name: 'Sections de la compo' });
+    // Le plateau : la compo au plus long nom. Les variantes : la première compo classée qui en a (une compo
+    // classée peut ne pas en avoir : « Pas assez de parties pour comparer des variantes »).
+    let withVariants = '';
+    for (const candidate of candidates.filter((c) => !c.rare).slice(0, 10)) {
+      await page.goto(`${candidate.href}#variantes`);
+      await expect(tabs.getByRole('tab', { name: 'Variantes' })).toHaveAttribute('aria-selected', 'true');
+      if (await page.getByRole('tabpanel', { name: 'Variantes' }).locator('[data-tip^="unit:"]').count()) {
+        withVariants = candidate.href;
+        break;
+      }
+    }
+    expect(withVariants).toBeTruthy();
+    for (const width of [360, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const [href, name] of [
+        [candidates[0].href, 'Aperçu'],
+        [withVariants, 'Variantes'],
+      ]) {
+        await page.goto(href);
+        await tabs.getByRole('tab', { name }).click();
+        const report = await unitNameReport(page.getByRole('tabpanel', { name }));
+        expect(report.count, `${width} px, ${name}`).toBeGreaterThan(0);
+        expect(report.cut, `${width} px, ${name} : noms coupés`).toEqual([]);
+        expect(report.overlapping, `${width} px, ${name} : noms qui se touchent`).toEqual([]);
+      }
+    }
   });
 
   test('l’aperçu montre les objets des carrys, avec leurs infobulles', async ({ page }) => {

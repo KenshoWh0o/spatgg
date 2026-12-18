@@ -224,7 +224,11 @@
   );
   --unit-size: min(var(--slot), var(--unit-row));
   --unit-item: calc((var(--unit-size) - 2 * var(--border-thick)) / 3);
-  --unit-name-width: var(--slot);
+  /*
+   * Le nom peut déborder de sa case de la moitié de l'espacement de chaque côté : seul un mot plus large que la
+   * case (Mordekaiser à 1280 px) s'en sert, les autres noms passent à la ligne dans la case.
+   */
+  --unit-name-width: calc(var(--slot) + var(--units-gap));
   --unit-name-display: none;
   /* Étoiles à l'échelle du portrait : trois étoiles restent séparées de celles du voisin. */
   --unit-star-font: calc(var(--unit-size) / 4.4);

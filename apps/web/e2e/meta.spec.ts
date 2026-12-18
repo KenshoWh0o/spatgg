@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { unitNameReport } from './unit-names';
 
 /** Méta : filtre de style, tri par colonne, tiers bas, recherche et code d'équipe. */
 
@@ -41,6 +42,19 @@ test.describe('méta', () => {
     await page.getByRole('checkbox', { name: /Afficher les \d+ compos des tiers C, D/ }).check();
     await expect(low).toBeVisible();
     await expect(page.locator('main li[data-style][data-tier="rare"]').first()).toBeVisible();
+  });
+
+  test('ordinateur : le nom de chaque unité s’écrit en entier, sans toucher celui de sa voisine', async ({ page }) => {
+    await page.goto('/meta');
+    await page.getByRole('checkbox', { name: /Afficher les \d+ compos des tiers C, D/ }).check();
+    // 1024 px : unités sous la ligne ; 1280 px : dans la ligne, cases les plus étroites ; 1440 px : cases pleines.
+    for (const width of [1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const report = await unitNameReport(page.getByRole('main'));
+      expect(report.count, `${width} px`).toBeGreaterThan(100);
+      expect(report.cut, `${width} px : noms coupés`).toEqual([]);
+      expect(report.overlapping, `${width} px : noms qui se touchent`).toEqual([]);
+    }
   });
 
   test('l’en-tête « victoire » trie les compos par taux de victoire', async ({ page }) => {

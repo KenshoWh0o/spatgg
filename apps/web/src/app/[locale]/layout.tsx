@@ -10,6 +10,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { CommandPalette } from '@/components/search/CommandPalette';
 import { TipLayer } from '@/components/tips/TipLayer';
 import { routing } from '@/i18n/routing';
+import { INDEXABLE, siteUrl } from '@/lib/site';
 import { fontDisplay, fontSans } from '../fonts';
 import '@/styles/global.css';
 import styles from './layout.module.css';
@@ -21,12 +22,13 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('meta');
   return {
-    metadataBase: new URL('https://spatgg.com'),
+    // Adresse réelle du déploiement : l'image de partage (og:image) en tire son adresse absolue.
+    metadataBase: new URL(siteUrl()),
     title: { default: t('siteName'), template: `%s · ${t('siteName')}` },
     description: t('description'),
     openGraph: { images: ['/brand/og-image.png'] },
-    // Version privée (phase 1) : aucune indexation par les moteurs de recherche.
-    robots: { index: false, follow: false },
+    // Bêta : aucune indexation tant que l'interrupteur INDEXABLE (src/lib/site.ts) vaut false.
+    robots: { index: INDEXABLE, follow: INDEXABLE },
   };
 }
 

@@ -73,6 +73,9 @@
     "text": "Elle a besoin des statistiques calculées à partir des parties classées, en cours de préparation.",
     "back": "Retour à l'accueil"
   },
+  "profilePage": {
+    "soon": "Chercher un joueur interroge l'API de Riot en direct, à chaque recherche : pour un site ouvert au public, Riot demande une clé de production, accordée après examen du projet. Cette page s'ouvrira avec elle."
+  },
   "tools": {
     "back": "Retour",
     "planner": {

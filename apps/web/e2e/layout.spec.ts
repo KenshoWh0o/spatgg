@@ -72,6 +72,15 @@ test.describe('mobile', () => {
     await expect(nav.getByRole('link', { name: 'Méta' })).toHaveAttribute('aria-current', 'page');
   });
 
+  test('la page Profil dit ce qui lui manque : la clé de production de Riot', async ({ page }) => {
+    await page.goto('/profile');
+    const main = page.getByRole('main');
+    await expect(main).toContainText('clé de production');
+    await expect(main).not.toContainText('en cours de préparation');
+    await page.goto('/en/profile');
+    await expect(page.getByRole('main')).toContainText('production key');
+  });
+
   test("la loupe de l'en-tête demande la recherche", async ({ page }) => {
     await page.goto('/');
     const searches = await countSearches(page);

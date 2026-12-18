@@ -73,6 +73,9 @@
     "text": "It needs stats computed from ranked games, which are being prepared.",
     "back": "Back to home"
   },
+  "profilePage": {
+    "soon": "Looking up a player queries Riot's API live, on every search: for a site open to the public, Riot requires a production key, granted after it reviews the project. This page will open with it."
+  },
   "tools": {
     "back": "Back",
     "planner": {
