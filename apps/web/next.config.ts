@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { knownPages } from './src/lib/known-pages';
 import { redirects } from './src/lib/redirects';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
@@ -13,6 +14,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   transpilePackages: ['@spatgg/tokens', '@spatgg/game-data', '@spatgg/stats'],
   redirects: async () => redirects(),
+  // Lu par src/proxy.ts : les adresses qui n'y sont pas donnent une vraie page 404.
+  env: { SPATGG_PAGES: JSON.stringify(knownPages()) },
   outputFileTracingIncludes: {
     '/api/players/card': CARD_FILES,
     '/api/comps/card/*': [...CARD_FILES, ...TILE_FILES],
