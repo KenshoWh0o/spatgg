@@ -1,0 +1,32 @@
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.form > button {
+  min-height: var(--control-height);
+  padding-inline: var(--space-6);
+}
+
+.problem {
+  color: var(--loss);
+  font: var(--type-label);
+}
+
+.problem:empty {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .form > button {
+    min-height: calc(var(--control-height) + 2 * var(--space-2));
+  }
+
+  .form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .problem {
+    grid-column: 1 / -1;
+  }
+}

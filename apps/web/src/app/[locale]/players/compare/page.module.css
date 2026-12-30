@@ -1,0 +1,327 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-5) var(--space-10);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  color: var(--ink-muted);
+  font: var(--type-label);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.page h1 {
+  font: var(--type-title-l);
+}
+
+.quiet {
+  max-width: var(--reading-max);
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.note {
+  max-width: var(--reading-max);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.lacking {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.lacking a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-9);
+  padding-block-start: var(--space-4);
+}
+
+.result section {
+  min-width: 0;
+}
+
+.together h2,
+.halves h2 {
+  font: var(--type-title-m);
+}
+
+/* Les deux joueurs face à face, chacun sous son projecteur. */
+.duel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.corner {
+  --fade-side: 100%;
+  --sharp-side: 90%;
+  --fade-base: 14%;
+  --face-line: 40cqh;
+  --beam: var(--light-pink);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: var(--hero-height-small);
+  padding: var(--space-4) var(--space-4) var(--space-2) 0;
+  border-block-end: var(--space-1) solid var(--beam);
+  isolation: isolate;
+}
+
+.corner[data-side='1'] {
+  --beam: var(--light-cyan);
+
+  align-items: flex-end;
+  padding-inline: var(--space-4) 0;
+  text-align: end;
+}
+
+.art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+.corner[data-side='1'] .art {
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.corner h2 {
+  font: var(--type-title-l);
+  text-shadow: var(--shadow-text);
+  overflow-wrap: anywhere;
+}
+
+.corner h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.corner h2 a:hover {
+  color: var(--light-cyan);
+}
+
+.corner h2 span {
+  margin-inline-start: var(--space-1);
+  color: var(--ink-muted);
+  font: var(--type-title-s);
+  white-space: nowrap;
+}
+
+.corner p {
+  color: var(--ink);
+  font: var(--type-body);
+  text-shadow: var(--shadow-text);
+}
+
+.corner strong {
+  font: var(--type-figure-l);
+}
+
+.corner strong[data-tier='S'] {
+  color: var(--text-s);
+}
+
+.corner strong[data-tier='A'] {
+  color: var(--text-a);
+}
+
+.corner strong[data-tier='B'] {
+  color: var(--text-b);
+}
+
+.corner strong[data-tier='C'] {
+  color: var(--text-c);
+}
+
+.corner strong[data-tier='D'] {
+  color: var(--text-d);
+}
+
+/* Parties communes : la corde se partage selon qui finit devant. */
+.together {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rope {
+  height: calc(4 * var(--led-pitch));
+  background: linear-gradient(to right, var(--light-pink) calc(var(--a) * 100%), var(--light-cyan) 0);
+  mask-image: radial-gradient(circle at center, var(--ink) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline)));
+  mask-size: var(--led-pitch) var(--led-pitch);
+}
+
+.together ol {
+  display: grid;
+  gap: 0 var(--space-8);
+}
+
+.together li {
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+}
+
+.together li a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--control-height) + var(--space-1));
+  color: var(--ink-muted);
+  font: var(--type-label);
+  text-align: center;
+  text-decoration: none;
+}
+
+.together li a:hover {
+  color: var(--light-cyan);
+}
+
+.together summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--light-cyan);
+  font: var(--type-label);
+  cursor: pointer;
+  list-style: none;
+}
+
+.together summary::-webkit-details-marker {
+  display: none;
+}
+
+.together details[open] summary {
+  display: none;
+}
+
+/* Tableau des chiffres : la meilleure valeur en blanc plein, l'autre en retrait. */
+.halves {
+  display: grid;
+  gap: var(--space-9) var(--space-8);
+}
+
+.halves section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.halves table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.halves tbody tr {
+  height: calc(var(--control-height) + var(--space-3));
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+}
+
+.halves tbody th {
+  width: 40%;
+  font: var(--type-strong);
+  text-align: center;
+}
+
+.halves th span {
+  display: block;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+/* La note reste au bord du tableau, le chiffre vers le milieu : les deux colonnes se répondent. */
+.value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.halves td:last-child .value {
+  flex-direction: row-reverse;
+}
+
+.halves td b {
+  color: var(--ink-subtle);
+  font: var(--type-figure-l);
+}
+
+.halves td[data-better] b {
+  color: var(--ink);
+}
+
+.grade {
+  min-width: calc(2 * var(--space-5));
+  color: var(--ink-muted);
+  font: var(--type-figure-m);
+}
+
+.halves td:last-child .grade {
+  text-align: end;
+}
+
+.grade[data-tone='1'] {
+  background: var(--gradient-prism);
+  background-clip: text;
+  color: transparent;
+}
+
+.grade[data-tone='2'] {
+  color: var(--text-a);
+}
+
+.grade[data-tone='4'] {
+  color: var(--text-b);
+}
+
+.grade[data-tone='5'] {
+  color: var(--text-c);
+}
+
+.grade[data-tone='6'],
+.grade[data-tone='8'] {
+  color: var(--text-d);
+}
+
+@media (min-width: 860px) {
+  .together ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .halves {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 519px) {
+  .value {
+    gap: var(--space-1);
+  }
+
+  .grade {
+    min-width: calc(var(--space-4) + var(--space-5));
+    font: var(--type-figure-s);
+  }
+
+  .halves td b {
+    font: var(--type-figure-m);
+  }
+}

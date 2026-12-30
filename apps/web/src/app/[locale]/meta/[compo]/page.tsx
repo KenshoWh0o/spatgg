@@ -17,6 +17,7 @@ import { TraitMark } from '@/components/stage/TraitMark';
 import { Tabs } from '@/components/ui/Tabs';
 import { JumpNav } from '@/components/ui/JumpNav';
 import { Link } from '@/i18n/navigation';
+import { CARD } from '@/lib/cards/format';
 import { compSheet } from '@/lib/comp-sheet';
 import { compById, comps, compTeamCode, missingCodes, stats, statsVisible } from '@/lib/comps';
 import { numbers } from '@/lib/format';
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/meta/[co
   return {
     title: full,
     description: t('description', { name: full, patch: stats.meta.patch, avg: numbers(locale).place(comp.avg) }),
+    openGraph: { images: [{ url: `/api/comps/card/${comp.id}?locale=${locale}`, ...CARD }] },
   };
 }
 

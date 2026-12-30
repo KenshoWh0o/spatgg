@@ -36,3 +36,9 @@ export function parseRiotId(text: string): RiotId | null {
   if (!name || !tag || [...name].length > NAME_MAX || [...tag].length > TAG_MAX) return null;
   return { name, tag };
 }
+
+/** Un joueur donné dans une adresse (?a=), écrit « Nom#TAG » par un formulaire ou « Nom-TAG » par un lien. */
+export function parseEither(text: string | string[] | undefined): RiotId | null {
+  if (typeof text !== 'string') return null;
+  return text.includes('#') ? parseRiotId(text) : parsePlayerSlug(text);
+}

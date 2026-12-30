@@ -1,136 +1,58 @@
 'use client';
 
-import { useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
 import { PlaceTile } from '@/components/stage/PlaceTile';
 import controls from '@/components/ui/controls.module.css';
 import { Link, useRouter } from '@/i18n/navigation';
-import { useEarlyInput } from '@/lib/early-input';
 import { playerHref, type RiotId } from '@/lib/players/address';
 import { forgetPlayers, useRecentPlayers } from '@/lib/players/recent';
-import { usePlayerSuggestions } from '@/lib/players/suggest';
-import { chooseTarget } from '@/lib/players/target';
+import { PlayerField, usePlayerField } from './PlayerField';
 import styles from './PlayerSearch.module.css';
 
 /**
- * « Cherche un joueur » : Nom#TAG, suggestions prises dans les parties connues dès deux lettres, et les profils
- * déjà ouverts sur cet appareil. Entrée ouvre le profil tapé ou, pour un nom seul, le premier joueur proposé.
+ * « Cherche un joueur » : Nom#TAG, suggestions prises dans les parties connues dès deux lettres, et les joueurs
+ * suivis ou vus sur cet appareil. Entrée ouvre le profil tapé ou, pour un nom seul, le premier joueur proposé.
  */
 export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
   const t = useTranslations('playerSearch');
   const router = useRouter();
-  const listId = useId();
-  const input = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState('');
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(-1);
+  const problemId = useId();
   const [problem, setProblem] = useState(false);
-  const found = usePlayerSuggestions(query, open);
+  const field = usePlayerField();
   const recent = useRecentPlayers();
-  useEarlyInput(input, query, setQuery);
-
-  const players = found.players;
-  const shown = open && players.length > 0;
 
   const go = (player: RiotId) => {
-    setOpen(false);
+    field.setOpen(false);
     router.push(playerHref(player));
   };
 
-  const submit = (event: React.FormEvent) => {
+  const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const target = active >= 0 && players[active] ? players[active] : chooseTarget(query, players);
+    const target = field.target();
     if (target) return go(target);
     setProblem(true);
-    input.current?.focus();
-  };
-
-  const onKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === 'Escape') return setOpen(false);
-    if (!shown || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
-    event.preventDefault();
-    // -1 : le champ lui-même ; les flèches font le tour du champ et des propositions.
-    const stops = players.length + 1;
-    const step = event.key === 'ArrowDown' ? 1 : -1;
-    setActive((index) => ((index + 1 + step + stops) % stops) - 1);
+    event.currentTarget.querySelector('input')?.focus();
   };
 
   return (
     <div className={styles.search}>
-      <form
-        role="search"
-        aria-label={t('title')}
-        className={styles.form}
-        onSubmit={submit}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-        }}
-      >
-        <div className={styles.field}>
-          <span className={styles.region} title={t('regionHint')}>
-            EUW
-          </span>
-          <input
-            ref={input}
-            role="combobox"
-            aria-label={t('label')}
-            aria-expanded={shown}
-            aria-controls={listId}
-            aria-autocomplete="list"
-            aria-activedescendant={shown && active >= 0 ? `${listId}-${active}` : undefined}
-            aria-invalid={problem || undefined}
-            aria-describedby={problem ? `${listId}-problem` : undefined}
-            placeholder={t('placeholder')}
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setOpen(true);
-              setActive(-1);
-              setProblem(false);
-            }}
-            onFocus={() => setOpen(true)}
-            onKeyDown={onKeyDown}
-            autoFocus={autoFocus}
-            autoComplete="off"
-            autoCorrect="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            enterKeyHint="search"
-          />
+      <form role="search" aria-label={t('title')} onSubmit={submit} onChange={() => setProblem(false)}>
+        <PlayerField
+          field={field}
+          label={t('label')}
+          problem={problem ? problemId : undefined}
+          autoFocus={autoFocus}
+          onPick={go}
+        >
           <button type="submit" className={`${controls.button} ${controls.primary} ${styles.submit}`}>
             <Icon name="search" small />
             <span>{t('submit')}</span>
           </button>
-        </div>
-        <ul id={listId} role="listbox" aria-label={t('listLabel')} className={styles.list} hidden={!shown}>
-          {players.map((player, i) => (
-            <li
-              key={`${player.name}#${player.tag}`}
-              id={`${listId}-${i}`}
-              role="option"
-              aria-selected={i === active}
-              className={styles.option}
-              onMouseMove={() => i !== active && setActive(i)}
-              // Le champ garde le focus : le clic ouvre le profil avant que la liste ne se ferme.
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={() => go(player)}
-            >
-              <span className={styles.who}>
-                {player.name}
-                <span className={styles.tag}>#{player.tag}</span>
-              </span>
-              <span className={styles.known}>{t('games', { count: player.games })}</span>
-              <span className={styles.places} aria-hidden="true">
-                {player.places.slice(0, 5).map((place, k) => (
-                  <PlaceTile key={k} place={place} size="sm" />
-                ))}
-              </span>
-            </li>
-          ))}
-        </ul>
+        </PlayerField>
       </form>
-      <p id={`${listId}-problem`} className={styles.problem} role="alert">
+      <p id={problemId} className={styles.problem} role="alert">
         {problem ? t('problem') : null}
       </p>
       {recent.length ? (

@@ -280,7 +280,12 @@
     "patchNew": "Trop rare au {from} pour comparer.",
     "patchNone": "Aucune de ses unités, aucun de ses traits ou objets n'a changé.",
     "patchMid": "Nos parties s'arrêtent le {date} : la mise à jour de mi-patch du 18 décembre n'y est pas.",
-    "sample": "Mesuré sur {boards} plateaux de {games} parties, du {from} au {to}."
+    "sample": "Mesuré sur {boards} plateaux de {games} parties, du {from} au {to}.",
+    "card": {
+      "avg": "place moyenne",
+      "top4": "top 4",
+      "win": "victoires"
+    }
   },
   "playerSearch": {
     "title": "Recherche de joueur",
@@ -477,7 +482,15 @@
     "baseDownText": "Le reste du site marche. Réessaie dans un instant.",
     "retry": "Réessayer",
     "follow": "Suivre",
-    "followed": "Suivi"
+    "followed": "Suivi",
+    "compare": "Comparer",
+    "card": {
+      "avg": "place moyenne",
+      "top4": "top 4",
+      "win": "victoires",
+      "games": "{count, plural, one {partie} other {parties}}",
+      "plays": "Joue surtout {comps}"
+    }
   },
   "unknownPlayer": {
     "title": "{name}#{tag} n'est pas encore dans nos parties",
@@ -540,5 +553,48 @@
       "wins": "Victoires"
     },
     "down": "La base des joueurs ne répond pas pour l'instant. Tu peux taper un Nom#TAG : son profil s'ouvrira dès qu'elle revient."
+  },
+  "compare": {
+    "title": "Compare deux joueurs",
+    "description": "Deux joueurs côte à côte : places, empreintes de jeu et parties jouées ensemble.",
+    "first": "Premier joueur",
+    "second": "Second joueur",
+    "submit": "Comparer",
+    "problem": "Il faut deux joueurs, chacun avec son tag : Nom#EUW.",
+    "hint": "Deux noms, et tu vois qui finit devant, sur quoi chacun gagne ses parties, et celles que vous avez jouées ensemble.",
+    "same": "C'est deux fois le même joueur.",
+    "unknown": "{name} n'est pas encore dans nos parties.",
+    "ask": "Ouvrir son profil pour le demander à Riot",
+    "noGames": "{name} n'a pas de partie connue sur ce set.",
+    "figures": "Leurs chiffres",
+    "figuresText": "Les 100 dernières parties connues de chacun, les 50 dernières pour l'empreinte.",
+    "rows": {
+      "avg": "Place moyenne",
+      "top4": "Top 4",
+      "win": "Victoires",
+      "games": "Parties",
+      "steady": "Régularité",
+      "closing": "Conversion",
+      "late": "Fin de partie",
+      "items": "Objets",
+      "variety": "Polyvalence",
+      "reroll": "Reroll"
+    },
+    "units": {
+      "steady": "part de top 4",
+      "closing": "top 4 gagnés",
+      "late": "niveau moyen",
+      "items": "objets adaptés",
+      "variety": "compos jouées",
+      "reroll": "unités 3 étoiles par partie"
+    },
+    "better": "devant",
+    "footprints": "Leurs empreintes",
+    "footprintsText": "Trait plein : {a}. Pointillé : {b}.",
+    "soon": "Une empreinte demande {min} parties connues.",
+    "together": "Leurs parties ensemble",
+    "none": "Ils ne se sont pas croisés dans les parties qu'on connaît.",
+    "score": "{count, plural, one {Une partie ensemble} other {# parties ensemble}}. {a} devant {x} fois, {b} {y} fois.",
+    "more": "{count, plural, one {Voir la partie suivante} other {Voir les # suivantes}}"
   }
 }

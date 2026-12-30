@@ -280,7 +280,12 @@
     "patchNew": "Too rare in {from} to compare.",
     "patchNone": "None of its units, traits or items changed.",
     "patchMid": "Our games stop on {date}: the mid-patch update of December 18 is not included.",
-    "sample": "Measured on {boards} boards from {games} games, {from} to {to}."
+    "sample": "Measured on {boards} boards from {games} games, {from} to {to}.",
+    "card": {
+      "avg": "average place",
+      "top4": "top 4",
+      "win": "wins"
+    }
   },
   "playerSearch": {
     "title": "Player search",
@@ -477,7 +482,15 @@
     "baseDownText": "The rest of the site works. Try again in a moment.",
     "retry": "Try again",
     "follow": "Follow",
-    "followed": "Followed"
+    "followed": "Followed",
+    "compare": "Compare",
+    "card": {
+      "avg": "average place",
+      "top4": "top 4",
+      "win": "wins",
+      "games": "{count, plural, one {game} other {games}}",
+      "plays": "Mostly plays {comps}"
+    }
   },
   "unknownPlayer": {
     "title": "{name}#{tag} is not in our games yet",
@@ -540,5 +553,48 @@
       "wins": "Wins"
     },
     "down": "The player database is not answering for now. You can type a Name#TAG: the profile will open as soon as it is back."
+  },
+  "compare": {
+    "title": "Compare two players",
+    "description": "Two players side by side: placements, playstyle footprints and games played together.",
+    "first": "First player",
+    "second": "Second player",
+    "submit": "Compare",
+    "problem": "Two players are needed, each with a tag: Name#EUW.",
+    "hint": "Two names, and you see who finishes ahead, how each one wins games, and the games played together.",
+    "same": "This is the same player twice.",
+    "unknown": "{name} is not in our games yet.",
+    "ask": "Open the profile to ask Riot",
+    "noGames": "{name} has no known game on this set.",
+    "figures": "Their numbers",
+    "figuresText": "Each player's last 100 known games, the last 50 for the footprint.",
+    "rows": {
+      "avg": "Average placement",
+      "top4": "Top 4",
+      "win": "Wins",
+      "games": "Games",
+      "steady": "Consistency",
+      "closing": "Closing",
+      "late": "Late game",
+      "items": "Items",
+      "variety": "Variety",
+      "reroll": "Reroll"
+    },
+    "units": {
+      "steady": "share of top 4s",
+      "closing": "top 4s that are wins",
+      "late": "average level",
+      "items": "fitting items",
+      "variety": "comps played",
+      "reroll": "3-star units per game"
+    },
+    "better": "ahead",
+    "footprints": "Their footprints",
+    "footprintsText": "Solid line: {a}. Dashes: {b}.",
+    "soon": "A footprint needs {min} known games.",
+    "together": "Games together",
+    "none": "They have not met in the games we know.",
+    "score": "{count, plural, one {One game together} other {# games together}}. {a} ahead {x, plural, one {once} other {# times}}, {b} {y, plural, one {once} other {# times}}.",
+    "more": "{count, plural, one {Show the next game} other {Show the next # games}}"
   }
 }

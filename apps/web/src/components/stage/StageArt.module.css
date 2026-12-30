@@ -35,6 +35,7 @@
 }
 
 .slice {
+  container-type: size;
   position: relative;
   flex-basis: 0;
   min-width: 0;
@@ -56,10 +57,17 @@
   clip-path: none;
 }
 
+/*
+ * L'image carrée couvre la tranche, et le visage (--fx, --fy : sa place dans l'image) tombe au milieu quel que soit
+ * le format. --face-line : hauteur du visage, quand un texte occupe le bas de la scène.
+ */
 .slice img {
+  --side: max(100cqw, 100cqh);
+
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  top: clamp(100cqh - var(--side), var(--face-line, 50cqh) - var(--fy) * var(--side), 0cqh);
+  left: clamp(100cqw - var(--side), 50cqw - var(--fx) * var(--side), 0cqw);
+  width: var(--side);
+  max-width: none;
+  height: var(--side);
 }

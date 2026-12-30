@@ -25,6 +25,7 @@ import controls from '@/components/ui/controls.module.css';
 import { JumpNav } from '@/components/ui/JumpNav';
 import { Tabs } from '@/components/ui/Tabs';
 import { Link } from '@/i18n/navigation';
+import { CARD } from '@/lib/cards/format';
 import { numbers } from '@/lib/format';
 import { averageTier } from '@/lib/perf';
 import { parsePlayerSlug, playerHref, REGION, type RiotId } from '@/lib/players/address';
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${id.name}#${id.tag}`,
     description: t('description', id),
     robots: { index: false },
-    openGraph: { images: [{ url: card, width: 1200, height: 630 }] },
+    openGraph: { images: [{ url: card, ...CARD }] },
   };
 }
 
@@ -204,7 +205,11 @@ async function Sheet({ view, count }: { view: ProfileView; count: number }) {
           <div className={styles.actions}>
             <RefreshButton {...id} />
             <FollowButton {...id} places={games.slice(0, 5).map((g) => g.place)} />
-            <ShareButtons title={`${view.name}#${view.tag}`} card={card} file={`spatgg-${view.name}-${view.tag}.png`} />
+            <Link href={{ pathname: '/players/compare', query: { a: `${id.name}-${id.tag}` } }} prefetch={false} className={controls.button}>
+              <Icon name="players" small />
+              {t('compare')}
+            </Link>
+            <ShareButtons title={`${view.name}#${view.tag}`} card={card} file={`spatgg-${view.name}-${view.tag}.jpg`} />
           </div>
         </div>
         <p className={styles.quiet}>

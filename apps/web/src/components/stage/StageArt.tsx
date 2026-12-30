@@ -1,5 +1,5 @@
 import { ViewTransition, type CSSProperties } from 'react';
-import { focusPosition, type Focus } from '@/lib/art';
+import type { Focus } from '@/lib/art';
 import styles from './StageArt.module.css';
 
 export type ArtView = { id: string; art: string; focus: Focus };
@@ -12,34 +12,28 @@ export type ArtView = { id: string; art: string; focus: Focus };
 export function StageArt({
   arts,
   morph,
-  ratio = 1.9,
   className,
 }: {
   arts: ArtView[];
   morph?: string;
-  /** Format approché de la scène entière (largeur / hauteur), pour cadrer les visages. */
-  ratio?: number;
   className?: string;
 }) {
   const shares = arts.length === 1 ? [1] : arts.length === 2 ? [0.62, 0.38] : [0.48, 0.28, 0.24];
   const slices = (
     <>
-      {arts.slice(0, 3).map((art, i) => {
-        const { x, y } = focusPosition(art.focus, ratio * shares[i]);
-        return (
-          <span key={art.id} className={styles.slice} style={{ flexGrow: shares[i] * 100 }}>
-            <img
-              src={art.art}
-              alt=""
-              width={512}
-              height={512}
-              decoding="async"
-              fetchPriority={i === 0 ? 'high' : undefined}
-              style={{ objectPosition: `${x}% ${y}%` } as CSSProperties}
-            />
-          </span>
-        );
-      })}
+      {arts.slice(0, 3).map((art, i) => (
+        <span key={art.id} className={styles.slice} style={{ flexGrow: shares[i] * 100 }}>
+          <img
+            src={art.art}
+            alt=""
+            width={512}
+            height={512}
+            decoding="async"
+            fetchPriority={i === 0 ? 'high' : undefined}
+            style={{ '--fx': art.focus[0], '--fy': art.focus[1] } as CSSProperties}
+          />
+        </span>
+      ))}
     </>
   );
   const stage = (

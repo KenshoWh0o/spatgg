@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import { CompareForm } from '@/components/players/CompareForm';
 import { PlayerSearch } from '@/components/players/PlayerSearch';
 import { Link } from '@/i18n/navigation';
 import { numbers } from '@/lib/format';
@@ -20,6 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Joueurs : chercher un profil, retrouver les siens, et ce que la base connaît. */
 export default async function PlayersPage() {
   const t = await getTranslations('playersPage');
+  const tc = await getTranslations('compare');
   const locale = await getLocale();
   const format = await getFormatter();
   const n = numbers(locale);
@@ -41,6 +43,12 @@ export default async function PlayersPage() {
               })
             : t('down')}
         </p>
+      </section>
+
+      <section className={styles.compare} aria-labelledby="comparer">
+        <h2 id="comparer">{tc('title')}</h2>
+        <p className={styles.quiet}>{tc('hint')}</p>
+        <CompareForm a="" b="" />
       </section>
 
       {players.length ? (
@@ -66,13 +74,15 @@ export default async function PlayersPage() {
                   <td>{i + 1}</td>
                   <th scope="row">
                     <Link href={playerHref(p)} prefetch={false}>
-                      {p.name}
-                      <span>#{p.tag}</span>
+                      <strong>
+                        {p.name}
+                        <span>#{p.tag}</span>
+                      </strong>
                     </Link>
                   </th>
                   <td>{n.count(p.games)}</td>
                   <td>
-                    <strong data-tier={averageTier(p.avg)}>{n.place(p.avg)}</strong>
+                    <b data-tier={averageTier(p.avg)}>{n.place(p.avg)}</b>
                   </td>
                   <td>{n.percent(p.top4 / p.games)}</td>
                   <td>{n.percent(p.wins / p.games)}</td>

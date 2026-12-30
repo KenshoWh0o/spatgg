@@ -50,8 +50,8 @@ export function Lineup({ groups }: { groups: { tier: Tier; comps: LineupComp[] }
   return (
     <div className={styles.tour}>
       <div ref={stage} className={styles.stage}>
-        {previous ? <StageArt key={`avant-${previous.id}`} arts={[previous.art]} ratio={1.1} className={styles.art} /> : null}
-        <StageArt key={current.id} arts={[current.art]} ratio={1.1} className={`${styles.art} ${styles.lit}`} />
+        {previous ? <StageArt key={`avant-${previous.id}`} arts={[previous.art]} className={styles.art} /> : null}
+        <StageArt key={current.id} arts={[current.art]} className={`${styles.art} ${styles.lit}`} />
       </div>
 
       <div className={styles.poster}>

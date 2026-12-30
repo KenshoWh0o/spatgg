@@ -1,6 +1,6 @@
 import { Archivo, Geist } from 'next/font/google';
-// Sous-ensemble « latin » seul : il couvre le français (é, è, à, ç, œ…) et l'anglais ; « latin-ext » pesait
-// environ 45 Ko de plus à précharger, pour des lettres que le site n'affiche pas.
+// Seul l'alphabet « latin » est préchargé : il couvre le français (é, è, à, ç, œ…) et l'anglais. Les autres lettres
+// des noms de joueurs (ł, ş, ő…) arrivent à la demande : le navigateur ne télécharge leur fichier que s'il en voit une.
 
 /**
  * Titres et chiffres clés (token font-display). Archivo est variable en graisse et en largeur (axe wdth,
