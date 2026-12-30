@@ -69,6 +69,9 @@ create table tracker.match_players (
 );
 create unique index match_players_history on tracker.match_players (player_id, played_at desc, match_id) include (place);
 
+-- Parties lues mais pas gardées (autre mode que le classé solo) : on ne les redemande pas à Riot.
+create table tracker.ignored_matches (id text primary key);
+
 -- Appels faits à Riot, pour rester sous les limites de la clé.
 create table tracker.riot_calls (
   id bigint generated always as identity primary key,
@@ -80,6 +83,7 @@ alter table tracker.players enable row level security;
 alter table tracker.ranks enable row level security;
 alter table tracker.matches enable row level security;
 alter table tracker.match_players enable row level security;
+alter table tracker.ignored_matches enable row level security;
 alter table tracker.riot_calls enable row level security;
 revoke all on all tables in schema tracker from public, anon, authenticated;
 grant select, insert, update, delete on all tables in schema tracker to service_role;
@@ -212,8 +216,11 @@ as $$
   where not exists (
     select 1 from tracker.match_players mp join tracker.players p on p.id = mp.player_id
     where mp.match_id = i.id and p.puuid = account
-  )
+  ) and not exists (select 1 from tracker.ignored_matches o where o.id = i.id)
 $$;
+create function public.ignore_matches(match_ids text[]) returns void
+language sql set search_path = ''
+as $$ insert into tracker.ignored_matches select unnest(match_ids) on conflict do nothing $$;
 
 -- Réserve des appels à Riot : 0 si accordés, sinon les millisecondes à attendre (rien n'est réservé).
 create function public.take_riot_calls(calls integer, per_second integer, per_two_minutes integer) returns integer
@@ -369,10 +376,10 @@ grant execute on function
   tracker.search_players(text), tracker.player_profile(text, text, integer, bigint), tracker.match_lobby(text),
   tracker.top_players(integer, integer), tracker.coverage() to anon;
 revoke execute on function
-  public.save_matches(jsonb), public.save_player(jsonb), public.missing_matches(text, text[]),
+  public.save_matches(jsonb), public.save_player(jsonb), public.missing_matches(text, text[]), public.ignore_matches(text[]),
   public.take_riot_calls(integer, integer, integer) from public, anon, authenticated;
 grant execute on function
-  public.save_matches(jsonb), public.save_player(jsonb), public.missing_matches(text, text[]),
+  public.save_matches(jsonb), public.save_player(jsonb), public.missing_matches(text, text[]), public.ignore_matches(text[]),
   public.take_riot_calls(integer, integer, integer) to service_role;
 revoke execute on function
   public.search_players(text), public.player_profile(text, text, integer, bigint), public.match_lobby(text),

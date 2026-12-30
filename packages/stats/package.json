@@ -6,7 +6,8 @@
   "description": "Moteur de stats : collecte des parties classées (API Riot), détection des compos, calcul des stats.",
   "exports": {
     ".": "./src/index.ts",
-    "./stats.json": "./data/stats.json"
+    "./stats.json": "./data/stats.json",
+    "./archetypes.json": "./data/archetypes.json"
   },
   "scripts": {
     "collect": "tsx src/cli/collect.ts",

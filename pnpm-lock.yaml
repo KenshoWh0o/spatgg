@@ -80,6 +80,9 @@ importers:
 
   packages/players:
     dependencies:
+      '@spatgg/game-data':
+        specifier: workspace:*
+        version: link:../game-data
       '@spatgg/stats':
         specifier: workspace:*
         version: link:../stats

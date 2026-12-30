@@ -16,7 +16,7 @@ beforeAll(async () => {
   `);
   await db.exec(fs.readFileSync(MIGRATION, 'utf8'));
 });
-beforeEach(() => db.exec('truncate tracker.players, tracker.matches, tracker.riot_calls restart identity cascade'));
+beforeEach(() => db.exec('truncate tracker.players, tracker.matches, tracker.ignored_matches, tracker.riot_calls restart identity cascade'));
 
 const DAY = 86_400_000;
 const T0 = Date.UTC(2026, 11, 17, 20);
@@ -185,6 +185,11 @@ describe('missing_matches', () => {
     const rows = await as<{ r: string[] }>('service_role', `select public.missing_matches('A', $1::text[]) r`, [['EUW1_3', 'EUW1_1', 'EUW1_2']]);
     expect(rows[0].r).toEqual(['EUW1_3', 'EUW1_2']);
   });
+  it('ne redemande pas une partie lue puis écartée (autre mode de jeu)', async () => {
+    await as('service_role', 'select public.ignore_matches($1::text[])', [['EUW1_7', 'EUW1_7', 'EUW1_8']]);
+    const rows = await as<{ r: string[] }>('service_role', `select public.missing_matches('A', $1::text[]) r`, [['EUW1_7', 'EUW1_9']]);
+    expect(rows[0].r).toEqual(['EUW1_9']);
+  });
 });
 
 describe('top_players', () => {
@@ -226,7 +231,7 @@ describe('take_riot_calls', () => {
 describe('droits', () => {
   it('un visiteur ne lit aucune table et n’appelle aucune fonction d’écriture', async () => {
     await save(game('1', T0));
-    for (const table of ['players', 'matches', 'match_players', 'ranks', 'riot_calls']) {
+    for (const table of ['players', 'matches', 'match_players', 'ranks', 'ignored_matches', 'riot_calls']) {
       await expect(as('anon', `select * from tracker.${table}`)).rejects.toThrow(/permission denied/);
       await expect(as('authenticated', `select * from tracker.${table}`)).rejects.toThrow(/permission denied/);
     }
@@ -235,6 +240,7 @@ describe('droits', () => {
       await expect(as(role, `select public.save_player('{}'::jsonb)`)).rejects.toThrow(/permission denied/);
       await expect(as(role, `select public.take_riot_calls(1, 1, 1)`)).rejects.toThrow(/permission denied/);
       await expect(as(role, `select public.missing_matches('A', '{}')`)).rejects.toThrow(/permission denied/);
+      await expect(as(role, `select public.ignore_matches('{}')`)).rejects.toThrow(/permission denied/);
     }
   });
   it('les tables ont la sécurité par ligne activée', async () => {
