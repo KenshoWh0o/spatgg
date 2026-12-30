@@ -28,6 +28,8 @@ export type PlannerTier = { minUnits: number; style: number };
 export type PlannerTrait = {
   id: string;
   name: string;
+  /** Ses autres noms, pour la recherche. */
+  alias?: string;
   icon: string;
   tiers: PlannerTier[];
   countsStars: boolean;
@@ -288,7 +290,7 @@ export function nextUnits(
 
 export type PlannerItem = {
   name: string;
-  /** Nom anglais, quand la page est dans une autre langue. */
+  /** Ses autres noms, pour la recherche. */
   alias?: string;
   icon: string;
   kind: 'standard' | 'emblem' | 'artifact' | 'radiant' | 'other';

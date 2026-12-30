@@ -1,0 +1,100 @@
+import { devices } from '@playwright/test';
+import { expect, open, test } from './kit';
+
+test('l’en-tête mène aux six rubriques et allume celle où l’on est', async ({ page }) => {
+  await open(page, '/');
+  const nav = page.getByRole('navigation', { name: 'Navigation principale' }).first();
+  for (const [name, path] of [['Méta', '/meta'], ["J'ai quoi ?", '/have'], ['Joueurs', '/players'], ['Stats', '/stats'], ['Patch', '/patch'], ['Outils', '/tools']] as const) {
+    await nav.getByRole('link', { name, exact: true }).click();
+    await page.waitForURL(`**${path}`);
+    await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', /page|true/);
+  }
+});
+
+test('la première tabulation permet de sauter au contenu', async ({ page }) => {
+  await open(page, '/meta');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Aller au contenu' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  expect(new URL(page.url()).hash).toBe('#contenu');
+});
+
+test('changer de langue garde la page et ce qu’on y a réglé', async ({ page }) => {
+  await open(page, '/tools/reroll?unit=draven&level=6');
+  await page.getByRole('banner').getByRole('link', { name: /English/ }).click();
+  await page.waitForURL('**/en/tools/reroll?unit=draven&level=6');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.getByRole('banner').getByRole('link', { name: /Français/ }).click();
+  await page.waitForURL((url) => url.pathname === '/tools/reroll' && url.search === '?unit=draven&level=6');
+});
+
+test('les anciennes adresses mènent à leur remplaçante, en français et en anglais', async ({ page }) => {
+  for (const [from, to] of [['/emblems', '/have'], ['/profile', '/players'], ['/tools/encounters', '/tools/openings'], ['/stats/unlocks', '/tools/openings'], ['/en/emblems', '/en/have']] as const) {
+    await open(page, from);
+    expect(new URL(page.url()).pathname, from).toBe(to);
+  }
+});
+
+test('une adresse inconnue répond 404 dès la première visite et propose la suite', async ({ page }) => {
+  const fresh = Date.now();
+  for (const path of [`/rien-${fresh}`, `/meta/rien-${fresh}`, `/stats/champions/rien-${fresh}`, `/players/xx/rien-${fresh}`, '/patch/7.7']) {
+    expect((await open(page, path)).status(), path).toBe(404);
+    await expect(page.getByRole('heading', { level: 1, name: "Cette page n'est pas au programme" })).toBeVisible();
+  }
+  expect((await open(page, `/en/meta/rien-${fresh}`)).status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1, name: "This page isn't on the bill" })).toBeVisible();
+});
+
+test('un lien de la page mène à sa partie, même après être passé d’une compo à une autre', async ({ page }) => {
+  await open(page, '/meta/jax-bodyguard');
+  await page.locator('a[data-comp="jhin-classical"]').first().click();
+  await page.waitForURL('**/meta/jhin-classical');
+  await expect(page.getByRole('heading', { level: 1, name: /Jhin/ })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Parties de la fiche' }).getByRole('link', { name: 'Montée' }).click();
+  const title = page.getByRole('heading', { name: 'Quand monter, quand relancer' }).filter({ visible: true });
+  await expect.poll(async () => Math.round((await title.boundingBox())!.y)).toBeLessThan(260);
+  expect((await title.boundingBox())!.y).toBeGreaterThan(64);
+});
+
+test('retour en arrière : la liste reprend où on l’avait laissée', async ({ page }) => {
+  await open(page, '/stats/items');
+  await page.getByRole('link', { name: 'Lance de Shojin' }).last().scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  expect(before).toBeGreaterThan(300);
+  await page.getByRole('link', { name: 'Lance de Shojin' }).last().click();
+  await page.waitForURL('**/spear-of-shojin');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
+  await page.goBack();
+  await page.waitForURL('**/stats/items');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 80);
+});
+
+test.describe('téléphone', () => {
+  const { defaultBrowserType: _browser, ...phone } = devices['iPhone 13'];
+  test.use(phone);
+
+  test('cinq onglets en bas, à portée de pouce ; le patch est avec les outils', async ({ page }) => {
+    await open(page, '/');
+    const tabs = page.getByRole('navigation', { name: 'Navigation principale' }).filter({ visible: true });
+    await expect(tabs.getByRole('link')).toHaveText(['Méta', "J'ai quoi ?", 'Joueurs', 'Stats', 'Outils']);
+    for (const link of await tabs.getByRole('link').all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await tabs.getByRole('link', { name: 'Outils' }).tap();
+    await page.waitForURL('**/tools');
+    await page.getByRole('main').getByRole('link', { name: /19\.2/ }).first().tap();
+    await page.waitForURL('**/patch');
+  });
+
+  test('tout ce qui se touche fait au moins 24 px, et 44 px pour les actions de l’en-tête', async ({ page }) => {
+    for (const path of ['/', '/meta', '/meta/jax-bodyguard', '/have', '/stats', '/patch', '/tools', '/tools/items', '/tools/openings']) {
+      await open(page, path);
+      const small = await page.locator('a[href], button, summary, select, input:not([type=radio]):not([type=checkbox])').evaluateAll((list) =>
+        list
+          .filter((e) => e.checkVisibility() && getComputedStyle(e).display !== 'inline')
+          .map((e) => ({ box: e.getBoundingClientRect(), what: `${e.tagName} ${(e.textContent ?? '').trim().slice(0, 30)} ${e.className}` }))
+          .filter(({ box }) => box.width > 2 && box.height > 2 && (box.width < 24 || box.height < 24))
+          .map(({ box, what }) => `${what} ${Math.round(box.width)}×${Math.round(box.height)}`),
+      );
+      expect(small, path).toEqual([]);
+    }
+  });
+});

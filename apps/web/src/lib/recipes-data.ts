@@ -1,6 +1,6 @@
 /** Ce que la table des recettes emporte dans le navigateur, construit côté serveur, une fois par langue. */
 import { itemSheet } from './element-sheets';
-import { components, game, shortName, traitById, type Item } from './game';
+import { components, game, otherNames, shortName, traitById, type Item } from './game';
 import { EMPTY, writeHave } from './have';
 import { haveLink } from './have-data';
 import { FAMILIES, type Family, type RecipeData, type RecipeItem, type RecipeThing } from './recipes';
@@ -68,7 +68,8 @@ export function recipeData(locale: string): RecipeData {
       const traitNames = item.trait && traitById.has(item.trait) ? Object.values(traitById.get(item.trait)!.name) : [];
       return {
         ...base,
-        keys: searchKeys([...both(item), ...traitNames, ...(item.recipe ?? []).flatMap((id) => nameOf.get(id)!)]),
+        // Ses deux noms y sont déjà : il ne manque que ses initiales.
+        keys: searchKeys([...both(item), ...otherNames(item, 'en'), ...traitNames, ...(item.recipe ?? []).flatMap((id) => nameOf.get(id)!)]),
         recipe: item.recipe as [string, string] | null,
         trait: sheet.trait,
         delta: sheet.row?.delta ?? null,

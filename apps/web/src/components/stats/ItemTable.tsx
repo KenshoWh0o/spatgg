@@ -7,12 +7,13 @@ import { Avg, Delta } from '@/components/stage/Avg';
 import { Equalizer } from '@/components/stage/Equalizer';
 import { ItemIcon } from '@/components/stage/ItemIcon';
 import { Portrait } from '@/components/stage/Portrait';
+import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
 import { Link } from '@/i18n/navigation';
 import { useEarlyInput } from '@/lib/early-input';
 import { numbers } from '@/lib/format';
 import { useRemembered } from '@/lib/remember';
-import { normalizeSearch } from '@/lib/search';
+import { findRows, normalizeSearch } from '@/lib/search';
 import { sortRows, type ItemRow } from '@/lib/stat-rows';
 import { DataTable, type Column } from './DataTable';
 import styles from './StatTables.module.css';
@@ -79,10 +80,7 @@ export function ItemTable({ rows }: { rows: ItemRow[] }) {
   ];
   const { sort, way, onSort } = useSort('stats-items', [head, ...columns], 'delta');
   const column = [head, ...columns].find((c) => c.key === sort)!;
-  const shown = useMemo(() => {
-    const words = search.split(' ').filter(Boolean);
-    return rows.filter((row) => row.kind === kind && words.every((word) => row.keys.includes(word)));
-  }, [rows, kind, search]);
+  const { rows: shown, beyond } = useMemo(() => findRows(rows, search, (row) => row.kind === kind), [rows, kind, search]);
 
   return (
     <div className={styles.page}>
@@ -111,8 +109,9 @@ export function ItemTable({ rows }: { rows: ItemRow[] }) {
             />
           </label>
         </div>
-        <h2 id="tableau-titre">{t('itemCount', { count: shown.length, kind })}</h2>
+        <h2 id="tableau-titre">{beyond ? t('itemsFound', { count: shown.length }) : t('itemCount', { count: shown.length, kind })}</h2>
         <p>{t('effectText')}</p>
+        {beyond ? <Beyond /> : null}
         {shown.length ? (
           <DataTable
             caption={t('item')}

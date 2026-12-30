@@ -3,10 +3,11 @@
 import { useDeferredValue, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
+import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
 import { Link } from '@/i18n/navigation';
 import { useEarlyInput } from '@/lib/early-input';
-import { foldRows, keepRow, type WayFilter } from '@/lib/patch-filter';
+import { foldRows, keepRows, type WayFilter } from '@/lib/patch-filter';
 import type { PatchRow, Way } from '@/lib/patch-view';
 import { usePins } from '@/lib/pins';
 import { ChangeValues, Reason, WayTag } from './ChangeList';
@@ -75,6 +76,18 @@ function Rows({ rows }: { rows: PatchRow[] }) {
   );
 }
 
+/** Montre l'endroit d'une adresse : déplie ce qui le cache, puis y va si le navigateur ne pouvait pas le faire seul. */
+function reveal(id: string, hidden = false): boolean {
+  const place = document.getElementById(id);
+  if (!place) return false;
+  const fold = place.closest('details');
+  if (hidden || (fold && !fold.open)) {
+    if (fold) fold.open = true;
+    place.scrollIntoView();
+  }
+  return true;
+}
+
 /**
  * Tous les changements d'un patch, rangés par famille puis du plus au moins joué. Le filtre garde ce qu'on cherche :
  * un nom, une compo, un sens, ou ce qui touche les compos épinglées. `extra` : ce qui suit quand rien n'est filtré.
@@ -87,7 +100,7 @@ export function PatchList({ rows, counts, extra }: { rows: PatchRow[]; counts: R
   const [way, setWay] = useState<WayFilter>('all');
   useEarlyInput(input, query, setQuery);
   const deferred = useDeferredValue(query);
-  const kept = rows.filter((row) => keepRow(row, { way, query: deferred, pins }));
+  const { rows: kept, beyond } = keepRows(rows, { way, query: deferred, pins });
   const all = way === 'all' && !deferred.trim();
   const reset = () => {
     setWay('all');
@@ -95,27 +108,23 @@ export function PatchList({ rows, counts, extra }: { rows: PatchRow[]; counts: R
   };
 
   // On arrive par une adresse (#champion-ahri) : si un filtre ou un repli cachait l'endroit, il s'ouvre d'abord.
+  const wanted = useRef<string | null>(null);
   useEffect(() => {
     const jump = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
-      if (!id) return;
-      const show = () => {
-        const place = document.getElementById(id);
-        const fold = place?.closest('details');
-        if (!fold || fold.open) return place;
-        fold.open = true;
-        place?.scrollIntoView();
-        return place;
-      };
-      if (show()) return;
+      if (!id || reveal(id)) return;
+      wanted.current = id;
       setWay('all');
       setQuery('');
-      window.setTimeout(() => show()?.scrollIntoView(), 60);
     };
     jump();
     window.addEventListener('hashchange', jump);
     return () => window.removeEventListener('hashchange', jump);
   }, []);
+  // La liste complète revient quand le navigateur a le temps de la dessiner : on regarde à chaque fois si l'endroit y est.
+  useEffect(() => {
+    if (wanted.current && reveal(wanted.current, true)) wanted.current = null;
+  });
 
   const filters: { key: WayFilter; label: string }[] = [
     { key: 'all', label: t('list.all', { count: rows.length }) },
@@ -155,6 +164,7 @@ export function PatchList({ rows, counts, extra }: { rows: PatchRow[]; counts: R
         {t('list.shown', { count: kept.length })}
       </p>
 
+      {beyond ? <Beyond /> : null}
       {KINDS.map((kind) => {
         const own = kept.filter((row) => row.kind === kind);
         if (!own.length) return null;

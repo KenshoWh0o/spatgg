@@ -6,7 +6,7 @@ import type { Item, Rich } from '@spatgg/game-data';
 import type { Tier } from '@spatgg/stats';
 import type { ItemView, UnitView } from '@/components/stage/Portrait';
 import type { TraitView } from '@/components/stage/TraitMark';
-import { normalizeSearch } from './search';
+import { hasWords, wordsOf } from './search';
 
 /** Ce qu'une équipe cherche dans un objet, au-delà des statistiques. Tiré des mots-clés du jeu (recipes-data.ts). */
 export const FAMILIES = ['antiheal', 'sunder', 'shred', 'precision', 'mana', 'vamp', 'steady', 'team', 'emblem'] as const;
@@ -76,15 +76,14 @@ export function madeWith(component: string, data: RecipeData): { item: RecipeIte
  * « bf larme » donne la Lance de Shojin, « larme larme » le Buff bleu.
  */
 export function findRecipes(query: string, family: Family | null, data: RecipeData): ReadonlySet<string> | null {
-  const text = normalizeSearch(query);
-  if (!text && !family) return null;
-  const words = text.split(' ');
+  const words = wordsOf(query);
+  if (!words.length && !family) return null;
   const twice = new Set(words).size < words.length;
-  const has = ({ keys }: RecipeThing) => words.every((word) => keys.includes(word));
+  const has = ({ keys }: RecipeThing) => hasWords(keys, words);
   const found = data.items.filter(
     (i) => (!family || i.families.includes(family)) && has(i) && (!twice || i.recipe?.[0] === i.recipe?.[1]),
   );
-  const named = text && !twice ? data.components.filter(has) : [];
+  const named = words.length && !twice ? data.components.filter(has) : [];
   return new Set([...named, ...found].map((x) => x.id));
 }
 

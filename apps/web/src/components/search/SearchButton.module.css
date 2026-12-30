@@ -15,7 +15,15 @@
   background: var(--surface-raised);
 }
 
-.label,
+/* Sur téléphone il ne reste que la loupe : le mot est encore lu à voix haute. */
+.label {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+}
+
 .shortcut {
   display: none;
 }
@@ -29,7 +37,11 @@
   }
 
   .label {
-    display: inline;
+    position: static;
+    overflow: visible;
+    clip-path: none;
+    width: auto;
+    height: auto;
     padding-inline-end: var(--space-5);
     font: var(--type-label);
   }

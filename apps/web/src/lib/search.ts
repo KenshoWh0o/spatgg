@@ -17,6 +17,37 @@ export function matchesSearch(text: string, query: string): boolean {
   return !q || normalizeSearch(text).includes(q);
 }
 
+/** Les mots d'une recherche, normalisés. */
+export const wordsOf = (query: string): string[] => normalizeSearch(query).split(' ').filter(Boolean);
+
+const LETTER = /[\p{L}\p{N}]/u;
+function startsWord(text: string, word: string): boolean {
+  for (let at = text.indexOf(word); at >= 0; at = text.indexOf(word, at + 1)) if (at === 0 || !LETTER.test(text[at - 1])) return true;
+  return false;
+}
+
+/**
+ * Filtre de tous les tableaux : chaque mot tapé se trouve dans les mots-clés de la ligne. Jusqu'à trois caractères, il
+ * doit commencer un mot : « ie » trouve la Lame d'infini (Infinity Edge), pas toutes les « séries ».
+ */
+export const hasWords = (keys: string, words: string[]): boolean =>
+  words.every((word) => (word.length > 3 ? keys.includes(word) : startsWord(keys, word)));
+
+/**
+ * Un filtre, souvent retenu de la visite d'avant, ne doit jamais cacher ce qu'on tape : si la recherche ne trouve rien
+ * dans le filtre, on montre ce qu'elle trouve ailleurs, et `beyond` permet de le dire.
+ */
+export function findRows<Row extends { keys: string }>(
+  rows: readonly Row[],
+  query: string,
+  inFilter: (row: Row) => boolean,
+): { rows: Row[]; beyond: boolean } {
+  const words = wordsOf(query);
+  const found = rows.filter((row) => hasWords(row.keys, words));
+  const kept = found.filter(inFilter);
+  return kept.length || !words.length ? { rows: kept, beyond: false } : { rows: found, beyond: found.length > 0 };
+}
+
 /** Ce qu'on peut chercher dans la palette (Ctrl+K). */
 export type SearchKind = 'comp' | 'champion' | 'trait' | 'item' | 'augment' | 'page';
 
@@ -32,6 +63,8 @@ export type SearchEntry = {
   href: string;
   icon: string | null;
   keys: string;
+  /** Ses autres noms : l'anglais sur une page en français, les initiales d'un objet. */
+  alias?: string[];
   /** Coût du champion (couleur de la bordure). */
   cost?: number;
 };
@@ -48,13 +81,17 @@ export function searchKeys(texts: string[]): string {
   return plain === keys ? keys : `${keys} ${plain}`;
 }
 
-/** 0 : le libellé commence par la recherche ; 1 : un de ses mots ; 2 : il la contient ; 3 : les mots-clés ; -1 : rien. */
+/**
+ * 0 : le libellé commence par la recherche, ou c'est exactement un autre nom de la chose ; 1 : un de ses mots, ou un
+ * autre nom, commence par elle ; 2 : le libellé ou un autre nom la contient ; 3 : les mots-clés ; -1 : rien.
+ */
 function rank(entry: SearchEntry, query: string, plain: string): number {
   const label = normalizeSearch(entry.label);
   const starts = (text: string) => text.startsWith(query) || (plain !== '' && text.startsWith(plain));
-  if (starts(label) || starts(bare(label))) return 0;
-  if (label.split(/[^\p{L}\p{N}]+/u).some((word) => word !== '' && starts(word))) return 1;
-  if (label.includes(query) || (plain !== '' && bare(label).includes(plain))) return 2;
+  const others = (entry.alias ?? []).map(normalizeSearch);
+  if (starts(label) || starts(bare(label)) || others.includes(query)) return 0;
+  if (label.split(/[^\p{L}\p{N}]+/u).some((word) => word !== '' && starts(word)) || others.some(starts)) return 1;
+  if ([label, ...others].some((name) => name.includes(query) || (plain !== '' && bare(name).includes(plain)))) return 2;
   const keys = normalizeSearch(entry.keys);
   if (keys.includes(query) || (plain !== '' && bare(keys).includes(plain))) return 3;
   return -1;

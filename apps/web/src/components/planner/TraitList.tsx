@@ -26,14 +26,18 @@ export function TraitList({ traits, shown, onShow }: { traits: TraitState[]; sho
               className={styles.trait}
               data-idle={active < 0 || undefined}
               aria-pressed={shown === trait.id}
-              aria-label={t('traitButton', { name: trait.name, count, reached: reached ?? 0, next: next ?? 0 })}
               data-tip={`trait:${trait.id}`}
               onClick={() => onShow(shown === trait.id ? null : trait.id)}
             >
-              <TraitMark trait={trait} style={style} count={count} tip={false} named={false} />
-              <span className={styles.name}>{trait.name}</span>
+              <span className="sr-only">{t('traitButton', { name: trait.name, count, reached: reached ?? 0, next: next ?? 0 })}</span>
+              <span className={styles.mark} aria-hidden="true">
+                <TraitMark trait={trait} style={style} count={count} tip={false} named={false} />
+              </span>
+              <span className={styles.name} aria-hidden="true">
+                {trait.name}
+              </span>
               {trait.unique ? null : (
-                <span className={styles.steps}>
+                <span className={styles.steps} aria-hidden="true">
                   {trait.tiers.slice(around(trait.tiers.length, active)).slice(0, STEPS).map((tier) => (
                     <span key={tier.minUnits} data-on={tier.minUnits === reached || undefined}>
                       {tier.minUnits}

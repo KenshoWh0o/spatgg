@@ -8,7 +8,7 @@ import fr from '../../messages/fr.json';
 import type { IconName } from '@/components/icons/Icon';
 import { comps, compNames } from './comps';
 import { numbers } from './format';
-import { game, itemById, traitById, tr, type AppLocale } from './game';
+import { game, itemById, otherNames, traitById, tr, type AppLocale, type Localized } from './game';
 import { normalizeSearch, type SearchEntry } from './search';
 import { itemHref, traitHref, unitHref } from './slugs';
 
@@ -20,16 +20,23 @@ const PAGES: { href: string; icon: IconName; key: keyof typeof fr.search.pages }
   { href: '/players', icon: 'players', key: 'players' },
   { href: '/patch', icon: 'patch', key: 'patch' },
   { href: '/stats', icon: 'stats', key: 'stats' },
+  { href: '/tools', icon: 'tools', key: 'tools' },
   { href: '/tools/planner', icon: 'planner', key: 'planner' },
   { href: '/tools/items', icon: 'items', key: 'items' },
   { href: '/tools/reroll', icon: 'reroll', key: 'reroll' },
   { href: '/tools/openings', icon: 'encounters', key: 'openings' },
+  { href: '/about', icon: 'info', key: 'about' },
 ];
 
 export function buildSearchIndex(locale: AppLocale): SearchEntry[] {
   const t = createTranslator({ locale, messages: MESSAGES[locale], namespace: 'search' });
   const n = numbers(locale);
   const keys = (...words: (string | null | undefined)[]) => normalizeSearch(words.filter(Boolean).join(' '));
+  // Le champ n'est écrit que s'il sert : l'index voyage jusqu'au navigateur.
+  const also = (thing: { id: string; name: Localized }) => {
+    const alias = otherNames(thing, locale);
+    return alias.length ? { alias } : {};
+  };
   const byLabel = (a: SearchEntry, b: SearchEntry) => a.label.localeCompare(b.label, locale);
   const champion = new Map(game.champions.map((c) => [c.id, c]));
   const nameOf = (id: string) => (champion.has(id) ? tr(champion.get(id)!.name, locale) : null);
@@ -53,6 +60,7 @@ export function buildSearchIndex(locale: AppLocale): SearchEntry[] {
       href: unitHref(c.id),
       icon: c.icon,
       cost: c.cost,
+      ...also(c),
       keys: keys(...c.traits.map(traitName)),
     }))
     .sort(byLabel);
@@ -67,6 +75,7 @@ export function buildSearchIndex(locale: AppLocale): SearchEntry[] {
         : t('traitSub', { tiers: trait.tiers.map((x) => x.minUnits).join(', ') || '?' }),
       href: traitHref(trait.id),
       icon: trait.icon,
+      ...also(trait),
       keys: keys(...game.champions.filter((c) => c.traits.includes(trait.id)).map((c) => tr(c.name, locale))),
     }))
     .sort(byLabel);
@@ -79,6 +88,7 @@ export function buildSearchIndex(locale: AppLocale): SearchEntry[] {
       sub: t(`itemKinds.${item.kind}`),
       href: itemHref(item.id),
       icon: item.icon,
+      ...also(item),
       keys: keys(
         item.trait ? traitName(item.trait) : null,
         ...(item.recipe ?? []).map((id) => (itemById.has(id) ? tr(itemById.get(id)!.name, locale) : null)),
@@ -96,6 +106,7 @@ export function buildSearchIndex(locale: AppLocale): SearchEntry[] {
         sub: t(`augmentTiers.${augment.tier!}`),
         href: `/stats/augments?q=${encodeURIComponent(label)}`,
         icon: null,
+        ...also(augment),
         keys: keys(...augment.traits.map(traitName)),
       };
     })

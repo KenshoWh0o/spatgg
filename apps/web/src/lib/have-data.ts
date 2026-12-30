@@ -2,7 +2,7 @@
 import { PRUDENCE, prudentAverage, type Comp } from '@spatgg/stats';
 import { focusPosition } from './art';
 import { compNames, comps, stats, styleKey } from './comps';
-import { championById, components, game, itemById, shortName, traitById, tr, type Item } from './game';
+import { championById, components, game, itemById, otherNames, shortName, traitById, tr, type Item } from './game';
 import { add, countAll, EMPTY, TOGETHER, writeHave, type HaveComp, type HaveData, type HaveItem, type SeenSet, type Want } from './have';
 
 /** Places gagnées par un objet présent sur tous les plateaux d'une compo (mesure : voir lib/have.ts). */
@@ -134,7 +134,8 @@ export function haveData(locale: string): HaveData {
       const always = item.kind === 'component' || item.kind === 'emblem';
       if (!always && !answered.has(item.kind === 'radiant' ? baseOf(item.id) : item.id)) return [];
       const view: HaveItem = { name: tr(item.name, locale), icon: item.icon, kind: item.kind };
-      if (item.name.en && item.name.en !== view.name) view.alias = item.name.en;
+      const others = otherNames(item, locale);
+      if (others.length) view.alias = others.join(' ');
       if (item.kind === 'component') view.short = shortName(item, locale);
       if (item.recipe) view.recipe = item.recipe;
       if (item.trait) view.trait = item.trait;

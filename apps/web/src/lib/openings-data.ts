@@ -1,7 +1,7 @@
 /** Ce que « Début de partie » envoie au navigateur : rencontres, séries d'augments, champions à débloquer. */
 import { compLinks } from './element-sheets';
 import { stats } from './comps';
-import { championById, game, itemById, tr } from './game';
+import { championById, game, itemById, otherNames, traitById, tr } from './game';
 import { unlockText } from './game-text';
 import { AUGMENT_TIERS, type AugmentTier, type FamilyKey, type NextStep, type OpeningsData, type Seen, type Sign, type TextPart } from './openings';
 import { searchKeys } from './search';
@@ -153,7 +153,7 @@ export function openingsData(locale: string): OpeningsData {
       keys: searchKeys([
         champion.name.fr,
         champion.name.en,
-        ...champion.traits.map((id) => traitView(id, locale).name),
+        ...champion.traits.flatMap((id) => [traitView(id, locale).name, ...otherNames(traitById.get(id)!, locale)]),
         text,
         ...comps.map((c) => c.names.full),
       ]),

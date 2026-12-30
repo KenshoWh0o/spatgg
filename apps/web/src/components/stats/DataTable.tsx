@@ -45,14 +45,23 @@ export function DataTable<Row extends { id: string }>({
 }) {
   const t = useTranslations('statsPage');
   const shown = new Set([main, sort === main || sort === head.key ? second : sort]);
+  const text = (column: Column<Row>) =>
+    column.name ? (
+      <>
+        <span className="sr-only">{column.name}</span>
+        <span aria-hidden="true">{column.label}</span>
+      </>
+    ) : (
+      column.label
+    );
   const label = (column: Column<Row>) =>
     column.value ? (
       <button type="button" onClick={() => onSort(column.key)}>
-        {column.label}
+        {text(column)}
         <span className={styles.way} aria-hidden="true" />
       </button>
     ) : (
-      column.label
+      text(column)
     );
   const sorted = (column: Column<Row>) =>
     column.value && column.key === sort ? (way === 'up' ? 'ascending' : 'descending') : undefined;
@@ -82,7 +91,6 @@ export function DataTable<Row extends { id: string }>({
                 key={column.key}
                 scope="col"
                 aria-sort={sorted(column)}
-                aria-label={column.name}
                 data-shown={shown.has(column.key) || undefined}
               >
                 {label(column)}

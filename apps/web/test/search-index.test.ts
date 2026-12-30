@@ -22,6 +22,21 @@ describe('index de la recherche', () => {
     expect(first('spear of shojin', en).href).toBe('/stats/items/spear-of-shojin');
   });
 
+  it('sur la page en français, le nom anglais mène aussi à la chose', () => {
+    expect(first('spear of shojin').href).toBe('/stats/items/spear-of-shojin');
+    expect(first('bodyguard')).toMatchObject({ label: 'Garde du corps' });
+    const loan = game.augments.find((a) => a.name.en === 'Advanced Loan')!;
+    expect(first('advanced loan')).toMatchObject({ kind: 'augment', label: loan.name.fr });
+  });
+
+  it('les initiales que disent les joueurs mènent à l’objet, dans les deux langues', () => {
+    for (const index of [fr, en]) {
+      for (const [said, slug] of [['IE', 'infinity-edge'], ['HoJ', 'hand-of-justice'], ['LW', 'last-whisper'], ['JG', 'jeweled-gauntlet'], ['EoN', 'edge-of-night'], ['BT', 'bloodthirster'], ['QSS', 'quicksilver']]) {
+        expect(first(said, index).href, said).toBe(`/stats/items/${slug}`);
+      }
+    }
+  });
+
   it('trouve une compo par ses unités', () => {
     const nasus = searchEntries(fr, 'nasus', 40).filter((e) => e.kind === 'comp');
     expect(nasus.map((e) => e.href)).toContain('/meta/jax-bodyguard');
@@ -33,6 +48,22 @@ describe('index de la recherche', () => {
   });
 
   it('ne donne que des adresses du site', () => {
-    for (const entry of [...fr, ...en]) expect(entry.href).toMatch(/^\/(meta|have|players|stats|patch|tools)/);
+    for (const entry of [...fr, ...en]) expect(entry.href).toMatch(/^\/(meta|have|players|stats|patch|tools|about)/);
+  });
+});
+
+describe('les pages dans la recherche', () => {
+  const pages = buildSearchIndex('fr').filter((entry) => entry.kind === 'page');
+  const found = (text: string) => searchEntries(buildSearchIndex('fr'), text).filter((entry) => entry.kind === 'page').map((entry) => entry.href);
+
+  it('toutes les pages du site qui ont une adresse fixe, sauf l’accueil et les catégories de Stats', () => {
+    expect(pages.map((page) => page.href).sort()).toEqual(
+      ['/about', '/have', '/meta', '/patch', '/players', '/stats', '/tools', '/tools/items', '/tools/openings', '/tools/planner', '/tools/reroll'].sort(),
+    );
+  });
+
+  it('se trouvent par leur nom', () => {
+    expect(found('vie privée')).toContain('/about');
+    expect(found('outils')).toContain('/tools');
   });
 });

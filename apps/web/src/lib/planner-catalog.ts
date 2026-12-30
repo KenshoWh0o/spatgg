@@ -1,7 +1,7 @@
 /** Du catalogue du jeu au planificateur : ses champions, ses traits, et le lien qui ouvre un plateau. Côté serveur. */
 import type { Comp, LevelBoard } from '@spatgg/stats';
 import { BOARD_COLS, layoutBoard } from './board-layout';
-import { championById, tr, type Champion, type Trait } from './game';
+import { championById, otherNames, tr, type Champion, type Trait } from './game';
 import { emptyBoard, MAX_ITEMS, placeTeam, writeBoard, type Board, type BoardUnit, type PlannerChampion, type PlannerTrait, type Stars } from './planner';
 
 export const plannerChampion = (c: Champion, locale: string): PlannerChampion => ({
@@ -19,6 +19,7 @@ export const plannerChampion = (c: Champion, locale: string): PlannerChampion =>
 export const plannerTrait = (t: Trait, locale: string): PlannerTrait => ({
   id: t.id,
   name: tr(t.name, locale),
+  ...(otherNames(t, locale).length && { alias: otherNames(t, locale).join(' ') }),
   icon: t.icon,
   tiers: t.tiers.map(({ minUnits, style }) => ({ minUnits, style })),
   countsStars: t.countsStars,

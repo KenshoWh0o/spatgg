@@ -37,6 +37,10 @@
   color: var(--ink-subtle);
 }
 
+.mark {
+  display: flex;
+}
+
 .name,
 .steps {
   display: none;

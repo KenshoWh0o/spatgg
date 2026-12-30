@@ -7,12 +7,13 @@ import { Avg, Delta } from '@/components/stage/Avg';
 import { Equalizer } from '@/components/stage/Equalizer';
 import { Portrait } from '@/components/stage/Portrait';
 import { Stars } from '@/components/stage/Stars';
+import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
 import { Link } from '@/i18n/navigation';
 import { useEarlyInput } from '@/lib/early-input';
 import { numbers } from '@/lib/format';
 import { useRemembered } from '@/lib/remember';
-import { normalizeSearch } from '@/lib/search';
+import { findRows, normalizeSearch } from '@/lib/search';
 import { bestCarriers, sortRows, type Part, type UnitRow } from '@/lib/stat-rows';
 import { DataTable, type Column } from './DataTable';
 import { Podium } from './Podium';
@@ -95,10 +96,10 @@ export function ChampionTable({ rows }: { rows: UnitRow[] }) {
   const { sort, way, onSort } = useSort('stats-units', [head, ...columns], 'vsCost');
   const column = [head, ...columns].find((c) => c.key === sort)!;
 
-  const shown = useMemo(() => {
-    const words = search.split(' ').filter(Boolean);
-    return rows.filter((row) => (cost === 'all' || row.cost === Number(cost)) && words.every((word) => row.keys.includes(word)));
-  }, [rows, cost, search]);
+  const { rows: shown, beyond } = useMemo(
+    () => findRows(rows, search, (row) => cost === 'all' || row.cost === Number(cost)),
+    [rows, cost, search],
+  );
   const stars = useMemo(() => bestCarriers(rows, cost === 'all' ? null : Number(cost)), [rows, cost]);
 
   return (
@@ -142,6 +143,7 @@ export function ChampionTable({ rows }: { rows: UnitRow[] }) {
           </label>
         </div>
         <p>{t('vsCostText')}</p>
+        {beyond ? <Beyond /> : null}
         {shown.length ? (
           <DataTable
             caption={t('champion')}

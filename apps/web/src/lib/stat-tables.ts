@@ -4,7 +4,7 @@
  */
 import type { TraitStats } from '@spatgg/stats';
 import { stats } from './comps';
-import { championById, game, itemById, traitById, tr } from './game';
+import { championById, game, itemById, otherNames, traitById, tr } from './game';
 import { searchKeys } from './search';
 import { itemHref, traitHref, unitHref } from './slugs';
 import type { ItemRow, Part, TraitRow, TraitStep, UnitRow } from './stat-rows';
@@ -49,7 +49,7 @@ export const unitRows = perLocale((locale): UnitRow[] => {
       ...unitView(u.id, locale),
       href: unitHref(u.id),
       traits: names.join(', '),
-      keys: searchKeys([tr(champion.name, locale), ...names]),
+      keys: searchKeys([tr(champion.name, locale), ...names, ...traits.flatMap((t) => otherNames(t, locale))]),
       n: u.n,
       avg: u.avg,
       top4: u.top4,
@@ -75,13 +75,14 @@ export const itemRows = perLocale((locale): ItemRow[] => {
   return stats.items.flatMap((i) => {
     const item = itemById.get(i.id);
     if (!item) return [];
-    const recipe = (item.recipe ?? []).map((id) => itemView(id, locale));
+    const parts = (item.recipe ?? []).map((id) => itemById.get(id)!);
+    const recipe = parts.map((part) => itemView(part.id, locale));
     return {
       ...itemView(i.id, locale),
       href: itemHref(i.id),
       kind: item.kind,
       recipe,
-      keys: searchKeys([tr(item.name, locale), ...recipe.map((c) => c.name)]),
+      keys: searchKeys([tr(item.name, locale), ...recipe.map((c) => c.name), ...[item, ...parts].flatMap((x) => otherNames(x, locale))]),
       n: i.n,
       avg: i.avg,
       top4: i.top4,
@@ -142,7 +143,7 @@ export const traitRows = perLocale((locale): TraitRow[] => {
       icon: trait.icon,
       href: traitHref(s.id),
       unique: trait.unique,
-      keys: searchKeys([name, ...units.map((u) => u.name)]),
+      keys: searchKeys([name, ...otherNames(trait, locale), ...units.map((u) => u.name)]),
       pick: s.tiers.reduce((sum, t) => sum + t.pick, 0),
       steps: traitSteps(s.id),
       units,

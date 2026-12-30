@@ -21,8 +21,12 @@
   object-fit: contain;
 }
 
+/* Le lien se touche sur toute sa hauteur, sans écarter les lignes. */
 .name {
   justify-self: start;
+  min-width: var(--space-6);
+  margin-block: calc(-1 * var(--space-1));
+  padding-block: var(--space-1);
   color: var(--ink);
   font: var(--type-strong);
   text-decoration: none;

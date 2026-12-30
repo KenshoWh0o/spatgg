@@ -118,7 +118,10 @@
 }
 
 .more {
+  display: inline-flex;
+  align-items: center;
   justify-self: start;
+  min-height: var(--touch-target);
 }
 
 .pad {

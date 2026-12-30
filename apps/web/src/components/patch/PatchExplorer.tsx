@@ -80,16 +80,16 @@ export function PatchExplorer({ wall, aside, augments, rows }: Pick<PatchView, '
       <div className={styles.asides}>
         {(['both', 'three'] as const).map((key) =>
           aside[key].length ? (
-            <section key={key} aria-labelledby={`a-part-${key}`}>
-              <h3 id={`a-part-${key}`}>{t(`${key}Title`)}</h3>
+            <div key={key}>
+              <h3>{t(`${key}Title`)}</h3>
               <p>{t(`${key}Text`)}</p>
               <ul>{list(aside[key], 'sm')}</ul>
-            </section>
+            </div>
           ) : null,
         )}
         {augments.up || augments.down ? (
-          <section aria-labelledby="a-part-augments">
-            <h3 id="a-part-augments">{t('augmentsTitle')}</h3>
+          <div>
+            <h3>{t('augmentsTitle')}</h3>
             <p>
               {t.rich('augmentsText', {
                 up: augments.up,
@@ -99,7 +99,7 @@ export function PatchExplorer({ wall, aside, augments, rows }: Pick<PatchView, '
                 link: (text) => <a href="#augment">{text}</a>,
               })}
             </p>
-          </section>
+          </div>
         ) : null}
       </div>
     </div>

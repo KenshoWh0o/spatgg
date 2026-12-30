@@ -60,6 +60,24 @@ const SHORT: Record<string, Localized> = {
 };
 export const shortName = (component: Item, locale: string): string => tr(SHORT[component.id.replace('DA_Component_', '')] ?? component.name, locale);
 
+/** Les surnoms qui ne sont pas les initiales du nom anglais. */
+const NICKNAMES: Record<string, string> = { DA_Bloodthirster: 'BT', DA_Quicksilver: 'QSS' };
+
+function initials(item: Item): string | null {
+  const words = item.name.en.replace(/['’]/g, '').split(/\s+/);
+  return NICKNAMES[item.id] ?? (item.kind === 'standard' && words.length > 1 ? words.map((word) => word[0]).join('').toUpperCase() : null);
+}
+
+/**
+ * Les autres noms d'une chose, pour la recherche : son nom anglais sur une page en français (celui des guides et des
+ * diffusions), et les initiales d'un objet courant, comme les joueurs les disent (IE, HoJ, JG).
+ */
+export function otherNames(thing: { id: string; name: Localized }, locale: string): string[] {
+  const english = locale !== 'en' && thing.name.en && thing.name.en !== tr(thing.name, locale) ? thing.name.en : null;
+  const item = itemById.get(thing.id);
+  return [english, item ? initials(item) : null].filter((name) => name !== null);
+}
+
 /** Date d'import, écrite dans la langue de la page. */
 export function importDate(locale: string): string {
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(

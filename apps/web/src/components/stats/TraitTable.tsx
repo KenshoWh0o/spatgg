@@ -12,7 +12,7 @@ import { Link } from '@/i18n/navigation';
 import { useEarlyInput } from '@/lib/early-input';
 import { numbers } from '@/lib/format';
 import { useRemembered } from '@/lib/remember';
-import { normalizeSearch } from '@/lib/search';
+import { hasWords, normalizeSearch, wordsOf } from '@/lib/search';
 import { bestStep, isTrap, sortRows, type TraitRow } from '@/lib/stat-rows';
 import shared from './StatTables.module.css';
 import styles from './TraitTable.module.css';
@@ -32,8 +32,8 @@ export function TraitTable({ rows }: { rows: TraitRow[] }) {
   const search = normalizeSearch(useDeferredValue(query));
 
   const [several, single] = useMemo(() => {
-    const words = search.split(' ').filter(Boolean);
-    const found = rows.filter((row) => words.every((word) => row.keys.includes(word)));
+    const words = wordsOf(search);
+    const found = rows.filter((row) => hasWords(row.keys, words));
     const value = { best: (r: TraitRow) => bestStep(r.steps)?.avg ?? null, pick: (r: TraitRow) => r.pick, name: (r: TraitRow) => r.name }[sort];
     const sorted = sortRows(found, value, sort === 'pick' ? 'down' : 'up');
     return [sorted.filter((r) => !r.unique), sorted.filter((r) => r.unique)];

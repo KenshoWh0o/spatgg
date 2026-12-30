@@ -2,7 +2,7 @@
 import type { Augment, Rich } from '@spatgg/game-data';
 import type { TraitView } from '@/components/stage/TraitMark';
 import { changeById } from './changes';
-import { game, traitById, tr } from './game';
+import { game, otherNames, traitById, tr } from './game';
 import { searchKeys } from './search';
 import { traitHref } from './slugs';
 import { traitView } from './views';
@@ -88,7 +88,7 @@ export function augmentRows(locale: string): AugmentRow[] {
         gives: augmentGives(augment),
         news: newsOf(augment),
         traits,
-        keys: searchKeys([name, plain(text), ...traits.map((t) => t.name)]),
+        keys: searchKeys([name, ...otherNames(augment, locale), plain(text), ...traits.map((t) => t.name)]),
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name, locale));

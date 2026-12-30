@@ -51,7 +51,8 @@
     "more": "Voir plus",
     "all": "Tout",
     "back": "Retour",
-    "smallSample": "peu de parties"
+    "smallSample": "peu de parties",
+    "beyond": "Rien avec ce filtre : voici ce qui correspond ailleurs."
   },
   "styles": {
     "reroll1": "Reroll à 1 PO",
@@ -108,8 +109,8 @@
     "up": "Montent",
     "down": "Descendent",
     "steady": "stable",
-    "trendUp": "monte depuis le {patch}",
-    "trendDown": "descend depuis le {patch}",
+    "trendUp": "monte depuis le patch précédent",
+    "trendDown": "descend depuis le patch précédent",
     "readTitle": "Lire ces chiffres",
     "readText": "Chaque partie classe huit joueurs : la place moyenne de tous est 4,5. Une compo rassemble tous les plateaux qui se ressemblent, gagnés comme perdus ; c'est pour ça qu'ici rien n'est à 2,5.",
     "readTiers": "Tier S jusqu'à 4,30 de place moyenne, A jusqu'à 4,40, B jusqu'à 4,60, C jusqu'à 4,90, D au-delà. Avec peu de parties, une compo est ramenée vers 4,5 avant d'être classée.",
@@ -202,6 +203,14 @@
       "openings": {
         "label": "Début de partie",
         "sub": "Rencontres, augments et champions à débloquer"
+      },
+      "tools": {
+        "label": "Outils",
+        "sub": "Planificateur, recettes, reroll, début de partie"
+      },
+      "about": {
+        "label": "Données et vie privée",
+        "sub": "D'où viennent les chiffres, ce que le site garde"
       }
     }
   },
@@ -280,7 +289,7 @@
     "patchNew": "Trop rare au {from} pour comparer.",
     "patchNone": "Aucune de ses unités, aucun de ses traits ou objets n'a changé.",
     "patchMid": "Nos parties s'arrêtent le {date} : la mise à jour de mi-patch du 18 décembre n'y est pas.",
-    "sample": "Mesuré sur {boards} plateaux de {games} parties, du {from} au {to}.",
+    "sample": "Mesuré sur {boards} plateaux de {games} parties, {dates}.",
     "card": {
       "avg": "place moyenne",
       "top4": "top 4",
@@ -704,7 +713,8 @@
       "changed": "modifié au dernier patch",
       "next": "en test",
       "off": "désactivé pour ce patch"
-    }
+    },
+    "itemsFound": "{count, plural, one {# objet trouvé} other {# objets trouvés}}"
   },
   "elementPage": {
     "backChampions": "Tous les champions",

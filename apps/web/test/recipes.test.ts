@@ -90,6 +90,8 @@ describe('recherche', () => {
     expect(plain(findRecipes('Tear sword', null, data)!)).toEqual(['SpearOfShojin']);
     expect(plain(findRecipes('larme larme', null, data)!)).toEqual(['BlueBuff']);
     expect(plain(findRecipes('lame infini', null, data)!)).toEqual(['InfinityEdge']);
+    expect(plain(findRecipes('IE', null, data)!)).toEqual(['InfinityEdge']);
+    expect(plain(findRecipes('HoJ', null, data)!)).toEqual(['HandOfJustice']);
   });
 
   it('se combine avec une famille, le composant cherché reste allumé', () => {

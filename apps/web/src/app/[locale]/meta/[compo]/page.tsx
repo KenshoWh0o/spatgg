@@ -23,7 +23,7 @@ import { Link } from '@/i18n/navigation';
 import { CARD } from '@/lib/cards/format';
 import { compSheet } from '@/lib/comp-sheet';
 import { compById, comps, compTeamCode, missingCodes, stats, statsVisible } from '@/lib/comps';
-import { numbers } from '@/lib/format';
+import { numbers, span } from '@/lib/format';
 import { averageTier } from '@/lib/perf';
 import { rollHref } from '@/lib/reroll-data';
 import { traitHref, unitHref } from '@/lib/slugs';
@@ -413,10 +413,9 @@ export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]
         )}
         <p className={styles.note}>
           {t('sample', {
-            boards: comp.n,
-            games: stats.meta.games,
-            from: day(stats.meta.from),
-            to: day(stats.meta.to),
+            boards: n.count(comp.n),
+            games: n.count(stats.meta.games),
+            dates: span(format, stats.meta.from, stats.meta.to),
           })}{' '}
           {t('patchMid', { date: day(stats.meta.to) })}
         </p>

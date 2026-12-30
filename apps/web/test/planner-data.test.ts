@@ -26,6 +26,14 @@ describe('données du planificateur', () => {
     expect([...items.keys()].some((id) => id.startsWith('DA_Component_'))).toBe(false);
   });
 
+  it('garde les autres noms, pour la recherche : anglais et initiales d’un objet, anglais d’un trait', () => {
+    expect(data.items.DA_InfinityEdge.alias).toBe('Infinity Edge IE');
+    expect(data.traits.find((t) => t.id === 'DA_Bodyguard19')!.alias).toBe('Bodyguard');
+    // En anglais, ou quand le nom est le même dans les deux langues, il n'y a rien à ajouter.
+    expect(plannerData('en').items.DA_InfinityEdge.alias).toBe('IE');
+    expect(plannerData('en').traits.every((t) => t.alias === undefined)).toBe(true);
+  });
+
   it('ouvre chaque compo sur son plateau de référence : cases, étoiles, objets des porteurs, traits actifs', () => {
     expect(data.comps).toHaveLength(comps.length);
     const jax = data.comps.find((c) => c.id === 'jax-bodyguard')!;

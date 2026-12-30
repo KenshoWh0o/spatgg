@@ -31,14 +31,11 @@ export function SearchButton() {
     <button
       type="button"
       className={styles.button}
-      aria-label={t('search')}
       aria-keyshortcuts="Control+K Meta+K"
       onClick={openSearch}
     >
       <Icon name="search" small />
-      <span className={styles.label} aria-hidden="true">
-        {t('search')}
-      </span>
+      <span className={styles.label}>{t('search')}</span>
       <kbd className={`${controls.key} ${styles.shortcut}`} aria-hidden="true">
         {shortcut}
       </kbd>

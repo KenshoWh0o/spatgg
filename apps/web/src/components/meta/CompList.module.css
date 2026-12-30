@@ -148,7 +148,7 @@
   align-self: start;
   gap: var(--border-thick);
   min-width: 0;
-  padding-block-end: var(--space-1);
+  padding-block: var(--border-thick) var(--space-1);
 }
 
 /* Les portraits rétrécissent ensemble plutôt que de déborder (écran étroit, plateau de 9 ou 10 unités). */

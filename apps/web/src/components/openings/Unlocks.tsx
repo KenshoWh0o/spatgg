@@ -12,7 +12,7 @@ import { Link } from '@/i18n/navigation';
 import { useEarlyInput } from '@/lib/early-input';
 import { numbers } from '@/lib/format';
 import type { OpeningsData, Unlockable } from '@/lib/openings';
-import { normalizeSearch } from '@/lib/search';
+import { hasWords, wordsOf } from '@/lib/search';
 import styles from './Unlocks.module.css';
 
 function Card({ unit }: { unit: Unlockable }) {
@@ -69,9 +69,9 @@ export function Unlocks({ data }: { data: OpeningsData }) {
   const [query, setQuery] = useState('');
   const input = useRef<HTMLInputElement>(null);
   useEarlyInput(input, query, setQuery);
-  const words = normalizeSearch(useDeferredValue(query)).split(' ').filter(Boolean);
+  const words = wordsOf(useDeferredValue(query));
   const groups = data.unlocks
-    .map(({ cost, units }) => ({ cost, units: units.filter((unit) => words.every((word) => unit.keys.includes(word))) }))
+    .map(({ cost, units }) => ({ cost, units: units.filter((unit) => hasWords(unit.keys, words)) }))
     .filter((group) => group.units.length);
 
   return (

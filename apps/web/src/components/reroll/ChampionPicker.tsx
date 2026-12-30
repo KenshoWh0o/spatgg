@@ -6,7 +6,7 @@ import { Icon } from '@/components/icons/Icon';
 import { Portrait } from '@/components/stage/Portrait';
 import controls from '@/components/ui/controls.module.css';
 import type { RollData, RollUnit } from '@/lib/reroll-tool';
-import { normalizeSearch } from '@/lib/search';
+import { hasWords, wordsOf } from '@/lib/search';
 import styles from './ChampionPicker.module.css';
 
 /** Le bouton du champion choisi, et la fenêtre où l'on en choisit un autre : on tape trois lettres, Entrée. */
@@ -16,8 +16,8 @@ export function ChampionPicker({ data, unit, onPick }: { data: RollData; unit: R
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState('');
   const byId = useMemo(() => new Map(data.units.map((u) => [u.id, u])), [data]);
-  const text = normalizeSearch(query);
-  const found = text ? data.units.filter((u) => u.keys.includes(text)) : data.units;
+  const text = query.trim();
+  const found = data.units.filter((u) => hasWords(u.keys, wordsOf(query)));
   const groups = [
     ...(text ? [] : [{ key: 'popular', title: t('popular'), units: data.popular.map((id) => byId.get(id)!) }]),
     ...[...new Set(found.map((u) => u.cost))].map((cost) => ({

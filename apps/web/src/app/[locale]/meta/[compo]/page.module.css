@@ -4,6 +4,8 @@
   gap: var(--space-8);
   min-width: 0;
   padding-block-end: var(--space-9);
+  /* La fiche partage l'écran avec la liste : ses colonnes suivent sa propre largeur, pas celle de l'écran. */
+  container-type: inline-size;
 }
 
 /* En-tête : le nom est posé sur la scène, les chiffres et les actions dessous, toujours lisibles. */
@@ -489,7 +491,7 @@
   gap: var(--space-1);
 }
 
-@media (min-width: 720px) {
+@container (min-width: 700px) {
   .board {
     grid-template-columns: minmax(0, calc(var(--hex-size) * 7.5)) minmax(0, 1fr);
   }

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { atStar, changeValues, patches } from '@/lib/changes';
 import { compSheet } from '@/lib/comp-sheet';
 import { compById, comps, stats } from '@/lib/comps';
-import { championById } from '@/lib/game';
+import { championById, itemById } from '@/lib/game';
 import { compShifts, patchFaces, patchOf, patchVersions, patchView, unitShifts } from '@/lib/patch-view';
-import { foldRows, keepRow } from '@/lib/patch-filter';
+import { foldRows, keepRows } from '@/lib/patch-filter';
 
 const plain = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ');
 const view = patchView(patches.current, 'fr');
@@ -141,7 +141,7 @@ describe('en tête de la page', () => {
 });
 
 describe('filtres de la page', () => {
-  const kept = (filter: Parameters<typeof keepRow>[1]) => view.rows.filter((r) => keepRow(r, filter));
+  const kept = (filter: Parameters<typeof keepRows>[1]) => keepRows(view.rows, filter).rows;
   const all = { way: 'all', query: '', pins: [] } as const;
 
   it('garde les renforcés, les affaiblis ou les ajustés', () => {
@@ -153,6 +153,9 @@ describe('filtres de la page', () => {
 
   it('cherche par nom ou par compo, sans accent ni majuscule', () => {
     expect(kept({ ...all, query: 'seraphine' }).map((r) => r.id)).toContain('DA_Seraphine19_Indie');
+    // Par le nom anglais d'un objet ou d'un augment, sur la page en français.
+    const other = view.rows.find((r) => r.kind === 'item' && itemById.get(r.id)?.name.en !== r.name)!;
+    expect(kept({ ...all, query: itemById.get(other.id)!.name.en }).map((r) => r.id)).toContain(other.id);
     const forComp = kept({ ...all, query: 'jhin class' }).map((r) => r.id);
     expect(forComp).toEqual(expect.arrayContaining(['DA_Thresh19', 'DA_Vladimir19']));
     expect(forComp).not.toContain('DA_Lillia19');

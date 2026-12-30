@@ -43,6 +43,7 @@ describe('tableau des champions', () => {
     const jax = rows.find((r) => r.name === 'Jax')!;
     expect(jax.keys).toContain('jax');
     expect(jax.keys).toContain('garde du corps');
+    expect(jax.keys).toContain('bodyguard');
   });
 });
 
@@ -56,6 +57,7 @@ describe('tableau des objets', () => {
     expect(shojin.delta).not.toBeNull();
     // Chercher un composant trouve les objets qu'il permet de faire.
     expect(shojin.keys).toContain('larme');
+    expect(shojin.keys).toContain('spear of shojin');
   });
 
   it('range les meilleurs porteurs du plus grand gain au plus petit, avec assez de plateaux pour le dire', () => {

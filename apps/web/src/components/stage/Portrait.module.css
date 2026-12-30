@@ -17,6 +17,11 @@
   --item: var(--item-xs);
 }
 
+/* Petit portrait sous un nom : les étoiles mordent sur l'image plutôt que de souligner le texte. */
+.xs .stars {
+  translate: 0 -30%;
+}
+
 .sm {
   --side: var(--portrait-sm);
   --item: var(--item-xs);

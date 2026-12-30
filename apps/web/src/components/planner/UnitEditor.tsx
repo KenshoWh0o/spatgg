@@ -9,7 +9,7 @@ import { Stars } from '@/components/stage/Stars';
 import controls from '@/components/ui/controls.module.css';
 import { Link } from '@/i18n/navigation';
 import { canHold, MAX_ITEMS, unitTraits, type BoardUnit, type PlannerIndex, type PoolChampion, type Stars as StarCount } from '@/lib/planner';
-import { normalizeSearch, searchKeys } from '@/lib/search';
+import { hasWords, searchKeys, wordsOf } from '@/lib/search';
 import styles from './UnitEditor.module.css';
 
 const BANKS = ['gear', 'emblems', 'all'] as const;
@@ -43,11 +43,11 @@ export function UnitEditor({
   const wearsTrio = champion.trio.length === held.length && champion.trio.every((id) => held.includes(id));
 
   const keys = useMemo(() => new Map([...index.items].map(([id, item]) => [id, searchKeys([item.name, item.alias ?? ''])])), [index]);
-  const text = normalizeSearch(query);
+  const words = wordsOf(query);
   const offered: Record<Bank, string[]> = {
     gear: champion.gear,
     emblems: [...index.emblems.keys()],
-    all: text ? [...keys].filter(([, key]) => key.includes(text)).map(([id]) => id) : [...index.items].filter(([, i]) => i.kind === 'standard').map(([id]) => id),
+    all: words.length ? [...keys].filter(([, key]) => hasWords(key, words)).map(([id]) => id) : [...index.items].filter(([, i]) => i.kind === 'standard').map(([id]) => id),
   };
 
   return (

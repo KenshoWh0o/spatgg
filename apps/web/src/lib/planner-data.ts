@@ -1,6 +1,6 @@
 /** Ce que le planificateur emporte dans le navigateur, construit côté serveur, une fois par langue. */
 import { compNames, comps, mainBoard, stats } from './comps';
-import { game, tr } from './game';
+import { game, otherNames, tr } from './game';
 import { writeBoard, type PlannerComp, type PlannerData, type PlannerItem, type PoolChampion } from './planner';
 import { compBoard, plannerChampion, plannerTrait } from './planner-catalog';
 import { unitHref } from './slugs';
@@ -25,14 +25,14 @@ export function plannerData(locale: string): PlannerData {
     offered
       .sort((a, b) => KINDS.indexOf(a.kind as PlannerItem['kind']) - KINDS.indexOf(b.kind as PlannerItem['kind']) || tr(a.name, locale).localeCompare(tr(b.name, locale), locale))
       .map((i): [string, PlannerItem] => {
-        const name = tr(i.name, locale);
+        const others = otherNames(i, locale);
         return [
           i.id,
           {
-            name,
+            name: tr(i.name, locale),
             icon: i.icon,
             kind: i.kind as PlannerItem['kind'],
-            ...(i.name.en && i.name.en !== name && { alias: i.name.en }),
+            ...(others.length && { alias: others.join(' ') }),
             ...(i.trait && { trait: i.trait }),
           },
         ];

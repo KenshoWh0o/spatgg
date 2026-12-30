@@ -4,11 +4,12 @@ import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
+import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
 import type { AugmentRow, Gift } from '@/lib/augments';
 import { useEarlyInput } from '@/lib/early-input';
 import { useRemembered } from '@/lib/remember';
-import { normalizeSearch } from '@/lib/search';
+import { findRows, normalizeSearch } from '@/lib/search';
 import { AugmentList } from './AugmentList';
 import styles from './AugmentLibrary.module.css';
 import shared from './StatTables.module.css';
@@ -34,17 +35,13 @@ export function AugmentLibrary({ rows, q = '' }: { rows: AugmentRow[]; q?: strin
   useEarlyInput(input, query, setQuery);
   const search = normalizeSearch(useDeferredValue(query));
 
-  const groups = useMemo(() => {
-    const words = search.split(' ').filter(Boolean);
-    // Une recherche par nom passe outre les filtres : on cherche un augment précis, quel que soit son rang.
-    const found = rows.filter((row) =>
-      words.length
-        ? words.every((word) => row.keys.includes(word))
-        : (tier === 'all' || row.tier === tier) && (gives === 'all' || row.gives.includes(gives)),
-    );
-    return ORDER.map((key) => ({ key: key ?? ('next' as const), list: found.filter((row) => row.tier === key) })).filter((g) => g.list.length);
+  const { groups, beyond } = useMemo(() => {
+    const found = findRows(rows, search, (row) => (tier === 'all' || row.tier === tier) && (gives === 'all' || row.gives.includes(gives)));
+    return {
+      groups: ORDER.map((key) => ({ key: key ?? ('next' as const), list: found.rows.filter((row) => row.tier === key) })).filter((g) => g.list.length),
+      beyond: found.beyond,
+    };
   }, [rows, search, tier, gives]);
-  const filtered = !search;
 
   return (
     <div className={shared.page}>
@@ -62,26 +59,27 @@ export function AugmentLibrary({ rows, q = '' }: { rows: AugmentRow[]; q?: strin
             spellCheck={false}
           />
         </label>
-        <fieldset className={controls.chips} disabled={!filtered}>
+        <fieldset className={controls.chips}>
           <legend className="sr-only">{t('tierLabel')}</legend>
           {TIERS.map((key) => (
             <label key={key} className={controls.chip}>
-              <input type="radio" name="tier" value={key} checked={filtered && tier === key} onChange={() => setTier(key)} />
+              <input type="radio" name="tier" value={key} checked={tier === key} onChange={() => setTier(key)} />
               {t(`tiers.${key}`)}
             </label>
           ))}
         </fieldset>
-        <fieldset className={controls.chips} disabled={!filtered}>
+        <fieldset className={controls.chips}>
           <legend className="sr-only">{t('needLabel')}</legend>
           {GIVES.map((key) => (
             <label key={key} className={controls.chip}>
-              <input type="radio" name="gives" value={key} checked={filtered && gives === key} onChange={() => setGives(key)} />
+              <input type="radio" name="gives" value={key} checked={gives === key} onChange={() => setGives(key)} />
               {t(`needs.${key}`)}
             </label>
           ))}
         </fieldset>
       </div>
 
+      {beyond ? <Beyond /> : null}
       {groups.length ? (
         groups.map((group) => (
           <section key={group.key} className={styles.group} data-tier={group.key} aria-labelledby={`rang-${group.key}`}>

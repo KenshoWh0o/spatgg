@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { augmentGives, augmentRows } from '@/lib/augments';
-import { game } from '@/lib/game';
+import { augmentById, game } from '@/lib/game';
+import { normalizeSearch } from '@/lib/search';
 
 const gives = (name: string) => augmentGives(game.augments.find((a) => a.name.en === name)!);
 
@@ -53,5 +54,7 @@ describe('bibliothèque d’augments', () => {
     const row = rows.find((r) => r.name === 'Quatre équipé')!;
     expect(row.keys).toContain('quatre equipe');
     expect(row.keys).toContain('120 pv');
+    // Le nom anglais aussi : c'est celui des guides et des diffusions.
+    expect(row.keys).toContain(normalizeSearch(augmentById.get(row.id)!.name.en));
   });
 });

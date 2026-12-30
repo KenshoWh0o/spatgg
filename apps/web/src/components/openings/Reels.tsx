@@ -94,13 +94,15 @@ export function Reels({
                     data-gone={share === 0 || undefined}
                     aria-pressed={mine}
                     disabled={imposed || share === 0}
-                    aria-label={mine ? t('seenSaid', { rank: t(`ranks.${rank}`) }) : t('rankSaid', { rank: t(`ranks.${rank}`), share: n.percent(share) })}
                     style={{ '--h': share } as CSSProperties}
                     onClick={() => onSeen(seen.map((old, k) => (k === i ? (mine ? null : rank) : old)))}
                   >
-                    <b>{mine ? <Icon name="check" /> : n.percent(share)}</b>
-                    <span>{t(`ranks.${rank}`)}</span>
-                    {mine || imposed ? <span>{mine ? t('seen') : t('imposed')}</span> : null}
+                    <span className="sr-only">
+                      {mine ? t('seenSaid', { rank: t(`ranks.${rank}`) }) : t('rankSaid', { rank: t(`ranks.${rank}`), share: n.percent(share) })}
+                    </span>
+                    <b aria-hidden="true">{mine ? <Icon name="check" /> : n.percent(share)}</b>
+                    <span aria-hidden="true">{t(`ranks.${rank}`)}</span>
+                    {mine || imposed ? <span aria-hidden="true">{mine ? t('seen') : t('imposed')}</span> : null}
                   </button>
                 );
               })}

@@ -7,6 +7,7 @@ import { Icon } from '@/components/icons/Icon';
 import { Equalizer } from '@/components/stage/Equalizer';
 import { Portrait } from '@/components/stage/Portrait';
 import { TierMark } from '@/components/stage/TierMark';
+import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
 import { Link, useRouter } from '@/i18n/navigation';
 import { writeClipboard } from '@/lib/clipboard';
@@ -16,7 +17,7 @@ import { useEarlyInput } from '@/lib/early-input';
 import { numbers } from '@/lib/format';
 import { usePins } from '@/lib/pins';
 import { useRemembered } from '@/lib/remember';
-import { normalizeSearch } from '@/lib/search';
+import { findRows, normalizeSearch } from '@/lib/search';
 import styles from './CompList.module.css';
 
 type StyleFilter = 'all' | 'reroll' | 'carry4' | 'carry5' | 'pinned';
@@ -44,17 +45,11 @@ export function CompList({ rows, units }: CompRows) {
   useEarlyInput(input, query, setQuery);
 
   const search = normalizeSearch(useDeferredValue(query));
-  const groups = useMemo(() => {
-    const words = search.split(' ').filter(Boolean);
-    const shown = rows.filter(
-      (row) =>
-        matchesStyle(row.style, filter) &&
-        (filter !== 'pinned' || pins.includes(row.id)) &&
-        words.every((word) => row.keys.includes(word)),
-    );
+  const { groups, beyond } = useMemo(() => {
+    const found = findRows(rows, search, (row) => matchesStyle(row.style, filter) && (filter !== 'pinned' || pins.includes(row.id)));
     const byTier = new Map<string, CompRowView[]>();
-    for (const row of shown) byTier.set(row.tier, [...(byTier.get(row.tier) ?? []), row]);
-    return [...byTier];
+    for (const row of found.rows) byTier.set(row.tier, [...(byTier.get(row.tier) ?? []), row]);
+    return { groups: [...byTier], beyond: found.beyond };
   }, [rows, search, filter, pins]);
   const count = groups.reduce((sum, [, list]) => sum + list.length, 0);
 
@@ -125,6 +120,7 @@ export function CompList({ rows, units }: CompRows) {
         <p className="sr-only" role="status">
           {t('count', { count })}
         </p>
+        {beyond ? <Beyond /> : null}
         {groups.map(([tier, group]) => (
           <section key={tier} className={styles.group} aria-labelledby={`tier-${tier}`}>
             <h2 id={`tier-${tier}`} className={styles.tier}>
@@ -160,8 +156,8 @@ export function CompList({ rows, units }: CompRows) {
                     </span>
                     <span className={styles.avg} data-tier={row.tier}>
                       {row.trend && row.trend !== 'steady' ? (
-                        <span className={styles.trend} data-way={row.trend}>
-                          <span className="sr-only">{row.trend === 'up' ? t('up') : t('down')}</span>
+                        <span className={styles.trend} data-way={row.trend} title={t(row.trend === 'up' ? 'trendUp' : 'trendDown')}>
+                          <span className="sr-only">{t(row.trend === 'up' ? 'trendUp' : 'trendDown')}, </span>
                         </span>
                       ) : null}
                       {n.place(row.avg)}

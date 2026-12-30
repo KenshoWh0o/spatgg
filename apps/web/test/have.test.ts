@@ -150,6 +150,8 @@ describe('ajouter en tapant', () => {
   it('trouve aussi par le nom anglais, celui que beaucoup de joueurs disent', () => {
     expect(names('tear')[0]).toBe('Larme de la déesse');
     expect(names('bow')[0]).toBe('Arc courbe');
+    expect(names('IE')[0]).toBe('Lame d’infini'.replace('’', "'"));
+    expect(names('qss')[0]).toBe('Mercure');
   });
   it('ne propose rien pour une recherche vide ou inconnue', () => {
     expect(names(' ')).toEqual([]);

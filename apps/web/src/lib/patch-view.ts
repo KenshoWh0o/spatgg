@@ -10,7 +10,7 @@ import type { ArtView } from '@/components/stage/StageArt';
 import type { TraitView } from '@/components/stage/TraitMark';
 import { changeById, changesOf, changeView, patches, touches, type ChangeView } from './changes';
 import { compNames, comps, stats } from './comps';
-import { augmentById, championById, game } from './game';
+import { augmentById, championById, game, itemById, otherNames, traitById } from './game';
 import { patchDay } from './patch';
 import { searchKeys } from './search';
 import { itemHref, traitHref, unitHref } from './slugs';
@@ -185,6 +185,7 @@ export type PatchView = {
 const KINDS: PatchChange['kind'][] = ['champion', 'trait', 'item', 'augment'];
 const COLUMNS = ['1', '2', '3', '4', '5', '7', 'trait', 'item'];
 const hrefs = { champion: unitHref, trait: traitHref, item: itemHref };
+const things = { champion: championById, trait: traitById, item: itemById, augment: augmentById };
 
 export function patchView(diff: PatchDiff, locale: string): PatchView {
   const covered = isCovered(diff);
@@ -199,6 +200,7 @@ export function patchView(diff: PatchDiff, locale: string): PatchView {
     const pending = change.on !== undefined && change.on >= lastDay;
     const touched = byPlay.filter((comp) => touches(comp, change)).map((comp) => views.get(comp.id)!);
     const augment = change.kind === 'augment';
+    const thing = things[change.kind].get(change.id);
     return [
       {
         ...view,
@@ -218,7 +220,7 @@ export function patchView(diff: PatchDiff, locale: string): PatchView {
             ? [...(items.get(change.id)?.holders ?? [])].sort((a, b) => b.n - a.n).slice(0, SHOWN).map((h) => unitView(h.id, locale))
             : [],
         tier: augment ? (augmentById.get(change.id)?.tier ?? null) : null,
-        keys: searchKeys([view.name, ...touched.map((c) => c.names.full)]),
+        keys: searchKeys([view.name, ...(thing ? otherNames(thing, locale) : []), ...touched.map((c) => c.names.full)]),
       },
     ];
   });

@@ -8,7 +8,7 @@ import { TraitMark } from '@/components/stage/TraitMark';
 import controls from '@/components/ui/controls.module.css';
 import { useEarlyInput } from '@/lib/early-input';
 import type { Gain, PlannerData, PlannerIndex, PoolChampion } from '@/lib/planner';
-import { normalizeSearch, searchKeys } from '@/lib/search';
+import { hasWords, searchKeys, wordsOf } from '@/lib/search';
 import styles from './Pool.module.css';
 
 /**
@@ -41,11 +41,11 @@ export function Pool({
   useEarlyInput(input, query, setQuery);
 
   const keys = useMemo(
-    () => new Map(data.champions.map((c) => [c.id, searchKeys([c.name, ...[...c.traits, ...c.forms].map((id) => index.traits.get(id)?.name ?? '')])])),
+    () => new Map(data.champions.map((c) => [c.id, searchKeys([c.name, ...[...c.traits, ...c.forms].flatMap((id) => [index.traits.get(id)?.name ?? '', index.traits.get(id)?.alias ?? ''])])])),
     [data, index],
   );
-  const text = normalizeSearch(query);
-  const found = data.champions.filter((c) => (!trait || c.traits.includes(trait) || c.forms.includes(trait)) && (!text || keys.get(c.id)!.includes(text)));
+  const words = wordsOf(query);
+  const found = data.champions.filter((c) => (!trait || c.traits.includes(trait) || c.forms.includes(trait)) && hasWords(keys.get(c.id)!, words));
   const costs = [...new Set(found.map((c) => c.cost))];
   const only = trait ? index.traits.get(trait) : undefined;
 
@@ -60,7 +60,7 @@ export function Pool({
         onSubmit={(event) => {
           event.preventDefault();
           // Entrée pose le premier champion trouvé : on tape un nom, on valide, on continue.
-          const first = text ? found.find((c) => !placed.has(c.id)) : undefined;
+          const first = words.length ? found.find((c) => !placed.has(c.id)) : undefined;
           if (!first) return;
           onPress(first.id);
           setQuery('');

@@ -51,7 +51,8 @@
     "more": "Show more",
     "all": "All",
     "back": "Back",
-    "smallSample": "few games"
+    "smallSample": "few games",
+    "beyond": "Nothing under this filter: here is what matches elsewhere."
   },
   "styles": {
     "reroll1": "1-cost reroll",
@@ -108,8 +109,8 @@
     "up": "Going up",
     "down": "Going down",
     "steady": "steady",
-    "trendUp": "up since {patch}",
-    "trendDown": "down since {patch}",
+    "trendUp": "up since the previous patch",
+    "trendDown": "down since the previous patch",
     "readTitle": "Reading these numbers",
     "readText": "Every game ranks eight players, so everyone's average is 4.5. A comp gathers all similar boards, won or lost; that is why nothing here sits at 2.5.",
     "readTiers": "Tier S up to an average place of 4.30, A up to 4.40, B up to 4.60, C up to 4.90, D beyond. With few games, a comp is pulled towards 4.5 before being ranked.",
@@ -202,6 +203,14 @@
       "openings": {
         "label": "Opening",
         "sub": "Encounters, augments and champions to unlock"
+      },
+      "tools": {
+        "label": "Tools",
+        "sub": "Planner, recipes, reroll, opening"
+      },
+      "about": {
+        "label": "Data and privacy",
+        "sub": "Where the numbers come from, what the site keeps"
       }
     }
   },
@@ -280,7 +289,7 @@
     "patchNew": "Too rare in {from} to compare.",
     "patchNone": "None of its units, traits or items changed.",
     "patchMid": "Our games stop on {date}: the mid-patch update of December 18 is not included.",
-    "sample": "Measured on {boards} boards from {games} games, {from} to {to}.",
+    "sample": "Measured on {boards} boards from {games} games, {dates}.",
     "card": {
       "avg": "average place",
       "top4": "top 4",
@@ -704,7 +713,8 @@
       "changed": "changed last patch",
       "next": "in testing",
       "off": "disabled this patch"
-    }
+    },
+    "itemsFound": "{count, plural, one {# item found} other {# items found}}"
   },
   "elementPage": {
     "backChampions": "All champions",
