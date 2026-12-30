@@ -226,11 +226,15 @@ function tidy(rich: Rich): Rich {
       .replace(/[ \t]{2,}/g, ' ')
       .replace(/ *\n */g, '\n')
       .replace(/\n{2,}/g, '\n')
-      .replace(/ ([.,])/g, '$1');
+      .replace(/ ([.,])/g, '$1')
+      .replace(/\bPO (\d+\s?PO)\b/g, '$1')
+      .replace(/\bgold (\d+\s?gold)\b/g, '$1');
   // Une ligne « Libellé : (variable) » est un compteur affiché en partie : elle n'apprend rien ici.
-  const counter = /(^|\n)[^\n:]{1,60}:\s*\((?:variable|varies)\)\.?(?=\n|$)/g;
+  const counter = /(^|\n)[^\n:]{1,60}:\s*(?:\((?:variable|varies)\)|0(?:\s*\((?:PO|gold)\))?)\.?(?=\n|$)/g;
+  // « (Célébrité actuelle : 0/175) », et le message d'état écrit à sa suite ; « (Total : 0) ».
+  const state = /\s*\([^()\n]*0\/\d+\)[^\n]*|\s*\([^()\n]*:\s*0\)/g;
   const out = rich
-    .map((p) => (typeof p === 'string' ? clean(p).replace(counter, '') : ([clean(p[0]), p[1]] as [string, Tone])))
+    .map((p) => (typeof p === 'string' ? clean(p).replace(state, '').replace(counter, '') : ([clean(p[0]), p[1]] as [string, Tone])))
     .filter((p) => (typeof p === 'string' ? p !== '' : p[0].trim() !== ''));
   const first = out[0];
   if (typeof first === 'string') out[0] = first.replace(/^\s+/, '');

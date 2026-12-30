@@ -1,0 +1,118 @@
+.wrap {
+  min-width: 0;
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block-end: var(--space-2);
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.phone select {
+  flex: 1;
+  min-height: var(--touch-target);
+  padding-inline: var(--space-3);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-panel);
+  color: var(--ink);
+  font: var(--type-body);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead th {
+  position: sticky;
+  z-index: 2;
+  top: var(--header-height);
+  height: var(--touch-target);
+  padding: 0 0 0 var(--space-3);
+  background: var(--surface-base);
+  color: var(--ink-subtle);
+  font: var(--type-label);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.table thead th:first-child {
+  padding-inline-start: 0;
+  text-align: start;
+}
+
+.table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.table thead button:hover,
+.table thead th[aria-sort] {
+  color: var(--ink);
+}
+
+/* Le sens du tri : un triangle vers le haut (petit d'abord) ou vers le bas. */
+.way {
+  width: var(--star-size);
+  height: var(--star-size);
+  background: transparent;
+}
+
+.table th[aria-sort] .way {
+  background: var(--light-cyan);
+  clip-path: polygon(50% 20%, 100% 90%, 0 90%);
+}
+
+.table th[aria-sort='descending'] .way {
+  clip-path: polygon(0 10%, 100% 10%, 50% 80%);
+}
+
+.table tbody tr {
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+}
+
+.table tbody tr:hover {
+  background: var(--surface-panel);
+}
+
+.table tbody th {
+  padding: 0;
+  font-weight: inherit;
+  text-align: start;
+}
+
+.table td {
+  padding: var(--space-1) 0 var(--space-1) var(--space-3);
+  color: var(--ink-muted);
+  font: var(--type-figure-s);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.table td[data-active] {
+  color: var(--ink);
+}
+
+@media (max-width: 959px) {
+  .table :is(td, thead th:not(:first-child)):not([data-shown]) {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .phone {
+    display: none;
+  }
+}

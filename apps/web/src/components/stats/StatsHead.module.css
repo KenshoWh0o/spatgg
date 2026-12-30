@@ -1,0 +1,66 @@
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.head > p {
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+/*
+ * Les quatre rubriques au format affiche, sur un mur de LED : le mot qu'on lit est allumé, les autres attendent en
+ * points lumineux et s'allument au survol.
+ */
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.words a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--ink-subtle);
+  font: var(--type-title-s);
+  text-decoration: none;
+}
+
+.words h1 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.words a:hover,
+.words a[aria-current] {
+  color: var(--ink);
+}
+
+@media (min-width: 720px) {
+  .words {
+    gap: 0 var(--space-6);
+  }
+
+  .words a {
+    font: var(--type-title-xl);
+    letter-spacing: var(--type-title-xl-tracking);
+  }
+
+  .words a:not([aria-current], :hover) {
+    background:
+      radial-gradient(circle at center, var(--ink-subtle) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline)))
+        0 0 / var(--led-pitch) var(--led-pitch),
+      var(--line);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .words a:not([aria-current], :hover) {
+    background: none;
+    color: LinkText;
+  }
+}

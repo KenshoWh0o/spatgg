@@ -25,6 +25,39 @@ describe('données générées', () => {
     }
   });
 
+  it('corrigent les noms que Riot a laissés sans traduction ou sans apostrophe', () => {
+    const name = (id: string) => game.items.find((i) => i.id === id)!.name;
+    expect(name('DA_TacticiansCrown')).toEqual({ fr: 'Couronne du Tacticien', en: "Tactician's Crown" });
+    expect(name('DA_TacticiansShield')).toEqual({ fr: 'Bouclier du Tacticien', en: "Tactician's Shield" });
+  });
+
+  it('ne gardent ni compteur de partie en cours, ni répétition des statistiques d’un composant', () => {
+    const texts: string[] = [];
+    const collect = (value: unknown) => {
+      if (typeof value === 'string') texts.push(value);
+      else if (Array.isArray(value)) value.forEach(collect);
+      else if (value && typeof value === 'object') Object.values(value).forEach(collect);
+    };
+    collect([game.champions.map((c) => c.ability), game.traits, game.items, game.augments]);
+    // « (Célébrité actuelle : 0/175) », « (Total : 0) », « Score actuel : 0 » : l'état d'une partie, pas une règle.
+    for (const text of texts) {
+      expect(text).not.toMatch(/\(\D*0\/\d+\)|:\s0(?!\d|,)/);
+      // L'icône de la pièce puis « 1 PO » : l'unité ne s'écrit qu'une fois.
+      expect(text).not.toMatch(/\bPO \d+\s?PO\b|\bgold \d+\s?gold\b/);
+    }
+    const illaoi = game.champions.find((c) => c.id === 'DA_Illaoi19')!;
+    expect(illaoi.ability!.text.fr.at(-1)).toMatch(/générant 1\s?PO à la place\.$/);
+    for (const item of game.items.filter((i) => i.kind === 'component')) expect(item.text).toBeNull();
+  });
+
+  it('disent si une condition de déblocage suffit ou s’il les faut toutes', () => {
+    const unlock = (id: string) => game.unlocks.find((u) => u.champion === id)!;
+    // Malzahar « a infligé 60000 dégâts et vous possédez les 5 instruments » : les deux (texte de son trait).
+    expect(unlock('DA_BaronNashor19').every).toBe(true);
+    // Quatre victoires de suite ou trois défaites de suite : l'une exclut l'autre.
+    expect(unlock('DA_Rakan19').every).toBe(false);
+  });
+
   it('donnent des probabilités de boutique qui totalisent 100 %', () => {
     for (const row of game.shop.levels) expect(row.odds.reduce((a, b) => a + b, 0)).toBe(100);
   });

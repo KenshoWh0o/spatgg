@@ -42,7 +42,7 @@ Textes en français tels que fournis par le jeu. « 300/350/475 » donne la vale
 | Camille | Rock, Bourreau | ADFighter | 1 | 0/40 | 750 | 45 | 0,8 | 45 / 45 | **Grappin en plein cœur** : Passif : lorsque sa cible meurt, Camille utilise le grappin sur la cible suivante pour lui infliger 90/135/210 (AD) dégâts physiques. Actif : Camille donne un coup de pied circulaire, infligeant 255/380/610 (AD + AP) dégâts physiques en cône. | non |
 | Ezreal | Bis, HEARTSTEEL | ADCaster | 4 | 0/35 | 550 | 40 | 0,75 | 30 / 30 | **Vis ma vie** : Ezreal tire un projectile qui marque la cible, puis lance une seconde décharge qui le fait exploser. L'explosion inflige 230/345/530 (AD + AP) dégâts physiques à la cible et 76/114/175 (AD + AP) dégâts physiques aux ennemis situées dans un rayon de 1 hexagone. Amélioration HEARTSTEEL : la détonation inflige 25% de dégâts bonus. Tous les 3 lancements, l'explosion touche les ennemis dans rayon de 2 hexagones à la place. | non |
 | Gragas | Colosse, K/DA | APTank | 1 | 30/80 | 950 | 50 | 0,55 | 45 / 45 | **Entre fans** : Gragas devient exubérant pendant 5 sec, ce qui lui rend 74/94/127 (PV + AP) PV par seconde et permet à chacune de ses attaques d'infliger 117/183/285 (PV + AP) dégâts magiques bonus. Pour chaque allié K/DA 3 étoiles, ces deux effets augmentent de 12%. | non |
-| Illaoi | Tête d'affiche, Illbeats | APTank | 1 | 30/90 | 950 | 50 | 0,65 | 45 / 45 | **Droits d'auteur** : Actif : Illaoi se soigne de 300/350/550 (AP) PV et inflige 120/180/270 (AP) dégâts magiques sur une ligne de 2 hexagones. Quête : lorsqu'elle lance sa compétence pendant un combat contre un joueur, Illaoi gagne 3 de célébrité + 1 pour chaque tranche de 10 PO que vous possédez, jusqu'à 70 PO. À 175 de célébrité, Illaoi obtient un disque de platine, gagnant 15% de durabilité et générant 1 PO à la place. (Célébrité actuelle : 0/175)Illaoi a obtenu un disque de platine ! (PO générées : 0) | non |
+| Illaoi | Tête d'affiche, Illbeats | APTank | 1 | 30/90 | 950 | 50 | 0,65 | 45 / 45 | **Droits d'auteur** : Actif : Illaoi se soigne de 300/350/550 (AP) PV et inflige 120/180/270 (AP) dégâts magiques sur une ligne de 2 hexagones. Quête : lorsqu'elle lance sa compétence pendant un combat contre un joueur, Illaoi gagne 3 de célébrité + 1 pour chaque tranche de 10 PO que vous possédez, jusqu'à 70 PO. À 175 de célébrité, Illaoi obtient un disque de platine, gagnant 15% de durabilité et générant 1 PO à la place. | non |
 | Jax | Garde du corps, EDM, Attaquant | APFighter | 1 | 0/30 | 750 | 15 | 0,75 | 50 / 50 | **Écrasement instantané** : Jax frappe la cible actuelle, infligeant 190/285/450 (AP) dégâts magiques et se soignant de 20% des dégâts infligés. Jax gagne 15% de vitesse d'attaque pour le reste du combat. Amélioration EDM : Il tire des rayons sur les 2 ennemis les plus proches qui infligent 42/63/100 (AP) dégâts magiques, réduits de 40% pour chaque ennemi traversé. | non |
 | Karthus | Arcaniste, Pentakill | APCaster | 4 | 10/50 | 550 | 30 | 0,75 | 30 / 30 | **Requiem** : Après un bref délai, Karthus inflige 440/660/1000 (AP) dégâts magiques à sa cible actuelle. Si cette dernière meurt, Karthus relance cette compétence à 70% d'efficacité. | non |
 | Lucian | Bis, Hitmaker, Jazz | ADCaster | 4 | 0/20 | 550 | 30 | 0,75 | 30 / 30 | **Poursuite inlassable** : Lucian se rue vers un heaxgone proche puis tire 2 fois sur la cible, chaque tir infligeant 98/147/223 (AD + AP) dégâts physiques. | non |
@@ -199,7 +199,7 @@ Effet : Les champions Classique captivent les ennemis de manière unique. Ils ga
 ### Collab
 
 Ce type change de champions à chaque partie.
-Effet : Les champions Collab deviennent inspirés après avoir subi ou infligé des dégâts 8 fois. Ils gagnent alors des dégâts d'attaque et de la puissance. Toutes les 7 inspirations pendant un combat contre un joueur, vous obtenez des copies de champions Collab. (0/7)
+Effet : Les champions Collab deviennent inspirés après avoir subi ou infligé des dégâts 8 fois. Ils gagnent alors des dégâts d'attaque et de la puissance. Toutes les 7 inspirations pendant un combat contre un joueur, vous obtenez des copies de champions Collab.
 
 - 3 (bronze) : 12% AD + AP
 - 5 (or) : 25% AD + AP
@@ -329,7 +329,7 @@ Effet : Vous gagnez un hexagone de projecteur. L'allié qui commence le combat d
 
 - 2 (bronze) : 6% AD + AP
 - 3 (or) : ET 8 mana
-- 4 (or) : ET ils génèrent 1 PO ! (Total : 0)
+- 4 (or) : ET ils génèrent 1 PO !
 
 ### Pentakill
 
@@ -410,7 +410,7 @@ Effet : Lorsque vous êtes sur la face A, vous gagnez du bling en remportant des
 ### 8 bits (unique)
 
 Champions : Miss Fortune (5).
-Effet : Tenez le score des dégâts infligés par votre équipe, les dégâts de Miss Fortune comptant triple. Lorsque vous battez un record, obtenez une récompense. Score actuel : 0 Records : 50000 80000 125000 175000 275000 500000 700000 1000000
+Effet : Tenez le score des dégâts infligés par votre équipe, les dégâts de Miss Fortune comptant triple. Lorsque vous battez un record, obtenez une récompense. Records : 50000 80000 125000 175000 275000 500000 700000 1000000
 
 - Paliers : 1.
 
@@ -587,7 +587,7 @@ Condition : texte du jeu. « Niveau » : niveau de joueur exigé par le jeu (0 =
 | Taliyah | 5 | — | Un champion de chaque coût commence sur un hexagone Fête à la piscine. |
 | Teemo | 5 | — | Obtenez 900 de hype d'Hyperpop. |
 | Vladimir | 5 | 8 | Ayez seulement 1 champion sur les deux premières rangées du plateau. |
-| Baron Nashor | 7 | — | Rassemblez les 5 membres de l'ensemble du Baron. **ou** Infligez 60000 dégâts avec votre Malzahar le plus puissant. |
+| Baron Nashor | 7 | — | Rassemblez les 5 membres de l'ensemble du Baron. **et** Infligez 60000 dégâts avec votre Malzahar le plus puissant. |
 | Rakan | 7 | — | Remportez 4 combats consécutifs au niveau 8 ou supérieur **ou** Perdez 3 combats d'affilée au niveau 8 ou plus |
 | Smeech | 7 | 9 | Activez au moins 9 types non uniques. |
 | Sona | 7 | 10 | Les champions Collab sont inspirés 20 fois pendant un combat contre un joueur. |
@@ -686,6 +686,7 @@ Composants (10) : BF Glaive, Cotte de mailles, Poêle à frire, Ceinture du géa
 | Cœur intrépide | Cotte de mailles + Gants d'entraînement | +20 % chances de coup critique, +300 PV, +20 armure. Le porteur gagne 5 % de durabilité. Quand le porteur a plus de 50% de ses PV, il gagne à la place 15 % de durabilité. |
 | Coiffe de Rabadon | Baguette trop grosse + Baguette trop grosse | +60 AP. Le porteur gagne 15% de puissance supplémentaire provenant de toutes les sources. |
 | Couronne de la reine | Baguette trop grosse + Cotte de mailles | +10 AP, +150 PV, +20 armure. Début du combat : le porteur gagne un bouclier de 20 % de ses PV max pendant 8 sec. Tous les soins et boucliers reçus par le porteur sont augmentés de 20%. |
+| Couronne du Tacticien | Spatule + Spatule | La taille maximale de votre équipe augmente de 1. 10% de chances de générer 1 PO quand vous gagnez un combat. |
 | Dent de Nashor | Arc courbe + Ceinture du géant | +15 AP, +15 % vitesse d'attaque, +20 % chances de coup critique, +150 PV. Les attaques du porteur lui octroient 2 de mana bonus, ou 4 de mana bonus en cas de coup critique. |
 | Dernier souffle | Arc courbe + Gants d'entraînement | +15 % AD, +20 % vitesse d'attaque, +20 % chances de coup critique. Les attaques et les compétences infligent 30 % de scission à la cible pendant 3 sec. Cet effet n'est pas cumulable. |
 | Détermination du titan | Arc courbe + Cotte de mailles | +10 % vitesse d'attaque, +20 armure. Quand le porteur attaque ou subit des dégâts, il gagne 2% de dégâts d'attaque et de puissance (cumulable jusqu'à 25 fois). Au maximum d'effets cumulés, il gagne 15% de PV max et devient inarrêtable. |
@@ -708,7 +709,6 @@ Composants (10) : BF Glaive, Cotte de mailles, Poêle à frire, Ceinture du géa
 | Morellonomicon | Ceinture du géant + Baguette trop grosse | +20 AP, +150 PV, +1 régénération de mana. Les attaques et les compétences du porteur appliquent 1 % de brûlure et 33 % d'hémorragie sur les ennemis pendant 10 sec. |
 | Pistolame Hextech | BF Glaive + Baguette trop grosse | +20 % AD, +20 AP, +1 régénération de mana, +15 % omnivampirisme. Le porteur rend des PV équivalents à 20% des dégâts qu'il inflige à l'allié qui a le pourcentage de PV le plus bas. |
 | Soif-de-sang | BF Glaive + Manteau de Négatron | +15 % AD, +15 AP, +20 résistance magique, +20 % omnivampirisme. Une fois par combat, quand le porteur tombe sous 50% de ses PV, il gagne un bouclier de 25% de ses PV max. Après l'activation de cet effet, le porteur gagne 15% d'omnivampirisme pour le reste du combat. |
-| Tactician's Crown | Spatule + Spatule | La taille maximale de votre équipe augmente de 1. 10% de chances de générer 1 PO quand vous gagnez un combat. |
 | Tueur de géants | Arc courbe + BF Glaive | +15 % AD, +15 AP, +15 % vitesse d'attaque. Le porteur gagne 15% d'amplification des dégâts bonus contre les tanks. |
 | Visage spirituel | Ceinture du géant + Larme de la déesse | +300 PV, +2 régénération de mana. Le porteur récupère 2 % de ses PV manquants chaque seconde. |
 | Vœu du protecteur | Cotte de mailles + Larme de la déesse | +25 armure, +25 résistance magique, +1 régénération de mana, +20 mana de départ. Début du combat : le porteur gagne 20 pts de mana. Quand le porteur tombe à 40% de PV, il gagne 15 pts de mana et un bouclier de 20% de ses PV max. |
@@ -787,7 +787,7 @@ Composants (10) : BF Glaive, Cotte de mailles, Poêle à frire, Ceinture du géa
 - **Blason des Lightshield** : +55 armure, +55 résistance magique. Toutes les 3 sec, l'allié qui a le pourcentage de PV le plus bas gagne pendant 5 sec un bouclier équivalent à 70% de l'armure et de la résistance magique combinées du porteur. À la mort du porteur, tous les alliés gagnent ce bouclier.
 - **Canon ultrarapide** : +55 % vitesse d'attaque, +8 % dégâts infligés. Ce champion gagne +1 de portée d'attaque, et ce bonus augmente encore de 1 chaque fois qu'il tue un ennemi.
 - **Cœur de l'aube** : +20 % AD, +20 AP, +1 régénération de mana. Les compétences du porteur coûtent 10 mana de moins. Les activations suivantes réduisent le coût de la compétence de 5 %, jusqu'à un minimum de 15.
-- **Collecteur d'or** : +35 % AD, +20 % chances de coup critique. Les attaques et les compétences du porteur exécutent les ennemis qui ont moins de 12% de leurs PV max. Chaque exécution sur un champion a 25% de chances de générer 1 PO. PO obtenues : 0 (PO)
+- **Collecteur d'or** : +35 % AD, +20 % chances de coup critique. Les attaques et les compétences du porteur exécutent les ennemis qui ont moins de 12% de leurs PV max. Chaque exécution sur un champion a 25% de chances de générer 1 PO.
 - **Concentration lointaine** : +250 PV, +20 armure, +20 résistance magique, +2 régénération de mana. Étourdir un ennemi le frappe aussi avec un éclair, lui infligeant des dégâts magiques équivalents à 30% de ses PV max.
 - **Égide de l'aube** : +400 PV, +50 armure. Toutes les 2,5 sec, le porteur vole 3 d'armure aux ennemis dans un rayon de 1 hexagone et se soigne de (variable) de son armure. Si le porteur est également équipé d'une Égide du crépuscule, l'effet de cet objet est déclenché toutes les 1,25 sec à la place.
 - **Égide du crépuscule** : +400 PV, +70 résistance magique. Toutes les 2,5 sec, le porteur vole 3 de résistance magique aux ennemis dans un rayon de 1 hexagone et inflige des dégâts magiques équivalents à 18% de la résistance magique du porteur. Si le porteur est également équipé d'une Égide de l'aube, l'effet de cet objet est déclenché toutes les 1,25 sec à la place.
@@ -801,8 +801,8 @@ Composants (10) : BF Glaive, Cotte de mailles, Poêle à frire, Ceinture du géa
 - **Joyau putréfiant** : +2 régénération de mana. Infliger des dégâts magiques réduit de 2 la résistance magique de la cible. Si la résistance magique de la cible est déjà à 0, le porteur récupère 2 mana à la place.
 - **Jus chapi-chapo** : +25 % AD, +25 AP, +25 % vitesse d'attaque. Le porteur se coiffe d'un chapeau à chaque élimination. Le porteur gagne 1% de dégâts d'attaque et de puissance par chapeau. En cas de mort, le porteur perd 20% de ses chapeaux.
 - **L'indomptable** : +20 résistance magique. La vitesse de déplacement du porteur est réduite de manière drastique. Le porteur gagne 15% de PV max, il devient inarrêtable et attire la cible actuelle à portée de mêlée.
-- **Lame du parieur** : +55 % vitesse d'attaque. Le porteur gagne 1% de vitesse d'attaque bonus par PO que vous avez en banque (jusqu'à 30 PO). Chacune de ses attaques a 6% de chances de vous faire gagner 1 PO. PO générées cette partie : 0 (PO)
-- **Mailles du magnat** : +300 PV. Le porteur gagne 1 d'armure, 1 de résistance magique et 3 PV quand il subit des dégâts (cumulable jusqu'à 35 fois). Au maximum d'effets cumulés, vous gagnez PO 1 PO instantanément et PO 1 PO toutes les 11 sec. PO générées cette partie : 0.
+- **Lame du parieur** : +55 % vitesse d'attaque. Le porteur gagne 1% de vitesse d'attaque bonus par PO que vous avez en banque (jusqu'à 30 PO). Chacune de ses attaques a 6% de chances de vous faire gagner 1 PO.
+- **Mailles du magnat** : +300 PV. Le porteur gagne 1 d'armure, 1 de résistance magique et 3 PV quand il subit des dégâts (cumulable jusqu'à 35 fois). Au maximum d'effets cumulés, vous gagnez PO 1 PO instantanément et PO 1 PO toutes les 11 sec.
 - **Manazane** : +15 % AD, +15 AP, +100 % vitesse d'attaque, +1 régénération de mana. Une fois par combat : après avoir lancé sa compétence, le porteur récupère 110 pts de mana en 5 sec.
 - **Moufles** : +65 % vitesse d'attaque, +15 % dégâts infligés. Le porteur rétrécit, ce qui augmente sa vitesse de déplacement et l'immunise contre les effets de ralentissement, de brûlure, et d'hémorragie.
 - **Pacte éternel** : +35 AP, +1 régénération de mana. Une fois par combat, le porteur se lie au champion allié ayant le plus de PV max. S'il meurt, le porteur gagne 10 de régénération de mana et 40% de puissance. Lorsque l'allié utilise sa compétence, le porteur gagne 10 de mana. Toutes les 6 sec, le porteur octroie à l'allié un bouclier équivalent à 200% de la puissance du porteur.

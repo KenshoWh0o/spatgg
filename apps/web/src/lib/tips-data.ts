@@ -5,7 +5,7 @@
 import type { Rich } from '@spatgg/game-data';
 import { stats } from './comps';
 import { game, tr, type AppLocale } from './game';
-import { itemStatText, roleName } from './game-text';
+import { itemStatText, roleName, unlockText } from './game-text';
 
 export type UnitTip = {
   name: string;
@@ -42,7 +42,7 @@ export function buildTips(locale: AppLocale): Tips {
 
   const units: Tips['units'] = {};
   for (const c of game.champions) {
-    const unlock = unlocks.get(c.id)?.conditions[0];
+    const unlock = unlocks.get(c.id);
     units[c.id] = {
       name: tr(c.name, locale),
       cost: c.cost,
@@ -52,7 +52,7 @@ export function buildTips(locale: AppLocale): Tips {
       ability: c.ability
         ? { name: tr(c.ability.name, locale), icon: c.ability.icon, mana: c.mana.join('/'), text: c.ability.text[locale] }
         : null,
-      unlock: unlock ? tr(unlock.description, locale) : null,
+      unlock: unlock ? unlockText(unlock, locale) : null,
       items: (unitStats.get(c.id)?.items ?? []).slice(0, 3).map((i) => i.id),
     };
   }

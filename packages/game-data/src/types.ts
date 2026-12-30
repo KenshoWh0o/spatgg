@@ -155,6 +155,8 @@ export type Unlock = {
   champion: string;
   requiredPlayerLevel: number;
   conditions: UnlockCondition[];
+  /** Vrai s'il faut toutes les conditions ; faux si une seule suffit. */
+  every: boolean;
 };
 
 export type ShopLevel = { level: number; odds: [number, number, number, number, number] };

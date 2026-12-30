@@ -78,6 +78,10 @@ export type Overrides = {
     sources: Source[];
   };
   recipes: { status: Status; note: Localized; source: Source };
+  /** Noms d'objets que Riot a laissés sans traduction, ou mal orthographiés. */
+  itemNames: Record<string, Localized>;
+  /** Champions à débloquer dont il faut remplir toutes les conditions (le fichier ne le dit pas). */
+  unlockEvery: { ids: string[]; note: Localized };
   /**
    * Données d'objets d'une source tierce qui lit les fichiers du jeu : recettes des emblèmes, effets.
    * aliases : identifiant chez nous → identifiant dans la source, quand Riot a laissé un nom provisoire.
@@ -276,18 +280,20 @@ export function buildGameData(raw: RawInputs): GameData {
     const recipe = cdRecipe ?? other;
     const trait = emblems.get(id) ?? null;
     const file = files.items[id] ?? files.items[ov.itemData?.aliases[id] ?? id];
-    const text = file && (file.text.fr.length || file.text.en.length) ? file.text : null;
+    const kind = itemKind(id, trait !== null, recipe !== null);
+    // Le texte d'un composant ne fait que répéter sa statistique.
+    const text = kind !== 'component' && file && (file.text.fr.length || file.text.en.length) ? file.text : null;
     return {
       id,
-      name: loc(fr.name, en?.name),
+      name: ov.itemNames[id] ?? loc(fr.name, en?.name),
       icon: file?.icon ? fileUrl(file.icon) : imageUrl(version, 'tft-item', fr.image.full),
-      kind: itemKind(id, trait !== null, recipe !== null),
+      kind,
       recipe,
       recipeStatus: cdRecipe ? ov.recipes.status : other ? (ov.itemData?.status ?? 'community') : 'unknown',
       trait,
       text,
       stats: file?.stats ?? [],
-      textStatus: text ? ov.cdragon.status : 'unknown',
+      textStatus: text || kind === 'component' ? ov.cdragon.status : 'unknown',
       elusive: file?.elusive ?? false,
     };
   });
@@ -333,6 +339,7 @@ export function buildGameData(raw: RawInputs): GameData {
         description: loc(plainText(c.description), plainText(en?.conditions[i]?.description ?? '')),
         requiredValue: c.requiredValue,
       })),
+      every: ov.unlockEvery.ids.includes(champion),
     };
   });
 

@@ -6,6 +6,8 @@ import { CopyCode } from '@/components/comp/CopyCode';
 import { HexBoard } from '@/components/comp/HexBoard';
 import { PinButton } from '@/components/comp/PinButton';
 import { Icon } from '@/components/icons/Icon';
+import { ChangeList } from '@/components/patch/ChangeList';
+import { AverageRows } from '@/components/stage/AverageRows';
 import { Equalizer } from '@/components/stage/Equalizer';
 import { Figure, Figures } from '@/components/stage/Figure';
 import { ItemIcon } from '@/components/stage/ItemIcon';
@@ -286,16 +288,9 @@ export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]
           ) : null}
           <div>
             <h3 className={styles.sub}>{t('finalTitle')}</h3>
-            <ul className={styles.levels}>
-              {sheet.levels.map((l) => (
-                <li key={l.level} data-tier={averageTier(l.avg)}>
-                  <span>{tu('level', { level: l.level })}</span>
-                  <span className={styles.meter} style={{ ['--w' as string]: (8.5 - l.avg) / 7.5 }} />
-                  <strong>{n.place(l.avg)}</strong>
-                  <span className={styles.quiet}>{n.percent(l.share)}</span>
-                </li>
-              ))}
-            </ul>
+            <AverageRows
+              rows={sheet.levels.map((l) => ({ key: String(l.level), label: tu('level', { level: l.level }), avg: l.avg, share: l.share }))}
+            />
             <p className={styles.note}>{t('finalText')}</p>
           </div>
         </div>
@@ -393,23 +388,7 @@ export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]
           <p className={styles.intro}>{t('patchNew', { from: stats.meta.previous?.patch ?? '' })}</p>
         )}
         {sheet.changes.length ? (
-          <ul className={styles.changes}>
-            {sheet.changes.map((change) => (
-              <li key={change.ref} data-way={change.direction} data-tip={change.ref}>
-                <img src={change.icon} alt="" width={64} height={64} loading="lazy" decoding="async" />
-                <span className={styles.changeName}>{change.name}</span>
-                <span className={styles.values}>
-                  {change.values.map((v, i) => (
-                    <span key={i}>
-                      {v.label || v.before ? <span className={styles.quiet}>{[v.label, v.before].filter(Boolean).join(', ')} </span> : null}
-                      <s>{v.from}</s> <b>{v.to}</b>
-                      {v.after ? <span className={styles.quiet}> {v.after}</span> : null}
-                    </span>
-                  ))}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <ChangeList changes={sheet.changes} />
         ) : (
           <p className={styles.quiet}>{t('patchNone')}</p>
         )}

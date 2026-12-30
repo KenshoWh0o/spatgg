@@ -1,5 +1,6 @@
+import { createFormatter } from 'next-intl';
 import { describe, expect, it } from 'vitest';
-import { numbers } from '@/lib/format';
+import { numbers, span } from '@/lib/format';
 
 /** Les espaces insécables d'Intl, ramenées à une espace simple pour lire les tests. */
 const plain = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ');
@@ -19,6 +20,9 @@ describe('chiffres du site', () => {
     expect(plain(fr.percent(0.0723))).toBe('7,2 %');
     expect(plain(fr.percent(0))).toBe('0 %');
     expect(en.percent(0.0723)).toBe('7.2%');
+    // Une part infime ne s'écrit jamais « 0 % ».
+    expect(plain(fr.percent(0.0001))).toBe('< 0,1 %');
+    expect(plain(en.percent(0.0001))).toBe('< 0.1%');
   });
 
   it('signe un écart avec un vrai signe moins', () => {
@@ -38,5 +42,15 @@ describe('chiffres du site', () => {
     // Une quantité non nulle ne s'écrit jamais « 0 ».
     expect(fr.short(0.031)).toBe('0,03');
     expect(fr.short(0)).toBe('0');
+  });
+});
+
+describe('période', () => {
+  const days = (locale: string) => span(createFormatter({ locale, timeZone: 'Europe/Paris' }), '2026-12-17T00:00:00Z', '2026-12-18T07:22:00Z');
+
+  it('tient sur une ligne : ni espace ni tiret où couper', () => {
+    expect(days('fr')).toBe('17–\u206018\u00a0décembre');
+    expect(days('fr')).not.toMatch(/ /);
+    expect(days('en')).toMatch(/^December\u00a017/);
   });
 });

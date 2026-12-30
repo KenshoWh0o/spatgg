@@ -43,7 +43,7 @@ describe('fiche d’une compo', () => {
   });
 
   it('ne garde que les changements du patch qui touchent ses unités, ses traits ou ses objets', () => {
-    for (const change of jax.changes) expect(change.values.length + (change.added ? 1 : 0)).toBeGreaterThan(0);
+    for (const change of jax.changes) expect(change.values.length + (change.direction === 'added' ? 1 : 0)).toBeGreaterThan(0);
   });
 
   it('se construit pour toutes les compos, dans les deux langues', () => {

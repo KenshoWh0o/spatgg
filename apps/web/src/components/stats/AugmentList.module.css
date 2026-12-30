@@ -1,0 +1,94 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--list-width) * 0.84)), 1fr));
+  gap: 0 var(--space-7);
+}
+
+.list li {
+  --rank: var(--trait-silver);
+
+  display: grid;
+  grid-template-columns: var(--trait-size-lg) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding-block: var(--space-4);
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+}
+
+.list li[data-tier='gold'] {
+  --rank: var(--trait-gold);
+}
+
+.list li[data-tier='prismatic'] {
+  --rank: var(--gradient-prism);
+}
+
+.list li[data-tier='next'] {
+  --rank: var(--line);
+}
+
+/* L'icône de l'augment, peinte dans le métal de son rang comme dans le jeu. */
+.icon {
+  width: var(--trait-size-lg);
+  height: var(--trait-size-lg);
+  background: var(--rank);
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* Riot n'a pas encore publié l'image : un losange à la place. */
+.icon[data-empty] {
+  background: var(--rank);
+  mask: none;
+  clip-path: polygon(50% 18%, 82% 50%, 50% 82%, 18% 50%);
+}
+
+.list h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  font: var(--type-strong);
+}
+
+.list p {
+  color: var(--ink-muted);
+  font: var(--type-body);
+}
+
+.rank {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.news {
+  color: var(--light-cyan);
+  font: var(--type-small);
+}
+
+.news[data-news='up'] {
+  color: var(--gain);
+}
+
+.news[data-news='down'] {
+  color: var(--loss);
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.traits a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-small);
+  color: var(--ink-muted);
+  font: var(--type-label);
+  text-decoration: none;
+}
+
+.traits a:hover {
+  color: var(--light-cyan);
+}

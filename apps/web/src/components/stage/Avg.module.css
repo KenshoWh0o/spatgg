@@ -1,0 +1,33 @@
+.avg,
+.delta {
+  font: var(--type-figure-m);
+  color: var(--ink-subtle);
+}
+
+.avg[data-tier='S'] {
+  color: var(--text-s);
+}
+
+.avg[data-tier='A'] {
+  color: var(--text-a);
+}
+
+.avg[data-tier='B'] {
+  color: var(--text-b);
+}
+
+.avg[data-tier='C'] {
+  color: var(--text-c);
+}
+
+.avg[data-tier='D'] {
+  color: var(--text-d);
+}
+
+.delta[data-way='up'] {
+  color: var(--gain);
+}
+
+.delta[data-way='down'] {
+  color: var(--loss);
+}

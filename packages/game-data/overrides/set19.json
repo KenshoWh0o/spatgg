@@ -173,6 +173,25 @@
       "checkedAt": "2026-12-12"
     }
   },
+  "itemNames": {
+    "DA_TacticiansCrown": {
+      "fr": "Couronne du Tacticien",
+      "en": "Tactician's Crown"
+    },
+    "DA_TacticiansShield": {
+      "fr": "Bouclier du Tacticien",
+      "en": "Tactician's Shield"
+    }
+  },
+  "unlockEvery": {
+    "ids": [
+      "DA_BaronNashor19"
+    ],
+    "note": {
+      "fr": "Texte du trait Instrument mystique et de Malzahar : « S'il a infligé 60000 dégâts et que vous possédez les 5 instruments […] débloquant le Baron Nashor ». Il faut donc les deux.",
+      "en": "Malzahar's trait text: dealing 60000 damage and owning the 5 instruments unlocks Baron Nashor. Both are needed."
+    }
+  },
   "itemData": {
     "url": {
       "fr": "https://utils.iesdev.com/static/json/tftTest/set19/fr_fr/items",

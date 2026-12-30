@@ -4,7 +4,7 @@
  */
 import raw from '@spatgg/game-data/patches.json';
 import type { PatchChange, PatchData, RichDiff } from '@spatgg/game-data';
-import type { AppLocale } from './game';
+import { championById, itemById, traitById, tr, type AppLocale } from './game';
 import { statName, statValue } from './game-text';
 
 export const patches = raw as unknown as PatchData;
@@ -108,4 +108,23 @@ export function changeValues(change: PatchChange, locale: string): ChangeValue[]
         : { label: h.name, from: h.from, to: h.to, internal: true };
     }),
   ]);
+}
+
+export type ChangeView = {
+  /** « unit:… », « item:… », « trait:… » ou « augment:… ». */
+  ref: string;
+  name: string;
+  icon: string;
+  direction: PatchChange['direction'];
+  values: ChangeValue[];
+};
+
+/** Ce que le patch a fait à un élément ; null s'il n'y a rien à en dire. */
+export function changeView(id: string, locale: string, among = changeById): ChangeView | null {
+  const change = among.get(id);
+  if (!change) return null;
+  const values = changeValues(change, locale);
+  if (!values.length && change.direction !== 'added') return null;
+  const icon = championById.get(id)?.icon ?? itemById.get(id)?.icon ?? traitById.get(id)?.icon ?? '';
+  return { ref: `${change.kind === 'champion' ? 'unit' : change.kind}:${id}`, name: tr(change.name, locale), icon, direction: change.direction, values };
 }

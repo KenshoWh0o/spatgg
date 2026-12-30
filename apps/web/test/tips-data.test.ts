@@ -29,6 +29,12 @@ describe('données des infobulles', () => {
     expect(jazz.units.length).toBeGreaterThan(2);
   });
 
+  it('dit toutes les conditions de déblocage, et si une seule suffit', () => {
+    expect(fr.units.DA_Rakan19.unlock).toBe("Remportez 4 combats consécutifs au niveau 8 ou supérieur, ou perdez 3 combats d'affilée au niveau 8 ou plus");
+    expect(fr.units.DA_BaronNashor19.unlock).toMatch(/ et infligez 60000 dégâts/);
+    expect(fr.units.DA_Jax19.unlock).toBeNull();
+  });
+
   it('couvre tout le set', () => {
     expect(Object.keys(fr.units)).toHaveLength(game.champions.length);
     expect(Object.keys(fr.traits)).toHaveLength(game.traits.length);

@@ -1,0 +1,112 @@
+.traits > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2) var(--space-6);
+  padding-block: var(--space-3);
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.name:hover b {
+  color: var(--light-cyan);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* Un palier : son hexagone, sa place moyenne, sa fréquence. Le meilleur est posé sur un fond plus clair. */
+.steps li {
+  display: grid;
+  grid-template: auto auto / auto auto;
+  align-content: start;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-width: calc(var(--space-11) - var(--space-3));
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+}
+
+.steps li[data-best] {
+  background: var(--surface-hover);
+}
+
+.steps li > :nth-child(2) {
+  justify-self: end;
+}
+
+.steps small {
+  grid-column: 2;
+  justify-self: end;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.trap {
+  grid-row: 2;
+  grid-column: 1;
+  color: var(--loss);
+  font: var(--type-small);
+}
+
+.units {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--border-thick);
+}
+
+.units > :last-child:not(:first-child) {
+  margin-inline-start: var(--space-2);
+}
+
+.uniques {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--list-width) * 0.56)), 1fr));
+  gap: 0 var(--space-6);
+}
+
+.uniques li {
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+}
+
+.uniques a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--touch-target) + var(--space-1));
+  color: var(--ink);
+  font: var(--type-strong);
+  text-decoration: none;
+}
+
+.uniques a > :nth-child(2) {
+  flex: 1;
+}
+
+.uniques a:hover {
+  color: var(--light-cyan);
+}
+
+@media (min-width: 1100px) {
+  .traits > li {
+    grid-template-columns: calc(var(--list-width) * 0.46) minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .units {
+    justify-content: flex-end;
+    max-width: calc(var(--list-width) * 0.76);
+  }
+}

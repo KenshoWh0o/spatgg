@@ -113,7 +113,7 @@ line('|---|---|---|---|');
 const unlocks = [...data.unlocks].sort((a, b) => (champion.get(a.champion)?.cost ?? 0) - (champion.get(b.champion)?.cost ?? 0) || fr(champion.get(a.champion), a.champion).localeCompare(fr(champion.get(b.champion), b.champion), 'fr'));
 for (const u of unlocks) {
   const c = champion.get(u.champion);
-  const conditions = u.conditions.map((x) => clean(x.description.fr)).join(' **ou** ');
+  const conditions = u.conditions.map((x) => clean(x.description.fr)).join(u.every ? ' **et** ' : ' **ou** ');
   line(`| ${fr(c, u.champion)} | ${c?.cost ?? '?'} | ${u.requiredPlayerLevel || '—'} | ${conditions} |`);
 }
 line();

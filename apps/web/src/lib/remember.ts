@@ -1,0 +1,46 @@
+/** Un filtre ou un tri que l'appareil retient d'une visite à l'autre (localStorage). */
+import { useCallback, useSyncExternalStore } from 'react';
+
+const EVENT = 'spatgg:choix';
+const keyOf = (name: string) => `spatgg:choix:${name}`;
+
+/** Le choix retenu s'il est toujours proposé, sinon celui de départ. */
+export const pick = <T extends string>(stored: string | null, allowed: readonly T[], initial: T): T =>
+  allowed.find((value) => value === stored) ?? initial;
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(EVENT, onChange);
+  window.addEventListener('storage', onChange);
+  return () => {
+    window.removeEventListener(EVENT, onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
+
+/** Comme useState, mais retenu. La page du serveur montre le choix de départ, le navigateur reprend le sien ensuite. */
+export function useRemembered<T extends string>(name: string, allowed: readonly T[], initial: T): [T, (value: T) => void] {
+  const stored = useSyncExternalStore(
+    subscribe,
+    () => {
+      try {
+        return window.localStorage.getItem(keyOf(name));
+      } catch {
+        // Stockage refusé : le choix ne vaut que pour cette page.
+        return null;
+      }
+    },
+    () => null,
+  );
+  const set = useCallback(
+    (value: T) => {
+      try {
+        window.localStorage.setItem(keyOf(name), value);
+      } catch {
+        // Rien à retenir.
+      }
+      window.dispatchEvent(new Event(EVENT));
+    },
+    [name],
+  );
+  return [pick(stored, allowed, initial), set];
+}

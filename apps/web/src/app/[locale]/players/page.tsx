@@ -3,7 +3,7 @@ import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { CompareForm } from '@/components/players/CompareForm';
 import { PlayerSearch } from '@/components/players/PlayerSearch';
 import { Link } from '@/i18n/navigation';
-import { numbers } from '@/lib/format';
+import { numbers, span } from '@/lib/format';
 import { averageTier } from '@/lib/perf';
 import { playerHref } from '@/lib/players/address';
 import { coverage, topPlayers } from '@/lib/players/server';
@@ -39,7 +39,7 @@ export default async function PlayersPage() {
             ? t('known', {
                 players: n.count(scope.players),
                 matches: n.count(scope.matches),
-                span: format.dateTimeRange(new Date(scope.from!), new Date(scope.to!), { day: 'numeric', month: 'long' }),
+                span: span(format, scope.from!, scope.to!),
               })
             : t('down')}
         </p>

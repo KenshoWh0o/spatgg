@@ -4,7 +4,7 @@ import { MetaMap } from '@/components/meta/MetaMap';
 import { Portrait } from '@/components/stage/Portrait';
 import { Link } from '@/i18n/navigation';
 import { comps, compNames, stats, statsVisible } from '@/lib/comps';
-import { numbers } from '@/lib/format';
+import { numbers, span } from '@/lib/format';
 import { trendOf } from '@/lib/trend';
 import { unitView } from '@/lib/views';
 import styles from './page.module.css';
@@ -30,10 +30,7 @@ export default async function Page() {
       </div>
     );
   }
-  const dates = format
-    .dateTimeRange(new Date(meta.from), new Date(meta.to), { day: 'numeric', month: 'long' })
-    .replace(/\s/g, '\u00a0')
-    .replace(/–/g, '–\u2060');
+  const dates = span(format, meta.from, meta.to);
   const moves = comps
     .map((comp) => ({ comp, trend: trendOf(comp) }))
     .filter((x) => x.trend && x.trend.way !== 'steady')

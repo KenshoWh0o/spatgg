@@ -27,7 +27,7 @@ import { JumpNav } from '@/components/ui/JumpNav';
 import { Tabs } from '@/components/ui/Tabs';
 import { Link } from '@/i18n/navigation';
 import { CARD } from '@/lib/cards/format';
-import { numbers } from '@/lib/format';
+import { numbers, span } from '@/lib/format';
 import { averageTier } from '@/lib/perf';
 import { parsePlayerSlug, playerHref, REGION, type RiotId } from '@/lib/players/address';
 import type { Badge } from '@/lib/players/badges';
@@ -156,7 +156,7 @@ async function Sheet({ view, count }: { view: ProfileView; count: number }) {
   const card = `/api/players/card?player=${encodeURIComponent(`${view.name}-${view.tag}`)}&locale=${locale}`;
   const rank = view.ranks.at(-1);
   const rankName = rank && isRank(rank.tier) ? t(`ranks.${rank.tier}`) + (hasDivision(rank.tier) ? ` ${rank.division}` : '') : null;
-  const span = games.length ? format.dateTimeRange(new Date(games.at(-1)!.at), new Date(games[0].at), { day: 'numeric', month: 'long' }) : null;
+  const days = games.length ? span(format, games.at(-1)!.at, games[0].at) : null;
   const shown = games.slice(0, count);
   const { records } = view;
   const minutes = (seconds: number) => t('records.minutes', { minutes: Math.round(seconds / 60) });
@@ -214,7 +214,7 @@ async function Sheet({ view, count }: { view: ProfileView; count: number }) {
           </div>
         </div>
         <p className={styles.quiet}>
-          {span ? t('known', { count: view.total, span }) : null}
+          {days ? t('known', { count: view.total, span: days }) : null}
           {view.refreshedAt ? `, ${t('refreshed', { date: day(view.refreshedAt) })}` : null}
         </p>
       </header>

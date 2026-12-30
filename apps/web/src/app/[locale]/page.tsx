@@ -6,7 +6,7 @@ import { ItemIcon } from '@/components/stage/ItemIcon';
 import { Portrait } from '@/components/stage/Portrait';
 import { Link } from '@/i18n/navigation';
 import { comps, compNames, stats, statsVisible } from '@/lib/comps';
-import { numbers } from '@/lib/format';
+import { numbers, span } from '@/lib/format';
 import { game } from '@/lib/game';
 import { lineup } from '@/lib/lineup';
 import { trendOf } from '@/lib/trend';
@@ -31,10 +31,7 @@ export default async function Home() {
   const format = await getFormatter();
   const n = numbers(locale);
   const { meta } = stats;
-  const dates = format
-    .dateTimeRange(new Date(meta.from), new Date(meta.to), { day: 'numeric', month: 'long' })
-    .replace(/\s/g, '\u00a0')
-    .replace(/–/g, '–\u2060');
+  const dates = span(format, meta.from, meta.to);
   const moves = comps
     .map((comp) => ({ comp, trend: trendOf(comp) }))
     .filter((x) => x.trend && x.trend.way !== 'steady')

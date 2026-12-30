@@ -41,6 +41,13 @@ const KIND_ORDER: SearchKind[] = ['comp', 'champion', 'trait', 'item', 'augment'
 /** Sans ponctuation : « k/da » se lit « kda ». */
 const bare = (text: string) => text.replace(/[^\p{L}\p{N}\s]/gu, '');
 
+/** Mots-clés d'une ligne de tableau : normalisés, avec et sans ponctuation, pour un simple `includes`. */
+export function searchKeys(texts: string[]): string {
+  const keys = normalizeSearch(texts.join(' '));
+  const plain = bare(keys);
+  return plain === keys ? keys : `${keys} ${plain}`;
+}
+
 /** 0 : le libellé commence par la recherche ; 1 : un de ses mots ; 2 : il la contient ; 3 : les mots-clés ; -1 : rien. */
 function rank(entry: SearchEntry, query: string, plain: string): number {
   const label = normalizeSearch(entry.label);

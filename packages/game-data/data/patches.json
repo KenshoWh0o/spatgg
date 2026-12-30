@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T07:22:02.215Z",
+ "generatedAt": "2026-12-30T15:03:41.168Z",
  "current": {
   "from": "19.1",
   "to": "19.2",
@@ -512,7 +512,7 @@
        "from": "185",
        "to": "175"
       },
-      ")Illaoi a obtenu un disque de platine ! (PO générées : 0)"
+      ")Illaoi a obtenu un disque de platine !"
      ],
      "en": [
       [
@@ -549,7 +549,7 @@
        "from": "185",
        "to": "175"
       },
-      ")Illaoi has gone Platinum! (Gold Generated: 0)"
+      ")Illaoi has gone Platinum!"
      ]
     }
    },
@@ -4514,7 +4514,7 @@
        "from": "33",
        "to": "25"
       },
-      "% de chances de générer 1 PO.\nPO obtenues : 0 (PO)"
+      "% de chances de générer 1 PO."
      ],
      "en": [
       "Attacks and Abilities execute enemies below 12% of their maximum Health. Executions on champions have a ",
@@ -4522,7 +4522,7 @@
        "from": "33",
        "to": "25"
       },
-      "% chance to drop 1 gold.\nGold collected: 0 (gold)"
+      "% chance to drop 1 gold."
      ]
     }
    },

@@ -7,9 +7,9 @@ import type { ItemView, UnitView } from '@/components/stage/Portrait';
 import type { ArtView } from '@/components/stage/StageArt';
 import type { TraitView } from '@/components/stage/TraitMark';
 import { layoutBoard } from './board-layout';
-import { changeById, changeValues, type ChangeValue } from './changes';
+import { changeView, type ChangeView } from './changes';
 import { compNames, comps, mainBoard, styleKey, type StyleKey } from './comps';
-import { championById, itemById, traitById, tr } from './game';
+import { championById, traitById } from './game';
 import { levelPlan, type LevelPlan } from './leveling';
 import { pivots } from './pivots';
 import { oddsAt, rerollCost, type RerollCost } from './pool';
@@ -28,14 +28,6 @@ export type CarrierView = {
   items: { item: ItemView; n: number; avg: number; rate: number; delta: number; sure: boolean }[];
 };
 export type StarShare = { star: number; n: number; avg: number; share: number };
-export type ChangeView = {
-  ref: string;
-  name: string;
-  icon: string;
-  direction: string;
-  values: ChangeValue[];
-  added: boolean;
-};
 export type CompSheet = {
   names: ReturnType<typeof compNames>;
   style: StyleKey;
@@ -196,15 +188,6 @@ export function compSheet(comp: Comp, locale: string): CompSheet {
       };
     }),
     trend: trendOf(comp),
-    changes: [...touched].flatMap((id): ChangeView[] => {
-      const change = changeById.get(id);
-      if (!change) return [];
-      const values = changeValues(change, locale);
-      const added = change.direction === 'added';
-      if (!values.length && !added) return [];
-      const kind = change.kind === 'champion' ? 'unit' : change.kind;
-      const icon = championById.get(id)?.icon ?? itemById.get(id)?.icon ?? traitById.get(id)?.icon ?? '';
-      return [{ ref: `${kind}:${id}`, name: tr(change.name, locale), icon, direction: change.direction, values, added }];
-    }),
+    changes: [...touched].map((id) => changeView(id, locale)).filter((change) => change !== null),
   };
 }
