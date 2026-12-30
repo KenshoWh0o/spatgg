@@ -9,20 +9,27 @@
   --font-sans: var(--font-next-sans), system-ui, sans-serif;
 
   /* Marge latérale commune à l'en-tête, au contenu et au pied de page (alignés sur le même bord). */
-  --gutter: var(--space-5);
+  --gutter: var(--space-4);
 
   /* Haut des éléments collants et des ancres : juste sous l'en-tête collant du site. */
   --sticky-top: calc(var(--header-height) + var(--space-3));
 
-  /* Barre de navigation du bas (mobile) : une cible tactile et un peu d'air, plus son trait du haut. */
-  --bottom-nav: calc(var(--touch-target) + 2 * var(--space-1) + var(--border-hairline));
+  /* Place prise en bas par la barre de navigation du téléphone. */
+  --bottom-nav: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0%));
 
   color-scheme: dark;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: var(--space-6);
+  }
 }
 
 @media (min-width: 1024px) {
   :root {
     --gutter: var(--space-8);
+    --bottom-nav: 0%;
   }
 }
 
@@ -36,9 +43,10 @@ html {
   background: var(--surface-base);
   /* Une ancre (#section) ne s'arrête pas sous l'en-tête collant. */
   scroll-padding-top: var(--sticky-top);
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Fenêtre ouverte (palette de recherche) : la page derrière ne défile plus. */
+/* Fenêtre ouverte (recherche) : la page derrière ne défile plus. */
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -55,9 +63,10 @@ html:has(dialog[open]) {
 
 body {
   /*
-   * Contexte d'empilement propre au body : les illustrations d'ambiance (z-index négatif) se
-   * peignent alors au-dessus de son fond plein. Sans cela, ce fond les recouvrait entièrement.
+   * Contexte d'empilement propre au body : la lumière de scène (z-index négatif) se peint
+   * au-dessus de son fond plein, et sous tout le reste.
    */
+  position: relative;
   isolation: isolate;
   margin: 0;
   background: var(--surface-base);
@@ -65,21 +74,60 @@ body {
   font: var(--type-body);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+  /* L'écran de scène va jusqu'au bord de la fenêtre, barre de défilement comprise : rien ne dépasse. */
+  overflow-x: clip;
+}
+
+/* Lumière de scène en haut de chaque page, et mur de LED éteint qui s'efface vers le bas. */
+body::before,
+body::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(100%, 100vh);
+  content: '';
+  pointer-events: none;
+}
+
+body::before {
+  background: var(--gradient-stage);
+}
+
+body::after {
+  background: radial-gradient(
+      circle at center,
+      var(--led-off) 0 var(--led-dot),
+      transparent calc(var(--led-dot) + var(--border-hairline))
+    )
+    0 0 / var(--led-pitch) var(--led-pitch);
+  mask-image: linear-gradient(to bottom, var(--ink), transparent 78%);
 }
 
 h1,
 h2,
 h3,
-p {
+h4,
+p,
+dl,
+dd,
+figure {
   margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 a {
   color: var(--link);
+  text-underline-offset: var(--space-1);
 }
 
 a:hover {
-  color: var(--perf-violet-pale);
+  color: var(--ink);
 }
 
 img,
@@ -89,20 +137,24 @@ svg {
 }
 
 button,
-input {
-  font: inherit;
+input,
+select {
   color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 :focus-visible {
-  outline: var(--border-thick) solid var(--perf-violet);
+  outline: var(--border-thick) solid var(--light-cyan);
   outline-offset: var(--border-thick);
 }
 
-/* Police des titres et des chiffres (Archivo resserrée), pour un texte qui n'a pas de style de la charte. */
-.display {
-  font-family: var(--font-display);
-  font-stretch: var(--display-stretch);
+::selection {
+  background: var(--light-cyan);
+  color: var(--on-prism);
 }
 
 /* Texte lu par les lecteurs d'écran mais invisible à l'œil. */
@@ -110,7 +162,30 @@ input {
   position: absolute;
   overflow: hidden;
   clip-path: inset(50%);
-  white-space: nowrap;
   width: var(--border-hairline);
   height: var(--border-hairline);
+  white-space: nowrap;
+}
+
+/* La vignette d'une ligne devient l'en-tête de la fiche. */
+::view-transition-group(.morph) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

@@ -1,6 +1,11 @@
 .icon {
-  flex-shrink: 0;
+  flex: none;
   width: var(--icon-ui);
   height: var(--icon-ui);
   stroke-width: var(--icon-stroke);
+}
+
+.small {
+  width: var(--icon-small);
+  height: var(--icon-small);
 }

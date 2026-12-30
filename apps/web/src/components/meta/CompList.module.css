@@ -1,0 +1,253 @@
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tools {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-end: var(--space-3);
+}
+
+.filters {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  min-width: 0;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: var(--border-thick) var(--gutter);
+  border: 0;
+  scrollbar-width: none;
+}
+
+.group + .group {
+  margin-block-start: var(--space-5);
+}
+
+.tier {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block-end: var(--space-1);
+}
+
+.tierText {
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.row {
+  position: relative;
+}
+
+.row + .row {
+  margin-block-start: var(--border-thick);
+}
+
+/* Une ligne : tranche d'illustration à gauche, nom et unités au milieu, résultat à droite. */
+.link {
+  display: grid;
+  grid-template: auto auto / auto minmax(0, 1fr) auto;
+  grid-template-areas: 'art name avg' 'art board eq';
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-height: var(--row-height);
+  padding-inline-end: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 120ms;
+}
+
+.link:hover {
+  background: var(--surface-raised);
+}
+
+.link[aria-current='page'] {
+  background: var(--surface-hover);
+  box-shadow: inset var(--border-thick) 0 0 var(--light-cyan);
+}
+
+.art {
+  position: relative;
+  grid-area: art;
+  align-self: stretch;
+  overflow: hidden;
+  width: calc(var(--row-art-width) * 0.72);
+  min-height: var(--row-height);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant-small)) 100%, 0 100%);
+}
+
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  grid-area: name;
+  align-self: end;
+  overflow: hidden;
+  font: var(--type-title-s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trait {
+  color: var(--ink-muted);
+}
+
+.avg {
+  display: flex;
+  grid-area: avg;
+  align-items: center;
+  align-self: end;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  font: var(--type-figure-m);
+}
+
+.avg[data-tier='S'] {
+  color: var(--text-s);
+}
+
+.avg[data-tier='A'] {
+  color: var(--text-a);
+}
+
+.avg[data-tier='B'] {
+  color: var(--text-b);
+}
+
+.avg[data-tier='D'] {
+  color: var(--text-d);
+}
+
+/* Flèche pleine, vers le haut ou vers le bas : la forme dit le sens, la couleur le renforce. */
+.trend {
+  width: var(--star-size);
+  height: var(--star-size);
+  background: var(--gain);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.trend[data-way='down'] {
+  background: var(--loss);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.board {
+  display: flex;
+  grid-area: board;
+  align-self: start;
+  gap: var(--border-thick);
+  min-width: 0;
+  padding-block-end: var(--space-1);
+}
+
+/* Les portraits rétrécissent ensemble plutôt que de déborder (écran étroit, plateau de 9 ou 10 unités). */
+.board > * {
+  --side: 100%;
+
+  flex: 0 1 var(--portrait-xs);
+  width: auto;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+.eq {
+  grid-area: eq;
+  justify-self: end;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: var(--space-6) 0;
+  color: var(--ink-muted);
+}
+
+.keys {
+  display: none;
+}
+
+.notice {
+  position: absolute;
+  inset: auto var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: var(--on-prism);
+  font: var(--type-strong);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms;
+}
+
+.notice[data-shown] {
+  opacity: 1;
+}
+
+@media (max-width: 420px) {
+  .link {
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .art {
+    width: calc(var(--row-art-width) * 0.56);
+  }
+
+  .eq {
+    display: none;
+  }
+
+  .board {
+    grid-column: 2 / -1;
+  }
+}
+
+/* Ordinateur : la liste est une colonne collante avec son propre défilement. */
+@media (min-width: 1100px) {
+  .panel {
+    height: 100%;
+  }
+
+  .tools {
+    padding-block: var(--space-4) var(--space-3);
+  }
+
+  .filters {
+    margin: 0;
+    padding-inline: 0;
+  }
+
+  .scroll {
+    flex: 1;
+    position: relative;
+    overflow-y: auto;
+    min-height: 0;
+    padding: var(--border-thick) var(--space-3) var(--space-6) var(--border-thick);
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
+  }
+
+  .art {
+    width: var(--row-art-width);
+  }
+}
+
+@media (min-width: 1100px) and (hover: hover) {
+  .keys {
+    display: block;
+    padding-block-start: var(--space-5);
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+}

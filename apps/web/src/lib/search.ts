@@ -18,7 +18,7 @@ export function matchesSearch(text: string, query: string): boolean {
 }
 
 /** Ce qu'on peut chercher dans la palette (Ctrl+K). */
-export type SearchKind = 'comp' | 'champion' | 'trait' | 'item' | 'page';
+export type SearchKind = 'comp' | 'champion' | 'trait' | 'item' | 'augment' | 'page';
 
 /**
  * Une entrée de la palette. `icon` : adresse d'une image, ou, pour une page, le nom d'une icône
@@ -32,9 +32,11 @@ export type SearchEntry = {
   href: string;
   icon: string | null;
   keys: string;
+  /** Coût du champion (couleur de la bordure). */
+  cost?: number;
 };
 
-const KIND_ORDER: SearchKind[] = ['comp', 'champion', 'trait', 'item', 'page'];
+const KIND_ORDER: SearchKind[] = ['comp', 'champion', 'trait', 'item', 'augment', 'page'];
 
 /** Sans ponctuation : « k/da » se lit « kda ». */
 const bare = (text: string) => text.replace(/[^\p{L}\p{N}\s]/gu, '');
@@ -53,7 +55,7 @@ function rank(entry: SearchEntry, query: string, plain: string): number {
 
 /**
  * Résultats de la palette, du plus au moins pertinent ; à pertinence égale, par type (compo, champion,
- * trait, objet, page) puis dans l'ordre des entrées (les compos y sont de la meilleure à la moins bonne).
+ * trait, objet, augment, page) puis dans l'ordre des entrées (les compos y sont de la meilleure à la moins bonne).
  * Une recherche vide propose les 5 premières compos, puis les pages.
  */
 export function searchEntries(entries: SearchEntry[], query: string, limit = 12): SearchEntry[] {

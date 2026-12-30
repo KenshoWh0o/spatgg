@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { CATEGORIES, categoryHref } from './stats-categories';
-import { compSlug, stats } from './stats';
+import { stats } from './comps';
+import { itemHref, traitHref, unitHref } from './slugs';
 
 /**
  * Interrupteur unique du lancement public. Tant qu'il vaut false (bêta), chaque page dit « noindex, nofollow »
@@ -37,23 +37,29 @@ export function robotsFile(indexable: boolean, base: string): MetadataRoute.Robo
   };
 }
 
-/** Outils (dossiers de src/app/[locale]/tools), sans chiffres de parties : pas de date de mise à jour. */
-const TOOLS = ['planner', 'items', 'reroll', 'encounters'];
+/** Pages sans chiffres de parties : pas de date de mise à jour. */
+const UNDATED = ['/players', '/patch', '/tools', '/tools/planner', '/tools/items', '/tools/reroll', '/tools/openings', '/about'];
 
 /**
- * Pages du plan du site. Celles qui montrent des chiffres de parties portent la date du dernier calcul des
- * stats ; le profil (pas encore ouvert) et la page interne de la charte n'y sont pas.
+ * Pages du plan du site. Celles qui montrent des chiffres de parties portent la date du dernier calcul des stats.
+ * Les profils de joueurs n'y sont jamais : on ne propose pas une liste de personnes aux moteurs de recherche.
  */
 function sitemapPages(): { path: string; lastModified?: string }[] {
   const lastModified = stats.meta.generatedAt;
-  return [
-    { path: '', lastModified },
-    { path: '/meta', lastModified },
-    ...stats.comps.map((comp) => ({ path: `/meta/${compSlug(comp)}`, lastModified })),
-    ...CATEGORIES.map((category) => ({ path: categoryHref(category), lastModified })),
-    { path: '/emblems', lastModified },
-    ...TOOLS.map((tool) => ({ path: `/tools/${tool}` })),
+  const dated = [
+    '',
+    '/meta',
+    ...stats.comps.map((comp) => `/meta/${comp.id}`),
+    '/have',
+    '/stats',
+    '/stats/items',
+    '/stats/traits',
+    '/stats/augments',
+    ...stats.units.map((unit) => unitHref(unit.id)),
+    ...stats.items.map((item) => itemHref(item.id)),
+    ...stats.traits.map((trait) => traitHref(trait.id)),
   ];
+  return [...dated.map((path) => ({ path, lastModified })), ...UNDATED.map((path) => ({ path }))];
 }
 
 /** Plan du site : chaque page en français (racine) et en anglais (/en), chacune reliée à l'autre (hreflang). */

@@ -1,0 +1,218 @@
+/* Boutons et liens-boutons. Un seul bouton « primary » (prisme) par écran : l'action pour laquelle on est là. */
+.button {
+  --bg: var(--surface-raised);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--type-strong);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 140ms,
+    box-shadow 200ms,
+    border-color 140ms;
+}
+
+.button:hover {
+  --bg: var(--surface-hover);
+
+  border-color: var(--ink-subtle);
+  color: var(--ink);
+}
+
+.primary {
+  border: 0;
+  background: var(--gradient-prism);
+  color: var(--on-prism);
+}
+
+.primary:hover {
+  box-shadow: var(--shadow-glow);
+  color: var(--on-prism);
+}
+
+.quiet {
+  --bg: transparent;
+
+  border-color: transparent;
+  color: var(--light-cyan);
+}
+
+.quiet:hover {
+  --bg: var(--select);
+
+  border-color: transparent;
+}
+
+.square {
+  width: var(--touch-target);
+  padding: 0;
+}
+
+.button[aria-disabled='true'],
+.button:disabled {
+  border-color: var(--line);
+  background: var(--surface-panel);
+  box-shadow: none;
+  color: var(--ink-subtle);
+  cursor: default;
+}
+
+/* Puce de filtre : case ou bouton radio masqué, avec une étiquette visible. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+  min-height: var(--control-small);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-panel);
+  color: var(--ink-muted);
+  font: var(--type-label);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms,
+    border-color 140ms;
+}
+
+.chip:hover {
+  border-color: var(--ink-subtle);
+  color: var(--ink);
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip:has(input:checked),
+.chip[aria-pressed='true'],
+.chip[aria-current='page'] {
+  border-color: var(--light-cyan);
+  background: var(--select);
+  color: var(--ink);
+}
+
+.chip:has(input:focus-visible) {
+  outline: var(--border-thick) solid var(--light-cyan);
+  outline-offset: var(--border-thick);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (pointer: coarse) {
+  .chip {
+    min-height: var(--touch-target);
+  }
+}
+
+/* Choix exclusif collé : onglets et bascules. */
+.segments {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--surface-deep);
+  scrollbar-width: none;
+}
+
+.segment {
+  flex: none;
+  min-width: var(--touch-target);
+  min-height: var(--control-small);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  font: var(--type-strong);
+  white-space: nowrap;
+}
+
+.segment:hover {
+  color: var(--ink);
+}
+
+.segment[aria-selected='true'],
+.segment[aria-pressed='true'] {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .segment {
+    min-height: var(--touch-target);
+  }
+}
+
+/* Champ de recherche avec son icône. */
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding-inline: var(--space-3);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-deep);
+  color: var(--ink-subtle);
+}
+
+.field:focus-within {
+  border-color: var(--light-cyan);
+  outline: var(--border-hairline) solid var(--light-cyan);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.field input::placeholder {
+  color: var(--ink-subtle);
+  opacity: 1;
+}
+
+.field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.key {
+  padding: 0 var(--space-1);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--surface-panel);
+  color: var(--ink-muted);
+  font: var(--type-small);
+}
+
+@media (hover: none) {
+  .key {
+    display: none;
+  }
+}

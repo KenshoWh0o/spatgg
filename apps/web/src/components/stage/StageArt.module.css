@@ -1,0 +1,65 @@
+.stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.led,
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+/*
+ * Deux couches de la même image : la nette s'efface en premier, la couche de points continue un peu plus loin.
+ * Chaque page règle où l'image se dissout, vers la gauche (--fade-side) et vers le bas (--fade-base).
+ */
+.screen {
+  mask-image:
+    linear-gradient(to left, var(--ink) var(--sharp-side, 38%), transparent var(--fade-side, 86%)),
+    linear-gradient(to top, transparent var(--fade-base, 0%), var(--ink) calc(var(--fade-base, 0%) + 34%));
+  mask-composite: intersect;
+}
+
+.led {
+  filter: saturate(1.5) brightness(1.15);
+  mask-image:
+    radial-gradient(circle at center, var(--ink) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline))),
+    linear-gradient(to left, var(--ink) calc(var(--sharp-side, 38%) + 20%), transparent calc(var(--fade-side, 86%) + 14%)),
+    linear-gradient(to top, transparent calc(var(--fade-base, 0%) - 8%), var(--ink) calc(var(--fade-base, 0%) + 22%));
+  mask-size:
+    var(--led-pitch) var(--led-pitch),
+    auto,
+    auto;
+  mask-composite: intersect;
+}
+
+.slice {
+  position: relative;
+  flex-basis: 0;
+  min-width: 0;
+  overflow: hidden;
+  margin-inline-start: calc(-1 * var(--slant));
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+.slice:first-child {
+  margin-inline-start: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+.slice:last-child {
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.slice:only-child {
+  clip-path: none;
+}
+
+.slice img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

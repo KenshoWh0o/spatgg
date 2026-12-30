@@ -1,424 +1,674 @@
-.warning {
-  max-width: 60ch;
-  margin-top: var(--space-4);
-  padding-left: var(--space-3);
-  border-left: var(--border-thick) solid var(--loss);
-  font: var(--type-label);
-  color: var(--ink-muted);
-}
-
-.tabs {
-  margin-top: var(--space-5);
-}
-
-/* Aperçu : une colonne sur mobile ; plateau et plan à gauche, chiffres à droite sur ordinateur. */
-.overview {
+.sheet {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-8);
+  min-width: 0;
+  padding-block-end: var(--space-9);
 }
 
-@media (min-width: 1024px) {
-  .overview {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: start;
-  }
+/* En-tête : le nom est posé sur la scène, les chiffres et les actions dessous, toujours lisibles. */
+.hero {
+  display: grid;
+  gap: var(--space-5);
 }
 
-.column {
+.scene {
+  --fade-side: 100%;
+  --sharp-side: 80%;
+  --fade-base: 12%;
+
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  min-width: 0;
+  justify-content: flex-end;
+  gap: var(--space-9);
+  min-height: var(--hero-height-small);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--space-4) var(--gutter) 0;
+  isolation: isolate;
 }
 
-/* Unités et objets : deux colonnes dès qu'il y a la place. */
-.unitGroups,
-.holders {
-  display: grid;
-  gap: var(--space-5) var(--space-8);
+.art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
 }
 
-@media (min-width: 1024px) {
-  .unitGroups,
-  .holders {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-}
-
-.columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--touch-target) * 8)), 1fr));
-  column-gap: var(--space-8);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Lien vers un autre onglet (« Tous les objets ») : une vraie cible tactile. */
-.more {
+.back {
   display: inline-flex;
   align-items: center;
+  align-self: start;
+  gap: var(--space-1);
   min-height: var(--touch-target);
+  margin-block-end: auto;
+  padding-inline: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--surface-veil);
+  color: var(--ink);
   font: var(--type-label);
-  font-weight: 600;
-}
-
-/* Chaque section sur fond plein, comme les lignes de la page Méta (Prisme 2 : pas de verre sous les chiffres). */
-.panel {
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  border: var(--border-hairline) solid var(--divider);
-  background: var(--surface-panel);
+  text-decoration: none;
 }
 
 .heading {
   display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.name {
+  font: var(--type-title-l);
+  letter-spacing: var(--type-title-l-tracking);
+  text-shadow: var(--shadow-text);
+  text-wrap: balance;
+}
+
+.name span {
+  color: var(--ink-muted);
+}
+
+.style {
+  padding-block-start: var(--space-2);
+  color: var(--ink);
+  font: var(--type-body);
+  text-shadow: var(--shadow-text);
+}
+
+.summary {
+  display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-1) var(--space-2);
-  margin-bottom: var(--space-3);
-  font: var(--type-title);
+  gap: var(--space-5) var(--space-6);
 }
 
-.headingNote {
-  font: var(--type-label);
-  font-weight: 400;
-  color: var(--ink-subtle);
+.figures {
+  flex: 0 1 auto;
 }
 
-.subheading {
-  margin-bottom: var(--space-1);
-  font: var(--type-label);
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-
-/*
- * Plateau : colonnes d'au moins un portrait et un peu d'air (56 px), réparties sur toute la largeur. Cinq
- * unités par rangée dès 360 px, neuf sur une rangée sur ordinateur. Chaque unité prend sa colonne et son nom
- * passe à la ligne dans la largeur de la colonne.
- */
-.board {
-  --unit-name-width: 100%;
-
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(calc(var(--unit-hero) + var(--space-1)), 1fr));
-  gap: var(--space-3) 0;
-}
-
-.board > * {
-  width: 100%;
-}
-
-.group {
-  min-width: 0;
-}
-
-.rows,
-.items,
-.traits {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.row,
-.unlock {
+.actions {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-3);
+}
+
+/* Sauts dans la fiche, collés sous l'en-tête du site. */
+.jump {
+  position: sticky;
+  z-index: 10;
+  top: var(--header-height);
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  border-block-end: var(--border-hairline) solid var(--line-soft);
+  background: var(--surface-nav);
+  backdrop-filter: blur(var(--blur-nav));
+  scrollbar-width: none;
+}
+
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
   min-height: var(--touch-target);
-  padding: var(--space-2) 0;
-  border-top: var(--border-hairline) solid var(--divider);
-}
-
-.unlock {
-  align-items: flex-start;
-}
-
-.rowIcon {
-  flex-shrink: 0;
-  width: var(--stat-icon);
-  height: var(--stat-icon);
-  border-radius: var(--radius-sm);
-  border: var(--border-thick) solid var(--cost-1);
-}
-
-.rowIcon[data-cost='2'] { border-color: var(--cost-2); }
-.rowIcon[data-cost='3'] { border-color: var(--cost-3); }
-.rowIcon[data-cost='4'] { border-color: var(--cost-4); }
-.rowIcon[data-cost='5'] { border-color: var(--cost-5); }
-.rowIcon[data-cost='7'] { border-color: var(--cost-7); }
-
-.rowMain {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.rowName {
+  color: var(--ink-muted);
   font: var(--type-label);
-  font-weight: 600;
+  text-decoration: none;
 }
 
-.rowSub {
-  font: var(--type-micro);
-  font-weight: 400;
+.jump a:hover {
+  color: var(--ink);
+}
+
+.places {
+  margin-block-start: calc(-1 * var(--space-3));
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  scroll-margin-top: calc(var(--sticky-top) + var(--touch-target));
+}
+
+.section h2 {
+  font: var(--type-title-m);
+}
+
+.sub {
+  font: var(--type-title-s);
+}
+
+.intro {
+  max-width: var(--reading-max);
+  color: var(--ink);
+}
+
+.quiet {
   color: var(--ink-subtle);
+  font: var(--type-label);
 }
 
-.rowValue {
-  font-family: var(--font-display);
-  font-stretch: var(--display-stretch);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+.note {
+  max-width: var(--reading-max);
+  color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
-.holder {
+.sheet strong[data-tier] {
+  font: var(--type-figure-m);
+}
+
+.sheet strong[data-tier='S'] {
+  color: var(--text-s);
+}
+
+.sheet strong[data-tier='A'] {
+  color: var(--text-a);
+}
+
+.sheet strong[data-tier='B'] {
+  color: var(--text-b);
+}
+
+.sheet strong[data-tier='C'] {
+  color: var(--text-c);
+}
+
+.sheet strong[data-tier='D'] {
+  color: var(--text-d);
+}
+
+/* Plateau */
+.boards {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.board {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+}
+
+.boardSide {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.traits {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.traits a {
+  display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-2);
+  min-height: var(--control-small);
+  color: var(--ink);
   font: var(--type-body);
-  font-weight: 700;
+  text-decoration: none;
+}
+
+.traits a:hover {
+  color: var(--light-cyan);
+}
+
+/* Objets */
+.carriers {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.carrier {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-panel);
+}
+
+.carrier h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink);
+  font: var(--type-title-s);
+  text-decoration: none;
+}
+
+.carrier h3 a:hover {
+  color: var(--light-cyan);
+}
+
+.role {
+  display: block;
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.builds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.builds li {
+  display: grid;
+  gap: var(--space-2);
 }
 
 .build {
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--surface-base);
-}
-
-.buildItems {
-  display: flex;
   gap: var(--space-1);
 }
 
-.buildIcon {
-  width: var(--tile-md);
-  height: var(--tile-md);
-  border-radius: var(--radius-sm);
-}
-
-/* Place moyenne du build d'un carry (aperçu) : colonne alignée à droite, de même largeur d'une ligne à l'autre. */
-.carryValue {
-  min-width: calc(var(--touch-target) * 0.75);
-  text-align: end;
-}
-
-.buildText {
+.buildStat {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.items {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--touch-target) * 4.5)), 1fr));
-  column-gap: var(--space-4);
-  margin-top: var(--space-2);
-}
-
-.item {
-  display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-2);
-  padding: var(--space-2) 0;
-  border-top: var(--border-hairline) solid var(--divider);
-}
-
-.itemIcon {
-  flex-shrink: 0;
-  width: var(--tile-sm);
-  height: var(--tile-sm);
-  border-radius: var(--radius-xs);
-}
-
-.itemName {
+  color: var(--ink-subtle);
   font: var(--type-label);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.itemValue {
+.single {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--space-2);
+}
+
+.single h4 {
+  color: var(--ink-subtle);
   font: var(--type-label);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
-.traits {
+.single ul {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-2) var(--space-4);
 }
 
-.trait {
+.single li {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  height: var(--chip-height);
-  padding: 0 var(--space-3) 0 var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--surface-base);
-  font: var(--type-label);
-}
-
-.traitIcon {
-  width: var(--space-5);
-  height: var(--space-5);
-}
-
-.traitName {
-  font-weight: 600;
-}
-
-.traitFreq {
   color: var(--ink-subtle);
-  font-variant-numeric: tabular-nums;
+  font: var(--type-figure-s);
 }
 
-.unlockText {
-  margin-top: var(--space-1);
-  font: var(--type-micro);
-  color: var(--ink-muted);
+.single li[data-way='up'] {
+  color: var(--gain);
 }
 
-.note {
-  font: var(--type-label);
-  color: var(--ink-muted);
+.single li[data-way='down'] {
+  color: var(--loss);
 }
 
-/* Objets : builds par porteur, puis tous les emblèmes vus dans la compo. */
-.stack {
+.pair {
+  display: grid;
+  gap: var(--space-6) var(--space-8);
+  min-width: 0;
+}
+
+.pair > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.components {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.components li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  font: var(--type-figure-s);
+}
+
+.early {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+}
+
+.early a {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  color: var(--ink-muted);
+  font: var(--type-label);
+  text-decoration: none;
+}
+
+.early a:hover {
+  color: var(--ink);
+}
+
+/* Montée */
+.track {
+  display: grid;
+  gap: var(--border-thick);
+}
+
+.track li {
+  display: grid;
+  grid-template-columns: var(--portrait-lg) auto 1fr;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+}
+
+.track li strong {
+  grid-column: 2 / -1;
+  color: var(--ink);
+  font: var(--type-strong);
+}
+
+.stage {
+  font: var(--type-figure-m);
+}
+
+.stepLevel {
+  color: var(--ink);
+  font: var(--type-strong);
+}
+
+.track li[data-roll] {
+  background: var(--surface-hover);
+  box-shadow: inset 0 calc(-1 * var(--border-thick)) 0 var(--prism-2);
+}
+
+.cost {
+  max-width: var(--reading-max);
+}
+
+/* Si ça ne vient pas */
+.miss {
+  display: flex;
+  align-items: center;
   gap: var(--space-4);
 }
 
-/* Impact d'une unité : écart entre sa place moyenne et celle de la compo (cahier des charges). */
-.rowValues {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-
-.rowDelta {
-  font: var(--type-micro);
-  color: var(--ink-subtle);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* Emblèmes utiles : trois cartes, icône, nom du trait, place moyenne (maquette compo). */
-.emblemCards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.emblemCard {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
-  padding: var(--space-3) var(--space-2);
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
-}
-
-.emblemIcon {
-  flex-shrink: 0;
-  width: var(--stat-icon);
-  height: var(--stat-icon);
-}
-
-.emblemText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.emblemName {
-  overflow: hidden;
-  font: var(--type-label);
-  font-weight: 700;
-  text-overflow: ellipsis;
-}
-
-.emblemValue {
-  font-family: var(--font-display);
-  font-stretch: var(--display-stretch);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-/*
- * Cartes étroites (téléphone, et colonne de droite de 1024 à 1279 px) : l'icône passe au-dessus, le nom a
- * toute la largeur de la carte et deux lignes au plus.
- */
-@media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) {
-  .emblemCard {
-    flex-direction: column;
-    justify-content: center;
-    padding: var(--space-3) var(--space-1);
-    text-align: center;
-  }
-
-  .emblemText {
-    align-items: center;
-    max-width: 100%;
-  }
-
-  .emblemName {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
-}
-
-/* Variantes : ce qui change par rapport au plateau type, ses chiffres, puis le plateau. */
-.variants {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.variant {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding-top: var(--space-3);
-  border-top: var(--border-hairline) solid var(--divider);
-}
-
-.variantHead {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.variantUnits {
+.miss ul {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.miss li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.levels {
+  display: grid;
   gap: var(--space-2);
 }
 
-/* Unité absente du plateau type : soulignée d'un trait or. */
-.variantUnit[data-new] {
-  padding-bottom: var(--space-1);
-  border-bottom: var(--border-thick) solid var(--perf-gold);
+.levels li {
+  display: grid;
+  grid-template-columns: 5.2fr 9fr 3fr 3fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.levels strong {
+  font: var(--type-figure-s);
+  text-align: end;
+}
+
+.meter {
+  height: var(--meter-height);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--meter-color, var(--tone-5)) calc(100% * var(--w)), var(--surface-raised) 0);
+}
+
+.levels li[data-tier='S'] {
+  --meter-color: var(--prism-1);
+}
+
+.levels li[data-tier='A'] {
+  --meter-color: var(--tone-2);
+}
+
+.levels li[data-tier='B'] {
+  --meter-color: var(--tone-4);
+}
+
+/* En mieux */
+.levers {
+  display: grid;
+  gap: var(--border-thick);
+}
+
+.levers li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+}
+
+.leverName {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font: var(--type-strong);
+}
+
+.leverDelta {
+  display: grid;
+  justify-items: end;
+  font: var(--type-figure-m);
+}
+
+.leverDelta[data-way='up'] {
+  color: var(--gain);
+}
+
+.leverDelta[data-way='down'] {
+  color: var(--loss);
+}
+
+/* Concurrence */
+.contest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+}
+
+.contest li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.contest strong[data-tier] {
+  font: var(--type-figure-l);
+}
+
+.heads {
+  display: flex;
+  color: var(--ink-muted);
+}
+
+.pivots {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.pivots > li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-panel);
+}
+
+.pivot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pivot > span:last-child {
+  display: grid;
+}
+
+.pivotName {
+  font: var(--type-title-s);
+}
+
+.pivotName span {
+  color: var(--ink-muted);
+}
+
+.pivot:hover .pivotName {
+  color: var(--light-cyan);
+}
+
+.shared {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Patch */
+.changes {
+  display: grid;
+  gap: var(--border-thick);
+}
+
+.changes li {
+  display: grid;
+  grid-template-columns: var(--portrait-sm) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+}
+
+.changes img {
+  grid-row: span 2;
+  width: var(--portrait-sm);
+  height: var(--portrait-sm);
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+}
+
+.changeName {
+  font: var(--type-strong);
+}
+
+.values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  color: var(--ink);
+}
+
+.values s {
+  color: var(--ink-subtle);
+}
+
+.changes li[data-way='up'] b {
+  color: var(--gain);
+}
+
+.changes li[data-way='down'] b {
+  color: var(--loss);
+}
+
+@media (min-width: 720px) {
+  .board {
+    grid-template-columns: minmax(0, calc(var(--hex-size) * 7.5)) minmax(0, 1fr);
+  }
+
+  .traits {
+    display: grid;
+  }
+
+  .carrier {
+    grid-template-columns: 1fr 2.6fr;
+    align-items: center;
+  }
+
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .track {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .track li {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-3);
+  }
+
+  .track li strong {
+    grid-column: 1;
+  }
+
+  .levers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .pivots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .changes li {
+    grid-template-columns: var(--portrait-sm) 1fr 3fr;
+  }
+
+  .changes img {
+    grid-row: auto;
+  }
+}
+
+/* Ordinateur : la liste est à gauche, le retour n'a plus d'utilité ; la scène remplit le panneau. */
+@media (max-width: 519px) {
+  .figures {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .back {
+    display: none;
+  }
+
+  .scene {
+    --sharp-side: 56%;
+    --fade-side: 96%;
+
+    min-height: var(--hero-height);
+    margin-inline: calc(-1 * var(--space-8)) calc(50% - 50vw + var(--list-width) / 2 + var(--space-8) / 2);
+    padding-inline: var(--space-8) var(--gutter);
+  }
+
+  .jump {
+    margin-inline: calc(-1 * var(--space-8)) 0;
+    padding-inline: var(--space-8) 0;
+  }
 }

@@ -1,0 +1,27 @@
+/* Les textes du jeu contiennent des retours à la ligne voulus. */
+.text {
+  white-space: pre-line;
+}
+
+.tone {
+  color: var(--ink);
+  font-weight: var(--type-strong-weight);
+  white-space: pre-line;
+}
+
+.tone[data-tone='physical'] {
+  color: var(--text-ad);
+}
+
+.tone[data-tone='magic'] {
+  color: var(--text-ap);
+}
+
+.tone[data-tone='health'] {
+  color: var(--text-health);
+}
+
+.tone[data-tone='strong'],
+.tone[data-tone='key'] {
+  color: var(--text-gold);
+}

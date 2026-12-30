@@ -1,0 +1,133 @@
+.eq {
+  --height: var(--eq-xs-height);
+  --gap: var(--border-thick);
+
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--gap);
+  flex: none;
+}
+
+.xs {
+  width: var(--eq-xs-width);
+}
+
+.md {
+  --height: var(--eq-md-height);
+  --gap: var(--space-1);
+
+  display: flex;
+}
+
+.lg {
+  --height: var(--eq-lg-height);
+  --gap: var(--space-2);
+
+  display: flex;
+  padding-block-start: var(--space-6);
+}
+
+.col {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+}
+
+.col[data-tone='1'] {
+  --tone: var(--gradient-prism-up);
+}
+
+.col[data-tone='2'] {
+  --tone: var(--tone-2);
+}
+
+.col[data-tone='3'] {
+  --tone: var(--tone-3);
+}
+
+.col[data-tone='4'] {
+  --tone: var(--tone-4);
+}
+
+.col[data-tone='5'] {
+  --tone: var(--tone-5);
+}
+
+.col[data-tone='6'] {
+  --tone: var(--tone-6);
+}
+
+.col[data-tone='7'] {
+  --tone: var(--tone-7);
+}
+
+.col[data-tone='8'] {
+  --tone: var(--tone-8);
+}
+
+/* La barre est posée en bas d'une colonne de hauteur fixe : le texte autour ne bouge jamais. */
+.bar {
+  position: relative;
+  align-self: end;
+  height: max(calc(var(--height) * var(--h)), var(--border-thick));
+  margin-block-start: calc(var(--height) - max(calc(var(--height) * var(--h)), var(--border-thick)));
+  border-radius: var(--border-thick) var(--border-thick) 0 0;
+  background: var(--tone);
+}
+
+.md .bar,
+.lg .bar {
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+}
+
+.value {
+  position: absolute;
+  inset: auto 0 100%;
+  padding-block-end: var(--space-1);
+  color: var(--ink);
+  font: var(--type-figure-s);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.place {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  text-align: center;
+}
+
+.lg .place {
+  font: var(--type-label);
+}
+
+/* Part que donnerait le hasard : au-dessus de la ligne, la place arrive plus souvent que la normale. */
+.chance {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(var(--type-label-line) + var(--space-1) + var(--height) * var(--h));
+  border-block-start: var(--border-hairline) dashed var(--ink-subtle);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.chance span {
+  position: absolute;
+  inset-inline-end: 0;
+  color: var(--ink-muted);
+  font: var(--type-small);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lg .bar {
+    animation: rise 620ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+    animation-delay: calc(var(--i) * 34ms);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}

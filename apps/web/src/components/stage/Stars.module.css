@@ -1,0 +1,31 @@
+.stars {
+  --color: var(--star-1);
+
+  display: inline-flex;
+  filter: drop-shadow(0 0 var(--border-hairline) var(--surface-deep)) drop-shadow(0 0 var(--border-hairline) var(--surface-deep));
+}
+
+.stars[data-stars='2'] {
+  --color: var(--star-2);
+}
+
+.stars[data-stars='3'] {
+  --color: var(--star-3);
+}
+
+.stars[data-stars='4'] {
+  --color: var(--gradient-prism);
+}
+
+.stars i {
+  width: var(--star-size);
+  height: var(--star-size);
+  background: var(--color);
+  clip-path: polygon(50% 0%, 63% 35%, 100% 37%, 71% 60%, 81% 96%, 50% 75%, 19% 96%, 29% 60%, 0% 37%, 37% 35%);
+}
+
+@media (forced-colors: active) {
+  .stars i {
+    forced-color-adjust: none;
+  }
+}

@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
+import controls from '@/components/ui/controls.module.css';
 import styles from './SearchButton.module.css';
 
 /** Nom de l'événement qui ouvre la palette de recherche (écouté par CommandPalette). */
@@ -22,10 +23,7 @@ export function useShortcutLabel() {
   return useSyncExternalStore(noSubscription, isApplePlatform, () => false) ? '⌘ K' : 'Ctrl K';
 }
 
-/**
- * Bouton de recherche de l'en-tête : un faux champ « Rechercher » avec le raccourci sur ordinateur,
- * une loupe de 44 px sur mobile. Il ne cherche rien lui-même : il demande l'ouverture de la palette.
- */
+/** Recherche de l'en-tête : un faux champ avec le raccourci sur ordinateur, une loupe de 44 px sur téléphone. */
 export function SearchButton() {
   const t = useTranslations('nav');
   const shortcut = useShortcutLabel();
@@ -37,11 +35,11 @@ export function SearchButton() {
       aria-keyshortcuts="Control+K Meta+K"
       onClick={openSearch}
     >
-      <Icon name="search" className={styles.icon} />
+      <Icon name="search" small />
       <span className={styles.label} aria-hidden="true">
         {t('search')}
       </span>
-      <kbd className={styles.shortcut} aria-hidden="true">
+      <kbd className={`${controls.key} ${styles.shortcut}`} aria-hidden="true">
         {shortcut}
       </kbd>
     </button>

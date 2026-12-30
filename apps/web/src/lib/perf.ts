@@ -1,73 +1,46 @@
 /**
- * L'échelle de performance unique de la charte (or, violet, bleu, ardoise), du meilleur au plus faible.
- * Elle sert aux placements, aux notes de F à S++, aux tiers et aux places moyennes : une couleur garde
- * toujours le même sens. Chaque ton correspond à un token de couleur (voir perf.module.css).
+ * L'échelle de performance unique du site : huit tons, du prisme (le meilleur) au plus effacé. Places, tiers et
+ * notes la partagent, pour qu'une couleur garde toujours le même sens. Toujours doublée d'un chiffre ou d'une lettre.
  */
-export type FillTone =
-  | 'goldPale'
-  | 'gold'
-  | 'violetPale'
-  | 'violet'
-  | 'violetDeep'
-  | 'blue'
-  | 'sky'
-  | 'slate1'
-  | 'slate2'
-  | 'slate3'
-  | 'slate4'
-  | 'slate5';
+import type { Tier } from '@spatgg/stats';
 
-export type TextTone = 'gold' | 'violet' | 'blue' | 'faint';
+export type Tone = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type { Tier };
 
-export type Place = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export const placeTone = (place: number): Tone => Math.min(Math.max(Math.round(place), 1), 8) as Tone;
+
+const TIER: Record<Tier, Tone> = { S: 1, A: 2, B: 4, C: 5, D: 8 };
+export const tierTone = (tier: Tier): Tone => TIER[tier];
+
+/** Seuils du classement des compos (TIER_LIMITS de packages/stats), appliqués à toute place moyenne. */
+export function averageTier(average: number): Tier {
+  if (average <= 4.3) return 'S';
+  if (average <= 4.4) return 'A';
+  if (average <= 4.6) return 'B';
+  if (average <= 4.9) return 'C';
+  return 'D';
+}
+
 export const GRADES = ['F', 'D', 'C', 'B', 'A', 'A+', 'S', 'S+', 'S++'] as const;
 export type Grade = (typeof GRADES)[number];
-export const TIERS = ['S', 'A', 'B', 'C', 'D'] as const;
-export type Tier = (typeof TIERS)[number];
 
-const PLACE: Record<Place, FillTone> = {
-  1: 'gold',
-  2: 'violetPale',
-  3: 'violet',
-  4: 'blue',
-  5: 'slate2',
-  6: 'slate3',
-  7: 'slate4',
-  8: 'slate5',
+/** Part de joueurs battus à partir de laquelle on a la note. */
+const GRADE_FLOOR: Record<Grade, number> = {
+  F: 0,
+  D: 0.1,
+  C: 0.25,
+  B: 0.45,
+  A: 0.65,
+  'A+': 0.78,
+  S: 0.88,
+  'S+': 0.95,
+  'S++': 0.99,
 };
 
-const GRADE: Record<Grade, FillTone> = {
-  'S++': 'goldPale',
-  'S+': 'gold',
-  S: 'gold',
-  'A+': 'violet',
-  A: 'violetDeep',
-  B: 'sky',
-  C: 'slate1',
-  D: 'slate3',
-  F: 'slate5',
-};
-
-/** Tiers de compo : S à C viennent de la charte ; D (cité par le cahier des charges) suit la note D. */
-const TIER: Record<Tier, FillTone> = {
-  S: 'gold',
-  A: 'violet',
-  B: 'blue',
-  C: 'slate1',
-  D: 'slate3',
-};
-
-export const placeTone = (place: Place): FillTone => PLACE[place];
-export const gradeTone = (grade: Grade): FillTone => GRADE[grade];
-export const tierTone = (tier: Tier): FillTone => TIER[tier];
-
-/**
- * Couleur d'une place moyenne (4,5 = moyenne globale). Seuils repris des maquettes :
- * moins de 3,6 élite, moins de 4,0 très bon, moins de 4,4 correct, sinon faible.
- */
-export function averageTone(average: number): TextTone {
-  if (average < 3.6) return 'gold';
-  if (average < 4.0) return 'violet';
-  if (average < 4.4) return 'blue';
-  return 'faint';
+/** Note d'un joueur sur un axe : `share` = part des joueurs de comparaison qui font moins bien (0 à 1). */
+export function gradeOf(share: number): Grade {
+  return [...GRADES].reverse().find((grade) => share >= GRADE_FLOOR[grade]) ?? 'F';
 }
+
+const GRADE: Record<Grade, Tone> = { 'S++': 1, 'S+': 1, S: 1, 'A+': 2, A: 2, B: 4, C: 5, D: 6, F: 8 };
+export const gradeTone = (grade: Grade): Tone => GRADE[grade];

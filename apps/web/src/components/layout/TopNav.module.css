@@ -2,33 +2,41 @@
   display: none;
 }
 
-/* Liens posés directement sur le verre de l'en-tête (plus de capsule autour). */
 @media (min-width: 1024px) {
   .nav {
     display: flex;
     gap: var(--space-1);
+    height: 100%;
   }
 }
 
 .link {
+  position: relative;
   display: flex;
   align-items: center;
-  min-height: var(--control-height);
   padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
-  text-decoration: none;
-  font: var(--type-body);
-  font-weight: 500;
   color: var(--ink-muted);
+  font: var(--type-strong);
+  text-decoration: none;
 }
 
 .link:hover {
   color: var(--ink);
-  background: var(--glass-fill);
 }
 
+/* Page en cours : un trait de lumière sous le nom, collé au bord de l'en-tête. */
 .link[aria-current='page'] {
-  font-weight: 600;
   color: var(--ink);
-  background: var(--glass-fill-strong);
+}
+
+.link[aria-current='page']::after {
+  position: absolute;
+  inset: auto var(--space-3) 0;
+  height: var(--border-thick);
+  background: var(--light-cyan);
+  content: '';
+}
+
+.link:focus-visible {
+  outline-offset: calc(-1 * var(--border-thick));
 }

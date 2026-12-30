@@ -1,0 +1,52 @@
+import type { CSSProperties } from 'react';
+import { Stars } from '@/components/stage/Stars';
+import { Link } from '@/i18n/navigation';
+import { BOARD_COLS, BOARD_ROWS } from '@/lib/board-layout';
+import type { SeatView } from '@/lib/comp-sheet';
+import { unitHref } from '@/lib/slugs';
+import styles from './HexBoard.module.css';
+
+const CELLS = Array.from({ length: BOARD_ROWS * BOARD_COLS }, (_, i) => ({ row: Math.floor(i / BOARD_COLS), col: i % BOARD_COLS }));
+const at = (row: number, col: number) => ({ '--row': row, '--col': col + (row % 2) / 2 }) as CSSProperties;
+
+/** Plateau de 4 rangées de 7 cases, comme en jeu : la rangée du haut fait face à l'adversaire. */
+export function HexBoard({ units, label }: { units: SeatView[]; label: string }) {
+  return (
+    <div className={styles.frame}>
+      <div className={styles.board}>
+        <div aria-hidden="true">
+          {CELLS.map(({ row, col }) => (
+            <span key={`${row}-${col}`} className={styles.cell} style={at(row, col)} />
+          ))}
+        </div>
+        <ul aria-label={label}>
+          {units.map(({ unit, stars, items, row, col }, i) => (
+            <li key={`${unit.id}-${i}`} className={styles.seat} style={at(row, col)} data-cost={unit.cost > 5 ? 7 : unit.cost}>
+              <Link href={unitHref(unit.id)} className={styles.unit} data-tip={`unit:${unit.id}`}>
+                <span className={styles.hex}>
+                  <img src={unit.icon} alt={unit.name} width={128} height={128} decoding="async" />
+                </span>
+                <Stars count={stars} className={styles.stars} />
+              </Link>
+              {items.length ? (
+                <span className={styles.items}>
+                  {items.map((item, k) => (
+                    <img
+                      key={`${item.id}-${k}`}
+                      src={item.icon}
+                      alt={item.name}
+                      width={64}
+                      height={64}
+                      decoding="async"
+                      data-tip={`item:${item.id}`}
+                    />
+                  ))}
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}

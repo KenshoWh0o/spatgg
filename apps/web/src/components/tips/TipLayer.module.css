@@ -1,168 +1,98 @@
 /*
- * Infobulle (TipLayer) : panneau plein, sans verre (charte Prisme 2 : les chiffres sont toujours sur fond plein).
- * Position fixe posée en JS (placeTip) ; --tip-gap est l'écart avec l'élément et avec les bords de l'écran.
+ * Infobulle (TipLayer) : panneau plein, posé en JS (placeTip) ; --tip-gap est l'écart avec l'élément et avec les
+ * bords de l'écran.
  */
 .tip {
   --tip-gap: var(--space-2);
 
   position: fixed;
+  z-index: 60;
   top: 0;
   left: 0;
-  z-index: 40;
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   width: max-content;
   max-width: min(var(--tip-width), 100% - 2 * var(--tip-gap));
-  padding: var(--space-3);
-  border: var(--border-hairline) solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  background: var(--surface-panel);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-deep);
   box-shadow: var(--shadow-float);
-  color: var(--ink-soft);
+  color: var(--ink-muted);
   font: var(--type-label);
 }
 
 .head {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-}
-
-.title {
-  display: grid;
-  gap: var(--border-thick);
-  min-width: 0;
+  gap: var(--space-3);
 }
 
 .name {
   color: var(--ink);
-  font: var(--type-title);
+  font: var(--type-title-s);
 }
 
 .sub {
   color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
-/* Portrait bordé de la couleur du coût (dégradé pour le coût 7), comme UnitIcon. */
-.portrait {
-  --cost: var(--cost-1);
-
-  flex: none;
-  padding: var(--border-thick);
-  border-radius: var(--radius-sm);
-  background: var(--cost);
-}
-
-.portrait[data-cost='2'] {
-  --cost: var(--cost-2);
-}
-
-.portrait[data-cost='3'] {
-  --cost: var(--cost-3);
-}
-
-.portrait[data-cost='4'] {
-  --cost: var(--cost-4);
-}
-
-.portrait[data-cost='5'] {
-  --cost: var(--cost-5);
-}
-
-.portrait[data-cost='7'] {
-  --cost: var(--cost-7);
-}
-
-.portrait img {
-  display: block;
-  width: var(--unit-card);
-  height: var(--unit-card);
-  border-radius: calc(var(--radius-sm) - var(--border-thick));
-  object-fit: cover;
-}
-
-.icon,
-.badge {
-  flex: none;
-  width: var(--unit-card);
-  height: var(--unit-card);
-  border-radius: var(--radius-sm);
-}
-
-/* Icône de trait : glyphe blanc sur un fond neutre (le palier atteint n'a pas de sens hors d'un plateau). */
-.badge {
-  display: grid;
-  place-items: center;
-  background: var(--surface-raised);
-}
-
-.badge img {
-  width: 70%;
-  height: 70%;
-}
-
-.chips,
-.tiers {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chips {
-  gap: var(--space-1) var(--space-3);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--ink-muted);
-}
-
-.chipIcon,
-.part {
-  width: var(--unit-item);
-  height: var(--unit-item);
-}
-
-.recipe {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--ink-subtle);
+.strong {
+  color: var(--ink);
+  font: var(--type-label);
+  font-weight: var(--type-strong-weight);
 }
 
 .text {
-  margin: 0;
   color: var(--ink-muted);
-  font-weight: var(--type-body-weight);
 }
 
-/* Paliers d'un trait, aux couleurs du jeu : 1 bronze, 2 argent, 3 unique, 4 or, 5 chromatique. */
-.tiers {
+.ability {
+  display: grid;
   gap: var(--space-1);
 }
 
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.traits li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+/* Palier d'un trait, aux couleurs du jeu : 1 bronze, 2 argent, 3 unique, 4 or, 5 chromatique. */
 .tier {
-  padding: 0 var(--space-2);
+  min-width: var(--trait-size);
+  padding: 0 var(--space-1);
   border-radius: var(--radius-xs);
-  background: var(--glass-fill-strong);
-  color: var(--ink);
-  font-weight: var(--type-title-weight);
-}
-
-.tier[data-style='1'],
-.tier[data-style='2'],
-.tier[data-style='3'],
-.tier[data-style='4'],
-.tier[data-style='5'] {
-  color: var(--surface-base);
-}
-
-.tier[data-style='1'] {
   background: var(--trait-bronze);
+  color: var(--on-trait);
+  font: var(--type-figure-s);
+  text-align: center;
 }
 
 .tier[data-style='2'] {
@@ -177,7 +107,8 @@
   background: var(--trait-gold);
 }
 
-.tier[data-style='5'] {
+.tier[data-style='5'],
+.tier[data-style='6'] {
   background: var(--trait-chromatic);
 }
 

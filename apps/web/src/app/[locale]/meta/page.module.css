@@ -1,466 +1,116 @@
-/* Colonne des lettres de tier sur ordinateur ; les colonnes du tableau viennent de CompRow (compTableClass). */
-.page {
-  --tier-column: calc(var(--touch-target) * 1.75);
-}
-
-.empty {
-  margin-top: var(--space-6);
-  color: var(--ink-muted);
-}
-
-/* Recherche, puis le filtre de style ; sur ordinateur, sur une seule ligne. */
-.toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-}
-
-@media (min-width: 1024px) {
-  .toolbar {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
-
-/* Puces de filtre : de vrais boutons radio (charte : Chip), qui défilent en largeur si l'écran est étroit. */
-.filter {
-  display: flex;
-  gap: var(--space-2);
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.chipOption,
-.sortOption {
-  position: relative;
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  min-height: var(--touch-target);
-}
-
-.chipInput {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.chip,
-.sortLabel {
-  display: inline-flex;
-  align-items: center;
-  height: var(--chip-height);
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-pill);
-  border: var(--border-hairline) solid var(--glass-border);
-  color: var(--ink-muted);
-  font: var(--type-body);
-  font-size: var(--chip-font);
-  font-weight: 500;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.chipInput:checked + .chip,
-.chipInput:checked + .sortLabel {
-  border-color: var(--glass-highlight);
-  background: var(--glass-fill-strong);
-  color: var(--ink);
-}
-
-.chipInput:focus-visible + .chip,
-.chipInput:focus-visible + .sortLabel {
-  outline: var(--border-thick) solid var(--perf-violet);
-  outline-offset: var(--border-thick);
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
-
-/* Lecture des chiffres : ce que veut dire le ± qui suit chaque place moyenne. */
-.legend {
-  font: var(--type-label);
-  color: var(--ink-subtle);
-}
-
 /*
- * Tri. Mobile : « Trier par » puis quatre puces. Ordinateur : les mêmes boutons radio deviennent les en-têtes
- * des colonnes de chiffres, alignés sur les lignes (mêmes colonnes, même marge que la colonne des tiers).
+ * Sur téléphone, ces blocs sont frères de la liste (MetaShell : display: contents) : le titre passe avant elle,
+ * le reste après.
  */
-.columns {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.sortTitle {
-  flex: none;
-  font: var(--type-label);
-  color: var(--ink-subtle);
-}
-
-.headComp,
-.headUnits,
-.headCode {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .columns {
-    display: grid;
-    grid-template-columns: var(--meta-columns);
-    grid-template-areas: var(--meta-head);
-    column-gap: var(--space-3);
-    overflow: visible;
-    margin-left: calc(var(--tier-column) + var(--space-4));
-    padding: 0 var(--space-3);
-    border: var(--border-hairline) solid transparent;
-    font: var(--type-label);
-    color: var(--ink-subtle);
-  }
-
-  .sortTitle {
-    display: none;
-  }
-
-  .headComp {
-    display: block;
-    grid-area: main;
-  }
-
-  .headCode {
-    display: block;
-    grid-area: copy;
-    text-align: center;
-  }
-
-  .sortOption {
-    justify-content: flex-end;
-  }
-
-  .sortOption[data-sort='avg'] { grid-area: average; }
-  .sortOption[data-sort='top4'] { grid-area: top4; }
-  .sortOption[data-sort='win'] { grid-area: win; }
-  .sortOption[data-sort='play'] { grid-area: play; }
-
-  .sortLabel {
-    height: auto;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    font: var(--type-label);
-    color: var(--ink-subtle);
-  }
-
-  .chipInput:checked + .sortLabel {
-    background: none;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .chipInput:checked + .sortLabel::after {
-    content: ' ▾';
-  }
-}
-
-@media (min-width: 1280px) {
-  .headUnits {
-    display: block;
-    grid-area: units;
-  }
-}
-
-.groups {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.group {
-  scroll-margin-top: var(--sticky-top);
-}
-
-.rows {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/*
- * L'élément marquant de la page : la lettre du tier, géante, en Archivo étroite. Mobile : en-tête de section
- * collé sous l'en-tête du site, fond plein, sur toute la largeur de l'écran.
- */
-.tierHead {
-  position: sticky;
-  top: var(--header-height);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0 calc(var(--gutter) * -1) var(--space-2);
-  padding: 0 var(--gutter);
-  border-bottom: var(--border-hairline) solid var(--divider);
-  background: var(--surface-base);
-}
-
-.tierTitle {
-  margin: 0;
-  font: var(--type-title);
-  color: var(--ink-soft);
-}
-
-.letter {
-  display: block;
-  font: var(--type-tier-xl);
-  letter-spacing: var(--type-tier-xl-tracking);
-  color: var(--ink-subtle);
-}
-
-.letter[data-tier='S'] { color: var(--perf-gold); }
-.letter[data-tier='A'] { color: var(--perf-violet); }
-.letter[data-tier='B'] { color: var(--perf-blue); }
-.letter[data-tier='C'] { color: var(--ink-muted); }
-
-.tierNote {
-  margin: 0;
-  font: var(--type-label);
-  color: var(--ink-subtle);
-}
-
-/* Ordinateur : colonne collante à gauche des compos du tier ; la lettre suit la lecture jusqu'au tier suivant. */
-@media (min-width: 1024px) {
-  .group {
-    display: grid;
-    grid-template-columns: var(--tier-column) minmax(0, 1fr);
-    align-items: start;
-    column-gap: var(--space-4);
-  }
-
-  .tierHead {
-    top: var(--sticky-top);
-    z-index: auto;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-  }
-
-  .tierNote {
-    font: var(--type-micro);
-  }
-}
-
-/*
- * Trié par une autre colonne, la liste n'est plus rangée par tier : les groupes s'effacent (display: contents),
- * les lettres aussi, et les rangs calculés par la page ordonnent les lignes.
- */
-.page:has(input[name='sort']:not([value='avg']):checked) :is(.group, .rows) {
-  display: contents;
-}
-
-.page:has(input[name='sort']:not([value='avg']):checked) .tierHead {
-  display: none;
-}
-
-.page:has(input[name='sort']:not([value='avg']):checked) .groups {
-  gap: var(--space-2);
-}
-
-@media (min-width: 1024px) {
-  .page:has(input[name='sort']:not([value='avg']):checked) .groups {
-    padding-left: calc(var(--tier-column) + var(--space-4));
-  }
-}
-
-.page:has(input[name='sort'][value='top4']:checked) .item {
-  order: var(--by-top4);
-}
-
-.page:has(input[name='sort'][value='win']:checked) .item {
-  order: var(--by-win);
-}
-
-.page:has(input[name='sort'][value='play']:checked) .item {
-  order: var(--by-play);
-}
-
-/*
- * Sans les groupes, chaque ligne reprend la lettre de son tier (les compos rares n'en ont pas). Mobile : pastille
- * sur le coin du portrait. Ordinateur : lettre dans la colonne des tiers, à gauche de la ligne. Les lecteurs
- * d'écran entendent « Tier S » (texte de remplacement après « / »).
- */
-.page:has(input[name='sort']:not([value='avg']):checked) .item[data-tier-label] {
-  position: relative;
-}
-
-.page:has(input[name='sort']:not([value='avg']):checked) .item[data-tier-label]::before {
-  content: attr(data-tier);
-  content: attr(data-tier) / attr(data-tier-label);
-  position: absolute;
-  top: var(--space-1);
-  left: var(--space-1);
-  z-index: 1;
+.head {
   display: grid;
-  place-items: center;
-  min-width: var(--tile-sm);
-  height: var(--tile-sm);
-  border: var(--border-hairline) solid var(--divider);
-  border-radius: var(--radius-sm);
-  background: var(--surface-base);
-  font: var(--type-tile);
-  color: var(--tier-ink, var(--ink-subtle));
-  pointer-events: none;
+  gap: var(--space-2);
+  order: 0;
+  padding-block: var(--space-6) var(--space-5);
 }
 
-.item[data-tier='S'] { --tier-ink: var(--perf-gold); }
-.item[data-tier='A'] { --tier-ink: var(--perf-violet); }
-.item[data-tier='B'] { --tier-ink: var(--perf-blue); }
-.item[data-tier='C'] { --tier-ink: var(--ink-muted); }
-
-@media (min-width: 1024px) {
-  .page:has(input[name='sort']:not([value='avg']):checked) .item[data-tier-label]::before {
-    top: 50%;
-    right: calc(100% + var(--space-4));
-    left: auto;
-    display: block;
-    width: var(--tier-column);
-    height: auto;
-    border: 0;
-    background: none;
-    font: var(--type-display-l);
-    translate: 0 -50%;
-  }
+.head h1 {
+  font: var(--type-title-xl);
+  letter-spacing: var(--type-title-xl-tracking);
 }
 
-/*
- * Tiers C et D, compos trop rares : masqués jusqu'au clic sur le bouton sous la liste, ou pendant une
- * recherche (le champ de MetaSearch n'est plus vide : son texte d'exemple n'est plus affiché). Ils ne sont
- * dans la page qu'une fois demandés (LowTiers) ; ensuite, cette règle les cache et les montre.
- */
-.page:not(:has(.moreInput:checked, input[data-meta-search]:not(:placeholder-shown)))
-  :is(.group, .item):is([data-tier='C'], [data-tier='D'], [data-tier='rare']) {
-  display: none;
+.lead {
+  color: var(--ink);
+  font: var(--type-lead);
 }
 
-.page:has(input[data-meta-search]:not(:placeholder-shown)) .more {
-  display: none;
-}
-
-.more {
-  position: relative;
-  display: inline-flex;
-  align-self: center;
-  align-items: center;
-  min-height: var(--touch-target);
-  margin-top: var(--space-3);
-  padding: 0 var(--space-5);
-  border-radius: var(--radius-pill);
-  border: var(--border-hairline) solid var(--glass-border);
-  background: var(--glass-fill);
+.quiet {
+  color: var(--ink-subtle);
   font: var(--type-label);
-  font-weight: 600;
-  color: var(--ink-soft);
-  cursor: pointer;
 }
 
-.moreInput {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
+.map,
+.section {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  order: 2;
+  padding-block-start: var(--space-8);
 }
 
-.more:has(.moreInput:focus-visible) {
-  outline: var(--border-thick) solid var(--perf-violet);
-  outline-offset: var(--border-thick);
+.map h2,
+.section h2 {
+  font: var(--type-title-m);
 }
 
-.moreInput:checked ~ .moreShow,
-.moreInput:not(:checked) ~ .moreHide {
-  display: none;
+.section h3 {
+  padding-block-end: var(--space-2);
+  color: var(--ink-muted);
+  font: var(--type-title-s);
 }
 
-/*
- * Tiers bas chargés à la demande (LowTiers) : leur conteneur ne compte pas dans la mise en page, leurs groupes
- * se rangent comme ceux de S, A et B. La ligne de chargement ou d'échec vient après eux ; triée par une autre
- * colonne, la liste la garde en bas (--rank-end : un rang de plus que la dernière compo).
- */
-.lowTiers {
-  display: contents;
-}
-
-.lowStatus {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0;
-  font: var(--type-label);
+.text {
+  max-width: var(--reading-max);
   color: var(--ink-muted);
 }
 
-.page:has(input[name='sort']:not([value='avg']):checked) .lowStatus {
-  order: var(--rank-end);
+.sides {
+  display: grid;
+  gap: var(--space-5) var(--space-8);
 }
 
-.retry {
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  border: var(--border-hairline) solid var(--glass-border);
-  border-radius: var(--radius-pill);
-  background: var(--glass-fill);
-  font: var(--type-label);
-  font-weight: 600;
-  color: var(--ink-soft);
-  cursor: pointer;
+.move {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2) var(--space-1) 0;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.retry:focus-visible {
-  outline: var(--border-thick) solid var(--perf-violet);
-  outline-offset: var(--border-thick);
+.move:hover {
+  background: var(--surface-panel);
 }
 
-/* Sans JavaScript, rien ne peut charger les tiers bas : pas de bouton pour les afficher. */
-@media (scripting: none) {
-  .more {
+.moveName {
+  overflow: hidden;
+  font: var(--type-title-s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moveName span,
+.moveFrom {
+  color: var(--ink-muted);
+}
+
+.moveFrom {
+  font: var(--type-figure-s);
+}
+
+.moveTo {
+  font: var(--type-figure-m);
+}
+
+.moveTo[data-way='up'] {
+  color: var(--gain);
+}
+
+.moveTo[data-way='down'] {
+  color: var(--loss);
+}
+
+@media (min-width: 720px) {
+  .sides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  .map {
     display: none;
   }
 }
 
-/* Filtre sans script : le bouton coché masque les autres styles, puis les tiers restés vides. */
-.page:has(input[name='style'][value='level8']:checked) .item:not([data-style='level8']),
-.page:has(input[name='style'][value='level9']:checked) .item:not([data-style='level9']),
-.page:has(input[name='style'][value='reroll']:checked) .item:not([data-style='reroll']),
-.page:has(input[name='style'][value='hybrid']:checked) .item:not([data-style='hybrid']),
-.page:has(input[name='style'][value='level8']:checked) .group:not([data-styles~='level8']),
-.page:has(input[name='style'][value='level9']:checked) .group:not([data-styles~='level9']),
-.page:has(input[name='style'][value='reroll']:checked) .group:not([data-styles~='reroll']),
-.page:has(input[name='style'][value='hybrid']:checked) .group:not([data-styles~='hybrid']) {
-  display: none;
+@media (min-width: 1100px) {
+  .map {
+    padding-block-start: var(--space-3);
+  }
 }

@@ -1,116 +1,32 @@
 .copy {
   position: relative;
-  display: inline-flex;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-grid;
   gap: var(--space-2);
-  min-width: var(--touch-target);
-  min-height: var(--touch-target);
-  margin: 0;
-  border: var(--border-hairline) solid transparent;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--ink-muted);
-  font: var(--type-label);
-  font-weight: 600;
-  cursor: pointer;
 }
 
-.button:hover {
-  background: var(--glass-fill-strong);
-  color: var(--ink);
-}
-
-.button:focus-visible {
-  outline: var(--border-thick) solid var(--perf-violet);
-  outline-offset: var(--border-hairline);
-}
-
-/* Sans code connu : visible, mais éteint ; la raison est dans l'infobulle, dans la bulle au clic et sous le bouton de la fiche. */
-.button[aria-disabled='true'] {
-  color: var(--ink-faint);
-  cursor: not-allowed;
-}
-
-.button[aria-disabled='true']:hover {
-  background: transparent;
-  color: var(--ink-faint);
-}
-
-.glyph {
-  width: calc(var(--icon-ui) - var(--space-1));
-  height: calc(var(--icon-ui) - var(--space-1));
-}
-
-/*
- * Variante avec texte (fiche compo) : un vrai bouton bordé sur fond plein, qui prend la largeur de son
- * conteneur (toute la largeur sur mobile, celle de son texte à côté des chiffres sur ordinateur).
- */
-.full {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.full .button {
-  padding: 0 var(--space-4);
-  border-color: var(--glass-border);
-  background: var(--surface-raised);
-  color: var(--ink);
-}
-
-.full .button:not([aria-disabled='true']):hover {
-  border-color: var(--glass-highlight);
-  box-shadow: var(--shadow-glass-active);
-}
-
-.full .button[aria-disabled='true'] {
-  background: transparent;
-  color: var(--ink-faint);
-}
-
-/* Pourquoi le code manque, en clair sous le bouton de la fiche. */
 .reason {
-  font: var(--type-micro);
-  color: var(--ink-subtle);
+  max-width: var(--tip-width);
+  color: var(--ink-muted);
+  font: var(--type-small);
 }
 
-/*
- * Bulle de résultat, à gauche du bouton : vide, elle reste dans la page (la région est déjà là quand le
- * texte arrive, donc les lecteurs d'écran l'annoncent) mais ne se voit pas.
- */
+/* Le résultat s'affiche au-dessus du bouton, sans déplacer la page. */
 .status {
   position: absolute;
-  top: 50%;
-  right: calc(100% + var(--space-1));
-  z-index: 2;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--surface-raised);
-  box-shadow: var(--shadow-float);
-  color: var(--ink);
-  font: var(--type-label);
-  font-weight: 600;
+  z-index: 5;
+  inset: auto auto calc(100% + var(--space-2)) 0;
   width: max-content;
-  max-width: calc(var(--touch-target) * 6);
+  max-width: min(var(--tip-width), 86vw);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--on-prism);
+  font: var(--type-label);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-50%);
+  transition: opacity 140ms;
 }
 
-.status:not(:empty) {
+.status[data-shown] {
   opacity: 1;
-}
-
-/* La variante avec texte montre la bulle au-dessus de son bouton, aligné à gauche. */
-.full .status {
-  top: auto;
-  right: auto;
-  bottom: calc(100% + var(--space-1));
-  left: 0;
-  transform: none;
 }

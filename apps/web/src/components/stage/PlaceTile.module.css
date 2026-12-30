@@ -1,0 +1,58 @@
+.tile {
+  --side: var(--tile-md);
+
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--side);
+  height: var(--side);
+  border-radius: var(--radius-sm);
+  background: var(--tone-5);
+  color: var(--ink);
+  font: var(--type-figure-m);
+}
+
+.sm {
+  --side: var(--tile-sm);
+
+  border-radius: var(--radius-xs);
+  font: var(--type-figure-s);
+}
+
+.lg {
+  --side: var(--tile-lg);
+
+  font: var(--type-figure-l);
+}
+
+.tile[data-tone='1'] {
+  background: var(--gradient-prism);
+  color: var(--on-prism);
+}
+
+.tile[data-tone='2'] {
+  background: var(--tone-2);
+  color: var(--on-prism);
+}
+
+.tile[data-tone='3'] {
+  background: var(--tone-3);
+  color: var(--on-prism);
+}
+
+.tile[data-tone='4'] {
+  background: var(--tone-4);
+  color: var(--on-prism);
+}
+
+.tile[data-tone='6'] {
+  background: var(--tone-6);
+}
+
+.tile[data-tone='7'] {
+  background: var(--tone-7);
+}
+
+.tile[data-tone='8'] {
+  background: var(--tone-8);
+}

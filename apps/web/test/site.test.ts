@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { INDEXABLE, robotsFile, siteUrl, sitemapEntries } from '@/lib/site';
-import { compSlug, stats } from '@/lib/stats';
+import { stats } from '@/lib/comps';
+import { itemHref, traitHref, unitHref } from '@/lib/slugs';
 
 describe('adresse publique du site', () => {
   it('prend SITE_URL quand on la donne, sans barre finale', () => {
@@ -49,17 +50,18 @@ describe('plan du site', () => {
     expect(urls.length).toBe(new Set(urls).size);
   });
 
-  it('liste la fiche de chaque compo, chaque catégorie des stats, les emblèmes et les outils', () => {
-    for (const comp of stats.comps) expect(urls).toContain(`https://s.example/meta/${compSlug(comp)}`);
-    for (const path of ['/stats', '/stats/champions', '/stats/traits', '/stats/emblems', '/stats/unlocks', '/emblems']) {
-      expect(urls).toContain(`https://s.example${path}`);
-    }
-    for (const tool of ['planner', 'items', 'reroll', 'encounters']) expect(urls).toContain(`https://s.example/tools/${tool}`);
-    expect(urls).not.toContain('https://s.example/stats/items');
+  it('liste chaque page : compos, joueurs, stats et leurs fiches, patch, outils, données', () => {
+    for (const comp of stats.comps) expect(urls).toContain(`https://s.example/meta/${comp.id}`);
+    for (const unit of stats.units) expect(urls).toContain(`https://s.example${unitHref(unit.id)}`);
+    for (const item of stats.items) expect(urls).toContain(`https://s.example${itemHref(item.id)}`);
+    for (const trait of stats.traits) expect(urls).toContain(`https://s.example${traitHref(trait.id)}`);
+    const pages = ['/have', '/players', '/stats', '/stats/items', '/stats/traits', '/stats/augments', '/patch', '/tools', '/about'];
+    for (const path of pages) expect(urls).toContain(`https://s.example${path}`);
+    for (const tool of ['planner', 'items', 'reroll', 'openings']) expect(urls).toContain(`https://s.example/tools/${tool}`);
   });
 
-  it('laisse de côté le profil (pas encore ouvert) et la page interne de la charte', () => {
-    expect(urls.some((u) => u.includes('/profile') || u.includes('/dev/'))).toBe(false);
+  it('laisse de côté les profils de joueurs et la page interne de la charte', () => {
+    expect(urls.some((u) => u.includes('/players/') || u.includes('/dev/'))).toBe(false);
   });
 
   it('date les pages de chiffres du dernier calcul des stats, sans date inventée pour les autres', () => {

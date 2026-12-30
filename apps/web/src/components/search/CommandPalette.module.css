@@ -1,34 +1,31 @@
-/* Fenêtre posée en haut de l'écran, au-dessus de tout (couche supérieure du <dialog> modal). */
 .dialog {
-  width: min(100% - 2 * var(--space-2), var(--content-narrow));
+  width: min(100% - 2 * var(--space-3), var(--dialog-width));
   max-width: none;
-  max-height: calc(100dvh - 2 * var(--space-2));
-  margin: var(--space-2) auto auto;
+  max-height: none;
+  margin: var(--space-3) auto auto;
   padding: 0;
-  border: none;
-  background: none;
+  border: 0;
+  background: transparent;
   color: var(--ink);
 }
 
-@media (min-width: 768px) {
-  .dialog {
-    max-height: calc(100dvh - 2 * var(--header-height));
-    margin-top: var(--header-height);
-  }
+.dialog::backdrop {
+  background: var(--surface-veil);
 }
 
-.dialog::backdrop {
-  background: color-mix(in srgb, var(--surface-base) 72%, transparent);
-  backdrop-filter: blur(var(--blur-glass));
+@media (min-width: 640px) {
+  .dialog {
+    margin-block-start: 12vh;
+  }
 }
 
 .panel {
   display: flex;
   flex-direction: column;
-  max-height: inherit;
   overflow: hidden;
-  border: var(--border-hairline) solid var(--glass-border);
-  border-radius: var(--radius-2xl);
+  max-height: min(76vh, 100%);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--radius-lg);
   background: var(--surface-panel);
   box-shadow: var(--shadow-float);
 }
@@ -36,160 +33,185 @@
 .field {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
-  border-bottom: var(--border-hairline) solid var(--divider);
-}
-
-.fieldIcon {
-  flex: none;
+  border-block-end: var(--border-hairline) solid var(--line);
   color: var(--ink-subtle);
 }
 
 .input {
   flex: 1;
   min-width: 0;
-  min-height: var(--touch-target);
-  border: none;
-  background: none;
-  font: var(--type-title);
-  font-weight: 500;
-}
-
-/* Le champ est le seul élément actif de la palette, son curseur suffit : pas de cadre de focus en plus. */
-.input:focus-visible {
-  outline: none;
+  min-height: var(--control-height);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: var(--type-lead);
 }
 
 .input::placeholder {
   color: var(--ink-subtle);
+  opacity: 1;
 }
 
 .close {
   display: grid;
   place-items: center;
-  flex: none;
   width: var(--touch-target);
   height: var(--touch-target);
-  padding: 0;
-  border: none;
+  border: 0;
   border-radius: var(--radius-md);
-  background: none;
+  background: transparent;
   color: var(--ink-muted);
-  cursor: pointer;
 }
 
 .close:hover {
+  background: var(--surface-raised);
   color: var(--ink);
-  background: var(--glass-fill);
 }
 
 .body {
   overflow-y: auto;
-  overscroll-behavior: contain;
   padding: var(--space-2);
 }
 
 .status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  justify-items: start;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-2);
+  padding: var(--space-4);
   color: var(--ink-muted);
 }
 
-.retry {
-  min-height: var(--control-height);
-  padding: 0 var(--space-4);
-  border: var(--border-hairline) solid var(--glass-border);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  font-weight: 600;
-  cursor: pointer;
-}
-
 .heading {
-  padding: var(--space-2) var(--space-2) var(--space-1);
-  font: var(--type-label);
+  padding: var(--space-2) var(--space-3) var(--space-1);
   color: var(--ink-subtle);
-}
-
-.list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  font: var(--type-label);
 }
 
 .option {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: var(--touch-target);
-  padding: var(--space-2);
+  min-height: var(--control-height);
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-md);
   cursor: pointer;
 }
 
 .option[aria-selected='true'] {
-  background: var(--surface-raised);
+  background: var(--surface-hover);
 }
 
-.image,
-.glyph {
+.visual {
+  --cost: transparent;
+
   display: grid;
   place-items: center;
   flex: none;
-  width: var(--stat-icon);
-  height: var(--stat-icon);
+  overflow: hidden;
+  width: var(--portrait-sm);
+  height: var(--portrait-sm);
   border-radius: var(--radius-sm);
-  object-fit: cover;
-}
-
-.glyph {
-  background: var(--glass-fill);
+  background: var(--surface-raised);
   color: var(--ink-muted);
 }
 
+.visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visual[data-kind='trait'] img {
+  width: 68%;
+  height: 68%;
+}
+
+/* Champion ou compo : la bordure porte la couleur du coût, comme partout sur le site. */
+.visual[data-cost] {
+  padding: var(--border-thick);
+  background: var(--cost);
+}
+
+.visual[data-cost] img {
+  border-radius: calc(var(--radius-sm) - var(--border-thick));
+}
+
+.visual[data-cost='1'] {
+  --cost: var(--cost-1);
+}
+
+.visual[data-cost='2'] {
+  --cost: var(--cost-2);
+}
+
+.visual[data-cost='3'] {
+  --cost: var(--cost-3);
+}
+
+.visual[data-cost='4'] {
+  --cost: var(--cost-4);
+}
+
+.visual[data-cost='5'] {
+  --cost: var(--cost-5);
+}
+
+.visual[data-cost='7'] {
+  --cost: var(--cost-7);
+}
+
 .text {
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-direction: column;
   min-width: 0;
 }
 
-.label {
+.label,
+.sub {
   overflow: hidden;
-  font: var(--type-body);
-  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.label {
+  font: var(--type-strong);
 }
 
 .sub {
-  overflow: hidden;
-  font: var(--type-label);
   color: var(--ink-subtle);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font: var(--type-small);
 }
 
 .kind {
-  flex: none;
-  font: var(--type-micro);
   color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.places {
+  display: flex;
+  gap: var(--border-thick);
 }
 
 .hint {
+  display: none;
   padding: var(--space-2) var(--space-4);
-  border-top: var(--border-hairline) solid var(--divider);
-  font: var(--type-micro);
+  border-block-start: var(--border-hairline) solid var(--line);
   color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
-/* Sans clavier physique (écran tactile), les touches ne servent à rien : on n'en parle pas. */
-@media (hover: none) {
+@media (hover: hover) and (min-width: 640px) {
   .hint {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .places > :nth-child(n + 4) {
     display: none;
   }
 }

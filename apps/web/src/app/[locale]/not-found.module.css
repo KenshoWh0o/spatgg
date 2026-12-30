@@ -1,0 +1,17 @@
+.page {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  padding-block: var(--space-10);
+}
+
+.page h1 {
+  font: var(--type-title-xl);
+  letter-spacing: var(--type-title-xl-tracking);
+}
+
+.page p {
+  max-width: var(--reading-max);
+  color: var(--ink-muted);
+  font: var(--type-lead);
+}

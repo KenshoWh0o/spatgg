@@ -1,0 +1,75 @@
+.trait {
+  --side: var(--trait-size);
+  --fill: var(--surface-raised);
+  --sign: var(--ink-subtle);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+}
+
+.lg {
+  --side: var(--trait-size-lg);
+
+  gap: var(--space-2);
+}
+
+.trait[data-style='1'] {
+  --fill: var(--trait-bronze);
+  --sign: var(--on-trait);
+}
+
+.trait[data-style='2'] {
+  --fill: var(--trait-silver);
+  --sign: var(--on-trait);
+}
+
+.trait[data-style='3'] {
+  --fill: var(--trait-unique);
+  --sign: var(--on-trait);
+}
+
+.trait[data-style='4'] {
+  --fill: var(--trait-gold);
+  --sign: var(--on-trait);
+}
+
+.trait[data-style='5'],
+.trait[data-style='6'] {
+  --fill: var(--trait-chromatic);
+  --sign: var(--on-trait);
+}
+
+.hex {
+  display: grid;
+  place-items: center;
+  width: var(--side);
+  aspect-ratio: 0.88;
+  background: var(--fill);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* Les icônes de traits du jeu sont des formes blanches : on s'en sert comme pochoir pour les teinter. */
+.glyph {
+  width: 68%;
+  aspect-ratio: 1;
+  background: var(--sign);
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.count {
+  color: var(--ink);
+  font: var(--type-figure-s);
+}
+
+.lg .count {
+  font: var(--type-figure-m);
+}
+
+@media (forced-colors: active) {
+  .glyph {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

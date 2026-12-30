@@ -22,35 +22,39 @@ describe('buildTokens avec la vraie charte', () => {
     for (const token of charte.color.tokens) {
       expect(css).toContain(`--${token.name}: `);
     }
-    expect(resolved['surface-base']).toBe('#13121B');
-    expect(css).toContain('--surface-base: #13121B;');
+    expect(resolved['surface-base']).toBe('#150C2B');
+    expect(css).toContain('--surface-base: #150C2B;');
   });
 
   it('écrit les espacements, rayons, ombres, flous et tailles de composants', () => {
     expect(resolved['space-5']).toBe('20px');
-    expect(resolved['radius-xl']).toBe('18px');
-    expect(resolved['unit-row']).toBe('44px');
-    expect(resolved['display-stretch']).toBe('condensed');
-    expect(resolved['blur-nav']).toBe('26px');
-    expect(resolved['tile-lg']).toBe('42px');
+    expect(resolved['radius-md']).toBe('10px');
+    expect(resolved['portrait-md']).toBe('46px');
+    expect(resolved['poster-stretch']).toBe('extra-condensed');
+    expect(resolved['blur-nav']).toBe('18px');
+    expect(resolved['tile-lg']).toBe('52px');
     expect(resolved['touch-target']).toBe('44px');
   });
 
   it('donne 5 variables par style de texte', () => {
-    expect(resolved['type-heading-size']).toBe('20px');
-    expect(resolved['type-heading-line']).toBe('24px');
-    expect(resolved['type-heading-weight']).toBe('700');
-    expect(resolved['type-heading-tracking']).toBe('0px');
-    expect(resolved['type-display-xl-tracking']).toBe('-0.5px');
-    expect(resolved['type-tier-xl-size']).toBe('64px');
-    expect(css).toContain('--type-heading: 700 var(--display-stretch) 20px/24px var(--font-display);');
-    expect(resolved['type-heading']).toBe('700 condensed 20px/24px "Archivo", system-ui, sans-serif');
+    expect(resolved['type-title-m-size']).toBe('32px');
+    expect(resolved['type-title-m-line']).toBe('34px');
+    expect(resolved['type-title-m-weight']).toBe('800');
+    expect(resolved['type-title-m-tracking']).toBe('0px');
+    expect(resolved['type-title-xl-tracking']).toBe('-0.01em');
+    expect(css).toContain('--type-title-m: 800 var(--poster-stretch) 32px/34px var(--font-display);');
+    expect(resolved['type-title-m']).toBe('800 extra-condensed 32px/34px "Archivo", system-ui, sans-serif');
   });
 
-  it('resserre seulement les styles du groupe Display (le texte courant garde sa largeur)', () => {
-    expect(css).toContain('--type-tier-xl: 900 var(--display-stretch) 64px/56px var(--font-display);');
-    expect(css).toContain('--type-body: 400 14px/21px var(--font-sans);');
-    expect(css).toContain('--type-title: 600 16px/20px var(--font-sans);');
+  it('garde les tailles qui suivent la largeur de l’écran (clamp)', () => {
+    expect(css).toContain(
+      '--type-title-xl: 900 var(--poster-stretch) clamp(46px, 6.4vw, 92px)/0.9 var(--font-display);',
+    );
+  });
+
+  it('resserre seulement les styles de l’affiche (le texte à lire garde sa largeur)', () => {
+    expect(css).toContain('--type-body: 400 15px/23px var(--font-sans);');
+    expect(css).toContain('--type-strong: 600 15px/22px var(--font-sans);');
   });
 
   it('fabrique le coût 7 uniquement à partir des couleurs de coût existantes', () => {

@@ -1,0 +1,36 @@
+.mark {
+  color: var(--text-c);
+  font: var(--type-mark-m);
+}
+
+.sm {
+  font: var(--type-title-s);
+}
+
+.lg {
+  font: var(--type-mark-l);
+}
+
+.mark[data-tier='S'] {
+  background: var(--gradient-prism);
+  background-clip: text;
+  color: transparent;
+}
+
+.mark[data-tier='A'] {
+  color: var(--text-a);
+}
+
+.mark[data-tier='B'] {
+  color: var(--text-b);
+}
+
+.mark[data-tier='D'] {
+  color: var(--text-d);
+}
+
+@media (forced-colors: active) {
+  .mark[data-tier='S'] {
+    color: CanvasText;
+  }
+}

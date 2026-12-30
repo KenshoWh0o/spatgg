@@ -1,0 +1,105 @@
+/* Les cases se calculent sur la largeur du cadre : 7 cases et demie, quel que soit l'écran. */
+.frame {
+  container-type: inline-size;
+  width: 100%;
+  max-width: calc(var(--hex-size) * 7.5);
+}
+
+.board {
+  --hex: calc(100cqw / 7.5);
+
+  position: relative;
+  height: calc(var(--hex) * (0.87 * 3 + 1.155) + var(--space-3));
+}
+
+.cell,
+.seat {
+  position: absolute;
+  top: calc(var(--row) * var(--hex) * 0.87);
+  left: calc(var(--col) * var(--hex));
+  width: var(--hex);
+  height: calc(var(--hex) * 1.155);
+}
+
+.cell::before {
+  position: absolute;
+  inset: 4%;
+  background: var(--surface-raised);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  content: '';
+  opacity: 0.55;
+}
+
+.seat {
+  --cost: var(--cost-1);
+}
+
+.seat[data-cost='2'] {
+  --cost: var(--cost-2);
+}
+
+.seat[data-cost='3'] {
+  --cost: var(--cost-3);
+}
+
+.seat[data-cost='4'] {
+  --cost: var(--cost-4);
+}
+
+.seat[data-cost='5'] {
+  --cost: var(--cost-5);
+}
+
+.seat[data-cost='7'] {
+  --cost: var(--cost-7);
+}
+
+.unit {
+  position: absolute;
+  inset: 4%;
+  display: grid;
+  justify-items: center;
+}
+
+.hex {
+  position: absolute;
+  inset: 0;
+  padding: 5%;
+  background: var(--cost);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.hex img {
+  width: 100%;
+  height: 100%;
+  background: var(--surface-deep);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  object-fit: cover;
+}
+
+.unit:hover .hex img {
+  filter: brightness(1.18);
+}
+
+.stars {
+  position: absolute;
+  z-index: 1;
+  top: 6%;
+}
+
+.items {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 4%;
+  display: flex;
+  justify-content: center;
+  gap: var(--border-hairline);
+}
+
+.items img {
+  width: 28%;
+  height: auto;
+  border-radius: var(--radius-xs);
+  background: var(--surface-deep);
+  box-shadow: 0 0 0 var(--border-hairline) var(--surface-deep);
+}

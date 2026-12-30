@@ -38,26 +38,25 @@ describe('textes FR et EN', () => {
     expect(f.get('footer.legal')).toMatch(/Riot Games/);
   });
 
-  it('accordent « partie » au nombre (1 partie, 2 parties)', () => {
+  it('accordent les noms au nombre (1 partie, 2 parties)', () => {
     const tf = createTranslator({ locale: 'fr', messages: fr });
     const te = createTranslator({ locale: 'en', messages: en });
-    for (const key of ['statsPage.games', 'compPage.games', 'emblemsPage.exact'] as const) {
-      expect(tf(key, { count: 1 })).toBe('1 partie');
-      expect(tf(key, { count: 2 })).toBe('2 parties');
-      expect(te(key, { count: 1 })).toBe('1 game');
-    }
-    expect(tf('compPage.placementLabel', { place: 1, count: 1 })).toBe('1re place : 1 partie');
-    expect(tf('emblemsPage.partial', { count: 1, covered: 2, total: 3 })).toBe('1 partie avec 2 de tes 3 emblèmes');
+    expect(tf('ui.games', { count: 1 })).toBe('1 partie');
+    expect(tf('ui.games', { count: 2 })).toBe('2 parties');
+    expect(te('ui.games', { count: 1 })).toBe('1 game');
+    expect(tf('ui.boards', { count: 1 })).toBe('1 plateau');
+    expect(tf('metaPage.count', { count: 0 })).toBe('0 compo');
+    expect(tf('search.results', { count: 0 })).toBe('aucun résultat');
+    expect(tf('playerSearch.games', { count: 1 })).toBe('1 partie connue');
   });
 
-  it('accordent les mises à jour de mi-patch au nombre (carte du patch de l’accueil)', () => {
+  it('écrivent « 1re », puis « 2e »', () => {
     const tf = createTranslator({ locale: 'fr', messages: fr });
-    const te = createTranslator({ locale: 'en', messages: en });
-    expect(tf('home.patch.updates', { count: 1, last: '8 décembre' })).toBe('Mise à jour de mi-patch le 8 décembre.');
-    expect(tf('home.patch.updates', { count: 3, last: '8 décembre' })).toBe(
-      '3 mises à jour de mi-patch, la dernière le 8 décembre.',
-    );
-    expect(te('home.patch.updates', { count: 1, last: 'December 8' })).toBe('Mid-patch update on December 8.');
-    expect(te('home.patch.updates', { count: 3, last: 'December 8' })).toBe('3 mid-patch updates, the latest on December 8.');
+    expect(tf('ui.place', { place: 1 })).toBe('1re place');
+    expect(tf('ui.place', { place: 2 })).toBe('2e place');
+  });
+
+  it('gardent des phrases sans tiret long ni point médian', () => {
+    for (const [key, text] of [...f, ...e]) expect(text, key).not.toMatch(/[—·]/);
   });
 });

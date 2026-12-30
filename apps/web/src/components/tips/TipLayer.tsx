@@ -3,9 +3,13 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from '@/i18n/navigation';
-import type { ClientGame, ItemTip, TraitTip, UnitTip } from '@/lib/client-game';
-import { loadClientGame } from '@/lib/game-loader';
+import { ItemIcon } from '@/components/stage/ItemIcon';
+import { Portrait } from '@/components/stage/Portrait';
+import { Rich } from '@/components/stage/Rich';
+import { TraitMark } from '@/components/stage/TraitMark';
+import { loadJson } from '@/lib/json-loader';
 import { parseTip, placeTip, type TipRef } from '@/lib/tips';
+import type { Tips } from '@/lib/tips-data';
 import styles from './TipLayer.module.css';
 
 const TIP_ID = 'spatgg-tip';
@@ -19,27 +23,12 @@ const PRESS_SLOP = 10;
 const CLICK_WINDOW = 600;
 
 type Source = 'hover' | 'focus' | 'touch';
-type Content =
-  | { kind: 'unit'; unit: UnitTip }
-  | { kind: 'item'; item: ItemTip; parts: ItemTip[] }
-  | { kind: 'trait'; trait: TraitTip };
-type Shown = { el: Element; source: Source; content: Content };
+type Shown = { el: Element; source: Source; tip: TipRef; tips: Tips };
 
 const triggerOf = (target: EventTarget | null) => (target instanceof Element ? target.closest('[data-tip]') : null);
-
-function contentOf(game: ClientGame, tip: TipRef): Content | null {
-  if (tip.kind === 'unit') {
-    const unit = game.units[tip.id];
-    return unit ? { kind: 'unit', unit } : null;
-  }
-  if (tip.kind === 'item') {
-    const item = game.items[tip.id];
-    const parts = item?.recipe?.map((id) => game.items[id]).filter((x) => x != null) ?? [];
-    return item ? { kind: 'item', item, parts: parts.length === 2 ? parts : [] } : null;
-  }
-  const trait = game.traits[tip.id];
-  return trait ? { kind: 'trait', trait } : null;
-}
+const loadTips = (locale: string) => loadJson<Tips>(`/api/tips/${locale}`);
+const known = (tips: Tips, tip: TipRef) =>
+  tip.id in { unit: tips.units, item: tips.items, trait: tips.traits }[tip.kind];
 
 /** Pose la bulle près de l'élément (coordonnées de l'écran). L'écart vient du token, via --tip-gap. */
 function place(tip: HTMLElement, el: Element) {
@@ -65,12 +54,10 @@ function place(tip: HTMLElement, el: Element) {
  *   alors qu'un appui court suit le lien comme d'habitude.
  * - Fermeture : en quittant l'élément, au défilement (la bulle du clavier, elle, suit l'élément), avec Échap,
  *   en touchant ou en cliquant, et en changeant de page.
- * Les données viennent de /api/game/[locale] ; injoignables, aucune bulle ne s'ouvre et rien ne casse.
+ * Les données viennent de /api/tips/[locale] ; injoignables, aucune bulle ne s'ouvre et rien ne casse.
  */
 export function TipLayer() {
   const locale = useLocale();
-  const t = useTranslations('tips');
-  const ui = useTranslations('ui');
   const pathname = usePathname();
   const [shown, setShown] = useState<Shown | null>(null);
   const [page, setPage] = useState(pathname);
@@ -109,7 +96,7 @@ export function TipLayer() {
     let swallowClick = false;
     let lastPointer = '';
 
-    const prefetch = () => void loadClientGame(locale).catch(() => undefined);
+    const prefetch = () => void loadTips(locale).catch(() => undefined);
     const inTip = (node: EventTarget | null) => node instanceof Node && Boolean(tipRef.current?.contains(node));
 
     const open = (el: Element, source: Source) => {
@@ -117,13 +104,12 @@ export function TipLayer() {
       if (!tip) return;
       pending = { el, source };
       const token = ++seq;
-      loadClientGame(locale).then(
-        (game) => {
+      loadTips(locale).then(
+        (tips) => {
           if (token !== seq) return;
           pending = null;
-          const content = contentOf(game, tip);
-          if (!content || !el.isConnected) return;
-          const next = { el, source, content };
+          if (!known(tips, tip) || !el.isConnected) return;
+          const next = { el, source, tip, tips };
           shownRef.current = next;
           setShown(next);
         },
@@ -292,73 +278,123 @@ export function TipLayer() {
   }, [locale]);
 
   if (!shown) return null;
-  const { content } = shown;
   return (
-    <div ref={tipRef} id={TIP_ID} role="tooltip" className={styles.tip} data-kind={content.kind}>
-      {content.kind === 'unit' ? (
-        <>
-          <div className={styles.head}>
-            <span className={styles.portrait} data-cost={content.unit.cost > 5 ? 7 : content.unit.cost}>
-              <img src={content.unit.icon} alt="" />
-            </span>
-            <span className={styles.title}>
-              <span className={styles.name}>{content.unit.name}</span>
-              <span className={styles.sub}>{ui('cost', { cost: content.unit.cost })}</span>
-            </span>
-          </div>
-          {content.unit.traits.length ? (
-            <ul className={styles.chips}>
-              {content.unit.traits.map((trait) => (
-                <li key={trait.name} className={styles.chip}>
-                  <img src={trait.icon} alt="" className={styles.chipIcon} />
-                  {trait.name}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          {content.unit.unlock ? <p className={styles.text}>{t('unlock', { condition: content.unit.unlock })}</p> : null}
-        </>
-      ) : content.kind === 'item' ? (
-        <>
-          <div className={styles.head}>
-            <img src={content.item.icon} alt="" className={styles.icon} />
-            <span className={styles.title}>
-              <span className={styles.name}>{content.item.name}</span>
-              {content.parts.length ? (
-                <span className={styles.recipe}>
-                  {t('recipe')}
-                  <img src={content.parts[0].icon} alt={content.parts[0].name} className={styles.part} />
-                  <span aria-hidden="true">+</span>
-                  <img src={content.parts[1].icon} alt={content.parts[1].name} className={styles.part} />
-                </span>
-              ) : null}
-            </span>
-          </div>
-          {content.item.text ? <p className={styles.text}>{content.item.text}</p> : null}
-        </>
-      ) : (
-        <>
-          <div className={styles.head}>
-            <span className={styles.badge}>
-              <img src={content.trait.icon} alt="" />
-            </span>
-            <span className={styles.title}>
-              <span className={styles.name}>{content.trait.name}</span>
-              <span className={styles.sub}>{content.trait.unique ? t('unique') : t('tiers')}</span>
-            </span>
-          </div>
-          {!content.trait.unique && content.trait.tiers.length ? (
-            <ol className={styles.tiers}>
-              {content.trait.tiers.map((tier, index) => (
-                <li key={index} className={styles.tier} data-style={tier.style}>
-                  {tier.count}
-                </li>
-              ))}
-            </ol>
-          ) : null}
-          {content.trait.note ? <p className={styles.text}>{content.trait.note}</p> : null}
-        </>
-      )}
+    <div ref={tipRef} id={TIP_ID} role="tooltip" className={styles.tip} data-kind={shown.tip.kind}>
+      <TipBody tip={shown.tip} tips={shown.tips} />
     </div>
+  );
+}
+
+function TipBody({ tip, tips }: { tip: TipRef; tips: Tips }) {
+  const t = useTranslations('tips');
+  const ts = useTranslations('search');
+  const ui = useTranslations('ui');
+  const itemView = (id: string) => ({ id, name: tips.items[id]?.name ?? id, icon: tips.items[id]?.icon ?? '' });
+
+  if (tip.kind === 'unit') {
+    const unit = tips.units[tip.id];
+    return (
+      <>
+        <div className={styles.head}>
+          <Portrait unit={{ id: tip.id, ...unit }} size="lg" tip={false} named={false} />
+          <div>
+            <p className={styles.name}>{unit.name}</p>
+            <p className={styles.sub}>{[ui('cost', { cost: unit.cost }), unit.role].filter(Boolean).join(', ')}</p>
+          </div>
+        </div>
+        <ul className={styles.traits}>
+          {unit.traits.map((id) =>
+            tips.traits[id] ? (
+              <li key={id}>
+                <TraitMark trait={{ id, ...tips.traits[id] }} style={0} tip={false} named={false} />
+                {tips.traits[id].name}
+              </li>
+            ) : null,
+          )}
+        </ul>
+        {unit.ability ? (
+          <div className={styles.ability}>
+            <p className={styles.strong}>
+              {unit.ability.name} <span className={styles.sub}>{t('mana', { mana: unit.ability.mana })}</span>
+            </p>
+            <p className={styles.text}>
+              <Rich text={unit.ability.text} />
+            </p>
+          </div>
+        ) : null}
+        {unit.unlock ? <p className={styles.text}>{t('unlock', { condition: unit.unlock })}</p> : null}
+        {unit.items.length ? (
+          <p className={styles.row}>
+            <span className={styles.sub}>{t('items')}</span>
+            {unit.items.map((id) => (
+              <ItemIcon key={id} item={itemView(id)} size="sm" tip={false} />
+            ))}
+          </p>
+        ) : null}
+      </>
+    );
+  }
+
+  if (tip.kind === 'item') {
+    const item = tips.items[tip.id];
+    return (
+      <>
+        <div className={styles.head}>
+          <ItemIcon item={{ id: tip.id, ...item }} size="lg" tip={false} named={false} />
+          <div>
+            <p className={styles.name}>{item.name}</p>
+            <p className={styles.sub}>{ts(`itemKinds.${item.kind as 'standard'}`)}</p>
+          </div>
+        </div>
+        {item.stats.length ? <p className={styles.strong}>{item.stats.join(', ')}</p> : null}
+        {item.text ? (
+          <p className={styles.text}>
+            <Rich text={item.text} />
+          </p>
+        ) : null}
+        {item.recipe ? (
+          <p className={styles.row}>
+            <span className={styles.sub}>{t('recipe')}</span>
+            <ItemIcon item={itemView(item.recipe[0])} tip={false} />
+            <span aria-hidden="true">+</span>
+            <ItemIcon item={itemView(item.recipe[1])} tip={false} />
+          </p>
+        ) : null}
+      </>
+    );
+  }
+
+  const trait = tips.traits[tip.id];
+  return (
+    <>
+      <div className={styles.head}>
+        <TraitMark trait={{ id: tip.id, ...trait }} style={0} size="lg" tip={false} named={false} />
+        <p className={styles.name}>{trait.name}</p>
+      </div>
+      {trait.text ? (
+        <p className={styles.text}>
+          <Rich text={trait.text} />
+        </p>
+      ) : null}
+      {trait.rows.length ? (
+        <ul className={styles.rows}>
+          {trait.rows.map((row) => (
+            <li key={row.count}>
+              <span className={styles.tier} data-style={row.style}>
+                {row.count}
+              </span>
+              <span className={styles.text}>{row.text ? <Rich text={row.text} /> : null}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {trait.units.length > 1 ? (
+        <p className={styles.row}>
+          {trait.units.map((id) => (
+            <Portrait key={id} unit={{ id, ...tips.units[id] }} size="xs" tip={false} />
+          ))}
+        </p>
+      ) : null}
+    </>
   );
 }

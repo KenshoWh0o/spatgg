@@ -1,522 +1,427 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import type { ReactNode } from 'react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
-import type { Comp } from '@spatgg/stats';
-import { LevelStrip } from '@/components/charte/LevelStrip';
-import { TabPanels } from '@/components/charte/TabPanels';
-import { UnitIcon } from '@/components/charte/UnitIcon';
-import perf from '@/components/charte/perf.module.css';
-import { CompHero } from '@/components/comp/CompHero';
+import { notFound } from 'next/navigation';
 import { CopyCode } from '@/components/comp/CopyCode';
-import { ComingSoon } from '@/components/page/ComingSoon';
-import { DataNotes } from '@/components/page/DataNotes';
-import { PlacementChart } from '@/components/stats/PlacementChart';
-import { championById, game, itemById, traitById, tr } from '@/lib/game';
-import { levelPlan } from '@/lib/leveling';
-import { averageTone } from '@/lib/perf';
-import {
-  compBySlug,
-  compName,
-  compSlug,
-  compTeamCode,
-  missingCodeNames,
-  RELIABLE,
-  stats,
-  statsVisible,
-  styleValues,
-  unitItems,
-  unlockById,
-} from '@/lib/stats';
+import { HexBoard } from '@/components/comp/HexBoard';
+import { PinButton } from '@/components/comp/PinButton';
+import { Icon } from '@/components/icons/Icon';
+import { Equalizer } from '@/components/stage/Equalizer';
+import { Figure, Figures } from '@/components/stage/Figure';
+import { ItemIcon } from '@/components/stage/ItemIcon';
+import { Portrait } from '@/components/stage/Portrait';
+import { StageArt } from '@/components/stage/StageArt';
+import { Stars } from '@/components/stage/Stars';
+import { TierMark } from '@/components/stage/TierMark';
+import { TraitMark } from '@/components/stage/TraitMark';
+import { Tabs } from '@/components/ui/Tabs';
+import { Link } from '@/i18n/navigation';
+import { compSheet } from '@/lib/comp-sheet';
+import { compById, comps, compTeamCode, missingCodes, stats, statsVisible } from '@/lib/comps';
+import { numbers } from '@/lib/format';
+import { averageTier } from '@/lib/perf';
+import { traitHref, unitHref } from '@/lib/slugs';
 import styles from './page.module.css';
 
-const TEXT = { gold: perf.textGold, violet: perf.textViolet, blue: perf.textBlue, faint: perf.textFaint };
-
-/** Une unité s'affiche 3 étoiles si elle finit 3 étoiles dans au moins la moitié des parties (règle de style, 9.8). */
-const THREE_STAR = 0.5;
-
+/** Toutes les fiches sont construites au build ; une adresse inconnue donne une vraie page 404. */
 export function generateStaticParams() {
-  return stats.comps.map((c) => ({ compo: compSlug(c) }));
+  return comps.map((comp) => ({ compo: comp.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/meta/[compo]'>): Promise<Metadata> {
   const { compo } = await params;
+  const comp = compById.get(compo);
+  if (!comp) return {};
   const locale = await getLocale();
-  const comp = compBySlug.get(compo);
-  const t = await getTranslations('metaPage');
-  return { title: comp ? compName(comp, locale) : t('title') };
+  const t = await getTranslations('comp');
+  const { full } = compSheet(comp, locale).names;
+  return {
+    title: full,
+    description: t('description', { name: full, patch: stats.meta.patch, avg: numbers(locale).place(comp.avg) }),
+  };
 }
 
-/** Fiche d'une compo : en-tête illustré, puis onglets Aperçu, Objets, Unités et Variantes (maquette compo). */
+function Section({ id, title, text, children }: { id: string; title: string; text?: string; children: ReactNode }) {
+  return (
+    <section id={id} className={styles.section} aria-labelledby={`${id}-titre`}>
+      <h2 id={`${id}-titre`}>{title}</h2>
+      {text ? <p className={styles.intro}>{text}</p> : null}
+      {children}
+    </section>
+  );
+}
+
+/** Fiche d'une compo, dans l'ordre des décisions d'une partie. */
 export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]'>) {
   const { compo } = await params;
-  const t = await getTranslations('compPage');
-  const tm = await getTranslations('metaPage');
-  if (!statsVisible) return <ComingSoon title={tm('title')} />;
-  const comp = compBySlug.get(compo);
-  if (!comp) notFound();
-  return <CompSheet comp={comp} t={t} tm={tm} />;
-}
-
-type T = Awaited<ReturnType<typeof getTranslations<'compPage'>>>;
-type TM = Awaited<ReturnType<typeof getTranslations<'metaPage'>>>;
-
-async function CompSheet({ comp, t, tm }: { comp: Comp; t: T; tm: TM }) {
+  const comp = compById.get(compo);
+  if (!comp || !statsVisible) notFound();
   const locale = await getLocale();
-  const format = await getFormatter();
+  const t = await getTranslations('comp');
   const tu = await getTranslations('ui');
-  const two = { minimumFractionDigits: 2, maximumFractionDigits: 2 } as const;
-  const pct = (x: number) => format.number(x, { style: 'percent' });
-  const name = compName(comp, locale);
-  const carry = comp.carry ? championById.get(comp.carry) : undefined;
-  const art = carry?.art ?? carry?.splash ?? game.champions[0].splash;
-  const champ = (id: string) => championById.get(id);
-  const unitOf = (id: string) => comp.units.find((u) => u.id === id);
-  const label = (id: string) => {
-    const c = champ(id);
-    return c ? tr(c.name, locale) : id;
-  };
-  const stars = (id: string): 1 | 3 => ((unitOf(id)?.threeStar ?? 0) >= THREE_STAR ? 3 : 1);
+  const ts = await getTranslations('styles');
+  const format = await getFormatter();
+  const n = numbers(locale);
+  const sheet = compSheet(comp, locale);
+  const { names, plan } = sheet;
+  const day = (date: string) => format.dateTime(new Date(date), { day: 'numeric', month: 'long' });
+  const previous = comp.previous;
 
-  // Plateau final, trié par coût ; 3 étoiles affichées si l'unité finit 3 étoiles dans au moins la moitié des parties.
-  const board = comp.board
-    .map((id) => champ(id))
-    .filter((c) => c != null)
-    .sort((a, b) => a.cost - b.cost || a.id.localeCompare(b.id));
-
-  const core = comp.units.filter((u) => u.freq >= 0.75);
-  const flex = comp.units.filter((u) => u.freq < 0.75 && u.freq >= 0.15).slice(0, 10);
-
-  // Porteurs d'objets : les carrys de la compo, dans l'ordre (carry principal d'abord).
-  const holders = comp.carries
-    .map((id) => unitOf(id))
-    .filter((u) => u != null && (u.items.length > 0 || u.builds.length > 0))
-    .slice(0, 4);
-
-  const carryRow = (u: (typeof comp.units)[number]) => {
-    const c = champ(u.id);
-    const build = u.builds[0];
-    const ids = build ? build.items : u.items.slice(0, 3).map((i) => i.id);
-    return (
-      <li key={u.id} className={styles.row}>
-        {c ? (
-          <img
-            src={c.icon}
-            alt=""
-            className={styles.rowIcon}
-            data-cost={c.cost}
-            data-tip={`unit:${c.id}`}
-            loading="lazy"
-            decoding="async"
-          />
-        ) : null}
-        <span className={styles.rowMain}>
-          <span className={styles.rowName}>{label(u.id)}</span>
-          <span className={styles.rowSub}>{build ? t('games', { count: build.n }) : t('carryTopItems')}</span>
-        </span>
-        <span className={styles.buildItems}>
-          {ids.map((id, index) => {
-            const item = itemById.get(id);
-            return item ? (
-              <img
-                key={`${id}-${index}`}
-                src={item.icon}
-                alt={tr(item.name, locale)}
-                data-tip={`item:${id}`}
-                className={styles.buildIcon}
-                loading="lazy"
-                decoding="async"
-              />
-            ) : null;
-          })}
-        </span>
-        {/* Colonne gardée même vide : les objets restent alignés d'une ligne à l'autre. */}
-        <span className={`${styles.rowValue} ${styles.carryValue} ${build ? TEXT[averageTone(build.avg)] : ''}`}>
-          {build ? format.number(build.avg, two) : null}
-        </span>
-      </li>
-    );
-  };
-
-  const traits = comp.traits.filter((x) => x.freq >= 0.3).slice(0, 10);
-  const emblems = [...comp.emblems].sort((a, b) => b.n - a.n);
-  const unlocks = comp.units
-    .filter((u) => champ(u.id)?.unlockable && u.freq >= 0.15)
-    .map((u) => ({ u, c: champ(u.id)!, unlock: unlockById.get(u.id) }));
-
-  // Montée de niveau : repères des guides selon le style (lib/leveling.ts), jamais mesurés.
-  const plan = levelPlan(comp);
-  const planNote = t(`levelNotes.${plan.note}`, { reroll: plan.reroll, level: plan.level });
-
-  // Variantes : la version principale d'abord, puis ce qui change par rapport au plateau type.
-  const boardSet = new Set(comp.board);
-  const variants = comp.variants.map((v) => ({
-    ...v,
-    added: v.units.filter((id) => !boardSet.has(id)),
-    removed: comp.board.filter((id) => !v.units.includes(id)),
-  }));
-  const byCost = (ids: string[]) =>
-    ids
-      .map((id) => champ(id))
-      .filter((c) => c != null)
-      .sort((a, b) => a.cost - b.cost || a.id.localeCompare(b.id));
-
-  const emblemRow = (e: (typeof emblems)[number]) => {
-    const item = itemById.get(e.id);
-    return (
-      <li key={e.id} className={styles.row}>
-        {item ? <img src={item.icon} alt="" className={styles.itemIcon} loading="lazy" decoding="async" /> : null}
-        <span className={styles.rowMain}>
-          <span className={styles.rowName}>{item ? tr(item.name, locale) : e.id}</span>
-          <span className={styles.rowSub}>
-            {e.holder ? `${t('emblemOn', { unit: label(e.holder) })}, ` : ''}
-            {t('games', { count: e.n })}
-          </span>
-        </span>
-        <span className={`${styles.rowValue} ${TEXT[averageTone(e.avg)]}`}>{format.number(e.avg, two)}</span>
-      </li>
-    );
-  };
-
-  const heading = (id: string, title: string, note?: string) => (
-    <h2 id={id} className={styles.heading}>
-      {title}
-      {note ? <span className={styles.headingNote}>{note}</span> : null}
-    </h2>
-  );
-
-  const delta = (x: number) =>
-    format.number(x - comp.avg, { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'exceptZero' });
-
-  const overview = (
-    <div className={styles.overview}>
-      <div className={styles.column}>
-        <section className={styles.panel} aria-labelledby="board-title">
-          {heading('board-title', t('boardTitle'), t('boardNote'))}
-          <div className={styles.board}>
-            {board.map((c) => (
-              <UnitIcon
-                key={c.id}
-                id={c.id}
-                src={c.icon}
-                name={tr(c.name, locale)}
-                cost={c.cost}
-                stars={stars(c.id)}
-                items={unitItems(comp, c.id, locale)}
-                size="hero"
-                showName
-              />
-            ))}
+  return (
+    <article className={styles.sheet}>
+      <header className={styles.hero}>
+        <div className={styles.scene}>
+          <StageArt arts={sheet.arts} morph={`art-${comp.id}`} className={styles.art} />
+          <Link href="/meta" className={styles.back}>
+            <Icon name="back" small />
+            {t('back')}
+          </Link>
+          <div className={styles.heading}>
+            <TierMark tier={comp.tier} size="lg" />
+            <div>
+              <h1 className={styles.name}>
+                {names.lead} <span>{names.trait}</span>
+              </h1>
+              <p className={styles.style}>{t('styleAt', { style: ts(sheet.style), level: plan.rolldown })}</p>
+            </div>
           </div>
-        </section>
+        </div>
+        <div className={styles.summary}>
+          <Figures className={styles.figures}>
+            <Figure
+              size="xl"
+              tier={comp.tier}
+              value={n.place(comp.avg)}
+              label={tu('avg')}
+              note={<span title={tu('marginHint')}>{tu('margin', { margin: n.place(comp.margin) })}</span>}
+            />
+            <Figure size="lg" value={n.percent(comp.top4)} label={tu('top4')} />
+            <Figure size="lg" value={n.percent(comp.win)} label={tu('win')} />
+            <Figure size="lg" value={n.short(comp.perGame)} label={tu('perGame')} />
+          </Figures>
+          <div className={styles.actions}>
+            <CopyCode primary code={compTeamCode(comp)} missing={missingCodes(comp, locale)} />
+            <PinButton id={comp.id} name={names.full} />
+          </div>
+        </div>
+      </header>
 
-        {holders.length ? (
-          <section className={styles.panel} aria-labelledby="carry-items-title">
-            {heading('carry-items-title', t('carryItemsTitle'), t('carryItemsNote'))}
-            <ul className={styles.rows}>{holders.slice(0, 3).map((u) => carryRow(u!))}</ul>
-            <a href="#objets" className={styles.more}>
-              {t('allItems')}
-            </a>
-          </section>
-        ) : null}
+      <nav className={styles.jump} aria-label={t('sections.label')}>
+        {(['board', 'items', 'levels', 'miss', 'better', 'contest', 'patch'] as const).map((key) => (
+          <a key={key} href={`#${key}`}>
+            {t(`sections.${key}`)}
+          </a>
+        ))}
+      </nav>
 
-        <section className={styles.panel} aria-labelledby="level-title">
-          {heading('level-title', t('levelTitle'), t('levelNote'))}
-          <LevelStrip steps={plan.steps} rolldownLevel={plan.rolldown} note={planNote} />
-        </section>
+      <div className={styles.places}>
+        <Equalizer places={comp.places} size="lg" />
       </div>
 
-      <div className={styles.column}>
-        <section className={styles.panel} aria-labelledby="placements-title">
-          {heading('placements-title', t('placementsTitle'), t('placementsNote'))}
-          <PlacementChart placements={comp.placements} />
-        </section>
+      <Section id="board" title={t('boardTitle')}>
+        <Tabs
+          label={t('boardTitle')}
+          initial={sheet.mainBoard}
+          className={styles.boards}
+          items={sheet.boards.map((board) => ({
+            key: String(board.level),
+            label: tu('level', { level: board.level }),
+            panel: (
+              <div className={styles.board}>
+                <HexBoard units={board.units} label={t('boardLabel', { level: board.level })} />
+                <div className={styles.boardSide}>
+                  <p className={styles.quiet}>{t('boardStat', { n: board.n, avg: n.place(board.avg) })}</p>
+                  <ul className={styles.traits} aria-label={t('traits')}>
+                    {board.traits.map((x) => (
+                      <li key={x.trait.id}>
+                        <Link href={traitHref(x.trait.id)} data-tip={`trait:${x.trait.id}`}>
+                          <TraitMark trait={x.trait} style={x.style} count={x.count} tip={false} named={false} />
+                          {x.trait.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ),
+          }))}
+        />
+        <p className={styles.note}>{t('boardNote')}</p>
+      </Section>
 
-        <section className={styles.panel} aria-labelledby="top-emblems-title">
-          {heading('top-emblems-title', t('emblemsTop'), t('emblemsTopNote'))}
-          {emblems.length ? (
-            <ul className={styles.emblemCards}>
-              {[...emblems]
-                .sort((a, b) => a.avg - b.avg)
-                .slice(0, 3)
-                .map((e) => {
-                  const item = itemById.get(e.id);
-                  const trait = item?.trait ? traitById.get(item.trait) : undefined;
-                  return (
-                    <li key={e.id} className={styles.emblemCard}>
-                      {item ? <img src={item.icon} alt="" className={styles.emblemIcon} loading="lazy" decoding="async" /> : null}
-                      <span className={styles.emblemText}>
-                        <span className={styles.emblemName}>{trait ? tr(trait.name, locale) : item ? tr(item.name, locale) : e.id}</span>
-                        <span className={`${styles.emblemValue} ${TEXT[averageTone(e.avg)]}`}>{format.number(e.avg, two)}</span>
-                      </span>
-                    </li>
-                  );
-                })}
-            </ul>
-          ) : (
-            <p className={styles.rowSub}>{t('noEmblems')}</p>
-          )}
-        </section>
-
-        {unlocks.length ? (
-          <section className={styles.panel} aria-labelledby="unlocks-title">
-            {heading('unlocks-title', t('unlocksTitle'), t('unlocksNote'))}
-            <ul className={styles.rows}>
-              {unlocks.map(({ u, c, unlock }) => (
-                <li key={u.id} className={styles.unlock}>
-                  <img src={c.icon} alt="" className={styles.rowIcon} data-cost={c.cost} loading="lazy" decoding="async" />
-                  <span className={styles.rowMain}>
-                    <span className={styles.rowName}>
-                      {tr(c.name, locale)} <span className={styles.rowSub}>{pct(u.freq)}</span>
-                    </span>
-                    {unlock ? <span className={styles.unlockText}>{tr(unlock.conditions[0].description, locale)}</span> : null}
+      <Section id="items" title={t('itemsTitle')}>
+        <div className={styles.carriers}>
+          {sheet.carriers.map((carrier) => (
+            <article key={carrier.unit.id} className={styles.carrier}>
+              <h3>
+                <Link href={unitHref(carrier.unit.id)}>
+                  <Portrait unit={carrier.unit} size="lg" named={false} />
+                  <span>
+                    {carrier.unit.name}
+                    <span className={styles.role}>{t(carrier.role)}</span>
                   </span>
+                </Link>
+              </h3>
+              <ul className={styles.builds}>
+                {carrier.builds.map((build, i) => (
+                  <li key={i} data-first={i === 0 || undefined}>
+                    <span className={styles.build}>
+                      {build.items.map((item, k) => (
+                        <ItemIcon key={k} item={item} size={i === 0 ? 'lg' : 'md'} />
+                      ))}
+                    </span>
+                    <span className={styles.buildStat}>
+                      <strong data-tier={averageTier(build.avg)}>{n.place(build.avg)}</strong>
+                      <span>
+                        {t('buildPlayed')} {n.percent(build.rate)}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {carrier.items.length ? (
+                <div className={styles.single}>
+                  <h4>{t('single')}</h4>
+                  <ul>
+                    {carrier.items.map((x) => (
+                      <li key={x.item.id} data-way={x.sure ? (x.delta < 0 ? 'up' : 'down') : undefined}>
+                        <ItemIcon item={x.item} />
+                        <span>{n.signed(x.delta)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </article>
+          ))}
+        </div>
+        <p className={styles.note}>{t('singleHint')}</p>
+
+        <div className={styles.pair}>
+          <div>
+            <h3 className={styles.sub}>{t('componentsTitle')}</h3>
+            <p className={styles.quiet}>{t('componentsText')}</p>
+            <ol className={styles.components}>
+              {sheet.components.map((x) => (
+                <li key={x.item.id}>
+                  <ItemIcon item={x.item} size="lg" />
+                  <span>{n.short(x.perBoard)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          {sheet.early.length ? (
+            <div>
+              <h3 className={styles.sub}>{t('startTitle')}</h3>
+              <p className={styles.quiet}>{t('startText')}</p>
+              <ul className={styles.early}>
+                {sheet.early.map((unit) => (
+                  <li key={unit.id}>
+                    <Link href={unitHref(unit.id)}>
+                      <Portrait unit={unit} size="md" named={false} />
+                      {unit.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      </Section>
+
+      <Section id="levels" title={t('levelsTitle')} text={t(`notes.${plan.note}`)}>
+        <ol className={styles.track}>
+          {plan.steps.map((step) => (
+            <li key={step.level} data-roll={step.level === plan.rolldown || undefined}>
+              <span className={styles.stage}>{step.stage}</span>
+              <span className={styles.stepLevel}>{tu('level', { level: step.level })}</span>
+              <span className={styles.quiet}>
+                {t('levelOdds', { odds: n.percent(sheet.odds.at[step.level]), cost: sheet.odds.cost })}
+              </span>
+              {step.level === plan.rolldown ? <strong>{t('rollHere')}</strong> : null}
+            </li>
+          ))}
+        </ol>
+        {sheet.reroll ? (
+          <p className={styles.cost}>
+            {t('cost', {
+              owned: sheet.reroll.owned,
+              level: sheet.reroll.level,
+              name: names.lead,
+              stars: sheet.reroll.target === 9 ? 3 : 2,
+              alone: n.count(sheet.reroll.alone),
+              shared: n.count(sheet.reroll.shared),
+              taken: sheet.reroll.taken,
+            })}{' '}
+            <Link href={{ pathname: '/tools/reroll', query: { unit: sheet.reroll.unit, level: sheet.reroll.level } }}>
+              {t('costLink')}
+            </Link>
+          </p>
+        ) : null}
+        <p className={styles.note}>{t('levelsNote')}</p>
+      </Section>
+
+      <Section id="miss" title={t('missTitle')}>
+        <div className={styles.pair}>
+          {sheet.misses.length ? (
+            <div>
+              <p className={styles.quiet}>{t('missText')}</p>
+              {sheet.misses.map((miss) => (
+                <div key={miss.unit.id} className={styles.miss}>
+                  <Portrait unit={miss.unit} size="md" />
+                  <ul>
+                    {miss.stars.map((s) => (
+                      <li key={s.star}>
+                        <Stars count={s.star} />
+                        <span className="sr-only">{tu('stars', { count: s.star })}</span>
+                        <strong data-tier={averageTier(s.avg)}>{n.place(s.avg)}</strong>
+                        <span className={styles.quiet}>{t('missShare', { share: n.percent(s.share) })}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : null}
+          <div>
+            <h3 className={styles.sub}>{t('finalTitle')}</h3>
+            <ul className={styles.levels}>
+              {sheet.levels.map((l) => (
+                <li key={l.level} data-tier={averageTier(l.avg)}>
+                  <span>{tu('level', { level: l.level })}</span>
+                  <span className={styles.meter} style={{ ['--w' as string]: (8.5 - l.avg) / 7.5 }} />
+                  <strong>{n.place(l.avg)}</strong>
+                  <span className={styles.quiet}>{n.percent(l.share)}</span>
                 </li>
               ))}
             </ul>
-          </section>
-        ) : null}
-      </div>
-    </div>
-  );
-
-  const unitRow = (u: (typeof core)[number]) => {
-    const c = champ(u.id);
-    return (
-      <li key={u.id} className={styles.row}>
-        {c ? <img src={c.icon} alt="" className={styles.rowIcon} data-cost={c.cost} loading="lazy" decoding="async" /> : null}
-        <span className={styles.rowMain}>
-          <span className={styles.rowName}>{label(u.id)}</span>
-          <span className={styles.rowSub}>
-            {t('unitPresence', { freq: pct(u.freq) })}
-            {u.threeStar >= 0.05 ? `, ${t('threeStar', { rate: pct(u.threeStar) })}` : ''}
-          </span>
-        </span>
-        <span className={styles.rowValues}>
-          <span className={`${styles.rowValue} ${TEXT[averageTone(u.avg)]}`}>{format.number(u.avg, two)}</span>
-          <span className={styles.rowDelta}>{t('impact', { delta: delta(u.avg) })}</span>
-        </span>
-      </li>
-    );
-  };
-
-  const unitsPanel = (
-    <div className={styles.overview}>
-      <section className={styles.panel} aria-labelledby="units-title">
-        {heading('units-title', t('unitsTitle'), t('unitsNote'))}
-        <div className={styles.unitGroups}>
-          {[
-            { key: 'core', title: t('unitsCore'), list: core },
-            { key: 'flex', title: t('unitsFlex'), list: flex },
-          ]
-            .filter((g) => g.list.length)
-            .map((g) => (
-              <div key={g.key} className={styles.group}>
-                <h3 className={styles.subheading}>{g.title}</h3>
-                <ul className={styles.rows}>{g.list.map(unitRow)}</ul>
-              </div>
-            ))}
-        </div>
-      </section>
-
-      <section className={styles.panel} aria-labelledby="traits-title">
-        {heading(
-          'traits-title',
-          t('traitsTitle'),
-          t('traitsNote', { level: format.number(comp.avgLevel, { maximumFractionDigits: 1 }) }),
-        )}
-        <ul className={styles.traits}>
-          {traits.map((x) => {
-            const trait = traitById.get(x.id);
-            return (
-              <li key={`${x.id}-${x.units}`} className={styles.trait} data-style={x.style} data-tip={`trait:${x.id}`}>
-                {trait ? <img src={trait.icon} alt="" className={styles.traitIcon} loading="lazy" decoding="async" /> : null}
-                <span className={styles.traitName}>
-                  {x.units} {trait ? tr(trait.name, locale) : x.id}
-                </span>
-                <span className={styles.traitFreq}>{pct(x.freq)}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    </div>
-  );
-
-  const itemsPanel = (
-    <div className={styles.stack}>
-      {holders.length ? (
-        <section className={styles.panel} aria-labelledby="items-title">
-          {heading('items-title', t('itemsTitle'), t('itemsNote'))}
-          <div className={styles.holders}>
-            {holders.map((u) => {
-              const c = champ(u!.id);
-              const build = u!.builds[0];
-              return (
-                <div key={u!.id} className={styles.group}>
-                  <h3 className={styles.holder}>
-                    {c ? <img src={c.icon} alt="" className={styles.rowIcon} data-cost={c.cost} loading="lazy" decoding="async" /> : null}
-                    {label(u!.id)}
-                  </h3>
-                  {build ? (
-                    <div className={styles.build}>
-                      <span className={styles.buildItems}>
-                        {build.items.map((id, index) => {
-                          const item = itemById.get(id);
-                          return item ? (
-                            <img
-                              key={`${id}-${index}`}
-                              src={item.icon}
-                              alt={tr(item.name, locale)}
-                              data-tip={`item:${id}`}
-                              className={styles.buildIcon}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : null;
-                        })}
-                      </span>
-                      <span className={styles.buildText}>
-                        <span className={styles.rowName}>{t('buildTitle')}</span>
-                        <span className={styles.rowSub}>{t('games', { count: build.n })}</span>
-                      </span>
-                      <span className={`${styles.rowValue} ${TEXT[averageTone(build.avg)]}`}>{format.number(build.avg, two)}</span>
-                    </div>
-                  ) : (
-                    <p className={styles.rowSub}>{t('noBuild')}</p>
-                  )}
-                  <ul className={styles.items} aria-label={t('bestItems')}>
-                    {u!.items.map((i) => {
-                      const item = itemById.get(i.id);
-                      return (
-                        <li key={i.id} className={styles.item}>
-                          {item ? <img src={item.icon} alt="" className={styles.itemIcon} loading="lazy" decoding="async" /> : null}
-                          <span className={styles.rowMain}>
-                            <span className={styles.itemName}>{item ? tr(item.name, locale) : i.id}</span>
-                            <span className={styles.rowSub}>{t('games', { count: i.n })}</span>
-                          </span>
-                          <span className={`${styles.itemValue} ${TEXT[averageTone(i.avg)]}`}>{format.number(i.avg, two)}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              );
-            })}
+            <p className={styles.note}>{t('finalText')}</p>
           </div>
-        </section>
-      ) : (
-        <p className={styles.rowSub}>{t('noBuild')}</p>
-      )}
+        </div>
+      </Section>
 
-      <section className={styles.panel} aria-labelledby="emblems-title">
-        {heading('emblems-title', t('emblemsTitle'), t('emblemsNote'))}
-        {emblems.length ? <ul className={styles.columns}>{emblems.map(emblemRow)}</ul> : <p className={styles.rowSub}>{t('noEmblems')}</p>}
-      </section>
-    </div>
-  );
-
-  const variantsPanel = (
-    <section className={styles.panel} aria-labelledby="variants-title">
-      {heading('variants-title', t('variantsTitle'), t('variantsNote'))}
-      {variants.length ? (
-        <ul className={styles.variants}>
-          {variants.map((v, index) => (
-            <li key={v.units.join('|')} className={styles.variant}>
-              <div className={styles.variantHead}>
-                <span className={styles.rowMain}>
-                  <span className={styles.rowName}>
-                    {index === 0 && !v.added.length && !v.removed.length
-                      ? t('variantMain')
-                      : [
-                          ...v.added.map((id) => t('variantWith', { unit: label(id) })),
-                          ...v.removed.map((id) => t('variantWithout', { unit: label(id) })),
-                        ].join(', ') || t('variantMain')}
-                  </span>
-                  <span className={styles.rowSub}>
-                    {t('games', { count: v.n })}, {t('variantTop4', { rate: pct(v.top4) })}
-                  </span>
+      {sheet.levers.length ? (
+        <Section id="better" title={t('betterTitle')} text={t('betterText')}>
+          <ul className={styles.levers}>
+            {sheet.levers.map((lever, i) => (
+              <li key={i}>
+                {lever.unit ? <Portrait unit={lever.unit} size="md" named={false} /> : null}
+                {lever.item ? <ItemIcon item={lever.item} size="lg" named={false} /> : null}
+                <span className={styles.leverName}>
+                  {lever.unit?.name ?? lever.item?.name}
+                  {lever.holder ? <span className={styles.quiet}> {t('leverOn', { name: lever.holder.name })}</span> : null}
+                  <span className={styles.quiet}>{t('leverRate', { rate: n.percent(lever.rate) })}</span>
                 </span>
-                <span className={`${styles.rowValue} ${TEXT[averageTone(v.avg)]}`}>{format.number(v.avg, two)}</span>
-              </div>
-              <div className={styles.variantUnits}>
-                {byCost(v.units).map((c) => (
-                  <span key={c.id} className={styles.variantUnit} data-new={v.added.includes(c.id) ? '' : undefined}>
-                    <UnitIcon
-                      id={c.id}
-                      src={c.icon}
-                      name={tr(c.name, locale)}
-                      cost={c.cost}
-                      stars={stars(c.id)}
-                      size="card"
-                      showName
-                    />
-                  </span>
+                <span className={styles.leverDelta} data-way={lever.delta < 0 ? 'up' : 'down'}>
+                  {n.signed(lever.delta)}
+                  <span className={styles.quiet}>{tu('margin', { margin: n.place(lever.margin) })}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      <Section id="contest" title={t('contestTitle')}>
+        <ul className={styles.contest}>
+          {comp.contested.map((c) => (
+            <li key={c.players}>
+              <span className={styles.heads} aria-hidden="true">
+                {Array.from({ length: c.players }, (_, i) => (
+                  <Icon key={i} name="players" />
                 ))}
-              </div>
+              </span>
+              <strong data-tier={averageTier(c.avg)}>{n.place(c.avg)}</strong>
+              <span className={styles.quiet}>
+                {c.players === 1 ? t('contestAlone') : t('contestMany', { players: c.players })},{' '}
+                {tu('boards', { count: c.n })}
+              </span>
             </li>
           ))}
         </ul>
-      ) : (
-        <p className={styles.rowSub}>{t('noVariants')}</p>
-      )}
-    </section>
-  );
+        <h3 className={styles.sub}>{t('pivotTitle')}</h3>
+        {sheet.pivots.length ? (
+          <ul className={styles.pivots}>
+            {sheet.pivots.map((p) => (
+              <li key={p.comp.id}>
+                <Link href={`/meta/${p.comp.id}`} className={styles.pivot}>
+                  <Portrait unit={p.unit} size="lg" named={false} tip={false} />
+                  <span>
+                    <span className={styles.pivotName}>
+                      {p.names.lead} <span>{p.names.trait}</span>
+                    </span>
+                    <span className={styles.quiet}>
+                      {tu('tier', { tier: p.comp.tier })}, {n.place(p.comp.avg)}
+                    </span>
+                  </span>
+                </Link>
+                {p.shared.length ? (
+                  <p className={styles.shared}>
+                    <span className={styles.quiet}>{t('pivotShared')}</span>
+                    {p.shared.map((unit) => (
+                      <Portrait key={unit.id} unit={unit} size="xs" />
+                    ))}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={styles.quiet}>{t('pivotNone')}</p>
+        )}
+      </Section>
 
-  return (
-    <>
-      <CompHero
-        title={name}
-        art={art}
-        tier={comp.tier}
-        tierLabel={comp.tier ? tm('tierTitle', { tier: comp.tier }) : tm('noTier')}
-        back={{ href: '/meta', label: t('back') }}
-        meta={t('heroMeta', {
-          style: tm(`stylePill.${comp.style}`, styleValues(comp)),
-          contest: tm(`contestInline.${comp.contest}`),
-          count: comp.n,
-          patch: game.meta.patch,
-        })}
-        stats={[
-          {
-            value: format.number(comp.avg, two),
-            label: t('avg'),
-            tone: TEXT[averageTone(comp.avg)],
-            detail: comp.margin !== null ? { label: tu('margin'), value: `±${format.number(comp.margin, two)}` } : undefined,
-          },
-          { value: pct(comp.top4), label: t('top4') },
-          { value: pct(comp.win), label: t('win') },
-          { value: format.number(comp.pick, { style: 'percent', maximumFractionDigits: 1 }), label: t('play') },
-        ]}
-        action={<CopyCode code={compTeamCode(comp)} missing={missingCodeNames(comp, locale)} variant="full" />}
-      />
-
-      {comp.n < RELIABLE ? (
-        <p className={styles.warning} role="note">
-          {t('smallSample', { count: RELIABLE })}
+      <Section id="patch" title={t('patchTitle', { patch: stats.meta.patch })}>
+        {previous && sheet.trend && stats.meta.previous ? (
+          <p className={styles.intro}>
+            {t('patchAvg', {
+              before: n.place(previous.avg),
+              after: n.place(comp.avg),
+              from: stats.meta.previous.patch,
+              to: stats.meta.patch,
+            })}{' '}
+            {sheet.trend.way === 'steady' ? `${t('patchSteady')} ` : ''}
+            {t('patchPick', {
+              before: n.percent(previous.pick),
+              after: n.percent(comp.pick),
+              from: stats.meta.previous.patch,
+              to: stats.meta.patch,
+            })}
+          </p>
+        ) : (
+          <p className={styles.intro}>{t('patchNew', { from: stats.meta.previous?.patch ?? '' })}</p>
+        )}
+        {sheet.changes.length ? (
+          <ul className={styles.changes}>
+            {sheet.changes.map((change) => (
+              <li key={change.ref} data-way={change.direction} data-tip={change.ref}>
+                <img src={change.icon} alt="" width={64} height={64} loading="lazy" decoding="async" />
+                <span className={styles.changeName}>{change.name}</span>
+                <span className={styles.values}>
+                  {change.values.map((v, i) => (
+                    <span key={i}>
+                      {v.label || v.before ? <span className={styles.quiet}>{[v.label, v.before].filter(Boolean).join(', ')} </span> : null}
+                      <s>{v.from}</s> <b>{v.to}</b>
+                      {v.after ? <span className={styles.quiet}> {v.after}</span> : null}
+                    </span>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={styles.quiet}>{t('patchNone')}</p>
+        )}
+        <p className={styles.note}>
+          {t('sample', {
+            boards: comp.n,
+            games: stats.meta.games,
+            from: day(stats.meta.from),
+            to: day(stats.meta.to),
+          })}{' '}
+          {t('patchMid', { date: day(stats.meta.to) })}
         </p>
-      ) : null}
-
-      <div className={styles.tabs}>
-        <TabPanels
-          label={t('tabsLabel')}
-          items={[
-            { id: 'apercu', label: t('tabs.overview') },
-            { id: 'objets', label: t('tabs.items') },
-            { id: 'unites', label: t('tabs.units') },
-            { id: 'variantes', label: t('tabs.variants') },
-          ]}
-        >
-          {overview}
-          {itemsPanel}
-          {unitsPanel}
-          {variantsPanel}
-        </TabPanels>
-      </div>
-
-      <DataNotes
-        title={tm('dataTitle')}
-        notes={[tm('marginNote'), tm('dataMethod'), tm('dataScore'), tm('dataStyle'), t('dataLevels'), t('dataAugments'), tm('dataLimits')]}
-      />
-    </>
+      </Section>
+    </article>
   );
 }

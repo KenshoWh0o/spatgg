@@ -1,0 +1,314 @@
+.tour {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.stage {
+  display: none;
+}
+
+.poster {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.tier ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.act {
+  display: flex;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-height: var(--touch-target);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.name {
+  text-transform: uppercase;
+}
+
+.trait {
+  color: var(--ink-muted);
+}
+
+.avg {
+  color: var(--ink-subtle);
+}
+
+/* Tête d'affiche : les seuls noms qui portent le prisme. */
+.tier[data-tier='S'] .name {
+  background: var(--gradient-prism);
+  background-clip: text;
+  color: transparent;
+  font: var(--type-poster-s);
+  letter-spacing: var(--type-poster-s-tracking);
+}
+
+.tier[data-tier='S'] .side {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.tier[data-tier='S'] .trait {
+  color: var(--ink);
+  font: var(--type-poster-b);
+}
+
+.tier[data-tier='S'] .avg {
+  color: var(--text-s);
+  font: var(--type-figure-l);
+}
+
+.tier[data-tier='A'] .name {
+  font: var(--type-poster-a);
+  letter-spacing: var(--type-poster-a-tracking);
+}
+
+.tier[data-tier='A'] .side {
+  display: grid;
+}
+
+.tier[data-tier='A'] .trait {
+  font: var(--type-title-s);
+}
+
+.tier[data-tier='A'] .avg {
+  color: var(--text-a);
+  font: var(--type-figure-s);
+}
+
+.tier[data-tier='B'] .name {
+  font: var(--type-poster-b);
+}
+
+.tier[data-tier='B'] .trait {
+  font: var(--type-title-s);
+}
+
+.tier[data-tier='C'] .act,
+.tier[data-tier='D'] .act {
+  gap: var(--space-2);
+}
+
+.tier[data-tier='C'] .name,
+.tier[data-tier='C'] .trait {
+  font: var(--type-poster-c);
+}
+
+.tier[data-tier='D'] .name,
+.tier[data-tier='D'] .trait {
+  color: var(--ink-subtle);
+  font: var(--type-figure-s);
+}
+
+.tier[data-tier='B'] .avg,
+.tier[data-tier='C'] .avg,
+.tier[data-tier='D'] .avg {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+}
+
+/* Téléphone : les noms forts sont des lignes avec leur illustration, les autres un texte continu. */
+@media (max-width: 1023px) {
+  .tier[data-tier='S'] ul,
+  .tier[data-tier='A'] ul {
+    display: grid;
+    gap: var(--border-thick);
+  }
+
+  .tier[data-tier='S'] .act,
+  .tier[data-tier='A'] .act {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--surface-panel);
+  }
+
+  .tier[data-tier='S'] .act {
+    min-height: calc(2 * var(--row-height));
+  }
+
+  .tier[data-tier='A'] .act {
+    min-height: var(--row-height);
+  }
+
+  .thumb {
+    align-self: stretch;
+    flex: none;
+    position: relative;
+    width: 28%;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
+
+  .thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .side {
+    min-width: 0;
+    margin-inline-end: var(--space-3);
+  }
+
+  .tier[data-tier='B'] ul,
+  .tier[data-tier='C'] ul,
+  .tier[data-tier='D'] ul {
+    gap: 0 var(--space-5);
+  }
+
+  .now {
+    display: none;
+  }
+}
+
+/* Ordinateur : l'affiche à gauche, l'écran de scène à droite jusqu'au bord de la fenêtre. */
+@media (min-width: 1024px) {
+  .tour {
+    grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-8);
+  }
+
+  .stage {
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--tour-lift)) calc(50% - 50vw) auto 34%;
+    display: block;
+    height: min(100vh, 64vw);
+  }
+
+  .art {
+    position: absolute;
+    inset: 0;
+  }
+
+  .thumb {
+    display: none;
+  }
+
+  .poster {
+    gap: var(--space-4);
+  }
+
+  .tier[data-tier='S'] ul {
+    gap: var(--space-1) var(--space-8);
+  }
+
+  .tier[data-tier='A'] ul {
+    gap: var(--space-1) var(--space-6);
+  }
+
+  .tier[data-tier='B'] ul {
+    gap: 0 var(--space-6);
+  }
+
+  .tier[data-tier='C'] ul,
+  .tier[data-tier='D'] ul {
+    gap: 0 var(--space-5);
+  }
+
+  .act {
+    min-height: 0;
+    text-shadow: var(--shadow-text);
+  }
+
+  .tier[data-tier='B'] .act,
+  .tier[data-tier='C'] .act,
+  .tier[data-tier='D'] .act {
+    min-height: var(--space-7);
+  }
+
+  .tier[data-tier='S'] .name {
+    text-shadow: none;
+  }
+
+  /* On pointe un nom : les autres baissent d'intensité, comme un projecteur qui se déplace. */
+  .poster:hover .act:not(:hover) {
+    opacity: 0.5;
+  }
+
+  .act {
+    transition: opacity 160ms;
+  }
+
+  .now {
+    position: sticky;
+    bottom: var(--space-6);
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--surface-veil);
+    backdrop-filter: blur(var(--blur-nav));
+  }
+
+  .nowName {
+    font: var(--type-title-m);
+  }
+
+  .nowName span {
+    color: var(--ink-muted);
+  }
+
+  .nowStyle {
+    margin-block-start: calc(-1 * var(--space-3));
+    color: var(--ink-muted);
+  }
+
+  .units {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-1);
+    padding-block: var(--space-2) var(--space-2);
+  }
+
+  .result {
+    display: grid;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  .result dl {
+    justify-content: space-between;
+  }
+}
+
+/* La nouvelle image s'allume d'abord en points lumineux, puis devient nette. */
+@media (prefers-reduced-motion: no-preference) {
+  .lit {
+    animation: power 520ms ease-out both;
+  }
+
+  .lit > :last-child {
+    animation: focus 620ms 140ms ease-out both;
+  }
+}
+
+@keyframes power {
+  from {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes focus {
+  from {
+    opacity: 0;
+  }
+}

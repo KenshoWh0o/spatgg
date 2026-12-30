@@ -4,17 +4,27 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon, type IconName } from '@/components/icons/Icon';
 import { useRouter } from '@/i18n/navigation';
-import { loadClientGame } from '@/lib/game-loader';
+import { PlaceTile } from '@/components/stage/PlaceTile';
+import controls from '@/components/ui/controls.module.css';
+import { loadJson } from '@/lib/json-loader';
+import { parseRiotId, playerHref } from '@/lib/players/address';
+import { usePlayerSuggestions } from '@/lib/players/suggest';
+import type { FoundPlayer } from '@/lib/players/types';
 import { searchEntries, type SearchEntry } from '@/lib/search';
 import { SEARCH_EVENT } from './SearchButton';
 import styles from './CommandPalette.module.css';
 
+/** Un joueur connu de la base, ou l'adresse d'un « Nom#TAG » tapé en entier. */
+type PlayerEntry = { kind: 'player'; label: string; sub: string; href: string; places: number[] };
+type Entry = SearchEntry | PlayerEntry;
+
 type Data = { status: 'idle' | 'loading' | 'error' } | { status: 'ready'; entries: SearchEntry[] };
 
 /**
- * Palette de recherche globale : compos, champions, traits, objets et pages. S'ouvre avec Ctrl+K (⌘K
- * sur Mac), même depuis un champ, ou par le bouton Rechercher de l'en-tête. ↑ ↓ choisissent, Entrée
- * ouvre, Échap ferme et rend le focus à l'élément d'avant. Les données se chargent à la première ouverture.
+ * Palette de recherche globale : joueurs, compos, champions, traits, objets, augments et pages. S'ouvre avec Ctrl+K
+ * (⌘K sur Mac), même depuis un champ, ou par le bouton Rechercher de l'en-tête. ↑ ↓ choisissent, Entrée ouvre,
+ * Échap ferme et rend le focus à l'élément d'avant. Les données se chargent à la première ouverture ; les joueurs
+ * viennent de la base à chaque frappe, sans retenir le reste s'ils tardent.
  */
 export function CommandPalette() {
   const t = useTranslations('search');
@@ -28,15 +38,35 @@ export function CommandPalette() {
   const [active, setActive] = useState(0);
   const listId = useId();
 
-  const results = useMemo(
-    () => (data.status === 'ready' ? searchEntries(data.entries, query) : []),
-    [data, query],
-  );
+  const [opened, setOpened] = useState(false);
+  const found = usePlayerSuggestions(query, opened);
+
+  const results = useMemo<Entry[]>(() => {
+    const riotId = parseRiotId(query);
+    const same = (p: FoundPlayer) =>
+      riotId && p.name.toLowerCase() === riotId.name.toLowerCase() && p.tag.toLowerCase() === riotId.tag.toLowerCase();
+    const players = found.players.map(
+      (p): PlayerEntry => ({
+        kind: 'player',
+        label: `${p.name}#${p.tag}`,
+        sub: t('playerSub', { games: p.games }),
+        href: playerHref(p),
+        places: p.places,
+      }),
+    );
+    if (riotId && !found.players.some(same)) {
+      const label = `${riotId.name}#${riotId.tag}`;
+      players.unshift({ kind: 'player', label, sub: t('playerOpenSub'), href: playerHref(riotId), places: [] });
+    }
+    const entries = data.status === 'ready' ? searchEntries(data.entries, query) : [];
+    // Un « # » : on cherche quelqu'un. Sinon, le jeu d'abord, puis cinq joueurs au plus.
+    return query.includes('#') ? players : [...entries.slice(0, players.length ? 7 : 12), ...players.slice(0, 5)];
+  }, [data, query, found, t]);
 
   const load = useCallback(() => {
     setData({ status: 'loading' });
-    loadClientGame(locale).then(
-      (game) => setData({ status: 'ready', entries: game.search }),
+    loadJson<SearchEntry[]>(`/api/search/${locale}`).then(
+      (entries) => setData({ status: 'ready', entries }),
       () => setData({ status: 'error' }),
     );
   }, [locale]);
@@ -47,6 +77,7 @@ export function CommandPalette() {
     if (!box.open) {
       previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       box.showModal();
+      setOpened(true);
     }
     input.current?.focus();
     input.current?.select();
@@ -70,11 +101,9 @@ export function CommandPalette() {
 
   const close = () => dialog.current?.close();
 
-  const go = (entry: SearchEntry) => {
+  const go = (entry: Entry) => {
     close();
-    const url = new URL(entry.href, window.location.origin);
-    const params = Object.fromEntries(url.searchParams);
-    router.push(Object.keys(params).length ? { pathname: url.pathname, query: params } : url.pathname);
+    router.push(entry.href);
   };
 
   const move = (next: number) => {
@@ -100,6 +129,7 @@ export function CommandPalette() {
       className={styles.dialog}
       aria-label={t('title')}
       onClose={() => {
+        setOpened(false);
         setQuery('');
         setActive(0);
         previousFocus.current?.focus();
@@ -109,7 +139,7 @@ export function CommandPalette() {
     >
       <div className={styles.panel}>
         <div className={styles.field}>
-          <Icon name="search" className={styles.fieldIcon} />
+          <Icon name="search" />
           <input
             ref={input}
             className={styles.input}
@@ -145,13 +175,16 @@ export function CommandPalette() {
           {data.status === 'error' ? (
             <div className={styles.status} role="alert">
               <p>{t('error')}</p>
-              <button type="button" className={styles.retry} onClick={load}>
+              <button type="button" className={controls.button} onClick={load}>
                 {t('retry')}
               </button>
             </div>
           ) : null}
-          {data.status === 'ready' && !results.length ? (
-            <p className={styles.status} role="status">
+          <p className="sr-only" role="status">
+            {opened && !blank ? t('results', { count: results.length }) : ''}
+          </p>
+          {data.status === 'ready' && !results.length && found.status !== 'loading' ? (
+            <p className={styles.status}>
               {t('empty', { query: query.trim() })}
             </p>
           ) : null}
@@ -171,20 +204,30 @@ export function CommandPalette() {
                 onMouseMove={() => index !== active && setActive(index)}
                 onClick={() => go(entry)}
               >
-                {entry.kind === 'page' ? (
-                  <span className={styles.glyph}>
+                <span className={styles.visual} data-kind={entry.kind} data-cost={costOf(entry)}>
+                  {entry.kind === 'page' ? (
                     <Icon name={entry.icon as IconName} />
-                  </span>
-                ) : entry.icon ? (
-                  <img src={entry.icon} alt="" className={styles.image} loading="lazy" decoding="async" />
-                ) : (
-                  <span className={styles.glyph} />
-                )}
+                  ) : entry.kind === 'player' ? (
+                    <Icon name="players" />
+                  ) : entry.icon ? (
+                    <img src={entry.icon} alt="" loading="lazy" decoding="async" />
+                  ) : (
+                    <Icon name="info" />
+                  )}
+                </span>
                 <span className={styles.text}>
                   <span className={styles.label}>{entry.label}</span>
                   <span className={styles.sub}>{entry.sub}</span>
                 </span>
-                <span className={styles.kind}>{t(`kindLabels.${entry.kind}`)}</span>
+                {entry.kind === 'player' && entry.places.length ? (
+                  <span className={styles.places} aria-hidden="true">
+                    {entry.places.map((place, i) => (
+                      <PlaceTile key={i} place={place} size="sm" />
+                    ))}
+                  </span>
+                ) : (
+                  <span className={styles.kind}>{t(`kinds.${entry.kind}`)}</span>
+                )}
               </li>
             ))}
           </ul>
@@ -197,3 +240,6 @@ export function CommandPalette() {
     </dialog>
   );
 }
+
+const costOf = (entry: Entry) =>
+  'cost' in entry && entry.cost != null ? (entry.cost > 5 ? 7 : entry.cost) : undefined;

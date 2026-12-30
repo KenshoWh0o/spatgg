@@ -1,33 +1,27 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { isActive, TAB_ITEMS, TOP_ITEMS } from '@/components/layout/nav-items';
+import { isActive, NAV_ITEMS, TAB_ITEMS } from '@/components/layout/nav-items';
 
 describe('navigation', () => {
-  it('a 4 onglets en bas sur mobile : Méta, Stats, Emblèmes, Outils', () => {
-    expect(TAB_ITEMS.map((i) => i.key)).toEqual(['meta', 'stats', 'emblems', 'tools']);
-    expect(TAB_ITEMS.find((i) => i.key === 'tools')).toEqual({
-      key: 'tools',
-      href: '/tools/planner',
-      icon: 'planner',
-      match: '/tools',
-    });
+  it('suit les questions du joueur : je joue quoi, j’ai quoi, comment je joue, puis les soutiens', () => {
+    expect(NAV_ITEMS.map((i) => i.key)).toEqual(['meta', 'have', 'players', 'stats', 'patch', 'tools']);
   });
 
-  it("met l'accueil en tête de la barre du haut, puis les mêmes onglets", () => {
-    expect(TOP_ITEMS.map((i) => i.key)).toEqual(['home', 'meta', 'stats', 'emblems', 'tools']);
+  it('garde cinq onglets au plus sur téléphone ; le patch y est rangé avec les outils', () => {
+    expect(TAB_ITEMS.map((i) => i.key)).toEqual(['meta', 'have', 'players', 'stats', 'tools']);
   });
 
-  it("ne propose plus le profil tant qu'il n'existe pas", () => {
-    expect([...TAB_ITEMS, ...TOP_ITEMS].some((i) => i.match === '/profile')).toBe(false);
-  });
-
-  it('n’allume l’accueil que sur la racine', () => {
-    expect(isActive('/', '/')).toBe(true);
-    expect(isActive('/meta', '/')).toBe(false);
+  it('ne mène qu’à des pages qui existent', () => {
+    for (const { href } of NAV_ITEMS) {
+      expect(existsSync(resolve(__dirname, `../src/app/[locale]${href}/page.tsx`)), href).toBe(true);
+    }
   });
 
   it('allume un onglet sur ses sous-pages, pas sur un préfixe voisin', () => {
     expect(isActive('/tools/planner', '/tools')).toBe(true);
     expect(isActive('/tools', '/tools')).toBe(true);
     expect(isActive('/toolsx', '/tools')).toBe(false);
+    expect(isActive('/', '/meta')).toBe(false);
   });
 });
