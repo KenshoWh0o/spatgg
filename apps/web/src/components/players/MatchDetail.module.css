@@ -205,6 +205,10 @@
 }
 
 @media (min-width: 1200px) {
+  .carriers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .lobby ol > li {
     grid-template-columns: auto calc(var(--list-width) * 0.4) minmax(0, 1fr) auto;
   }

@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { EmptyStage } from '@/components/stage/EmptyStage';
 import { PlaceTile } from '@/components/stage/PlaceTile';
 import { Link } from '@/i18n/navigation';
 import { playerHref, type RiotId } from '@/lib/players/address';
@@ -12,13 +13,13 @@ export function UnknownPlayer({ id, similar }: { id: RiotId | null; similar: Fou
   const t = useTranslations('unknownPlayer');
   const tu = useTranslations('ui');
   return (
-    <div className={styles.unknown}>
+    <EmptyStage>
       <h1>{id ? t('title', id) : t('badAddress')}</h1>
       {id ? <AskRiot {...id} /> : null}
       {similar.length ? (
-        <section>
+        <section className={styles.part}>
           <h2>{t('similar')}</h2>
-          <ul>
+          <ul className={styles.similar}>
             {similar.map((player) => (
               <li key={`${player.name}#${player.tag}`}>
                 <Link href={playerHref(player)} prefetch={false}>
@@ -38,10 +39,10 @@ export function UnknownPlayer({ id, similar }: { id: RiotId | null; similar: Fou
           </ul>
         </section>
       ) : null}
-      <section>
+      <section className={styles.part}>
         <h2>{t('search')}</h2>
         <PlayerSearch />
       </section>
-    </div>
+    </EmptyStage>
   );
 }

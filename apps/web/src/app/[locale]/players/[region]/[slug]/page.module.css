@@ -21,8 +21,9 @@
   justify-content: flex-end;
   gap: var(--space-9);
   min-height: var(--hero-height-small);
-  margin-inline: calc(-1 * var(--gutter));
-  padding: var(--space-4) var(--gutter) 0;
+  /* La scène va jusqu'au bord droit de l'écran, le texte reste dans la page. */
+  margin-inline: calc(-1 * var(--gutter)) calc(50% - 50vw);
+  padding: var(--space-4) calc(50vw - 50%) 0 var(--gutter);
   isolation: isolate;
 }
 
@@ -346,18 +347,6 @@
 }
 
 /* La base ne répond pas. */
-.down {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-4);
-  max-width: var(--reading-max);
-  padding-block: var(--space-10);
-}
-
-.down h1 {
-  font: var(--type-title-l);
-}
-
 @media (min-width: 1024px) {
   .scene {
     --fade-side: 74%;

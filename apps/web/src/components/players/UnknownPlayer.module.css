@@ -1,24 +1,11 @@
-.unknown {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-8);
-  max-width: var(--reading-max);
-  padding-block: var(--space-9) var(--space-10);
-}
-
-.unknown h1 {
-  font: var(--type-title-l);
-  overflow-wrap: anywhere;
-}
-
-.unknown h2 {
-  font: var(--type-title-s);
-}
-
-.unknown section {
+.part {
   display: grid;
   gap: var(--space-3);
   min-width: 0;
+}
+
+.part h2 {
+  font: var(--type-title-s);
 }
 
 .ask {
@@ -40,11 +27,11 @@
   content: '';
 }
 
-.unknown li + li {
+.similar li + li {
   border-block-start: var(--border-hairline) solid var(--line-soft);
 }
 
-.unknown li a {
+.similar li a {
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -53,11 +40,11 @@
   text-decoration: none;
 }
 
-.unknown li a:hover {
+.similar li a:hover {
   color: var(--light-cyan);
 }
 
-.unknown li strong {
+.similar li strong {
   overflow: hidden;
   min-width: 0;
   font: var(--type-strong);
@@ -65,7 +52,7 @@
   white-space: nowrap;
 }
 
-.unknown li strong span,
+.similar li strong span,
 .games {
   color: var(--ink-subtle);
 }

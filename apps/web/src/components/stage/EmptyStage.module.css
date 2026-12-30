@@ -1,0 +1,54 @@
+.empty {
+  --sharp-side: 24%;
+  --fade-side: 74%;
+  --fade-base: 8%;
+
+  position: relative;
+  /* La scène va jusqu'au bord droit de l'écran, le texte reste dans la page. */
+  margin-inline: calc(-1 * var(--gutter)) calc(50% - 50vw);
+  padding-inline: var(--gutter) calc(50vw - 50%);
+}
+
+.text {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-8);
+  max-width: var(--reading-max);
+  padding-block: var(--space-9) var(--space-10);
+}
+
+.text > :is(p, a, button) {
+  justify-self: start;
+}
+
+.text > h1 {
+  font: var(--type-title-l);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.text > p {
+  color: var(--ink-muted);
+  font: var(--type-lead);
+}
+
+/* Sur téléphone, le message suffit. */
+.empty .art {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .empty {
+    min-height: calc(var(--hero-height) + var(--space-11));
+  }
+
+  .empty .art {
+    position: absolute;
+    display: block;
+    inset-block: 0;
+    inset-inline: 44% 0;
+    opacity: 0.7;
+  }
+}

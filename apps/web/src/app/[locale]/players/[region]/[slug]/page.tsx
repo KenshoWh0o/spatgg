@@ -19,6 +19,7 @@ import { Figure, Figures } from '@/components/stage/Figure';
 import { ItemIcon } from '@/components/stage/ItemIcon';
 import { PlaceTile } from '@/components/stage/PlaceTile';
 import { Portrait } from '@/components/stage/Portrait';
+import { EmptyStage } from '@/components/stage/EmptyStage';
 import { StageArt } from '@/components/stage/StageArt';
 import { TraitMark } from '@/components/stage/TraitMark';
 import controls from '@/components/ui/controls.module.css';
@@ -89,7 +90,7 @@ async function Profile({ params, searchParams }: Props) {
   const answer = await readPlayer(id.name, id.tag);
   if (!answer.ok) {
     return (
-      <div className={styles.down}>
+      <EmptyStage>
         <h1>{t('baseDown')}</h1>
         <p>{t('baseDownText')}</p>
         {/* Un vrai lien : la page se recharge en entier. */}
@@ -97,7 +98,7 @@ async function Profile({ params, searchParams }: Props) {
           <Icon name="refresh" small />
           {t('retry')}
         </a>
-      </div>
+      </EmptyStage>
     );
   }
   if (!answer.data) {
