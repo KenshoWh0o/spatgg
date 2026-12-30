@@ -1066,5 +1066,81 @@
     },
     "share": "{share} de ses plateaux",
     "legend": "Sur un portrait : le trait qu'il ferait monter d'un palier"
+  },
+  "recipes": {
+    "title": "Recettes",
+    "description": "Toutes les recettes d'objets et d'emblèmes du set : ce que donnent deux composants, sur qui poser l'objet et dans quelles compos il sert.",
+    "lead": "Touche un composant pour voir tout ce qu'il permet, ou un croisement pour voir sur qui poser l'objet.",
+    "searchLabel": "Chercher un objet, un composant ou un trait",
+    "placeholder": "Shojin, bf larme…",
+    "familiesLabel": "Ce que l'objet doit faire",
+    "families": {
+      "antiheal": {
+        "name": "Anti-soin",
+        "text": "Hémorragie : la cible reçoit 33 % de soins en moins. Brûlure : elle perd 1 % de ses PV max par seconde."
+      },
+      "sunder": {
+        "name": "Baisse l'armure",
+        "text": "Scission : l'armure de la cible baisse de 30 %. Pour une équipe qui inflige des dégâts physiques."
+      },
+      "shred": {
+        "name": "Baisse la résistance magique",
+        "text": "Scission magique : la résistance magique de la cible baisse de 30 %. Pour une équipe qui inflige des dégâts magiques."
+      },
+      "precision": {
+        "name": "Sorts critiques",
+        "text": "Précision : les dégâts des compétences peuvent infliger un coup critique."
+      },
+      "mana": {
+        "name": "Plus de mana",
+        "text": "Du mana en plus de celui des attaques : le champion lance sa compétence plus souvent."
+      },
+      "vamp": {
+        "name": "Vol de vie",
+        "text": "Omnivampirisme : le porteur se soigne d'une part des dégâts qu'il inflige."
+      },
+      "steady": {
+        "name": "Anti-contrôle",
+        "text": "Le porteur devient impossible à arrêter, donc immunisé contre les contrôles, ou impossible à cibler un court instant."
+      },
+      "team": {
+        "name": "Équipe +1",
+        "text": "La taille maximale de ton équipe augmente de 1."
+      },
+      "emblem": {
+        "name": "Emblèmes",
+        "text": "Un emblème donne son trait à un champion qui ne l'a pas."
+      }
+    },
+    "tableLabel": "Table des recettes",
+    "corner": "Composants",
+    "cell": "{name} : {a} et {b}",
+    "aloneTitle": "Emblèmes sans recette",
+    "panelLabel": "Détail de l'objet",
+    "showing": "{name} : détail affiché.",
+    "found": "{count, plural, one {# objet} other {# objets}}",
+    "none": "Aucun objet ne correspond. Essaie un autre mot ou retire un filtre.",
+    "first": "L'objet le plus joué du patch.",
+    "noRecipe": "Aucune recette : il ne se fabrique pas.",
+    "noRecipeShort": "sans recette",
+    "with": "avec",
+    "gives": "Donne le trait {trait}",
+    "noText": "Son effet n'est pas écrit dans les fichiers du jeu.",
+    "best": "Objet, du meilleur effet au moins bon",
+    "effect": "Effet",
+    "effectLong": "Effet sur la place",
+    "unknown": "trop peu vu",
+    "pick": "Sur les plateaux finaux",
+    "holders": "À qui il réussit le mieux",
+    "playedIn": "Où on le voit le plus",
+    "wantedBy": "Les compos qui en demandent le plus",
+    "perBoard": "{count} par plateau",
+    "haveBoth": "J'ai ses deux composants",
+    "haveOne": "J'ai ce composant",
+    "haveItem": "J'ai cet emblème",
+    "more": "Tous ses chiffres",
+    "effectNote": "L'effet compare la place d'un champion avec l'objet à sa place habituelle, à nombre d'objets égal : −0,30 veut dire 0,30 place de mieux. En gris, l'écart tient dans la marge d'erreur.",
+    "makes": "Dix objets à fabriquer",
+    "see": "Voir la liste"
   }
 }

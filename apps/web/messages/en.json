@@ -1066,5 +1066,81 @@
     },
     "share": "{share} of its boards",
     "legend": "On a portrait: the trait it would bring to its next tier"
+  },
+  "recipes": {
+    "title": "Recipes",
+    "description": "Every item and emblem recipe of the set: what two components make, who to put it on and which comps want it.",
+    "lead": "Press a component to see everything it makes, or a crossing to see who the item suits.",
+    "searchLabel": "Search an item, a component or a trait",
+    "placeholder": "Shojin, bf tear…",
+    "familiesLabel": "What the item should do",
+    "families": {
+      "antiheal": {
+        "name": "Anti-heal",
+        "text": "Wound: the target receives 33% less healing. Burn: it loses 1% of its max Health per second."
+      },
+      "sunder": {
+        "name": "Lowers armor",
+        "text": "Sunder: the target's armor drops by 30%. For teams that deal physical damage."
+      },
+      "shred": {
+        "name": "Lowers magic resist",
+        "text": "Shred: the target's magic resist drops by 30%. For teams that deal magic damage."
+      },
+      "precision": {
+        "name": "Critical spells",
+        "text": "Precision: ability damage can critically strike."
+      },
+      "mana": {
+        "name": "More mana",
+        "text": "Mana on top of what attacks give: the champion casts more often."
+      },
+      "vamp": {
+        "name": "Life steal",
+        "text": "Omnivamp: the holder heals for a share of the damage they deal."
+      },
+      "steady": {
+        "name": "Anti-control",
+        "text": "The holder becomes unstoppable, so immune to crowd control, or untargetable for a brief moment."
+      },
+      "team": {
+        "name": "Team size +1",
+        "text": "Your team gains +1 maximum team size."
+      },
+      "emblem": {
+        "name": "Emblems",
+        "text": "An emblem gives its trait to a champion that doesn't have it."
+      }
+    },
+    "tableLabel": "Recipe table",
+    "corner": "Components",
+    "cell": "{name}: {a} and {b}",
+    "aloneTitle": "Emblems without a recipe",
+    "panelLabel": "Item details",
+    "showing": "{name}: details shown.",
+    "found": "{count, plural, one {# item} other {# items}}",
+    "none": "No item matches. Try another word or remove a filter.",
+    "first": "The most played item of the patch.",
+    "noRecipe": "No recipe: it cannot be crafted.",
+    "noRecipeShort": "no recipe",
+    "with": "with",
+    "gives": "Grants the {trait} trait",
+    "noText": "Its effect isn't written in the game files.",
+    "best": "Item, best effect first",
+    "effect": "Effect",
+    "effectLong": "Effect on placement",
+    "unknown": "too few boards",
+    "pick": "On final boards",
+    "holders": "Who it suits best",
+    "playedIn": "Where it shows up most",
+    "wantedBy": "The comps that need the most",
+    "perBoard": "{count} per board",
+    "haveBoth": "I have both components",
+    "haveOne": "I have this component",
+    "haveItem": "I have this emblem",
+    "more": "All its numbers",
+    "effectNote": "The effect compares a champion's placement with the item to their usual one, with as many items: −0.30 means 0.30 places better. In gray, the gap is within the margin of error.",
+    "makes": "Ten items to make",
+    "see": "See the list"
   }
 }

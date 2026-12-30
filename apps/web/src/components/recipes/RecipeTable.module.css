@@ -1,0 +1,140 @@
+/* Onze cases de côté : la table entière tient sur un téléphone, sans défiler. */
+.table {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  min-width: 0;
+  touch-action: manipulation;
+}
+
+.row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.row > * {
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+}
+
+.cell img {
+  width: 84%;
+  height: 84%;
+  border-radius: var(--radius-xs);
+  background: var(--surface-deep);
+  transition:
+    opacity 160ms,
+    transform 120ms;
+}
+
+.cell:hover img {
+  transform: scale(1.08);
+}
+
+.cell:active img {
+  transform: scale(0.94);
+}
+
+/* En-têtes : les composants, sur un fond plein, avec le nom que disent les joueurs quand la place le permet. */
+.cell[data-head] img {
+  width: 76%;
+  height: 76%;
+  background: none;
+}
+
+.short {
+  display: none;
+}
+
+/* Les faisceaux partent des deux composants et se croisent sur l'objet. */
+.beam {
+  position: absolute;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    inset 150ms ease-out,
+    width 150ms ease-out,
+    height 150ms ease-out,
+    opacity 150ms;
+}
+
+.table[data-aim] .beam {
+  opacity: 1;
+}
+
+.beam[data-way='row'] {
+  inset: calc((var(--row) + 1) * 100% / 11) auto auto 0;
+  width: calc(var(--wide) * 100% / 11);
+  height: calc(100% / 11);
+  background: linear-gradient(to right, color-mix(in srgb, var(--light-cyan) 62%, transparent), color-mix(in srgb, var(--light-cyan) 16%, transparent));
+}
+
+.beam[data-way='col'] {
+  inset: 0 auto auto calc((var(--col) + 1) * 100% / 11);
+  width: calc(100% / 11);
+  height: calc(var(--tall) * 100% / 11);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--light-cyan) 62%, transparent), color-mix(in srgb, var(--light-cyan) 16%, transparent));
+}
+
+.cell[data-picked] img {
+  outline: var(--border-thick) solid var(--light-cyan);
+  outline-offset: var(--border-hairline);
+  box-shadow: 0 0 var(--space-4) color-mix(in srgb, var(--light-cyan) 70%, transparent);
+}
+
+/* On cherche : ce qui répond reste allumé, le reste s'éteint. */
+.cell[data-lit='false'] img {
+  opacity: 0.16;
+}
+
+.cell[data-lit='false']:hover img,
+.cell[data-lit='false']:focus-visible img {
+  opacity: 0.7;
+}
+
+.cell[data-head][data-lit='false'] img {
+  opacity: 0.5;
+}
+
+.cell[data-lit='true']:not([data-head]) img {
+  box-shadow: 0 0 var(--space-4) color-mix(in srgb, var(--light-cyan) 55%, transparent);
+}
+
+@container (min-width: 600px) {
+  .cell[data-head] {
+    align-content: center;
+    gap: var(--space-1);
+  }
+
+  .cell[data-head] img {
+    width: 54%;
+    height: auto;
+  }
+
+  .short {
+    display: block;
+    color: var(--ink);
+    font: var(--type-small);
+    line-height: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .cell[data-picked] {
+    outline: var(--border-thick) solid Highlight;
+  }
+}

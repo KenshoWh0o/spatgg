@@ -1,0 +1,237 @@
+.title {
+  display: grid;
+  gap: var(--space-1) var(--space-4);
+}
+
+.title[data-thing] {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.title > img {
+  width: calc(var(--item-lg) * 1.5);
+  height: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-deep);
+}
+
+.title h2 {
+  font: var(--type-title-m);
+}
+
+.title p {
+  color: var(--ink-muted);
+}
+
+.recipe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+
+.recipe > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.recipe button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-small);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--light-cyan);
+  font: var(--type-body);
+}
+
+.recipe button:hover {
+  text-decoration: underline;
+}
+
+.trait {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  min-height: var(--control-small);
+  color: var(--light-cyan);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font: var(--type-strong);
+}
+
+.text {
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+.quiet,
+.none {
+  color: var(--ink-muted);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-7);
+}
+
+.facts div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.facts dt {
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.facts dd,
+.facts dd span {
+  font: var(--type-figure-m);
+}
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.block h3 {
+  font: var(--type-strong);
+}
+
+.holders {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.holders a {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font: var(--type-small);
+  text-align: center;
+  text-decoration: none;
+}
+
+.holders a:hover {
+  background: var(--surface-hover);
+}
+
+.holders a > :nth-child(2) {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.comps a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  color: var(--ink);
+  font: var(--type-strong);
+  text-decoration: none;
+}
+
+.comps a:hover {
+  color: var(--light-cyan);
+}
+
+.comps a > :nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.comps a > :nth-child(2) span {
+  color: var(--ink-muted);
+}
+
+.share {
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-inline: var(--space-2);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.list ul {
+  display: grid;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto calc(var(--space-9) - var(--space-2));
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--row-height);
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  text-align: start;
+}
+
+.item:hover {
+  background: var(--surface-hover);
+}
+
+.what {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  font: var(--type-strong);
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink-muted);
+  font: var(--type-small);
+}
+
+.faces {
+  display: flex;
+  gap: var(--border-thick);
+}
+
+.effect {
+  text-align: end;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Téléphone : trois visages prendraient la place du nom, un seul suffit. */
+@media (max-width: 719px) {
+  .faces > :nth-child(n + 2) {
+    display: none;
+  }
+}
