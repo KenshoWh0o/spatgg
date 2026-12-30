@@ -26,7 +26,7 @@ const game = {
     { id: 'F', cost: 3, name: names('Fiora') },
   ],
   traits: [
-    { id: 'T1', unique: false, name: names('Jazz') },
+    { id: 'T1', unique: false, name: names('Jazz'), tiers: [{ minUnits: 2 }, { minUnits: 4 }] },
     { id: 'T2', unique: false, name: names('Rock') },
     { id: 'U', unique: true, name: names('Solo') },
   ],
@@ -201,7 +201,46 @@ describe('computeStats', () => {
     });
   });
   it('donne les combinaisons d’emblèmes', () => {
-    expect(stats.emblemSets).toEqual([{ emblems: ['T1_Emblem'], comps: [{ id: 'bard-jazz', n: 6, avg: 2, holders: { T1_Emblem: 'A' } }] }]);
+    expect(stats.emblemSets).toEqual([
+      { emblems: ['T1_Emblem'], comps: [{ id: 'bard-jazz', n: 6, avg: 2, delta: -6, holders: ['A'], tiers: [2] }] },
+    ]);
+  });
+  it('mesure l’effet d’une combinaison d’emblèmes à niveau de joueur égal', () => {
+    // Avec l’emblème : 1er au niveau 9, 3e au niveau 7. Sans : 2e au niveau 9, 8e au niveau 7. Écart : (−1 − 5) / 2 = −3.
+    const plan: Record<number, [level: number, emblem: boolean]> = { 1: [9, true], 2: [9, false], 3: [7, true], 8: [7, false] };
+    const game4 = match(
+      'M6',
+      [1, 2, 3, 4, 5, 6, 7, 8].map((p) => {
+        const [level, emblem] = plan[p] ?? [5, false];
+        return { ...participant(p, plan[p] ? [unit('B', emblem ? ['T1_Emblem'] : []), unit('A')] : [unit('C')], plan[p] ? T1 : []), level };
+      }),
+    );
+    const { stats: s } = computeStats([{ match: game4 }], game, { ...options, minEmblemSet: 1 });
+    expect(s.emblemSets[0].comps[0]).toMatchObject({ n: 2, avg: 2, delta: -3 });
+  });
+  it('dit le palier que le trait de l’emblème atteint le plus souvent, 0 s’il reste inactif', () => {
+    const trait = (units: number): RawParticipant['traits'] => [{ name: 'T1', num_units: units, style: 1, tier_current: 1 }];
+    // Quatre plateaux avec l'emblème : 4, 5 et 4 champions du trait, puis un plateau où il n'est pas actif.
+    const plan: Record<number, RawParticipant['traits']> = { 1: trait(4), 2: trait(5), 3: trait(4), 4: [] };
+    const seen = match(
+      'M7',
+      [1, 2, 3, 4, 5, 6, 7, 8].map((p) => participant(p, [unit('B', p <= 4 ? ['T1_Emblem'] : []), unit('A')], plan[p] ?? [])),
+    );
+    const tiers = (inputs: RawMatch) => computeStats([{ match: inputs }], game, { ...options, minEmblemSet: 1 }).stats.emblemSets[0].comps[0].tiers;
+    expect(tiers(seen)).toEqual([4]);
+    const idle = match('M8', [1, 2, 3, 4, 5, 6, 7, 8].map((p) => participant(p, [unit('B', ['T1_Emblem']), unit('A')])));
+    expect(tiers(idle)).toEqual([0]);
+  });
+  it('compte deux fois le même emblème comme une combinaison à part, sur deux porteurs', () => {
+    const twice = match(
+      'M9',
+      [1, 2, 3, 4, 5, 6, 7, 8].map((p) => participant(p, [unit('B', p <= 4 ? ['T1_Emblem'] : []), unit('A', p <= 2 ? ['T1_Emblem'] : [])])),
+    );
+    const { stats: s } = computeStats([{ match: twice }], game, { ...options, minEmblemSet: 1 });
+    expect(s.emblemSets.map((set) => [set.emblems, set.comps[0].n, set.comps[0].holders])).toEqual([
+      [['T1_Emblem'], 4, ['B']],
+      [['T1_Emblem', 'T1_Emblem'], 2, ['A', 'B']],
+    ]);
   });
   it('compte une seule fois par plateau un objet porté par deux unités', () => {
     const doubled = match(

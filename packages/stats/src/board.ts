@@ -11,6 +11,8 @@ export type GameIndex = {
   /** Trait donné par chaque emblème connu. */
   emblemTrait: Map<string, string | null>;
   traitIds: Set<string>;
+  /** Nombre d'unités de chaque palier d'un trait, du plus bas au plus haut. */
+  traitTiers: Map<string, number[]>;
   /** Niveau de joueur exigé pour débloquer un champion (0 si aucun). */
   unlockLevel: Map<string, number>;
   /** Les deux composants d'un objet ; un objet radieux a ceux de son objet de base. */
@@ -29,6 +31,7 @@ export function indexGame(game: GameData): GameIndex {
     kind: new Map(game.items.map((i) => [i.id, i.kind])),
     emblemTrait: new Map(game.items.filter((i) => i.kind === 'emblem').map((i) => [i.id, i.trait])),
     traitIds: new Set(game.traits.map((t) => t.id)),
+    traitTiers: new Map(game.traits.map((t) => [t.id, (t.tiers ?? []).map((tier) => tier.minUnits).sort((a, b) => a - b)])),
     unlockLevel: new Map((game.unlocks ?? []).map((u) => [u.champion, u.requiredPlayerLevel ?? 0])),
     recipe: new Map(
       game.items.flatMap((i) => {

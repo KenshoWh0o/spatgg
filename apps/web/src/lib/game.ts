@@ -38,6 +38,27 @@ export const championById = new Map<string, Champion>(game.champions.map((c) => 
 export const traitById = new Map<string, Trait>(game.traits.map((t) => [t.id, t]));
 export const itemById = new Map<string, Item>(game.items.map((i) => [i.id, i]));
 
+/** Les dix composants, dans l'ordre du jeu : attaque, défense, puis spatule et poêle. */
+const COMPONENT_ORDER = ['BFSword', 'RecurveBow', 'NeedlesslyLargeRod', 'TearOfTheGoddess', 'ChainVest', 'NegatronCloak', 'GiantsBelt', 'SparringGloves', 'Spatula', 'FryingPan'];
+export const components: Item[] = game.items
+  .filter((i) => i.kind === 'component')
+  .sort((a, b) => COMPONENT_ORDER.indexOf(a.id.replace('DA_Component_', '')) - COMPONENT_ORDER.indexOf(b.id.replace('DA_Component_', '')));
+
+/** Le nom court que disent les joueurs, toujours contenu dans le nom complet. */
+const SHORT: Record<string, Localized> = {
+  BFSword: { fr: 'BF', en: 'Sword' },
+  RecurveBow: { fr: 'Arc', en: 'Bow' },
+  NeedlesslyLargeRod: { fr: 'Baguette', en: 'Rod' },
+  TearOfTheGoddess: { fr: 'Larme', en: 'Tear' },
+  ChainVest: { fr: 'Cotte', en: 'Vest' },
+  NegatronCloak: { fr: 'Négatron', en: 'Cloak' },
+  GiantsBelt: { fr: 'Ceinture', en: 'Belt' },
+  SparringGloves: { fr: 'Gants', en: 'Gloves' },
+  Spatula: { fr: 'Spatule', en: 'Spatula' },
+  FryingPan: { fr: 'Poêle', en: 'Pan' },
+};
+export const shortName = (component: Item, locale: string): string => tr(SHORT[component.id.replace('DA_Component_', '')] ?? component.name, locale);
+
 /** Date d'import, écrite dans la langue de la page. */
 export function importDate(locale: string): string {
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(

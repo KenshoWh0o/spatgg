@@ -4,11 +4,14 @@ export type Trend = { way: 'up' | 'down' | 'steady'; delta: number };
 
 /** Écart-type d'une place quand les huit sont équiprobables (√5,25) : proche de ce qu'on mesure sur les compos. */
 const SPREAD = 2.29;
-/** Vrai si un écart mesuré sur `n` plateaux dépasse la marge d'erreur à 95 %. */
-export const isSure = (delta: number, n: number) => Math.abs(delta) > (1.96 * SPREAD) / Math.sqrt(Math.max(n, 1));
-
-/** En dessous, le patch précédent n'a pas assez de parties pour comparer. */
+/** En dessous, trop peu de plateaux pour conclure ou pour comparer deux patchs. */
 const ENOUGH = 40;
+
+/**
+ * Vrai si un écart mesuré sur `n` plateaux dépasse la marge d'erreur à 95 %, avec un minimum de plateaux : le site
+ * compare des milliers de couples, et sur quelques parties un grand écart est souvent un hasard.
+ */
+export const isSure = (delta: number, n: number) => n >= ENOUGH && Math.abs(delta) > (1.96 * SPREAD) / Math.sqrt(n);
 
 /**
  * Évolution de la place moyenne depuis le patch précédent. « up » : la compo finit mieux (moyenne plus basse).

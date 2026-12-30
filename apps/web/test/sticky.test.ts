@@ -37,7 +37,7 @@ describe('les éléments collants restent sous l’en-tête collant', () => {
   for (const [i, { file, block }] of rules.entries()) {
     it(`${file} (règle ${i + 1})`, () => {
       // Un élément collé au bas de la fenêtre ne passe jamais sous l'en-tête.
-      expect(block).toMatch(/top:\s*var\(--(sticky-top|header-height)\)|bottom:\s*var\(--/);
+      expect(block).toMatch(/top:\s*var\(--(sticky-top|header-height)\)|bottom:\s*(calc\()?var\(--/);
     });
   }
 });

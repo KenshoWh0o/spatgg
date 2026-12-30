@@ -16,6 +16,7 @@ import { statsVisible } from '@/lib/comps';
 import { itemSheet } from '@/lib/element-sheets';
 import { numbers } from '@/lib/format';
 import { game, tr } from '@/lib/game';
+import { haveLink } from '@/lib/have-data';
 import { itemBySlug } from '@/lib/slugs';
 
 /** Une fiche par objet, construite au build ; une adresse inconnue donne une vraie page 404. */
@@ -43,6 +44,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/items/
   const sheet = itemSheet(item, locale);
   const row = statsVisible ? sheet.row : null;
   const component = item.kind === 'component';
+  const have = haveLink(item.id, locale);
 
   return (
     <article className={styles.page}>
@@ -153,7 +155,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/items/
           ) : null}
           {row && sheet.comps.length ? (
             <Block id="compos" title={t('heldIn')} text={t('playedInText')}>
-              <CompLinks comps={sheet.comps} />
+              <CompLinks comps={sheet.comps} have={have} />
             </Block>
           ) : null}
         </div>
@@ -161,7 +163,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/items/
         <div className={styles.column}>
           {component && statsVisible ? (
             <Block id="demande" title={t('wanted')} text={t('wantedText')}>
-              <CompLinks comps={sheet.comps} />
+              <CompLinks comps={sheet.comps} have={have} />
             </Block>
           ) : null}
           {!component && sheet.others.length ? (

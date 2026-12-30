@@ -14,6 +14,7 @@ import styles from '@/components/stats/Element.module.css';
 import { Link } from '@/i18n/navigation';
 import { statsVisible } from '@/lib/comps';
 import { traitSheet } from '@/lib/element-sheets';
+import { haveLink } from '@/lib/have-data';
 import { numbers } from '@/lib/format';
 import { game, tr } from '@/lib/game';
 import { traitBySlug } from '@/lib/slugs';
@@ -164,7 +165,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/traits
           ) : null}
           {statsVisible && sheet.comps.length ? (
             <Block id="compos" title={t('traitComps')} text={t('playedInText')}>
-              <CompLinks comps={sheet.comps} />
+              <CompLinks comps={sheet.comps} have={emblem ? haveLink(emblem.item.id, locale) : null} />
             </Block>
           ) : null}
         </div>

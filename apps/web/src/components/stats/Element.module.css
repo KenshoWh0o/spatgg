@@ -235,6 +235,11 @@
   font: var(--type-small);
 }
 
+.page .have {
+  justify-self: start;
+  margin-block-start: var(--space-3);
+}
+
 /* Effets */
 .effects {
   width: 100%;

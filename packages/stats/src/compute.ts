@@ -1,9 +1,9 @@
 /** Calcul de toutes les stats à partir des parties collectées. Fonction pure : pas de fichier, pas de réseau. */
 import type { GameData } from '@spatgg/game-data';
-import { AccMap, Acc, Tally } from './aggregate';
+import { AccMap, Acc, round, Tally } from './aggregate';
 import { assignBoard, findArchetypes, type Archetype, type ArchetypeParams } from './archetypes';
 import { indexGame, keepMatch, toBoard, type GameIndex } from './board';
-import { compReport, slugsFor, type Minima } from './comp-report';
+import { compReport, levelGap, slugsFor, type Minima } from './comp-report';
 import { elementStats } from './elements';
 import type { ArchetypeFile, Board, Comp, EmblemSet, RawMatch, SampleMeta, StatsFile } from './types';
 
@@ -56,30 +56,69 @@ function readSample(inputs: MatchInput[], patch: string, gi: GameIndex) {
 }
 
 /** Combinaisons d'emblèmes (1 à 4) vues sur un même plateau, et les compos où elles ont été jouées. */
-function emblemSetsOf(boards: Board[], comps: (string | null)[], min: number): EmblemSet[] {
-  const sets = new Map<string, Map<string, { acc: Acc; holders: Map<string, Tally<string>> }>>();
+function emblemSetsOf(boards: Board[], comps: (string | null)[], gi: GameIndex, min: number): EmblemSet[] {
+  const reached = (b: Board, trait: string) => {
+    const units = b.traits.find((t) => t.id === trait)?.units ?? 0;
+    return gi.traitTiers.get(trait)?.filter((min) => min <= units).at(-1) ?? 0;
+  };
+  type Seen = { acc: Acc; boards: Set<Board>; holders: Map<string, Tally<string>>; tiers: Map<string, Tally<number>> };
+  const sets = new Map<string, Map<string, Seen>>();
+  const members = new Map<string, Board[]>();
+  boards.forEach((b, i) => {
+    const id = comps[i];
+    if (!id) return;
+    if (!members.has(id)) members.set(id, []);
+    members.get(id)!.push(b);
+  });
   boards.forEach((b, i) => {
     const comp = comps[i];
-    const emblems = [...new Set(b.emblems.map((e) => e.item))].sort();
-    if (!comp || !emblems.length) return;
-    for (const set of subsets(emblems, 4)) {
-      const key = set.join('+');
-      const byComp = sets.get(key) ?? new Map<string, { acc: Acc; holders: Map<string, Tally<string>> }>();
-      const entry = byComp.get(comp) ?? { acc: new Acc(), holders: new Map(set.map((item) => [item, new Tally<string>()])) };
+    if (!comp || !b.emblems.length) return;
+    const emblems = b.emblems.map((e) => e.item).sort();
+    for (const [key, set] of new Map(subsets(emblems, 4).map((set) => [set.join('+'), set]))) {
+      const byComp = sets.get(key) ?? new Map<string, Seen>();
+      const entry = byComp.get(comp) ?? {
+        acc: new Acc(),
+        boards: new Set(),
+        holders: new Map(set.map((item) => [item, new Tally<string>()])),
+        tiers: new Map(set.map((item) => [item, new Tally<number>()])),
+      };
       entry.acc.add(b.placement);
-      for (const e of b.emblems) entry.holders.get(e.item)?.add(e.holder);
+      entry.boards.add(b);
+      for (const e of b.emblems) {
+        entry.holders.get(e.item)?.add(e.holder);
+        if (e.trait) entry.tiers.get(e.item)?.add(reached(b, e.trait));
+      }
       byComp.set(comp, entry);
       sets.set(key, byComp);
     }
   });
+  /** Même emblème deux fois : deux porteurs différents, du plus fréquent au moins fréquent. */
+  const holdersOf = (set: string[], holders: Map<string, Tally<string>>) =>
+    set.map((item, i) => {
+      const ranked = holders.get(item)!.sorted();
+      return (ranked[i - set.indexOf(item)] ?? ranked[0])[0];
+    });
+  const effect = (comp: string, seen: Set<Board>) => {
+    const gap = levelGap([...seen], members.get(comp)!.filter((b) => !seen.has(b)));
+    return gap && round(gap.delta, 3);
+  };
   return [...sets]
-    .map(([key, byComp]) => ({
-      emblems: key.split('+'),
-      comps: [...byComp]
-        .filter(([, e]) => e.acc.n >= min)
-        .map(([id, e]) => ({ id, ...e.acc.mean(), holders: Object.fromEntries([...e.holders].map(([item, t]) => [item, t.top()!])) }))
-        .sort((a, b) => a.avg - b.avg || b.n - a.n || (a.id < b.id ? -1 : 1)),
-    }))
+    .map(([key, byComp]) => {
+      const set = key.split('+');
+      return {
+        emblems: set,
+        comps: [...byComp]
+          .filter(([, e]) => e.acc.n >= min)
+          .map(([id, e]) => ({
+            id,
+            ...e.acc.mean(),
+            delta: effect(id, e.boards),
+            holders: holdersOf(set, e.holders),
+            tiers: set.map((item) => e.tiers.get(item)!.top() ?? 0),
+          }))
+          .sort((a, b) => a.avg - b.avg || b.n - a.n || (a.id < b.id ? -1 : 1)),
+      };
+    })
     .filter((s) => s.comps.length)
     .sort((a, b) => a.emblems.length - b.emblems.length || (a.emblems.join() < b.emblems.join() ? -1 : 1));
 }
@@ -166,7 +205,7 @@ export function computeStats(inputs: MatchInput[], game: GameData, options: Comp
       .sort((a, b) => a.level - b.level),
     ...elementStats({ boards: now.boards, comps: compOf }, past?.boards ?? [], gi, options.minElement ?? MIN_ELEMENT),
     comps,
-    emblemSets: emblemSetsOf(now.boards, compOf, options.minEmblemSet ?? MIN_EMBLEM_SET),
+    emblemSets: emblemSetsOf(now.boards, compOf, gi, options.minEmblemSet ?? MIN_EMBLEM_SET),
   };
   const trimmed = (center: Archetype) =>
     Object.fromEntries(Object.entries(center).flatMap(([id, w]) => (w >= 0.005 ? [[id, Number(w.toFixed(3))]] : [])));

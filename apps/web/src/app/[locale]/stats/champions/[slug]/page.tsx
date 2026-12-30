@@ -17,6 +17,7 @@ import controls from '@/components/ui/controls.module.css';
 import { Link } from '@/i18n/navigation';
 import { statsVisible } from '@/lib/comps';
 import { unitSheet } from '@/lib/element-sheets';
+import { haveLink } from '@/lib/have-data';
 import { numbers } from '@/lib/format';
 import { game, tr } from '@/lib/game';
 import { roleName, statName, statValue } from '@/lib/game-text';
@@ -155,7 +156,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/champi
         <div className={styles.column}>
           {row ? (
             <Block id="compos" title={t('playedIn')} text={sheet.comps.length ? t('playedInText') : undefined}>
-              {sheet.comps.length ? <CompLinks comps={sheet.comps} /> : <p className={styles.quiet}>{t('noComps')}</p>}
+              {sheet.comps.length ? <CompLinks comps={sheet.comps} have={haveLink(champion.id, locale)} /> : <p className={styles.quiet}>{t('noComps')}</p>}
             </Block>
           ) : null}
           {sheet.ability ? (

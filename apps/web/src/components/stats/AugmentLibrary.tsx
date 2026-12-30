@@ -42,7 +42,7 @@ export function AugmentLibrary({ rows, q = '' }: { rows: AugmentRow[]; q?: strin
         ? words.every((word) => row.keys.includes(word))
         : (tier === 'all' || row.tier === tier) && (gives === 'all' || row.gives.includes(gives)),
     );
-    return ORDER.map((key) => ({ key: key ?? 'next', list: found.filter((row) => row.tier === key) })).filter((g) => g.list.length);
+    return ORDER.map((key) => ({ key: key ?? ('next' as const), list: found.filter((row) => row.tier === key) })).filter((g) => g.list.length);
   }, [rows, search, tier, gives]);
   const filtered = !search;
 

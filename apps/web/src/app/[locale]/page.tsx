@@ -7,7 +7,7 @@ import { Portrait } from '@/components/stage/Portrait';
 import { Link } from '@/i18n/navigation';
 import { comps, compNames, stats, statsVisible } from '@/lib/comps';
 import { numbers, span } from '@/lib/format';
-import { game } from '@/lib/game';
+import { components } from '@/lib/game';
 import { lineup } from '@/lib/lineup';
 import { trendOf } from '@/lib/trend';
 import { itemView, unitView } from '@/lib/views';
@@ -37,7 +37,6 @@ export default async function Home() {
     .filter((x) => x.trend && x.trend.way !== 'steady')
     .sort((a, b) => a.trend!.delta - b.trend!.delta);
   const movers = [...moves.filter((x) => x.trend!.delta < 0).slice(0, 3), ...moves.filter((x) => x.trend!.delta > 0).slice(-3)];
-  const components = game.items.filter((i) => i.kind === 'component');
 
   return (
     <>

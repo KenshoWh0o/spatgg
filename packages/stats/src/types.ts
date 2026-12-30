@@ -190,9 +190,14 @@ export type TraitStats = {
 
 /** Combinaison d'emblèmes vue sur un même plateau : ce qu'elle donne dans chaque compo. */
 export type EmblemSet = {
+  /** Triés ; un emblème qu'on a en double y est deux fois. */
   emblems: string[];
-  /** holders : par emblème, l'unité qui le porte le plus souvent. */
-  comps: (Mean & { id: string; holders: Record<string, string> })[];
+  /**
+   * delta : écart de place avec les plateaux de la compo qui n'ont pas cette combinaison, à niveau de joueur égal
+   * (null si aucun niveau n'est commun). Dans l'ordre des emblèmes, holders : l'unité qui le porte le plus souvent ;
+   * tiers : le palier que son trait atteint le plus souvent (nombre d'unités du palier, 0 s'il reste inactif).
+   */
+  comps: (Mean & { id: string; delta: number | null; holders: string[]; tiers: number[] })[];
 };
 
 export type SampleMeta = {

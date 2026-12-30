@@ -20,4 +20,9 @@ describe('écart assez grand pour en parler', () => {
     expect(isSure(-0.35, 40)).toBe(false);
     expect(isSure(0.02, 5000)).toBe(false);
   });
+  it('sous 40 plateaux, un grand écart est trop souvent un hasard : le site compare des milliers de couples', () => {
+    expect(isSure(-1.67, 8)).toBe(false);
+    expect(isSure(-1.67, 39)).toBe(false);
+    expect(isSure(-1.67, 40)).toBe(true);
+  });
 });

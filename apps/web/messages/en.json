@@ -285,7 +285,8 @@
       "avg": "average place",
       "top4": "top 4",
       "win": "wins"
-    }
+    },
+    "changeNew": "New"
   },
   "playerSearch": {
     "title": "Player search",
@@ -710,10 +711,8 @@
     "traitDescription": "{name} on patch {patch}: what each tier is worth, its champions, its emblem and the comps that play it.",
     "melee": "melee",
     "ranged": "ranged, range {range}",
-    "thin": "Few boards: read with care.",
     "starsTitle": "By star level",
     "starsText": "Average place of the boards where it ends with that many stars, then their share.",
-    "full": "With 3 items",
     "buildsTitle": "Its item trios",
     "buildsText": "The most played first, then the ones that finish best. The share counts its boards with three items, artifacts left out.",
     "itemsTitle": "What each item brings it",
@@ -741,7 +740,6 @@
     "holdersText": "Place gap for each holder, against itself with as many items. In grey, the gap is within the margin of error.",
     "noHolders": "Not enough boards to compare its holders.",
     "heldIn": "Where it shows up",
-    "does": "What it does",
     "noText": "Its effect is not written in the game files.",
     "noStats": "Too rare in our games to measure its effect.",
     "componentText": "A component alone has no result: finished items are what we compare.",
@@ -766,6 +764,114 @@
     "with": "with {name}",
     "wanted": "The comps that want it most",
     "wantedText": "Copies inside the finished items of a board, on average. On the right, the comp's average place.",
-    "perBoard": "{count} per board"
+    "perBoard": "{count} per board",
+    "have": "I have {name}: which comps?"
+  },
+  "havePage": {
+    "title": "What do I have?",
+    "description": "Enter your components, emblems, items and champions: spatgg ranks the comps that use them, and says what to craft and who holds it.",
+    "lead": "Tap what you have.",
+    "trayLabel": "What you have",
+    "empty": "Nothing yet",
+    "count": "{count, plural, one {# thing in hand} other {# things in hand}}",
+    "clear": "Clear all",
+    "remove": "Remove {name}",
+    "add": "{name}",
+    "again": "{name}, {count} in hand",
+    "searchLabel": "Add by typing its name",
+    "placeholder": "Tear, Hitmaker, Jax…",
+    "enter": "Enter adds {name}.",
+    "noMatch": "Nothing by that name in this set.",
+    "banksLabel": "What to add",
+    "banks": {
+      "components": "Components",
+      "emblems": "Emblems",
+      "items": "Items",
+      "units": "Champions"
+    },
+    "groups": {
+      "standard": "Standard items",
+      "artifact": "Artifacts",
+      "other": "Special items",
+      "radiant": "Radiant items"
+    },
+    "toResults": "See the comps",
+    "makeTitle": "What to craft",
+    "firstTitle": "Your first items, keeping every door open",
+    "wanted": "{count, plural, one {# comp} other {# comps}}",
+    "wantedTop": "including {top} of the best {total}",
+    "moreItems": "See {count} more items",
+    "compsTitle": "The comps that use it",
+    "orderLabel": "Sort by",
+    "orders": {
+      "result": "Best place",
+      "usage": "Uses the most"
+    },
+    "used": "{used} of {total} used",
+    "missing": "needs",
+    "idle": "No use here: {list}.",
+    "plays": "Plays {list}.",
+    "playsNot": "Does not play {list}.",
+    "more": "{count, plural, one {See one more comp} other {See # more comps}}",
+    "others": "{count, plural, one {One other comp uses} other {# other comps use}} none of what you picked.",
+    "nobody": "No common comp of the patch uses it. Here are the best ones overall.",
+    "effect": {
+      "sure": "<gap></gap> place at equal level with {count, plural, one {this emblem} other {these emblems}}, over {n, plural, one {# board} other {# boards}}.",
+      "unsure": "<gap></gap> place at equal level, over only {n, plural, one {# board} other {# boards}}: too few to conclude.",
+      "parts": "Not seen together in this comp. One by one: {list}.",
+      "part": "{trait} {gap} over {n, plural, one {# board} other {# boards}}",
+      "unseen": "Not seen in this comp: {list}.",
+      "unseenTwice": "Not seen twice in this comp: {list}."
+    },
+    "steps": {
+      "opens": {
+        "one": "{trait} {to}",
+        "all": "Turns on {list}."
+      },
+      "raises": {
+        "one": "{trait} goes from {from} to {to}",
+        "all": "{list}."
+      },
+      "keeps": {
+        "one": "{trait} stays at {to}",
+        "all": "{list}."
+      },
+      "idle": {
+        "one": "{trait}",
+        "all": "Does not turn on {list}: {count, plural, one {the emblem is} other {the emblems are}} only an item here."
+      }
+    },
+    "howTitle": "How the ranking works",
+    "howStart": "It starts from the average place of each comp over our {games} games. What you have moves it up or down:",
+    "how": {
+      "items": "An item the comp holds in every game counts for 0.1 place, less if it is rarer there. That is the gap we measure: a carry with three usual items finishes 0.3 place ahead of the same carry with three unusual ones.",
+      "emblems": "An emblem counts for the gap measured in that comp, at equal player level. With few games, it is pulled toward its usual effect. Emblems never seen together count for 60% of the sum: that is what we measure when they are seen together.",
+      "units": "A champion you picked that the comp does not play costs 0.35 place. That is our estimate, not a measurement."
+    },
+    "howEnd": "This only decides the order: the place shown is still the true average of the comp. You enter everything by hand; the page reads nothing from your game.",
+    "views": {
+      "now": "Now",
+      "soon": "With one more component"
+    },
+    "wall": {
+      "first": "The items most good comps want. One column per comp, the best on the left; lit, it wants the item.",
+      "now": "One column per comp, the best on the left. Lit: the comp wants this item.",
+      "soon": "What to aim for on the next carousel: the first row serves the most good comps."
+    },
+    "press": {
+      "first": {
+        "text": "I have it",
+        "label": "I have it: {item}"
+      },
+      "now": {
+        "text": "Craft",
+        "label": "Craft {item}"
+      },
+      "soon": {
+        "text": "Add",
+        "label": "Add {item}"
+      }
+    },
+    "playsShare": "{name} ({share} of games)"
   }
 }
