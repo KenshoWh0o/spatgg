@@ -7,8 +7,8 @@
  * - la probabilité qu'une case montre l'unité visée vaut donc : % du coût × copies restantes / stock restant ;
  * - chaque copie trouvée est achetée (jusqu'à l'objectif) et quitte le stock ;
  * - chaque boutique coûte 2 PO (relance), chaque copie achetée coûte son prix.
- * Limites : les cases d'une même boutique sont traitées comme des tirages indépendants, et les champions
- * à débloquer ne sont pas comptés dans le stock.
+ * Limites : les cases d'une même boutique sont traitées comme des tirages indépendants, et seuls les champions
+ * à débloquer que l'on vise sont comptés dans le stock (voir stockFor dans pool.ts).
  */
 
 export const SHOP_SLOTS = 5;
@@ -115,6 +115,14 @@ export function chanceWithGold(result: RerollResult, k: number, gold: number, co
   const row = result.atLeast[Math.min(k, result.needed) - 1];
   const shops = shopsFor(gold, cost, k);
   return row[Math.min(shops, row.length - 1)];
+}
+
+/** Plus petit budget (relances et achats) qui donne au moins `chance` d'avoir `k` copies ; null s'il dépasse ce qu'on a calculé. */
+export function goldFor(result: RerollResult, k: number, chance: number, cost: number): number | null {
+  if (result.status === 'done') return 0;
+  if (result.status !== 'ok') return null;
+  const shops = result.atLeast[Math.min(k, result.needed) - 1].findIndex((p) => p >= chance);
+  return shops < 0 ? null : shops * REROLL_COST + k * cost;
 }
 
 /** PO dépensées en moyenne pour trouver toutes les copies : relances et achats. */

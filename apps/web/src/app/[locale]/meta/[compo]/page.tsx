@@ -25,6 +25,7 @@ import { compSheet } from '@/lib/comp-sheet';
 import { compById, comps, compTeamCode, missingCodes, stats, statsVisible } from '@/lib/comps';
 import { numbers } from '@/lib/format';
 import { averageTier } from '@/lib/perf';
+import { rollHref } from '@/lib/reroll-data';
 import { traitHref, unitHref } from '@/lib/slugs';
 import styles from './page.module.css';
 
@@ -267,7 +268,14 @@ export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]
               shared: n.count(sheet.reroll.shared),
               taken: sheet.reroll.taken,
             })}{' '}
-            <Link href={{ pathname: '/tools/reroll', query: { unit: sheet.reroll.unit, level: sheet.reroll.level } }}>
+            <Link
+              href={rollHref({
+                unit: sheet.reroll.unit,
+                level: sheet.reroll.level,
+                goal: sheet.reroll.target === 9 ? 3 : 2,
+                owned: sheet.reroll.owned,
+              })}
+            >
               {t('costLink')}
             </Link>
           </p>

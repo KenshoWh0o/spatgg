@@ -39,7 +39,7 @@ const linkUnit = (id: string, locale: string): Linked<UnitView> => ({ ...unitVie
 const linkTrait = (id: string, locale: string): Linked<TraitView> => ({ ...traitView(id, locale), href: traitHref(id) });
 
 /** Compos où on voit l'élément, de la plus à la moins fournie ; la place est celle des plateaux où il est. */
-function compLinks(list: InComp[] | undefined, locale: string): CompLink[] {
+export function compLinks(list: InComp[] | undefined, locale: string): CompLink[] {
   return (list ?? []).slice(0, 8).flatMap((c) => {
     const comp = compById.get(c.id);
     if (!comp) return [];

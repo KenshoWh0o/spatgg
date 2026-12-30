@@ -1,4 +1,5 @@
 /** Réserve commune de champions et chances en boutique, prêtes pour le calcul de reroll. */
+import type { Champion } from '@spatgg/game-data';
 import { championById, game } from './game';
 import { computeReroll, expectedGold, type RerollInput } from './reroll';
 
@@ -9,6 +10,15 @@ const unlockable = new Set(game.unlocks.map((u) => u.champion));
 export const championsInPool: Record<number, number> = Object.fromEntries(
   COSTS.map((cost) => [cost, game.champions.filter((c) => c.cost === cost && !unlockable.has(c.id)).length]),
 );
+
+/**
+ * Exemplaires d'un champion et nombre de champions de sa réserve, vus par un joueur qui peut le trouver. Un champion
+ * à débloquer rejoint la réserve de son coût ; au-delà de 5 PO il compte comme un légendaire (notes 19.1 de Riot).
+ */
+export function stockFor({ id, cost }: Champion): { copies: number; champions: number } {
+  const tier = Math.min(cost, 5);
+  return { copies: game.shop.copiesPerChampion[tier], champions: championsInPool[tier] + (unlockable.has(id) ? 1 : 0) };
+}
 
 export const oddsAt = (level: number): number[] =>
   [...(game.shop.levels.find((l) => l.level === level)?.odds ?? [0, 0, 0, 0, 0])];
@@ -33,12 +43,15 @@ export function rerollCost(
   level: number,
   { owned, target, taken }: { owned: number; target: number; taken: number },
 ): RerollCost | null {
-  const cost = championById.get(unit)?.cost ?? 0;
+  const champion = championById.get(unit);
+  if (!champion) return null;
+  const { cost } = champion;
+  const { copies, champions } = stockFor(champion);
   const odds = (oddsAt(level)[Math.min(cost, 5) - 1] ?? 0) / 100;
   const base: RerollInput = {
     costOdds: odds,
-    copiesPerChampion: game.shop.copiesPerChampion[cost] ?? 9,
-    championsInPool: championsInPool[Math.min(cost, 5)] ?? 1,
+    copiesPerChampion: copies,
+    championsInPool: champions,
     owned,
     takenByOthers: 0,
     otherSameCostTaken: 0,

@@ -1,0 +1,15 @@
+.notes {
+  align-self: start;
+  padding-block-start: var(--space-5);
+}
+
+.notes h2 {
+  padding-block-end: var(--space-2);
+  font: var(--type-title-m);
+}
+
+.notes li {
+  max-width: var(--reading-max);
+  padding-block: var(--space-1);
+  color: var(--ink-muted);
+}

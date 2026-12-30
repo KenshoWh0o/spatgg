@@ -1,0 +1,123 @@
+.copies {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: var(--type-strong);
+}
+
+/* La zone à toucher dépasse le mot, sans écarter les lignes. */
+.nothing {
+  position: relative;
+  margin-block: calc(-1 * var(--space-2));
+  padding: var(--space-2) 0 var(--space-2) var(--space-5);
+  color: var(--light-cyan);
+  font: var(--type-label);
+  cursor: pointer;
+}
+
+.nothing:has(input:checked) {
+  color: var(--ink-subtle);
+}
+
+.nothing:has(input:focus-visible) {
+  border-radius: var(--radius-xs);
+  outline: var(--border-thick) solid var(--light-cyan);
+}
+
+.nothing input,
+.slot input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-2);
+}
+
+/* Trois exemplaires font une étoile de plus : le groupe complet s'allume. */
+.group {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--border-thick);
+  align-content: start;
+  max-width: calc(var(--portrait-xl) * 2);
+  padding: var(--space-1) var(--space-1) var(--border-thick);
+  border-radius: var(--radius-md);
+  background: var(--surface-deep);
+}
+
+/* L'étoile gagnée, sous les trois exemplaires qui la font. */
+.star {
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-self: center;
+  height: var(--type-small-line);
+  align-items: center;
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--border-thick);
+  min-width: 0;
+}
+
+.slot img {
+  width: 100%;
+  height: auto;
+  border: var(--border-thick) solid transparent;
+  border-radius: var(--radius-sm);
+  opacity: 0.32;
+  filter: grayscale(1);
+  transition:
+    opacity 140ms,
+    filter 140ms;
+}
+
+.slot[data-on] img {
+  border-color: var(--light-cyan);
+  opacity: 1;
+  filter: none;
+}
+
+.slot:hover img {
+  opacity: 1;
+}
+
+.slot[data-goal] img {
+  border-color: var(--light-pink);
+}
+
+.slot:has(input:focus-visible) img {
+  outline: var(--border-thick) solid var(--light-cyan);
+  outline-offset: var(--border-thick);
+}
+
+.slot b {
+  color: var(--ink);
+  font: var(--type-small);
+  white-space: nowrap;
+}
+
+.hint {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}

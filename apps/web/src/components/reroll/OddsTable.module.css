@@ -1,0 +1,109 @@
+.wrap {
+  min-width: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: var(--border-thick);
+  table-layout: fixed;
+  text-align: center;
+}
+
+/* Le nom des lignes a besoin d'un peu plus de place qu'un chiffre. */
+.table thead th:first-child {
+  width: 20%;
+}
+
+.table th,
+.table td {
+  padding: 0 var(--space-1);
+  height: var(--control-small);
+  border-radius: var(--radius-xs);
+  font: var(--type-strong);
+}
+
+.table thead th,
+.table tfoot th {
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.table thead th[data-on] {
+  color: var(--light-cyan);
+  text-decoration: underline var(--border-thick);
+  text-underline-offset: var(--space-1);
+}
+
+.table [data-cost='1'] {
+  --tone: var(--cost-1);
+}
+
+.table [data-cost='2'] {
+  --tone: var(--cost-2);
+}
+
+.table [data-cost='3'] {
+  --tone: var(--cost-3);
+}
+
+.table [data-cost='4'] {
+  --tone: var(--cost-4);
+}
+
+.table [data-cost='5'] {
+  --tone: var(--cost-5);
+}
+
+/* Plus la chance est grande, plus la case prend la couleur de son coût ; le chiffre reste dans l'encre du site. */
+.table tbody td[data-cost] {
+  background: color-mix(in srgb, var(--tone) calc(var(--h) * 70%), var(--surface-panel));
+}
+
+.table tbody td[data-none] {
+  color: var(--ink-subtle);
+}
+
+.table tbody td:last-child {
+  color: var(--ink-muted);
+}
+
+.table tbody tr[data-on] td {
+  box-shadow: inset 0 var(--border-thick) var(--light-cyan), inset 0 calc(-1 * var(--border-thick)) var(--light-cyan);
+}
+
+.table tbody tr[data-on] td[data-on] {
+  box-shadow: inset 0 0 0 var(--border-thick) var(--light-cyan), 0 0 var(--space-4) color-mix(in srgb, var(--light-cyan) 60%, transparent);
+}
+
+.table button {
+  width: 100%;
+  min-height: var(--control-small);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--ink);
+  font: var(--type-figure-s);
+}
+
+.table button:hover {
+  background: var(--surface-hover);
+}
+
+.table button[aria-pressed='true'] {
+  background: var(--select);
+  color: var(--light-cyan);
+}
+
+.table tfoot tr:first-child > * {
+  border-block-start: var(--space-2) solid transparent;
+}
+
+@media (pointer: coarse) {
+  .table th,
+  .table td,
+  .table button {
+    height: var(--touch-target);
+  }
+}

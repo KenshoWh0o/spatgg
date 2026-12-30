@@ -1,0 +1,165 @@
+.chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+
+/* La marge de droite laisse la place au nom des lignes. */
+.plot {
+  position: relative;
+  height: var(--curve-height);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.plot svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+.rule {
+  position: absolute;
+  inset-inline: 0;
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  line-height: 1.5;
+}
+
+.plot polyline {
+  fill: none;
+  stroke-width: var(--border-thick);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.plot polygon {
+  fill: var(--beam-pink);
+  opacity: 0.6;
+}
+
+.chart [data-line='0'] {
+  --tone: var(--tone-2);
+}
+
+.chart [data-line='1'] {
+  --tone: var(--tone-4);
+}
+
+.chart [data-line='2'] {
+  --tone: var(--tone-5);
+}
+
+.plot polyline[data-line] {
+  stroke: var(--tone);
+}
+
+.plot polyline[data-line='2'] {
+  stroke-dasharray: var(--space-1);
+}
+
+.gold,
+.over {
+  position: absolute;
+  inset-block: 0;
+  width: var(--border-thick);
+  margin-inline-start: calc(-0.5 * var(--border-thick));
+  background: var(--light-cyan);
+}
+
+.over {
+  width: var(--border-hairline);
+  background: var(--ink-subtle);
+}
+
+.dot {
+  position: absolute;
+  width: var(--space-3);
+  height: var(--space-3);
+  margin: calc(-0.5 * var(--space-3));
+  border: var(--border-thick) solid var(--surface-panel);
+  border-radius: var(--radius-pill);
+  background: var(--tone);
+}
+
+/* Le nom au bout de sa ligne ; un trait de sa couleur dit laquelle, le texte reste dans l'encre du site. */
+.name {
+  position: absolute;
+  inset-inline-end: 0;
+  padding: 0 var(--space-2);
+  border-inline-end: var(--space-1) solid var(--tone);
+  border-radius: var(--radius-xs);
+  background: var(--surface-veil);
+  color: var(--ink);
+  font: var(--type-small);
+  transform: translateY(-50%);
+}
+
+.tip {
+  position: absolute;
+  top: var(--space-2);
+  z-index: 1;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-float);
+  color: var(--ink-muted);
+  font: var(--type-label);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(var(--space-3));
+}
+
+.tip[data-side='left'] {
+  transform: translateX(calc(-100% - var(--space-3)));
+}
+
+.tip strong {
+  color: var(--ink);
+  font: var(--type-figure-s);
+}
+
+.tip [data-line] {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-inline-start: var(--space-2);
+  border-inline-start: var(--space-1) solid var(--tone);
+}
+
+.tip b {
+  color: var(--ink);
+}
+
+.ticks {
+  position: relative;
+  height: var(--type-small-line);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.ticks span:first-child {
+  transform: none;
+}
+
+.ticks span:last-child {
+  transform: translateX(-100%);
+}
+
+@media (min-width: 1100px) {
+  .plot {
+    height: calc(var(--curve-height) * 1.25);
+  }
+}

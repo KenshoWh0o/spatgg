@@ -19,7 +19,7 @@
   },
   "setCoreName": "TFTSet19",
   "ddragonVersion": "16.24.1",
-  "generatedAt": "2026-12-30T16:35:59.478Z",
+  "generatedAt": "2026-12-30T20:24:55.556Z",
   "sources": [
    {
     "label": "Data Dragon 16.24.1 (Riot)",
@@ -25364,8 +25364,8 @@
     "en": "Odds, XP and pool sizes are read from the 19.2 game files. Riot does not publish these tables in its patch notes."
    },
    {
-    "fr": "Officiel (notes 19.1) : un champion déverrouillable apparaît dans la case la plus à droite de la boutique et partage le même stock.",
-    "en": "Official (19.1 notes): an unlockable champion appears in the rightmost shop slot and shares the same pool."
+    "fr": "Officiel (notes 19.1) : un champion débloqué arrive dans la case de droite à la relance suivante. Il a autant de copies que les autres champions de son coût, partagées entre ceux qui l'ont débloqué. Tant que tu n'en as aucun, il sort de moins en moins, jusqu'à 20 % de sa fréquence normale.",
+    "en": "Official (19.1 notes): an unlocked champion shows up in the rightmost slot on the next roll. It has as many copies as the other champions of its cost, shared by everyone who unlocked it. While you own none, it shows up less and less, down to 20% of its normal rate."
    },
    {
     "fr": "La boutique contient une protection contre la malchance dont Riot ne décrit pas le fonctionnement : nos calculs supposent des tirages indépendants.",

@@ -22,6 +22,7 @@ import { numbers } from '@/lib/format';
 import { game, tr } from '@/lib/game';
 import { roleName, statName, statValue } from '@/lib/game-text';
 import { averageTier } from '@/lib/perf';
+import { rollHref } from '@/lib/reroll-data';
 import { unitBySlug } from '@/lib/slugs';
 
 /** Une fiche par champion, construite au build ; une adresse inconnue donne une vraie page 404. */
@@ -207,7 +208,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/champi
                 ))}
               </ol>
               <p>
-                <Link href={`/tools/reroll?unit=${slug}&level=${best.level}`} className={`${controls.button} ${controls.quiet}`} prefetch={false}>
+                <Link href={rollHref({ unit: champion.id })} className={`${controls.button} ${controls.quiet}`} prefetch={false}>
                   <Icon name="reroll" small />
                   {t('reroll')}
                 </Link>
