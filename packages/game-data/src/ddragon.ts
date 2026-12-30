@@ -15,12 +15,15 @@ export type DDFile =
 
 export async function getJson<T>(url: string): Promise<T> {
   for (let attempt = 1; ; attempt++) {
+    let missing = false;
     try {
       const res = await fetch(url);
+      missing = res.status === 404;
       if (!res.ok) throw new Error(`HTTP ${res.status} pour ${url}`);
       return (await res.json()) as T;
     } catch (error) {
-      if (attempt >= 4) throw error;
+      // Un fichier absent le reste : on n'insiste que sur les pannes.
+      if (missing || attempt >= 4) throw error;
       await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
     }
   }

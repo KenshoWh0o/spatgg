@@ -2,8 +2,10 @@
  * Assemble les données du set à partir des fichiers bruts (Data Dragon FR/EN, recettes CommunityDragon)
  * et des compléments du dépôt (overrides/). Fonction pure : aucun accès réseau ici, pour pouvoir la tester.
  */
+import type { Fallbacks, LocalizedRich, ParsedGame } from './cdragon';
 import { imageUrl } from './ddragon';
 import { emblemTraitMap, uniqueTraitOwnerPrefix, type InferredTrait } from './infer';
+import { encounterText, encounterWeights, parseAugmentTiers, poolSizes, shopFromFiles } from './rules';
 import type {
   Augment,
   Champion,
@@ -40,14 +42,23 @@ export type RawInputs = {
   encounters: Pair<{ data: Record<string, { name: string }> }>;
   /** Objets CommunityDragon (apiName + composition). */
   cdItems: { apiName: string; composition: string[] }[];
-  /** Textes du jeu (fichiers de traduction), clé → texte, si overrides.encounterText est défini. */
-  gameText?: Pair<Record<string, string>>;
-  /** Données d'objets complètes (recette, effet, étiquettes), si overrides.itemData est défini. */
+  /** Textes du jeu (fichiers de traduction), clé → texte. */
+  gameText: Pair<Record<string, string>>;
+  /** Fiche de chaque rencontre et table des valeurs citées dans son texte. */
+  encounterFiles: Record<string, { record: unknown; curves: unknown | null }>;
+  /** Fichiers du jeu à la version du patch (CommunityDragon) : sorts, objets, paliers, images. */
+  files: ParsedGame;
+  /** Tables de règles du jeu et codes du planificateur, lus dans les mêmes fichiers. */
+  rules: Record<RuleTable, unknown> & { plannerCodes: Record<string, number> };
+  /** Données d'objets d'une source tierce (recettes d'emblèmes, étiquettes), si overrides.itemData est défini. */
   itemData?: Pair<Record<string, ItemDataEntry>>;
   overrides: Overrides;
   derived: Derived | null;
   generatedAt: string;
 };
+
+export const RULE_TABLES = ['shopOdds', 'xp', 'pool', 'augmentTiers', 'encounters'] as const;
+export type RuleTable = (typeof RULE_TABLES)[number];
 
 export type Overrides = {
   patch: string;
@@ -58,15 +69,12 @@ export type Overrides = {
   variableTraits: { ids: string[]; note: Localized; source: Source };
   forms: Record<string, { traits: string[]; note: Localized }>;
   starCountedTraits: { ids: string[]; note: Localized };
-  shop: GameData['shop'];
+  shop: Pick<GameData['shop'], 'notes' | 'sources'>;
   teamPlanner: {
     version: string;
     slots: number;
     status: Status;
     note: Localized;
-    codes: Record<string, number>;
-    codesExtra: Record<string, { code: number; status: Status; note: string }>;
-    missing: Record<string, string>;
     sources: Source[];
   };
   recipes: { status: Status; note: Localized; source: Source };
@@ -81,14 +89,23 @@ export type Overrides = {
     source: Source;
     aliases: Record<string, string>;
   };
-  art?: { base: string; status: Status; note: Localized; source: Source; files: Record<string, string> };
-  /** Effets des rencontres : clés des textes du jeu, rattachées à la main (Data Dragon ne donne que les noms). */
-  encounterText?: {
-    locBase: string;
+  /** Exports CommunityDragon des fichiers du jeu, un par version. */
+  cdragon: {
+    base: string;
+    previous: string;
+    current: string;
+    next: string | null;
     status: Status;
     note: Localized;
     source: Source;
-    entries: Record<string, { description?: string; announcement?: string; host?: string }>;
+    /** Fichier de traduction du jeu ({lang} : fr-fr, en-us). */
+    text: string;
+    /** Chemin de chaque table de règles dans les fichiers du jeu. */
+    rules: Record<RuleTable, string>;
+    /** Valeurs calculées en partie → valeur de base écrite dans les fichiers. */
+    calculated: Fallbacks;
+    /** Place du visage relevée à l'œil, quand le repérage automatique échoue. */
+    focus: Record<string, [number, number, number]>;
   };
 };
 
@@ -105,7 +122,7 @@ const loc = (fr: string | undefined, en: string | undefined): Localized => ({
 });
 
 /**
- * Texte d'objet : retire les icônes de statistique (%i:scaleAD%) puis les balises.
+ * Texte brut : retire les icônes de statistique (%i:scaleAD%) puis les balises.
  * Un « ? » isolé est une valeur calculée pendant la partie (compteur, dégâts selon l'étape) : on l'écrit en clair.
  */
 export function itemText(text: string, lang: 'fr' | 'en'): string {
@@ -142,7 +159,8 @@ export function mainLadder(t: InferredTrait): TraitTier[] {
 }
 
 export function buildGameData(raw: RawInputs): GameData {
-  const { version, overrides: ov, derived } = raw;
+  const { version, overrides: ov, derived, files } = raw;
+  const fileUrl = (path: string) => `${ov.cdragon.base}/${ov.cdragon.current}/${path}`;
   const set = ov.set;
   const setTag = new RegExp(`(^DA_${set}_|${set}(_|$))`);
 
@@ -154,8 +172,14 @@ export function buildGameData(raw: RawInputs): GameData {
     const fr = raw.trait.fr.data[id];
     const en = raw.trait.en.data[id];
     const inferred = derived?.traits[id];
-    const tiers = inferred ? mainLadder(inferred) : [];
-    const unknownTiers = inferred ? inferred.tierTotal - tiers.length : 0;
+    const file = files.traits[id];
+    // Paliers exacts des fichiers du jeu ; à défaut, ceux que nos parties permettent de déduire.
+    const tiers: TraitTier[] = file?.tiers.length
+      ? file.tiers.map((t) => ({ minUnits: t.minUnits, style: t.style, exact: true, range: [t.minUnits, t.minUnits] }))
+      : inferred
+        ? mainLadder(inferred)
+        : [];
+    const unknownTiers = file || !inferred ? 0 : inferred.tierTotal - tiers.length;
     let note: Localized | null = null;
     if (variable.has(id)) note = ov.variableTraits.note;
     else if (stars.has(id)) note = ov.starCountedTraits.note;
@@ -167,14 +191,16 @@ export function buildGameData(raw: RawInputs): GameData {
     return {
       id,
       name: loc(fr?.name, en?.name),
-      icon: imageUrl(version, 'tft-trait', fr.image.full),
+      icon: file ? fileUrl(file.icon) : imageUrl(version, 'tft-trait', fr.image.full),
       unique: uniqueTraitOwnerPrefix(id) !== null,
       tiers,
-      tierTotal: inferred?.tierTotal ?? null,
-      tiersStatus: inferred ? 'derived' : 'unknown',
+      tierTotal: file?.tiers.length || (inferred?.tierTotal ?? null),
+      tiersStatus: file ? ov.cdragon.status : inferred ? 'derived' : 'unknown',
       countsStars: inferred?.mode === 'stars',
       variable: variable.has(id),
       note,
+      text: file?.intro ?? null,
+      rows: file?.rows ?? [],
     };
   });
 
@@ -188,8 +214,8 @@ export function buildGameData(raw: RawInputs): GameData {
     // Pour un champion à formes, on ne garde que la première forme parmi ses traits (forme de départ).
     const ownTraits = inferred.filter((t) => !forms.includes(t));
     const traits = forms.length ? [...ownTraits, forms[0]] : inferred;
-    const extra = tp.codesExtra[fr.id];
-    const plannerCode = tp.codes[fr.id] ?? extra?.code ?? null;
+    const file = files.champions[fr.id];
+    const plannerCode = raw.rules.plannerCodes[fr.id] ?? null;
     return {
       id: fr.id,
       name: loc(fr.name, en?.name),
@@ -197,20 +223,29 @@ export function buildGameData(raw: RawInputs): GameData {
       traits,
       traitsStatus: derived?.champions[fr.id] ? 'derived' : 'unknown',
       forms,
-      icon: imageUrl(version, 'tft-champion', fr.image.icon ?? fr.image.full),
-      splash: imageUrl(version, 'tft-champion', fr.image.full),
-      art: ov.art?.files[fr.id] ? `${ov.art.base}${ov.art.files[fr.id]}` : null,
+      icon: file ? fileUrl(file.icons.tile) : imageUrl(version, 'tft-champion', fr.image.icon ?? fr.image.full),
+      art: file ? fileUrl(file.icons.square) : imageUrl(version, 'tft-champion', fr.image.full),
+      artSmall: file ? fileUrl(file.icons.square) : imageUrl(version, 'tft-champion', fr.image.full),
+      focus: ov.cdragon.focus[fr.id] ?? [0.5, 0.35, 0.5],
+      role: file?.role ?? null,
+      range: file?.range ?? 1,
+      mana: file?.mana ?? [0, 0],
+      stats: file?.stats ?? { hp: null, ad: 0, as: 0, armor: 0, mr: 0 },
+      ability: file ? { ...file.ability, icon: fileUrl(file.ability.icon) } : null,
       plannerCode,
-      plannerCodeStatus: plannerCode == null ? 'unknown' : tp.codes[fr.id] ? tp.status : (extra?.status ?? 'unknown'),
+      plannerCodeStatus: plannerCode == null ? 'unknown' : tp.status,
       unlockable: unlockIds.has(fr.id),
     };
   });
   champions.sort((a, b) => a.cost - b.cost || a.name.fr.localeCompare(b.name.fr, 'fr'));
 
-  // Objets.
-  const itemIds = Object.keys(raw.item.fr.data);
+  // Objets. Data Dragon oublie parfois un emblème du set : on le reprend des fichiers du jeu.
+  const missing = Object.values(files.items).filter((i) => i.id.endsWith(`${set}_Emblem`) && !raw.item.fr.data[i.id]);
+  const dd = (lang: 'fr' | 'en', id: string): DDEntry | undefined =>
+    raw.item[lang].data[id] ?? missing.filter((i) => i.id === id).map((i) => ({ id, name: i.name[lang], image: { full: '', group: '' } }))[0];
+  const itemIds = [...Object.keys(raw.item.fr.data), ...missing.map((i) => i.id)];
   const emblems = emblemTraitMap(
-    itemIds.map((id) => raw.item.fr.data[id]),
+    itemIds.map((id) => dd('fr', id)!),
     traitIds.map((id) => raw.trait.fr.data[id]),
   );
   const known = new Set(itemIds);
@@ -231,8 +266,8 @@ export function buildGameData(raw: RawInputs): GameData {
     return [from[0], from[1]];
   };
   const items: Item[] = itemIds.map((id) => {
-    const fr = raw.item.fr.data[id];
-    const en = raw.item.en.data[id];
+    const fr = dd('fr', id)!;
+    const en = dd('en', id);
     const cdRecipe = recipes.get(id) ?? null;
     const other = extraRecipe(id);
     if (cdRecipe && other && [...cdRecipe].sort().join() !== [...other].sort().join()) {
@@ -240,50 +275,52 @@ export function buildGameData(raw: RawInputs): GameData {
     }
     const recipe = cdRecipe ?? other;
     const trait = emblems.get(id) ?? null;
-    const frText = extra(id, 'fr')?.description;
-    const enText = extra(id, 'en')?.description;
-    const description = frText || enText ? loc(itemText(frText ?? '', 'fr'), itemText(enText ?? '', 'en')) : null;
+    const file = files.items[id] ?? files.items[ov.itemData?.aliases[id] ?? id];
+    const text = file && (file.text.fr.length || file.text.en.length) ? file.text : null;
     return {
       id,
       name: loc(fr.name, en?.name),
-      icon: imageUrl(version, 'tft-item', fr.image.full),
+      icon: file?.icon ? fileUrl(file.icon) : imageUrl(version, 'tft-item', fr.image.full),
       kind: itemKind(id, trait !== null, recipe !== null),
       recipe,
       recipeStatus: cdRecipe ? ov.recipes.status : other ? (ov.itemData?.status ?? 'community') : 'unknown',
       trait,
-      description,
-      descriptionStatus: description ? (ov.itemData?.status ?? 'community') : 'unknown',
-      elusive: (extra(id, 'en')?.tags ?? []).includes('Item.Equippable.Item.Emblem.Elusive'),
+      text,
+      stats: file?.stats ?? [],
+      textStatus: text ? ov.cdragon.status : 'unknown',
+      elusive: file?.elusive ?? false,
     };
   });
 
   const augments: Augment[] = Object.values(raw.augments.fr.data).map((fr) => {
     const en = raw.augments.en.data[fr.id];
+    const file = files.augments[fr.id];
+    const plain: LocalizedRich = { fr: [plainText(fr.description ?? '')], en: [plainText(en?.description ?? '')] };
     return {
       id: fr.id,
       name: loc(fr.name, en?.name),
-      description: loc(plainText(fr.description ?? ''), plainText(en?.description ?? '')),
-      icon: imageUrl(version, 'tft-augment', fr.image.full),
+      text: file?.text ?? plain,
+      icon: file?.icon ? fileUrl(file.icon) : imageUrl(version, 'tft-augment', fr.image.full),
+      tier: file?.tier ?? null,
+      traits: file?.traits ?? [],
+      upcoming: !file,
     };
   });
 
-  const text = (key: string | undefined): Localized | null => {
-    if (!key || !raw.gameText) return null;
-    const fr = raw.gameText.fr[key];
-    const en = raw.gameText.en[key];
-    return fr || en ? loc(plainText(fr ?? ''), plainText(en ?? '')) : null;
-  };
+  const chances = encounterWeights(raw.rules.encounters);
   const encounters: Encounter[] = Object.entries(raw.encounters.fr.data).map(([id, fr]) => {
-    const entry = ov.encounterText?.entries[id];
-    const description = text(entry?.description);
-    const announcement = text(entry?.announcement);
+    const file = raw.encounterFiles[id];
+    const text = (lang: 'fr' | 'en', field: 'AnnouncementText' | 'PostSpawnText') =>
+      file ? plainText(encounterText(file.record, file.curves, raw.gameText[lang], field) ?? '') : '';
+    // L'annonce nomme souvent le champion qui présente la rencontre (« Mel changes all augments… »).
+    const announcement = ` ${text('en', 'AnnouncementText')} `;
+    const host = champions.find((c) => announcement.includes(` ${c.name.en} `));
     return {
       id,
       name: loc(fr.name, raw.encounters.en.data[id]?.name),
-      description,
-      announcement,
-      host: entry?.host ?? null,
-      textStatus: description || announcement ? (ov.encounterText?.status ?? 'unknown') : 'unknown',
+      text: loc(text('fr', 'PostSpawnText'), text('en', 'PostSpawnText')),
+      host: host?.id ?? null,
+      chance: chances[id] ?? null,
     };
   });
 
@@ -299,6 +336,16 @@ export function buildGameData(raw: RawInputs): GameData {
     };
   });
 
+  // Boutique : la réserve est écrite champion par champion ; les identifiants suivent ceux des fichiers.
+  const costs = Object.fromEntries(Object.entries(files.champions).map(([id, c]) => [id, c.cost]));
+  const shop: GameData['shop'] = {
+    ...shopFromFiles({ odds: raw.rules.shopOdds, xp: raw.rules.xp, pool: poolSizes(raw.rules.pool), costs }),
+    oddsStatus: 'files',
+    copiesStatus: 'files',
+    xpStatus: 'files',
+    ...ov.shop,
+  };
+
   const checkedAt = raw.generatedAt.slice(0, 10);
   const sources: Source[] = [
     {
@@ -310,7 +357,7 @@ export function buildGameData(raw: RawInputs): GameData {
     ov.variableTraits.source,
     ov.recipes.source,
     ...(ov.itemData && raw.itemData ? [ov.itemData.source] : []),
-    ...(ov.art ? [ov.art.source] : []),
+    ov.cdragon.source,
     ...ov.shop.sources,
     ...tp.sources,
   ];
@@ -340,7 +387,8 @@ export function buildGameData(raw: RawInputs): GameData {
     augments,
     encounters,
     unlocks,
-    shop: ov.shop,
+    augmentTiers: parseAugmentTiers(raw.rules.augmentTiers),
+    shop,
     teamPlanner: {
       version: tp.version,
       setCoreName: ov.setCoreName,

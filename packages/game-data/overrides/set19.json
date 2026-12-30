@@ -11,6 +11,64 @@
     },
     "checkedAt": "2026-12-18"
   },
+  "cdragon": {
+    "base": "https://explore.communitydragon.org/tft",
+    "previous": "19.1",
+    "current": "19.2",
+    "next": "19.3",
+    "status": "files",
+    "note": {
+      "fr": "Fichiers du jeu, un export par version. « next » est le serveur de test (PBE) : tout peut encore changer.",
+      "en": "Game files, one export per version. “next” is the test server (PBE): anything can still change."
+    },
+    "source": {
+      "label": "Fichiers du jeu 19.2, export de CommunityDragon (sorts, objets, paliers, boutique, codes, images)",
+      "url": "https://explore.communitydragon.org/tft/19.2/",
+      "status": "files",
+      "checkedAt": "2026-12-30"
+    },
+    "text": "tft/content/localization/game_locchunk1/{lang}/game_locchunk1.json",
+    "rules": {
+      "shopOdds": "tft/plugins/gamefeatures/set_shared/content/config/ct_shopodds.json",
+      "xp": "tft/plugins/gamefeatures/set_shared/content/config/ct_expperlevel.json",
+      "pool": "tft/plugins/gamefeatures/set_19/content/shared/datatables/dt_19_championstable.json",
+      "augmentTiers": "tft/plugins/gamefeatures/augment_shared/content/_distribution/dt__augmenttierdistribution.json",
+      "encounters": "tft/plugins/gamefeatures/set_19/content/shared/datatables/da_19_encounterstable.json"
+    },
+    "calculated": {
+      "DA_Viego19": {
+        "GenericCalc1": "NumBaseSwords"
+      },
+      "DA_Jinx19": {
+        "AttackSpeedCalc1": "BaseMissiles"
+      },
+      "DA_Sona19": {
+        "ManaCalc1": "ManaPerPassiveTick"
+      },
+      "DA_Shyvana19": {
+        "ShieldCalc1": "ShieldAP"
+      },
+      "DA_Artifact_LichBane": {
+        "GenericCalc1": "ProcDamage"
+      },
+      "DA_Artifact_WitsEnd": {
+        "GenericCalc1": "OnHitDamage"
+      },
+      "DA_Swiftstriker19_Emblem": {
+        "GenericCalc1": "OnHitTrueDamage"
+      },
+      "DA_19_PyramidScheme_Level7": {
+        "GoldStolen": "GoldToSteal"
+      }
+    },
+    "focus": {
+      "DA_Sett19": [
+        0.65,
+        0.27,
+        0.45
+      ]
+    }
+  },
   "set": 19,
   "setCoreName": "TFTSet19",
   "setName": {
@@ -58,146 +116,18 @@
     }
   },
   "shop": {
-    "levels": [
-      {
-        "level": 1,
-        "odds": [
-          100,
-          0,
-          0,
-          0,
-          0
-        ]
-      },
-      {
-        "level": 2,
-        "odds": [
-          100,
-          0,
-          0,
-          0,
-          0
-        ]
-      },
-      {
-        "level": 3,
-        "odds": [
-          75,
-          25,
-          0,
-          0,
-          0
-        ]
-      },
-      {
-        "level": 4,
-        "odds": [
-          55,
-          30,
-          15,
-          0,
-          0
-        ]
-      },
-      {
-        "level": 5,
-        "odds": [
-          45,
-          33,
-          20,
-          2,
-          0
-        ]
-      },
-      {
-        "level": 6,
-        "odds": [
-          30,
-          40,
-          25,
-          5,
-          0
-        ]
-      },
-      {
-        "level": 7,
-        "odds": [
-          16,
-          30,
-          43,
-          10,
-          1
-        ]
-      },
-      {
-        "level": 8,
-        "odds": [
-          15,
-          20,
-          32,
-          30,
-          3
-        ]
-      },
-      {
-        "level": 9,
-        "odds": [
-          10,
-          17,
-          25,
-          33,
-          15
-        ]
-      },
-      {
-        "level": 10,
-        "odds": [
-          5,
-          10,
-          20,
-          40,
-          25
-        ]
-      }
-    ],
-    "oddsStatus": "community",
-    "copiesPerChampion": {
-      "1": 30,
-      "2": 25,
-      "3": 18,
-      "4": 10,
-      "5": 9,
-      "7": 9
-    },
-    "copiesStatus": "community",
-    "xpToNext": {
-      "1": 2,
-      "2": 2,
-      "3": 6,
-      "4": 10,
-      "5": 20,
-      "6": 36,
-      "7": 60,
-      "8": 68,
-      "9": 68
-    },
-    "xpStatus": "community",
     "notes": [
       {
-        "fr": "Riot ne publie pas la table des probabilités de boutique du set 19 : ces chiffres viennent de deux tables communautaires concordantes (patch 19.1c).",
-        "en": "Riot does not publish the Set 19 shop odds table: these numbers come from two matching community tables (patch 19.1c)."
-      },
-      {
-        "fr": "Officiel (notes 19.1) : le passage du niveau 7 au niveau 8 coûte 60 XP (56 avant).",
-        "en": "Official (19.1 notes): going from level 7 to 8 costs 60 XP (56 before)."
-      },
-      {
-        "fr": "Officiel (notes 19.1) : les unités de plus de 5 PO comptent comme légendaires, avec 9 exemplaires.",
-        "en": "Official (19.1 notes): units above 5 gold count as Legendary, with 9 copies."
+        "fr": "Chances, XP et réserve lues dans les fichiers du jeu 19.2. Riot ne publie pas ces tables dans ses notes de patch.",
+        "en": "Odds, XP and pool sizes are read from the 19.2 game files. Riot does not publish these tables in its patch notes."
       },
       {
         "fr": "Officiel (notes 19.1) : un champion déverrouillable apparaît dans la case la plus à droite de la boutique et partage le même stock.",
         "en": "Official (19.1 notes): an unlockable champion appears in the rightmost shop slot and shares the same pool."
+      },
+      {
+        "fr": "La boutique contient une protection contre la malchance dont Riot ne décrit pas le fonctionnement : nos calculs supposent des tirages indépendants.",
+        "en": "The shop has a bad luck protection that Riot does not document: our maths assume independent rolls."
       },
       {
         "fr": "Inconnu : la répartition exacte entre coût 5 et coût 7 dans la dernière colonne.",
@@ -210,147 +140,21 @@
         "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
         "status": "official",
         "checkedAt": "2026-12-12"
-      },
-      {
-        "label": "TFT Flow, table set 19 (patch 19.1c)",
-        "url": "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
-        "status": "community",
-        "checkedAt": "2026-12-12"
-      },
-      {
-        "label": "Little Buddy Bot, shop odds set 19 (patch 19.1c)",
-        "url": "https://www.littlebuddybot.com/en/shop-odds/",
-        "status": "community",
-        "checkedAt": "2026-12-12"
       }
     ]
   },
   "teamPlanner": {
     "version": "02",
     "slots": 10,
-    "status": "community",
+    "status": "files",
     "note": {
-      "fr": "Format non documenté par Riot. Identifiants publiés par des outils communautaires (Blitz/IES), vérifiés par un code publié pour le set 19 et cohérents avec l’ordre alphabétique des noms internes. Le code ne contient ni étoiles, ni objets, ni positions. Baron Nashor occupe deux places dans l’équipe mais une seule case du code.",
-      "en": "Format not documented by Riot. IDs published by community tools (Blitz/IES), checked against a published Set 19 code and consistent with the alphabetical order of internal names. The code holds no stars, items or positions. Baron Nashor takes two team slots but one code slot."
-    },
-    "codes": {
-      "DA_Elise19": 1021,
-      "DA_Gnar19": 1026,
-      "DA_Katarina19": 1036,
-      "DA_Kayn19": 1038,
-      "DA_Lillia19": 1043,
-      "DA_Neeko19": 1052,
-      "DA_Olaf19": 1095,
-      "DA_Sett19": 1064,
-      "DA_Taric19": 1072,
-      "DA_Varus19": 1078,
-      "DA_Yunara19": 1088,
-      "DA_Ziggs19": 1092,
-      "DA_Zoe19": 1093,
-      "DA_Annie19": 1008,
-      "DA_Ashe19": 1010,
-      "DA_Camille19": 1016,
-      "DA_Ezreal19": 1023,
-      "DA_Gragas19": 1027,
-      "DA_Illaoi19": 1029,
-      "DA_Jax19": 1031,
-      "DA_Karthus19": 1035,
-      "DA_Lucian19": 1045,
-      "DA_Lulu19": 1046,
-      "DA_Lux19": 1047,
-      "DA_Qiyana19": 1057,
-      "DA_RenataGlasc19": 1059,
-      "DA_Renekton19": 1060,
-      "DA_Samira19": 1061,
-      "DA_Seraphine19_Indie": 1063,
-      "DA_Tristana19": 1076,
-      "DA_Amumu19": 1007,
-      "DA_Bard19": 1012,
-      "DA_Braum19": 1014,
-      "DA_Briar19": 1015,
-      "DA_Draven19": 1018,
-      "DA_Ekko19": 1020,
-      "DA_Evelynn19": 1022,
-      "DA_Galio19": 1024,
-      "DA_KSante19": 1041,
-      "DA_Kaisa19": 1034,
-      "DA_Malzahar19": 1048,
-      "DA_Senna19": 1062,
-      "DA_Swain19": 1069,
-      "DA_Syndra19": 1070,
-      "DA_Tibbers19": 1075,
-      "DA_Viego19": 1081,
-      "DA_19_Ahri": 1001,
-      "DA_Alistar19": 1005,
-      "DA_Alune19": 1006,
-      "DA_Aurora19": 1011,
-      "DA_Garen19": 1025,
-      "DA_Jhin19": 1032,
-      "DA_Jinx19": 1033,
-      "DA_Kayle19": 1037,
-      "DA_Leona19": 1042,
-      "DA_Locke19": 1044,
-      "DA_Mel19": 1049,
-      "DA_Shyvana19": 1065,
-      "DA_Thresh19": 1074,
-      "DA_Vayne19": 1079,
-      "DA_Wukong19": 1083,
-      "DA_Xayah19": 1084,
-      "DA_Yasuo19": 1085,
-      "DA_Yone19": 1086,
-      "DA_Yorick19": 1087,
-      "DA_Yuumi19": 1089,
-      "DA_Zac19": 1090,
-      "DA_AkaliKDA19": 1004,
-      "DA_Akali_TrueDamage19": 1002,
-      "DA_Aphelios19": 1009,
-      "DA_DrMundo19": 1019,
-      "DA_Gwen19": 1028,
-      "DA_Janna19": 1030,
-      "DA_LeeSin19": 1103,
-      "DA_MissFortune19": 1050,
-      "DA_Nidalee19": 1053,
-      "DA_Nunu19": 1054,
-      "DA_Pyke19": 1056,
-      "DA_Rell19": 1058,
-      "DA_Taliyah19": 1071,
-      "DA_Teemo19": 1073,
-      "DA_TwistedFate19": 1077,
-      "DA_Vi19": 1080,
-      "DA_Vladimir19": 1082,
-      "DA_Zeri19": 1091,
-      "DA_BaronNashor19": 1013,
-      "DA_Rakan19": 1096,
-      "DA_Smeech19": 1066,
-      "DA_Sona19": 1068
-    },
-    "codesExtra": {
-      "DA_Kennen19": {
-        "code": 1039,
-        "status": "community",
-        "note": "Blitz : 1039 ; Mobalytics attribue 1039 à Kobuko. 1039 = place de Kennen dans l’ordre alphabétique (entre Kayn 1038 et K’Santé 1041)."
-      },
-      "DA_Kobuko19": {
-        "code": 1040,
-        "status": "community",
-        "note": "Blitz : 1040. 1040 = place de Kobuko dans l’ordre alphabétique."
-      }
-    },
-    "missing": {
-      "DA_Graves19": "Les sources publient 1097 pour Graves, Mordekaiser et Nasus à la fois : identifiant réel inconnu.",
-      "DA_Mordekaiser19": "Idem ; l’une des deux places possibles est 1051 (entre Miss Fortune 1050 et Neeko 1052), l’autre est inconnue.",
-      "DA_Nasus19": "Idem."
+      "fr": "Identifiants des 94 champions lus dans les fichiers du jeu. Riot ne documente pas le format du code ; il a été vérifié avec un code publié pour le set 19. Le code ne contient ni étoiles, ni objets, ni positions. Baron Nashor occupe deux places dans l’équipe mais une seule case du code.",
+      "en": "IDs of the 94 champions read from the game files. Riot does not document the code format; it was checked against a published Set 19 code. The code holds no stars, items or positions. Baron Nashor takes two team slots but one code slot."
     },
     "sources": [
       {
         "label": "Code publié par TFT-Coaching.com (K/DA, set 19)",
         "url": "https://x.com/TFTCoachingcom/status/2128254641251238005",
-        "status": "community",
-        "checkedAt": "2026-12-12"
-      },
-      {
-        "label": "Table compilée prokjs/tft-tool-set-19 (Blitz/IES, Mobalytics)",
-        "url": "https://github.com/prokjs/tft-tool-set-19/blob/main/data/team_planner_ids.json",
         "status": "community",
         "checkedAt": "2026-12-12"
       }
@@ -367,210 +171,6 @@
       "url": "https://raw.communitydragon.org/latest/cdragon/tft/fr_fr.json",
       "status": "community",
       "checkedAt": "2026-12-12"
-    }
-  },
-  "art": {
-    "base": "https://explore.communitydragon.org/tft/19.1.0/",
-    "status": "community",
-    "note": {
-      "fr": "Illustrations 512 px des fichiers du client du set 19 (version 19.1.0), extraites par CommunityDragon.",
-      "en": "512 px artwork from the Set 19 client files (version 19.1.0), extracted by CommunityDragon."
-    },
-    "source": {
-      "label": "CommunityDragon, fichiers du client TFT 19.1.0",
-      "url": "https://explore.communitydragon.org/tft/19.1.0/",
-      "status": "community",
-      "checkedAt": "2026-12-12"
-    },
-    "files": {
-      "DA_19_Ahri": "tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_19_ahri_mobile.png",
-      "DA_Akali_TrueDamage19": "tft/plugins/gamefeatures/set_19/content/champions/akali_truedamage/ui/t_set19_akali_mobile_512x513.png",
-      "DA_AkaliKDA19": "tft/plugins/gamefeatures/set_19/content/champions/akali_kda/ui/t_set19_akali_mobile_512x512.png",
-      "DA_Alistar19": "tft/plugins/gamefeatures/set_19/content/champions/alistar/ui/t_19_alistar_mobile.png",
-      "DA_Alune19": "tft/plugins/gamefeatures/set_19/content/champions/alune/ui/t_19_alune_mobile.png",
-      "DA_Amumu19": "tft/plugins/gamefeatures/set_19/content/champions/amumu/ui/t_19_amumu_mobile.png",
-      "DA_Annie19": "tft/plugins/gamefeatures/set_19/content/champions/annie/ui/t_19_annie_mobile.png",
-      "DA_Aphelios19": "tft/plugins/gamefeatures/set_19/content/champions/aphelios/ui/t_19_aphelios_mobile.png",
-      "DA_Ashe19": "tft/plugins/gamefeatures/set_19/content/champions/ashe/ui/t_19_ashe_mobile.png",
-      "DA_Aurora19": "tft/plugins/gamefeatures/set_19/content/champions/aurora/ui/t_19_aurora_mobile.png",
-      "DA_Bard19": "tft/plugins/gamefeatures/set_19/content/champions/bard/ui/t_19_bard_mobile.png",
-      "DA_BaronNashor19": "tft/plugins/gamefeatures/set_19/content/champions/baronnashor/ui/t_19_baronnashor_mobile.png",
-      "DA_Braum19": "tft/plugins/gamefeatures/set_19/content/champions/braum/ui/t_19_braum_mobile.png",
-      "DA_Briar19": "tft/plugins/gamefeatures/set_19/content/champions/briar/ui/t_19_briar_mobile.png",
-      "DA_Camille19": "tft/plugins/gamefeatures/set_19/content/champions/camille_/ui/t_19_camille_mobile.png",
-      "DA_Draven19": "tft/plugins/gamefeatures/set_19/content/champions/draven/ui/t_19_draven_mobile.png",
-      "DA_DrMundo19": "tft/plugins/gamefeatures/set_19/content/champions/drmundo/ui/t_19_drmundo_mobile.png",
-      "DA_Ekko19": "tft/plugins/gamefeatures/set_19/content/champions/ekko/ui/t_19_ekko_mobile.png",
-      "DA_Elise19": "tft/plugins/gamefeatures/set_19/content/champions/elise/ui/t_19_elise_mobile.png",
-      "DA_Evelynn19": "tft/plugins/gamefeatures/set_19/content/champions/evelynn/ui/t_19_evelynn_mobile.png",
-      "DA_Ezreal19": "tft/plugins/gamefeatures/set_19/content/champions/ezreal/ui/t_19_ezreal_mobile.png",
-      "DA_Galio19": "tft/plugins/gamefeatures/set_19/content/champions/galio/ui/t_19_galio_mobile.png",
-      "DA_Garen19": "tft/plugins/gamefeatures/set_19/content/champions/garen/ui/t_19_garen_mobile.png",
-      "DA_Gnar19": "tft/plugins/gamefeatures/set_19/content/champions/gnar/ui/t_19_gnar_mobile.png",
-      "DA_Gragas19": "tft/plugins/gamefeatures/set_19/content/champions/gragas/ui/t_19_gragas_mobile.png",
-      "DA_Graves19": "tft/plugins/gamefeatures/set_19/content/champions/graves/ui/t_19_graves_mobile.png",
-      "DA_Gwen19": "tft/plugins/gamefeatures/set_19/content/champions/gwen/ui/t_19_gwen_mobile.png",
-      "DA_Illaoi19": "tft/plugins/gamefeatures/set_19/content/champions/illaoi/ui/t_19_illaoi_mobile.png",
-      "DA_Janna19": "tft/plugins/gamefeatures/set_19/content/champions/janna/ui/t_19_janna_mobile.png",
-      "DA_Jax19": "tft/plugins/gamefeatures/set_19/content/champions/jax/ui/t_19_jax_mobile.png",
-      "DA_Jhin19": "tft/plugins/gamefeatures/set_19/content/champions/jhin/ui/t_19_jhin_mobile.png",
-      "DA_Jinx19": "tft/plugins/gamefeatures/set_19/content/champions/jinx/ui/t_19_jinx_mobile.png",
-      "DA_Kaisa19": "tft/plugins/gamefeatures/set_19/content/champions/kaisa/ui/t_19_kaisa_mobile.png",
-      "DA_Karthus19": "tft/plugins/gamefeatures/set_19/content/champions/karthus/ui/t_19_karthus_mobile.png",
-      "DA_Katarina19": "tft/plugins/gamefeatures/set_19/content/champions/katarina/ui/t_19_katarina_mobile.png",
-      "DA_Kayle19": "tft/plugins/gamefeatures/set_19/content/champions/kayle/ui/t_19_kayle_mobile.png",
-      "DA_Kayn19": "tft/plugins/gamefeatures/set_19/content/champions/kayn/ui/t_19_kayn_mobile.png",
-      "DA_Kennen19": "tft/plugins/gamefeatures/set_19/content/champions/kennen/ui/t_19_kennen_mobile.png",
-      "DA_Kobuko19": "tft/plugins/gamefeatures/set_19/content/champions/kobuko/ui/t_19_kobuko_mobile.png",
-      "DA_KSante19": "tft/plugins/gamefeatures/set_19/content/champions/ksante/ui/t_19_ksante_mobile.png",
-      "DA_LeeSin19": "tft/plugins/gamefeatures/set_19/content/champions/leesin/ui/t_19_leesin_mobile.png",
-      "DA_Leona19": "tft/plugins/gamefeatures/set_19/content/champions/leona/ui/t_19_leona_mobile.png",
-      "DA_Lillia19": "tft/plugins/gamefeatures/set_19/content/champions/lillia/ui/t_19_lillia_mobile.png",
-      "DA_Locke19": "tft/plugins/gamefeatures/set_19/content/champions/locke/ui/t_19_locke_mobile.png",
-      "DA_Lucian19": "tft/plugins/gamefeatures/set_19/content/champions/lucian/ui/t_19_lucian_mobile.png",
-      "DA_Lulu19": "tft/plugins/gamefeatures/set_19/content/champions/lulu/ui/t_19_lulu_mobile.png",
-      "DA_Lux19": "tft/plugins/gamefeatures/set_19/content/champions/lux/ui/t_19_lux_mobile.png",
-      "DA_Malzahar19": "tft/plugins/gamefeatures/set_19/content/champions/malzahar/ui/t_19_malzahar_mobile.png",
-      "DA_Mel19": "tft/plugins/gamefeatures/set_19/content/champions/mel/ui/t_19_mel_mobile.png",
-      "DA_MissFortune19": "tft/plugins/gamefeatures/set_19/content/champions/missfortune/ui/t_19_missfortune_mobile.png",
-      "DA_Mordekaiser19": "tft/plugins/gamefeatures/set_19/content/champions/mordekaiser/ui/t_19_mordekaiser_mobile.png",
-      "DA_Nasus19": "tft/plugins/gamefeatures/set_19/content/champions/nasus/ui/t_19_nasus_mobile.png",
-      "DA_Neeko19": "tft/plugins/gamefeatures/set_19/content/champions/neeko/ui/t_19_neeko_mobile.png",
-      "DA_Nidalee19": "tft/plugins/gamefeatures/set_19/content/champions/nidalee/ui/t_19_nidalee_mobile.png",
-      "DA_Nunu19": "tft/plugins/gamefeatures/set_19/content/champions/nunu/ui/t_19_nunu_mobile.png",
-      "DA_Olaf19": "tft/plugins/gamefeatures/set_19/content/champions/olaf/ui/t_19_olaf_mobile.png",
-      "DA_Pyke19": "tft/plugins/gamefeatures/set_19/content/champions/pyke/ui/t_19_pyke_mobile.png",
-      "DA_Qiyana19": "tft/plugins/gamefeatures/set_19/content/champions/qiyana/ui/t_19_qiyana_mobile.png",
-      "DA_Rakan19": "tft/plugins/gamefeatures/set_19/content/champions/rakan/ui/t_19_rakan_mobile.png",
-      "DA_Rell19": "tft/plugins/gamefeatures/set_19/content/champions/rell/ui/t_19_rell_mobile.png",
-      "DA_RenataGlasc19": "tft/plugins/gamefeatures/set_19/content/champions/renataglasc/ui/adjusted/t_set19_renata_mobile_adj_512x512.png",
-      "DA_Renekton19": "tft/plugins/gamefeatures/set_19/content/champions/renekton/ui/t_19_renekton_mobile.png",
-      "DA_Samira19": "tft/plugins/gamefeatures/set_19/content/champions/samira/ui/adjusted/t_set19_samira_mobile_adj_512x512.png",
-      "DA_Senna19": "tft/plugins/gamefeatures/set_19/content/champions/senna/ui/t_19_senna_mobile.png",
-      "DA_Seraphine19_Indie": "tft/plugins/gamefeatures/set_19/content/champions/seraphine/ui/t_set19_seraphinef1_photoshop_mobile_512x512.png",
-      "DA_Sett19": "tft/plugins/gamefeatures/set_19/content/champions/sett/ui/t_19_sett_mobile.png",
-      "DA_Shyvana19": "tft/plugins/gamefeatures/set_19/content/champions/shyvana/ui/t_19_shyvana_mobile.png",
-      "DA_Smeech19": "tft/plugins/gamefeatures/set_19/content/champions/smeech/ui/t_19_smeech_mobile.png",
-      "DA_Sona19": "tft/plugins/gamefeatures/set_19/content/champions/sona/ui/t_19_sona_mobile.png",
-      "DA_Swain19": "tft/plugins/gamefeatures/set_19/content/champions/swain/ui/t_19_swain_mobile.png",
-      "DA_Syndra19": "tft/plugins/gamefeatures/set_19/content/champions/syndra/ui/t_19_syndra_mobile.png",
-      "DA_Taliyah19": "tft/plugins/gamefeatures/set_19/content/champions/taliyah/ui/t_19_taliyah_mobile.png",
-      "DA_Taric19": "tft/plugins/gamefeatures/set_19/content/champions/taric/ui/t_19_taric_mobile.png",
-      "DA_Teemo19": "tft/plugins/gamefeatures/set_19/content/champions/teemo/ui/t_19_teemo_mobile.png",
-      "DA_Thresh19": "tft/plugins/gamefeatures/set_19/content/champions/thresh/ui/t_19_thresh_mobile.png",
-      "DA_Tibbers19": "tft/plugins/gamefeatures/set_19/content/champions/tibbers/ui/t_19_tibbers_mobile.png",
-      "DA_Tristana19": "tft/plugins/gamefeatures/set_19/content/champions/tristana/ui/t_19_tristana_mobile.png",
-      "DA_TwistedFate19": "tft/plugins/gamefeatures/set_19/content/champions/twisted_fate/ui/t_19_twistedfate_mobile.png",
-      "DA_Varus19": "tft/plugins/gamefeatures/set_19/content/champions/varus/ui/t_19_varus_mobile.png",
-      "DA_Vayne19": "tft/plugins/gamefeatures/set_19/content/champions/vayne/ui/t_19_vayne_mobile.png",
-      "DA_Vi19": "tft/plugins/gamefeatures/set_19/content/champions/vi/ui/t_19_vi_mobile.png",
-      "DA_Viego19": "tft/plugins/gamefeatures/set_19/content/champions/viego/ui/t_19_viego_mobile.png",
-      "DA_Vladimir19": "tft/plugins/gamefeatures/set_19/content/champions/vladimir/ui/t_19_vladimir_mobile.png",
-      "DA_Wukong19": "tft/plugins/gamefeatures/set_19/content/champions/wukong/ui/t_19_wukong_mobile.png",
-      "DA_Xayah19": "tft/plugins/gamefeatures/set_19/content/champions/xayah/ui/t_19_xayah_mobile.png",
-      "DA_Yasuo19": "tft/plugins/gamefeatures/set_19/content/champions/yasuo/ui/t_19_yasuo_mobile.png",
-      "DA_Yone19": "tft/plugins/gamefeatures/set_19/content/champions/yone/ui/t_19_yone_mobile.png",
-      "DA_Yorick19": "tft/plugins/gamefeatures/set_19/content/champions/yorick/ui/t_19_yorick_mobile.png",
-      "DA_Yunara19": "tft/plugins/gamefeatures/set_19/content/champions/yunara/ui/t_19_yunara_mobile.png",
-      "DA_Yuumi19": "tft/plugins/gamefeatures/set_19/content/champions/yuumi/ui/t_19_yuumi_mobile.png",
-      "DA_Zac19": "tft/plugins/gamefeatures/set_19/content/champions/zac/ui/t_19_zac_mobile.png",
-      "DA_Zeri19": "tft/plugins/gamefeatures/set_19/content/champions/zeri/ui/t_19_zeri_mobile.png",
-      "DA_Ziggs19": "tft/plugins/gamefeatures/set_19/content/champions/ziggs/ui/t_19_ziggs_mobile.png",
-      "DA_Zoe19": "tft/plugins/gamefeatures/set_19/content/champions/zoe/ui/t_19_zoe_mobile.png"
-    }
-  },
-  "encounterText": {
-    "locBase": "https://explore.communitydragon.org/tft/19.1.0/tft/content/localization/game_locchunk1",
-    "status": "inferred",
-    "note": {
-      "fr": "Textes officiels du jeu (fichiers de traduction du patch 19.1). Data Dragon ne donne que le nom des rencontres : chaque texte a été rattaché à sa rencontre par son contenu, à la main. Effet non relevé pour Attraction phare, Forge d'objet, Trésor chanceux, Battement et Superstar.",
-      "en": "Official game text (patch 19.1 localization files). Data Dragon only gives encounter names: each text was matched to its encounter by its content, by hand. Effect not found for Star Attraction, Item Forge, Lucky Treasure, Beat Drop and Superstar."
-    },
-    "source": {
-      "label": "CommunityDragon, game_locchunk1 19.1.0 (fr-fr, en-us)",
-      "url": "https://explore.communitydragon.org/tft/19.1.0/tft/content/localization/game_locchunk1/"
-    },
-    "entries": {
-      "DA_19_2CostStart": {
-        "description": "0CC9E1444002963A62173CA3B1E7D0E8"
-      },
-      "DA_19_3CostStart": {
-        "description": "35F9B15848A7E32883FFBA8814B77002"
-      },
-      "DA_19_AnvilComponents": {
-        "description": "B1EB83B84B9066203237E087CE27EB9B",
-        "announcement": "87608EE641382A9A6FC2FC8988F6B5EF",
-        "host": "DA_Jinx19"
-      },
-      "DA_19_Encounter_CompletedAnvil": {
-        "description": "BB7744DC4B7937B6E257D9B110E5D029",
-        "announcement": "B8984D6647E9AD7809A529AB943124B7",
-        "host": "DA_Ekko19"
-      },
-      "DA_19_CheaperLevels": {
-        "announcement": "0487B93E446550603E5348936966951F",
-        "host": "DA_Janna19"
-      },
-      "DA_19_CrescendoEncounter": {
-        "announcement": "378294DC4796F1703F9B92A5B6CB9FA9",
-        "host": "DA_Malzahar19"
-      },
-      "DA_19_EmblemEnsemble": {
-        "description": "1320B98E4F8ACD43C46F109012154840",
-        "announcement": "DB59C8234D5E71C54085D7A2BBD2A13B",
-        "host": "DA_Smeech19"
-      },
-      "DA_19_GoldenFinale": {
-        "announcement": "00E0BFE9463311C1A5FBE4ABA8530B34",
-        "host": "DA_Rell19"
-      },
-      "DA_19_GoldenGala": {
-        "announcement": "D534CE4641D6170CC2D30D97D397E88A",
-        "host": "DA_Mel19"
-      },
-      "DA_19_GoldenPrelude": {
-        "announcement": "9473C36D4A8292E87E93D9B819145DBD",
-        "host": "DA_19_Ahri"
-      },
-      "DA_19_GoldSubscription": {
-        "announcement": "7EFD8412486A08470157C8836906FEF0",
-        "host": "DA_Illaoi19"
-      },
-      "DA_19_LastAugmentPrismatic": {
-        "announcement": "2FF813994232AB0D29DCB684E468B68B",
-        "host": "DA_Nunu19"
-      },
-      "DA_19_PrismaticOpener": {
-        "announcement": "48BEA72F4B4587D5A2E75E8831872DF1"
-      },
-      "DA_19_PrismaticParty": {
-        "announcement": "8F43532A4231BD83F5F9C9AB8A0FB6B4",
-        "host": "DA_Rakan19"
-      },
-      "DA_19_PrismaticTour": {
-        "description": "3557672B4009DD22ABE91CBF3FCCE3B0"
-      },
-      "DA_19_RerollSubscription": {
-        "announcement": "16B5E03245B0B0E3FA961BBC6E7BC0E1",
-        "host": "DA_Teemo19"
-      },
-      "DA_19_SalvagerEncounter": {
-        "description": "4C0F1508409A096965E683AB25B7880A",
-        "host": "DA_Gwen19"
-      },
-      "DA_19_ScuttleParty": {
-        "description": "EF2E163A48719DFE48ED0497A62580CD",
-        "announcement": "3B3D6C524FFB33250CB253920977C1F2"
-      },
-      "DA_19_UpgradedStart": {
-        "description": "7DDA2A62438BBAAB513336AF13276396",
-        "announcement": "F4CC32924F09AD429FE3D6B8572B0D89",
-        "host": "DA_Kobuko19"
-      },
-      "DA_19_ScoutingParty": {
-        "announcement": "3D0D85674D29819E4DED7182A17F0557",
-        "host": "DA_Neeko19"
-      }
     }
   },
   "itemData": {

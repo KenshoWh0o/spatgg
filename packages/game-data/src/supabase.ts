@@ -3,7 +3,10 @@
  * Ce code tourne uniquement en ligne de commande, jamais dans le navigateur.
  * Tables créées par supabase/migrations/*_game_data.sql.
  */
-import type { GameData } from './types';
+import { toPlain } from './cdragon';
+import type { GameData, LocalizedRich } from './types';
+
+const plain = (text: LocalizedRich | null) => (text ? { fr: toPlain(text.fr), en: toPlain(text.en) } : null);
 
 export function supabaseRows(data: GameData) {
   const patch = data.meta.patch;
@@ -31,7 +34,7 @@ export function supabaseRows(data: GameData) {
       traits_status: c.traitsStatus,
       forms: c.forms,
       icon: c.icon,
-      splash: c.splash,
+      splash: c.artSmall,
       art: c.art,
       planner_code: c.plannerCode,
       planner_code_status: c.plannerCodeStatus,
@@ -59,19 +62,19 @@ export function supabaseRows(data: GameData) {
       recipe: i.recipe,
       recipe_status: i.recipeStatus,
       trait: i.trait,
-      description: i.description,
-      description_status: i.descriptionStatus,
+      description: plain(i.text),
+      description_status: i.textStatus,
       elusive: i.elusive,
     })),
-    augments: data.augments.map((a) => ({ patch, id: a.id, name: a.name, description: a.description, icon: a.icon })),
+    augments: data.augments.map((a) => ({ patch, id: a.id, name: a.name, description: plain(a.text), icon: a.icon })),
     encounters: data.encounters.map((e) => ({
       patch,
       id: e.id,
       name: e.name,
-      description: e.description,
-      announcement: e.announcement,
+      description: e.text,
+      announcement: null,
       host: e.host,
-      text_status: e.textStatus,
+      text_status: 'files',
     })),
     unlocks: data.unlocks.map((u) => ({
       patch,

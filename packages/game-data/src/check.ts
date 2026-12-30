@@ -24,7 +24,7 @@ export function checkGameData(data: GameData): { errors: string[]; warnings: str
   const championIds = new Set(data.champions.map((c) => c.id));
   for (const e of data.encounters) {
     if (e.host && !championIds.has(e.host)) errors.push(`rencontre ${e.id} : champion ${e.host} inconnu.`);
-    if (!e.description && !e.announcement) warnings.push(`rencontre ${e.id} : effet non relevé.`);
+    if (!e.text.fr || !e.text.en) warnings.push(`rencontre ${e.id} : effet non relevé.`);
   }
   for (const u of data.unlocks) {
     if (!championIds.has(u.champion)) errors.push(`déblocage : champion ${u.champion} inconnu.`);

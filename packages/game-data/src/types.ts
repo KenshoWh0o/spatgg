@@ -1,4 +1,11 @@
 /** Données du set telles que le site les lit (fichier data/current.json, généré par `pnpm data:import`). */
+import type { AugmentTier, ItemStat, LocalizedRich } from './cdragon';
+import type { PatchChange } from './patch-diff';
+import type { AugmentSequence } from './rules';
+
+export type { AugmentTier, ItemStat, ItemStatKey, LocalizedRich, Rich, Tone } from './cdragon';
+export type { AugmentSequence } from './rules';
+export type { Change, Direction, DiffKind, LocalizedDiff, PatchChange, RichDiff, StatKey } from './patch-diff';
 
 export const LOCALES = ['fr', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -7,11 +14,12 @@ export type Localized = Record<Locale, string>;
 /**
  * Statut d'une information, affiché tel quel quand il n'est pas « officiel ».
  * - official : donnée publiée par Riot (Data Dragon, notes de patch).
+ * - files : lue dans les fichiers du jeu (export de CommunityDragon) ; Riot ne la publie pas ailleurs.
  * - derived : calculée par spatgg à partir de données Riot (parties de l'API).
  * - community : publiée par des tiers (CommunityDragon, outils communautaires), non confirmée par Riot.
  * - unknown : inconnue à ce jour.
  */
-export type Status = 'official' | 'derived' | 'community' | 'unknown';
+export type Status = 'official' | 'files' | 'derived' | 'community' | 'unknown';
 
 export type Source = { label: string; url: string; status: Status; checkedAt: string };
 
@@ -53,6 +61,9 @@ export type Trait = {
   variable: boolean;
   /** Précision affichée avec le trait (règle particulière, palier incertain…). */
   note: Localized | null;
+  /** Effet du trait (texte du jeu) : phrase commune, puis une ligne par palier. */
+  text: LocalizedRich | null;
+  rows: { min: number; text: LocalizedRich }[];
 };
 
 export type Champion = {
@@ -61,10 +72,22 @@ export type Champion = {
   cost: number;
   traits: string[];
   traitsStatus: Status;
+  /** Portrait serré (planificateur d'équipe du jeu), 128 px. */
   icon: string;
-  splash: string;
-  /** Illustration carrée haute définition (fichiers du client via CommunityDragon), si connue. */
-  art: string | null;
+  /** Illustration carrée officielle, 512 px, et sa version de 256 px. */
+  art: string;
+  artSmall: string;
+  /** Place du visage dans l'illustration : centre (x, y) et côté, en part de l'image. */
+  focus: [number, number, number];
+  /** Rôle donné par le jeu : « ADCarry », « APTank »… */
+  role: string | null;
+  /** Portée d'attaque, en hexagones. */
+  range: number;
+  /** Mana de départ, mana à atteindre pour lancer le sort. */
+  mana: [number, number];
+  /** Statistiques à 1 étoile ; PV inconnus (null) pour quelques champions, absents des fichiers. */
+  stats: { hp: number | null; ad: number; as: number; armor: number; mr: number };
+  ability: { name: Localized; text: LocalizedRich; icon: string } | null;
   /** Formes successives (Séraphine) : le champion n'a qu'un de ces traits à la fois. */
   forms: string[];
   /** Identifiant du planificateur d'équipe du jeu (null si inconnu). */
@@ -85,25 +108,46 @@ export type Item = {
   recipeStatus: Status;
   /** Pour un emblème : le trait qu'il donne. */
   trait: string | null;
-  /** Effet de l'objet (texte du jeu, source communautaire), null si inconnu. */
-  description: Localized | null;
-  descriptionStatus: Status;
+  /** Effet de l'objet (texte du jeu), null si inconnu. */
+  text: LocalizedRich | null;
+  /** Statistiques de base (« +35 % AD »). */
+  stats: ItemStat[];
+  textStatus: Status;
   /** Emblème « insaisissable » : ne se fabrique pas (obtenu autrement). */
   elusive: boolean;
 };
 
-export type Augment = { id: string; name: Localized; description: Localized; icon: string };
+export type Augment = {
+  id: string;
+  name: Localized;
+  text: LocalizedRich;
+  /** Icône en masque (à teinter selon le rang). */
+  icon: string;
+  tier: AugmentTier | null;
+  /** Traits du set auxquels l'augment est lié. */
+  traits: string[];
+  /** Vrai si l'augment est dans les fichiers de Riot sans être proposé dans ce patch. */
+  upcoming: boolean;
+};
+
+/** Ce qui change entre deux versions du jeu (fichier data/patches.json). */
+export type PatchDiff = { from: string; to: string; changes: PatchChange[] };
+export type PatchData = {
+  generatedAt: string;
+  current: PatchDiff;
+  /** Prochain patch, lu sur le serveur de test : provisoire. */
+  next: PatchDiff | null;
+};
 
 export type Encounter = {
   id: string;
   name: Localized;
-  /** Effet (texte du jeu), s'il a pu être rattaché à la rencontre. */
-  description: Localized | null;
-  /** Phrase d'annonce dite par le champion qui présente la rencontre. */
-  announcement: Localized | null;
-  /** Champion qui présente la rencontre (déduit de la phrase d'annonce). */
+  /** Effet, tel que le jeu l'écrit. */
+  text: Localized;
+  /** Champion du set qui présente la rencontre, s'il y en a un. */
   host: string | null;
-  textStatus: Status;
+  /** Chance d'être tirée en début de partie (0 à 1). */
+  chance: number | null;
 };
 
 export type UnlockCondition = { description: Localized; requiredValue: number };
@@ -148,6 +192,8 @@ export type GameData = {
   augments: Augment[];
   encounters: Encounter[];
   unlocks: Unlock[];
+  /** Suites de rangs possibles pour les trois augments d'une partie, avec leur poids de tirage. */
+  augmentTiers: AugmentSequence[];
   shop: ShopRules;
   teamPlanner: {
     version: string;
