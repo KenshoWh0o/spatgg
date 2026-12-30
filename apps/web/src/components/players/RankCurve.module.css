@@ -1,0 +1,125 @@
+.curve {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.plot {
+  position: relative;
+  overflow: clip;
+  height: var(--curve-height);
+  border-radius: var(--radius-md);
+  background: var(--surface-panel);
+}
+
+.band {
+  --rank: var(--rank-iron);
+
+  position: absolute;
+  inset-inline: 0;
+  padding: var(--space-1) var(--space-2);
+  border-block-start: var(--border-hairline) solid var(--rank);
+  background: color-mix(in oklab, var(--rank) 14%, transparent);
+  color: var(--ink-muted);
+  font: var(--type-small);
+}
+
+.band[data-rank='bronze'] {
+  --rank: var(--rank-bronze);
+}
+
+.band[data-rank='silver'] {
+  --rank: var(--rank-silver);
+}
+
+.band[data-rank='gold'] {
+  --rank: var(--rank-gold);
+}
+
+.band[data-rank='platinum'] {
+  --rank: var(--rank-platinum);
+}
+
+.band[data-rank='emerald'] {
+  --rank: var(--rank-emerald);
+}
+
+.band[data-rank='diamond'] {
+  --rank: var(--rank-diamond);
+}
+
+.band[data-rank='master'] {
+  --rank: var(--rank-master);
+}
+
+.area {
+  position: absolute;
+  inset: 0 var(--space-4);
+}
+
+.area svg {
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+.area polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  stroke-width: var(--border-thick);
+  vector-effect: non-scaling-stroke;
+}
+
+/* Le point est petit, sa zone de survol non. */
+.point {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--tile-sm);
+  height: var(--tile-sm);
+  translate: -50% -50%;
+}
+
+.point::before {
+  width: var(--star-size);
+  height: var(--star-size);
+  border: var(--border-thick) solid var(--surface-panel);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  content: '';
+}
+
+.tip {
+  position: absolute;
+  z-index: 2;
+  inset: auto auto 100% 0;
+  display: none;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-float);
+  font: var(--type-label);
+  white-space: nowrap;
+}
+
+.point[data-side='left'] .tip {
+  inset-inline: auto 0;
+}
+
+.tip span {
+  display: block;
+  color: var(--ink-muted);
+}
+
+.point:hover {
+  z-index: 2;
+}
+
+.point:hover .tip {
+  display: block;
+}
+
+.curve figcaption {
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}

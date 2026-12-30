@@ -7,7 +7,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./stats.json": "./data/stats.json",
-    "./archetypes.json": "./data/archetypes.json"
+    "./archetypes.json": "./data/archetypes.json",
+    "./footprint.json": "./data/footprint.json"
   },
   "scripts": {
     "collect": "tsx src/cli/collect.ts",

@@ -1,0 +1,87 @@
+.unknown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  max-width: var(--reading-max);
+  padding-block: var(--space-9) var(--space-10);
+}
+
+.unknown h1 {
+  font: var(--type-title-l);
+  overflow-wrap: anywhere;
+}
+
+.unknown h2 {
+  font: var(--type-title-s);
+}
+
+.unknown section {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ask {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  font: var(--type-lead);
+}
+
+/* Trois LED qui clignotent pendant la demande. */
+.ask[data-asking] p::before {
+  display: inline-block;
+  width: calc(3 * var(--led-pitch));
+  height: var(--led-pitch);
+  margin-inline-end: var(--space-3);
+  background: radial-gradient(circle at center, var(--light-cyan) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline)));
+  background-size: var(--led-pitch) var(--led-pitch);
+  animation: blink 900ms steps(2) infinite;
+  content: '';
+}
+
+.unknown li + li {
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+}
+
+.unknown li a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.unknown li a:hover {
+  color: var(--light-cyan);
+}
+
+.unknown li strong {
+  overflow: hidden;
+  min-width: 0;
+  font: var(--type-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unknown li strong span,
+.games {
+  color: var(--ink-subtle);
+}
+
+.games {
+  flex: 1;
+  font: var(--type-label);
+}
+
+.places {
+  display: flex;
+  gap: var(--border-thick);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}

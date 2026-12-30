@@ -90,36 +90,6 @@
   gap: var(--space-3);
 }
 
-/* Sauts dans la fiche, collés sous l'en-tête du site. */
-.jump {
-  position: sticky;
-  z-index: 10;
-  top: var(--header-height);
-  display: flex;
-  gap: var(--space-5);
-  overflow-x: auto;
-  margin-inline: calc(-1 * var(--gutter));
-  padding-inline: var(--gutter);
-  border-block-end: var(--border-hairline) solid var(--line-soft);
-  background: var(--surface-nav);
-  backdrop-filter: blur(var(--blur-nav));
-  scrollbar-width: none;
-}
-
-.jump a {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  min-height: var(--touch-target);
-  color: var(--ink-muted);
-  font: var(--type-label);
-  text-decoration: none;
-}
-
-.jump a:hover {
-  color: var(--ink);
-}
-
 .places {
   margin-block-start: calc(-1 * var(--space-3));
 }
@@ -667,8 +637,7 @@
     padding-inline: var(--space-8) var(--gutter);
   }
 
-  .jump {
-    margin-inline: calc(-1 * var(--space-8)) 0;
-    padding-inline: var(--space-8) 0;
+  .sheet .jump {
+    margin-inline-end: 0;
   }
 }

@@ -8,6 +8,8 @@ export default getRequestConfig(async ({ locale: explicit }) => {
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
   return {
     locale,
+    // Heures des parties : celles d'EUW, les mêmes sur le serveur et dans le navigateur.
+    timeZone: 'Europe/Paris',
     messages: (await import(`../../messages/${locale}.json`)).default,
   };
 });

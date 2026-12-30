@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addRecent, readRecent, type RecentPlayer } from '@/lib/players/recent';
+import { addRecent, forget, readRecent, toggleIn, type RecentPlayer } from '@/lib/players/recent';
 import { chooseTarget } from '@/lib/players/target';
 
 const player = (name: string, tag = 'EUW', places: number[] = []): RecentPlayer => ({ name, tag, places });
@@ -22,6 +22,38 @@ describe('joueurs vus sur cet appareil', () => {
     expect(readRecent(JSON.stringify([{ name: 'Aline', tag: 'EUW', places: [1] }, { name: 3 }, null]))).toEqual([
       player('Aline', 'EUW', [1]),
     ]);
+  });
+});
+
+describe('joueurs suivis', () => {
+  const followed = (name: string): RecentPlayer => ({ ...player(name), followed: true });
+
+  it('suivre un joueur le place devant les joueurs seulement vus ; ne plus le suivre le remet parmi eux', () => {
+    const list = toggleIn([player('Aline'), player('Bruno')], player('bruno'));
+    expect(list).toEqual([{ ...player('Bruno'), followed: true }, player('Aline')]);
+    expect(toggleIn(list, player('Bruno'))).toEqual([player('Bruno'), player('Aline')]);
+  });
+
+  it('suit aussi un joueur qui n’est pas encore dans la mémoire', () => {
+    expect(toggleIn([], player('Chloé', 'EUW', [2]))).toEqual([{ ...player('Chloé', 'EUW', [2]), followed: true }]);
+  });
+
+  it('revoir un joueur suivi met ses places à jour sans le perdre', () => {
+    const list = addRecent([followed('Aline'), player('Bruno')], player('Aline', 'EUW', [3]));
+    expect(list[0]).toEqual({ ...followed('Aline'), places: [3] });
+  });
+
+  it('garde tous les joueurs suivis, et six joueurs vus en plus', () => {
+    const list = [followed('x'), followed('y'), ...['a', 'b', 'c', 'd', 'e', 'f'].map((n) => player(n))];
+    expect(addRecent(list, player('g')).map((p) => p.name)).toEqual(['x', 'y', 'g', 'a', 'b', 'c', 'd', 'e']);
+  });
+
+  it('vider la liste garde les joueurs suivis', () => {
+    expect(forget([followed('Aline'), player('Bruno')])).toEqual([followed('Aline')]);
+  });
+
+  it('relit le suivi dans la mémoire du navigateur', () => {
+    expect(readRecent(JSON.stringify([followed('Aline'), { ...player('Bruno'), followed: 'oui' }]))).toEqual([followed('Aline'), player('Bruno')]);
   });
 });
 

@@ -1,0 +1,17 @@
+/* Étoiles au-dessus et objets en dessous dépassent d'un portrait : la ligne leur garde la place. */
+.units {
+  display: flex;
+  gap: var(--border-thick);
+  container-type: inline-size;
+  padding-block: var(--space-1) var(--space-2);
+}
+
+.units > span {
+  --side: min(var(--portrait-md), calc((100cqi - (var(--count) - 1) * var(--border-thick)) / var(--count)));
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}

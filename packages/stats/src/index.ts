@@ -5,3 +5,18 @@ export { boardVector, findArchetypes, assignBoard, ARCHETYPE_PARAMS, ASSIGN_FLOO
 export { compReport, levelGap, slugsFor, slugify, typicalBoard, uniqueUnits, type CompInput, type Minima } from './comp-report';
 export { playStyleOf, isReroll, rerollLevel, type CarryInfo } from './style';
 export { computeStats, subsets, MIN_BOARDS, MIN_ELEMENT, MIN_EMBLEM_SET, type ComputeOptions, type MatchInput } from './compute';
+export {
+  AXES,
+  buildReference,
+  measure,
+  placeIn,
+  playedGame,
+  playedItems,
+  type Axis,
+  type AxisReference,
+  type Footprint,
+  type FootprintFile,
+  type FootprintReference,
+  type Measure,
+  type PlayedGame,
+} from './footprint';

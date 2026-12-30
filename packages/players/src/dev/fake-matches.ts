@@ -91,3 +91,26 @@ export function fakeMatches(count: number): MatchPayload[] {
     };
   });
 }
+
+/** Relevés de rang inventés, au format de `save_player` : une montée pour la première joueuse, un seul relevé pour « Prisme ». */
+export function fakeRanks() {
+  const player = (n: number, at: number, rank: { tier: string; division: string; lp: number; wins: number; losses: number }) => ({
+    puuid: `compte-invente-${n}`,
+    platform: 'EUW1',
+    name: FAKE_PLAYERS[n][0],
+    tag: FAKE_PLAYERS[n][1],
+    at,
+    rank,
+  });
+  const climb: [tier: string, division: string, lp: number][] = [
+    ['EMERALD', 'III', 21], ['EMERALD', 'III', 58], ['EMERALD', 'III', 34], ['EMERALD', 'III', 76], ['EMERALD', 'II', 12],
+    ['EMERALD', 'II', 49], ['EMERALD', 'II', 31], ['EMERALD', 'II', 88], ['EMERALD', 'I', 24], ['EMERALD', 'I', 61],
+    ['DIAMOND', 'IV', 5], ['EMERALD', 'I', 77], ['DIAMOND', 'IV', 38],
+  ];
+  return [
+    ...climb.map(([tier, division, lp], i) =>
+      player(0, LAST_GAME - (climb.length - 1 - i) * 7 * 3_600_000, { tier, division, lp, wins: 70 + i * 2, losses: 61 + i }),
+    ),
+    player(5, LAST_GAME, { tier: 'MASTER', division: 'I', lp: 112, wins: 164, losses: 119 }),
+  ];
+}

@@ -16,6 +16,7 @@ export const NAV_ITEMS: NavItem[] = [
 /** Barre du bas sur téléphone : cinq onglets ; la page Outils mène aussi au patch. */
 export const TAB_ITEMS: NavItem[] = NAV_ITEMS.filter((item) => item.key !== 'patch');
 
-export function isActive(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+/** `pathname` nul : adresse pas encore connue, rien n'est allumé. */
+export function isActive(pathname: string | null, href: string) {
+  return pathname === href || !!pathname?.startsWith(`${href}/`);
 }

@@ -1,6 +1,6 @@
 /** Types du moteur de stats : parties d'entrée (API Riot, champs utiles) et fichier de stats produit. */
 
-/** Ce que le moteur lit d'une partie TFT (match-v1). Les identifiants de joueurs ne sont jamais lus. */
+/** Ce que le moteur lit d’une partie TFT (match-v1). Aucun identifiant de joueur n’entre dans les stats. */
 export type RawUnit = { character_id: string; itemNames: string[]; tier: number };
 export type RawTrait = { name: string; num_units: number; style: number; tier_current: number };
 export type RawParticipant = {

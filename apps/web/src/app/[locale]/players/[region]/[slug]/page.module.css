@@ -1,0 +1,403 @@
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  padding-block-end: var(--space-9);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.scene {
+  --fade-side: 100%;
+  --sharp-side: 80%;
+  --fade-base: 12%;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-9);
+  min-height: var(--hero-height-small);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--space-4) var(--gutter) 0;
+  isolation: isolate;
+}
+
+.art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  margin-block-end: auto;
+  padding-inline: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--surface-veil);
+  color: var(--ink);
+  font: var(--type-label);
+  text-decoration: none;
+}
+
+.heading {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.name {
+  max-width: 100%;
+  font: var(--type-title-xl);
+  letter-spacing: var(--type-title-xl-tracking);
+  text-shadow: var(--shadow-text);
+  overflow-wrap: anywhere;
+}
+
+.name span {
+  margin-inline-start: var(--space-3);
+  color: var(--ink-muted);
+  font: var(--type-title-m);
+  letter-spacing: normal;
+}
+
+/* Le rang : une plaque au bord coloré, dans la couleur du rang. */
+.rank {
+  --rank: var(--rank-iron);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-inline-start: var(--space-1) solid var(--rank);
+  border-radius: var(--radius-xs);
+  background: var(--surface-veil);
+}
+
+.rank[data-rank='bronze'] {
+  --rank: var(--rank-bronze);
+}
+
+.rank[data-rank='silver'] {
+  --rank: var(--rank-silver);
+}
+
+.rank[data-rank='gold'] {
+  --rank: var(--rank-gold);
+}
+
+.rank[data-rank='platinum'] {
+  --rank: var(--rank-platinum);
+}
+
+.rank[data-rank='emerald'] {
+  --rank: var(--rank-emerald);
+}
+
+.rank[data-rank='diamond'] {
+  --rank: var(--rank-diamond);
+}
+
+.rank[data-rank='master'] {
+  --rank: var(--rank-master);
+}
+
+.rank[data-rank='grandmaster'] {
+  --rank: var(--rank-grandmaster);
+}
+
+.rank[data-rank='challenger'] {
+  --rank: var(--rank-challenger);
+}
+
+.rank strong {
+  font: var(--type-title-s);
+}
+
+.rank span {
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.badges li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+  font: var(--type-strong);
+}
+
+.badges span {
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.badges i {
+  font-style: normal;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-6);
+}
+
+.figures {
+  flex: 0 1 auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Téléphone : l'action principale sur toute la largeur, le chiffre seul dans les badges (la phrase reste lue à voix haute). */
+@media (max-width: 639px) {
+  .actions,
+  .actions > a,
+  .actions > button {
+    flex: 1 1 auto;
+  }
+
+  .actions > :first-child > button {
+    flex: 1 1 100%;
+  }
+
+  .badges i {
+    position: absolute;
+    overflow: hidden;
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Les deux écrans : la répartition des places, puis le mur des parties. */
+.screens {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-9) var(--space-8);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-9);
+  min-width: 0;
+}
+
+.section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+  scroll-margin-top: calc(var(--sticky-top) + var(--touch-target));
+}
+
+.section h2 {
+  font: var(--type-title-m);
+}
+
+.quiet {
+  max-width: var(--reading-max);
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.note {
+  max-width: var(--reading-max);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.tabs {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.tabs > [role='tablist'] {
+  justify-self: start;
+}
+
+.records {
+  display: grid;
+}
+
+.records div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--touch-target);
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+}
+
+.records div:first-child {
+  border-block-start: 0;
+}
+
+.records dt {
+  color: var(--ink-muted);
+}
+
+.records a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--ink);
+  font: var(--type-figure-m);
+  text-decoration-color: var(--line);
+}
+
+.records a:hover {
+  color: var(--light-cyan);
+}
+
+/* Parties, groupées par séance. */
+.session {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.session + .session {
+  margin-block-start: var(--space-4);
+}
+
+.session header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+}
+
+.session h3 {
+  font: var(--type-title-s);
+}
+
+.session h3::first-letter {
+  text-transform: uppercase;
+}
+
+.session header p {
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.session ol {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.game {
+  min-width: 0;
+}
+
+.game > a,
+.game > span {
+  display: block;
+  color: var(--ink);
+  font: var(--type-strong);
+  text-decoration: none;
+}
+
+.game > a:hover {
+  color: var(--light-cyan);
+}
+
+.game a span {
+  color: var(--ink-muted);
+}
+
+.game p {
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.more {
+  justify-self: start;
+}
+
+/* La base ne répond pas. */
+.down {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: var(--reading-max);
+  padding-block: var(--space-10);
+}
+
+.down h1 {
+  font: var(--type-title-l);
+}
+
+@media (min-width: 1024px) {
+  .scene {
+    --fade-side: 74%;
+    --sharp-side: 40%;
+    --fade-base: 0%;
+
+    min-height: var(--hero-height);
+    /* Place des badges, posés sur le bas de la scène. */
+    padding-block-end: calc(var(--space-9) + var(--space-4));
+  }
+
+  .badges {
+    position: relative;
+    margin-block: calc(-1 * (var(--space-9) + var(--space-5))) var(--space-3);
+  }
+
+  .badges li {
+    background: var(--surface-veil);
+  }
+
+  .screens {
+    grid-template-columns: calc(var(--list-width) * 0.84) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  /* Les parties viennent d'abord dans la page ; ici elles prennent la colonne large, à droite. */
+  .columns {
+    grid-template-columns: calc(var(--list-width) * 0.84) minmax(0, 1fr);
+  }
+
+  .columns > :first-child {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .side {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .profile .jump {
+    display: none;
+  }
+}

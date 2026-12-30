@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
@@ -57,7 +58,10 @@ export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'
           <SiteFooter />
           <BottomNav />
           <CommandPalette />
-          <TipLayer />
+          {/* L'infobulle se ferme quand la page change : elle lit l'adresse, inconnue d'avance sur un profil. */}
+          <Suspense fallback={null}>
+            <TipLayer />
+          </Suspense>
         </NextIntlClientProvider>
       </body>
     </html>

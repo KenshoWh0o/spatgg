@@ -135,11 +135,17 @@ export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
       </p>
       {recent.length ? (
         <div className={styles.recent}>
-          <h3>{t('recent')}</h3>
+          <h3>{t(recent.some((p) => p.followed) ? 'mine' : 'recent')}</h3>
           <ul>
             {recent.map((player) => (
               <li key={`${player.name}#${player.tag}`}>
                 <Link href={playerHref(player)} className={controls.chip} prefetch={false}>
+                  {player.followed ? (
+                    <span className={styles.pin}>
+                      <Icon name="pin" small />
+                      <span className="sr-only">{t('followed')} </span>
+                    </span>
+                  ) : null}
                   <span className={styles.who}>
                     {player.name}
                     <span className={styles.tag}>#{player.tag}</span>
@@ -153,9 +159,11 @@ export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
               </li>
             ))}
           </ul>
-          <button type="button" className={`${controls.button} ${controls.quiet}`} onClick={forgetPlayers}>
-            {t('forget')}
-          </button>
+          {recent.some((p) => !p.followed) ? (
+            <button type="button" className={`${controls.button} ${controls.quiet}`} onClick={forgetPlayers}>
+              {t('forget')}
+            </button>
+          ) : null}
         </div>
       ) : null}
     </div>

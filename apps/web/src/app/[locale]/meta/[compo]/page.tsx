@@ -15,6 +15,7 @@ import { Stars } from '@/components/stage/Stars';
 import { TierMark } from '@/components/stage/TierMark';
 import { TraitMark } from '@/components/stage/TraitMark';
 import { Tabs } from '@/components/ui/Tabs';
+import { JumpNav } from '@/components/ui/JumpNav';
 import { Link } from '@/i18n/navigation';
 import { compSheet } from '@/lib/comp-sheet';
 import { compById, comps, compTeamCode, missingCodes, stats, statsVisible } from '@/lib/comps';
@@ -106,13 +107,11 @@ export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]
         </div>
       </header>
 
-      <nav className={styles.jump} aria-label={t('sections.label')}>
-        {(['board', 'items', 'levels', 'miss', 'better', 'contest', 'patch'] as const).map((key) => (
-          <a key={key} href={`#${key}`}>
-            {t(`sections.${key}`)}
-          </a>
-        ))}
-      </nav>
+      <JumpNav
+        label={t('sections.label')}
+        className={styles.jump}
+        items={(['board', 'items', 'levels', 'miss', 'better', 'contest', 'patch'] as const).map((id) => ({ id, label: t(`sections.${id}`) }))}
+      />
 
       <div className={styles.places}>
         <Equalizer places={comp.places} size="lg" />

@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
+    "@spatgg/players": "workspace:*",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",

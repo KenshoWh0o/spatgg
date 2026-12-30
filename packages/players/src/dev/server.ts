@@ -13,7 +13,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { compactMatch, type MatchPayload, type RefreshResult, type RiotMatch } from '../index.ts';
-import { fakeMatches } from './fake-matches.ts';
+import { fakeMatches, fakeRanks } from './fake-matches.ts';
 
 export const DEV_KEY = 'cle-locale';
 /** Clé qui ouvre aussi les fonctions d'écriture, pour essayer la fonction Edge en local. */
@@ -42,7 +42,15 @@ const CASES: Record<string, RefreshResult> = {
   'Riot En Panne': { status: 'down' },
 };
 
-export async function startDevServer({ port, matches }: { port: number; matches: MatchPayload[] }): Promise<DevServer> {
+export async function startDevServer({
+  port,
+  matches,
+  ranks = [],
+}: {
+  port: number;
+  matches: MatchPayload[];
+  ranks?: ReturnType<typeof fakeRanks>;
+}): Promise<DevServer> {
   const db = new PGlite();
   await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
     grant usage on schema public to anon, authenticated, service_role;`);
@@ -50,6 +58,7 @@ export async function startDevServer({ port, matches }: { port: number; matches:
   for (let i = 0; i < matches.length; i += 100) {
     await db.query('select public.save_matches($1::jsonb)', [JSON.stringify(matches.slice(i, i + 100))]);
   }
+  for (const rank of ranks) await db.query('select public.save_player($1::jsonb)', [JSON.stringify(rank)]);
   await db.exec('analyze');
 
   const call = async (name: string, args: Record<string, unknown>) => {
@@ -104,6 +113,9 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
       return match ? [match] : [];
     }),
   );
-  const server = await startDevServer({ port: Number(process.env.PORT ?? 3399), matches: real.length ? real : fakeMatches(120) });
+  const server = await startDevServer({
+    port: Number(process.env.PORT ?? 3399),
+    ...(real.length ? { matches: real } : { matches: fakeMatches(120), ranks: fakeRanks() }),
+  });
   console.log(`Fausse Supabase : ${server.url} (${real.length ? `${real.length} vraies parties` : 'joueurs inventés'})`);
 }

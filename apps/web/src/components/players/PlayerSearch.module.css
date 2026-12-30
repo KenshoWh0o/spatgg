@@ -143,6 +143,11 @@
   min-width: 0;
 }
 
+.pin {
+  display: inline-flex;
+  color: var(--light-cyan);
+}
+
 .recent a {
   max-width: 100%;
   text-decoration: none;

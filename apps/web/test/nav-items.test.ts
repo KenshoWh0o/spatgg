@@ -23,5 +23,7 @@ describe('navigation', () => {
     expect(isActive('/tools', '/tools')).toBe(true);
     expect(isActive('/toolsx', '/tools')).toBe(false);
     expect(isActive('/', '/meta')).toBe(false);
+    // Adresse pas encore connue (page faite à la demande) : rien n'est allumé.
+    expect(isActive(null, '/players')).toBe(false);
   });
 });
