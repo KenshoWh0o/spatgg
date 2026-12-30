@@ -13,9 +13,15 @@ export type GameIndex = {
   traitIds: Set<string>;
   /** Niveau de joueur exigé pour débloquer un champion (0 si aucun). */
   unlockLevel: Map<string, number>;
+  /** Les deux composants d'un objet ; un objet radieux a ceux de son objet de base. */
+  recipe: Map<string, [string, string]>;
 };
 
+/** Objet de base d'un objet radieux (« DA_WarmogsArmorRadiant » → « DA_WarmogsArmor »). */
+export const baseItem = (item: string) => item.replace(/_?Radiant$/, '');
+
 export function indexGame(game: GameData): GameIndex {
+  const known = new Map(game.items.flatMap((i) => (i.recipe ? [[i.id, i.recipe] as const] : [])));
   return {
     set: game.meta.set,
     cost: new Map(game.champions.map((c) => [c.id, c.cost])),
@@ -24,6 +30,12 @@ export function indexGame(game: GameData): GameIndex {
     emblemTrait: new Map(game.items.filter((i) => i.kind === 'emblem').map((i) => [i.id, i.trait])),
     traitIds: new Set(game.traits.map((t) => t.id)),
     unlockLevel: new Map((game.unlocks ?? []).map((u) => [u.champion, u.requiredPlayerLevel ?? 0])),
+    recipe: new Map(
+      game.items.flatMap((i) => {
+        const recipe = known.get(i.id) ?? (i.kind === 'radiant' ? known.get(baseItem(i.id)) : undefined);
+        return recipe ? [[i.id, recipe] as const] : [];
+      }),
+    ),
   };
 }
 
@@ -63,7 +75,7 @@ export function itemRole(item: string, game: GameIndex): 'offense' | 'defense' |
   const kind = game.kind.get(item) ?? '';
   if (!COMPLETED.has(kind)) return null;
   if (kind === 'artifact') return 'neutral';
-  const base = item.replace(/_?Radiant$/, '');
+  const base = baseItem(item);
   if (DEFENSIVE_ITEMS.has(base)) return 'defense';
   if (NEUTRAL_ITEMS.has(base)) return 'neutral';
   return 'offense';

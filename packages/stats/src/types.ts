@@ -42,7 +42,7 @@ export type Board = {
   emblems: { item: string; trait: string | null; holder: string }[];
 };
 
-/** Résultat agrégé d'un ensemble de plateaux. */
+/** Résultat d'un ensemble de plateaux. */
 export type Agg = {
   /** Nombre de plateaux. */
   n: number;
@@ -55,31 +55,14 @@ export type Agg = {
   /** Part de tous les plateaux de l'échantillon (0 à 1). */
   pick: number;
 };
+/** Avec le détail des places : nombre de plateaux à la 1re, 2e … 8e place (l'égaliseur du site). */
+export type Spread = Agg & { places: number[] };
+/** Mesure courte : combien de plateaux, à quelle place moyenne. */
+export type Mean = { n: number; avg: number };
+/** Même élément sur le patch précédent. */
+export type Previous = Mean & { pick: number };
 
-export type UnitStats = Agg & {
-  id: string;
-  cost: number;
-  byStar: Record<'1' | '2' | '3', Agg | null>;
-  items: (Agg & { id: string })[];
-};
-export type ItemStats = Agg & { id: string; holders: (Agg & { id: string })[] };
-export type TraitStats = { id: string; tiers: (Agg & { units: number; style: number })[] };
-
-export type CompUnit = {
-  id: string;
-  /** Part des plateaux de la compo qui ont cette unité (0 à 1). */
-  freq: number;
-  /** Place moyenne quand l'unité est présente. */
-  avg: number;
-  /** Part de ces plateaux où l'unité est 3 étoiles. */
-  threeStar: number;
-  /** Objets complets les plus portés par l'unité dans la compo. */
-  items: (Agg & { id: string })[];
-  /** Part de ces plateaux où l'unité porte au moins 2 objets complets (rôle de carry). */
-  carry: number;
-  /** Ensembles de 3 objets complets les plus fréquents (ordre alphabétique des identifiants). */
-  builds: (Agg & { items: string[] })[];
-};
+export type Tier = 'S' | 'A' | 'B' | 'C' | 'D';
 
 /**
  * reroll : rester bas et relancer pour des 3 étoiles bon marché ; level : monter pour trouver le carry ;
@@ -87,83 +70,162 @@ export type CompUnit = {
  */
 export type PlayStyle = 'reroll' | 'level' | 'hybrid';
 
-export type Comp = Agg & {
+export type Star = 1 | 2 | 3;
+export type PlacedUnit = { id: string; star: Star };
+
+/** Combinaison de trois objets terminés sur un porteur. `rate` : part de ses plateaux à trois objets. */
+export type Build = Mean & { items: string[]; rate: number };
+/** Objet d'un porteur qui a ses trois objets. `delta` : écart à la place moyenne de ce porteur ainsi équipé. */
+export type HeldItem = Mean & { id: string; rate: number; delta: number };
+
+export type CompUnit = {
   id: string;
-  carry: string | null;
+  /** Part des plateaux de la compo qui ont cette unité (0 à 1). */
+  freq: number;
+  /** Quand l'unité est là : part des plateaux où elle finit à 1, 2, 3 étoiles. */
+  stars: [number, number, number];
+  /** Quand l'unité est là : objets terminés portés en moyenne. */
+  items: number;
+};
+
+/** Unité qui porte les objets de la compo. */
+export type Carrier = {
+  id: string;
+  /** carry : surtout des objets offensifs ; tank : surtout des objets défensifs. */
+  role: 'carry' | 'tank';
+  /** Ce que devient la compo selon les étoiles obtenues sur ce porteur. */
+  stars: (Mean & { star: Star })[];
+  /** Plateaux où il a ses trois objets terminés. */
+  full: Mean;
+  builds: Build[];
+  items: HeldItem[];
+};
+
+/** Plateau vraiment joué, le plus représentatif des parties finies à ce niveau. */
+export type LevelBoard = Mean & { level: number; units: PlacedUnit[] };
+
+/**
+ * Ce qui change le résultat de la compo : emblème, artefact ou unité en plus. `delta` : écart de place avec les
+ * plateaux de la compo qui ne l'ont pas, à niveau de joueur égal (négatif = mieux) ; `margin` : marge à 95 %.
+ */
+export type Lever = {
+  kind: 'emblem' | 'artifact' | 'unit';
+  id: string;
+  /** Unité qui porte le plus souvent l'emblème ou l'artefact. */
+  holder: string | null;
+  n: number;
+  /** Part des plateaux de la compo. */
+  rate: number;
+  delta: number;
+  margin: number;
+};
+
+export type Comp = Spread & {
+  /** Adresse stable : « jax-bodyguard ». */
+  id: string;
+  carry: string;
+  /** Deuxième unité du nom, seulement quand « carry + trait » désigne plusieurs compos. */
+  partner: string | null;
   trait: string | null;
-  /**
-   * Tier relatif : rang de la place moyenne affichée (avg) parmi les compos assez jouées (voir tiersByRank).
-   * null : la compo est sur moins de thresholds.tierPick des plateaux, trop rare pour un tier.
-   */
-  tier: 'S' | 'A' | 'B' | 'C' | 'D' | null;
-  /**
-   * Concurrence dans un lobby : tiers des compos classées triées par taux de jeu (high = le tiers le plus joué).
-   * Une compo sans tier est « low ».
-   */
-  contest: 'high' | 'medium' | 'low';
-  /** Style déduit des carrys visés (voir playStyleOf). */
+  /** Place moyenne ramenée vers 4,5 quand il y a peu de parties (prudentAverage) : elle sert à classer. */
+  prudent: number;
+  /** Marge d'erreur à 95 % de la place moyenne. */
+  margin: number;
+  tier: Tier;
+  /** Joueurs sur cette compo dans une partie, en moyenne. */
+  perGame: number;
+  /** Style déduit des carrys visés (playStyleOf). */
   style: PlayStyle;
   /** Niveau où la compo cherche son carry principal (niveau de reroll pour un reroll). */
   level: number;
-  /** Hybride seulement : niveau de reroll des unités bon marché visées en 3 étoiles. */
+  /** Hybride : niveau où relancer pour les unités bon marché. */
   rerollLevel: number | null;
-  /**
-   * Porteurs d'objets : le carry principal, puis les unités qui portent au moins 2 objets complets dans au moins
-   * 30 % des parties (des tanks y figurent : ce ne sont pas tous des carrys).
-   */
-  carries: string[];
-  /** Niveau final moyen observé (dépend aussi de la survie). */
+  /** Niveau final moyen, et résultat par niveau final. */
   avgLevel: number;
-  /** Répartition des places de 1 à 8 (nombre de plateaux). */
-  placements: number[];
-  /**
-   * Marge d'erreur à 95 % de la place moyenne (voir margin95) : la vraie moyenne de la compo est probablement
-   * entre avg − margin et avg + margin. null sous 2 plateaux.
-   */
-  margin: number | null;
-  /** Plateau type : les unités les plus fréquentes, autant que la taille moyenne des plateaux. */
-  board: string[];
+  levels: (Mean & { level: number })[];
+  /** Résultat selon le nombre de joueurs sur la compo dans la partie (3 = trois ou plus). */
+  contested: (Mean & { players: Star })[];
   units: CompUnit[];
-  traits: (Agg & { id: string; units: number; style: number; freq: number })[];
-  /** traitUnits : palier le plus fréquent du trait de l'emblème quand il est porté (unités ; 0 = trait inactif). */
-  emblems: (Agg & { id: string; holder: string | null; traitUnits: number })[];
-  /** Plateaux les plus joués de la compo (mêmes unités habituelles), 4 au plus, avec leurs stats. */
-  variants: (Agg & { units: string[] })[];
+  carriers: Carrier[];
+  traits: (Mean & { id: string; units: number; style: number; freq: number })[];
+  boards: LevelBoard[];
+  /** Composants dépensés par plateau, du plus demandé au moins demandé. */
+  components: { id: string; perBoard: number }[];
+  /** Objets de la compo (tous porteurs) : part des plateaux et porteur habituel. */
+  items: { id: string; freq: number; holder: string }[];
+  levers: Lever[];
+  previous: Previous | null;
 };
 
-/** Statistiques d'une combinaison d'emblèmes dans une compo (outil Emblèmes). */
+/** Compo où un élément est joué : `freq` = part des plateaux de cette compo. */
+export type InComp = Mean & { id: string; freq: number };
+
+export type UnitStats = Spread & {
+  id: string;
+  cost: number;
+  byStar: (Mean & { star: Star })[];
+  full: Mean;
+  items: HeldItem[];
+  builds: Build[];
+  comps: InComp[];
+  previous: Previous | null;
+};
+export type ItemStats = Spread & {
+  id: string;
+  /**
+   * Effet propre : écart de place avec les plateaux où le même porteur a autant d'objets (négatif = mieux).
+   * null quand il y a trop peu de points de comparaison.
+   */
+  delta: number | null;
+  holders: (Mean & { id: string; delta: number })[];
+  comps: InComp[];
+  previous: Previous | null;
+};
+export type TraitStats = {
+  id: string;
+  tiers: (Spread & { units: number; style: number })[];
+  comps: InComp[];
+  previous: Previous | null;
+};
+
+/** Combinaison d'emblèmes vue sur un même plateau : ce qu'elle donne dans chaque compo. */
 export type EmblemSet = {
   emblems: string[];
-  /** holders et traitUnits : par emblème, l'unité qui le porte le plus souvent et le palier atteint par son trait. */
-  comps: (Agg & { comp: string; holders: Record<string, string>; traitUnits: Record<string, number> })[];
+  /** holders : par emblème, l'unité qui le porte le plus souvent. */
+  comps: (Mean & { id: string; holders: Record<string, string> })[];
+};
+
+export type SampleMeta = {
+  patch: string;
+  games: number;
+  boards: number;
+  from: string;
+  to: string;
 };
 
 export type StatsFile = {
-  meta: {
+  meta: SampleMeta & {
     generatedAt: string;
     set: number;
     queue: number;
     region: string;
     rank: string;
-    games: number;
-    boards: number;
-    from: string;
-    to: string;
     /** Parties par palier du joueur qui a servi de point de départ. */
     seeds: Record<string, number>;
-    /** Seuils utilisés (plateaux minimum). */
-    thresholds: {
-      comp: number;
-      unitItem: number;
-      build: number;
-      emblemSet: number;
-      variant: number;
-      tierPick: number;
-    };
+    /** Échantillon du patch précédent, s'il y en a un. */
+    previous: SampleMeta | null;
+    /** Plateaux des compos trop rares pour être jugées, et plateaux qui ne ressemblent à aucune compo. */
+    rare: { comps: number; boards: number };
+    unclassified: number;
   };
+  /** Place moyenne selon le niveau final, toutes compos confondues. */
+  levels: (Mean & { level: number })[];
   units: UnitStats[];
   items: ItemStats[];
   traits: TraitStats[];
   comps: Comp[];
   emblemSets: EmblemSet[];
 };
+
+/** Centres des compos : servent à reconnaître la compo d'une partie de joueur. id null : compo trop rare. */
+export type ArchetypeFile = { patch: string; comps: { id: string | null; center: Record<string, number> }[] };
