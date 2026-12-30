@@ -9,19 +9,42 @@ import styles from './HexBoard.module.css';
 const CELLS = Array.from({ length: BOARD_ROWS * BOARD_COLS }, (_, i) => ({ row: Math.floor(i / BOARD_COLS), col: i % BOARD_COLS }));
 const at = (row: number, col: number) => ({ '--row': row, '--col': col + (row % 2) / 2 }) as CSSProperties;
 
+const Cells = () => (
+  <span aria-hidden="true">
+    {CELLS.map(({ row, col }) => (
+      <span key={`${row}-${col}`} className={styles.cell} style={at(row, col)} />
+    ))}
+  </span>
+);
+const costOf = (cost: number) => (cost > 5 ? 7 : cost);
+
+/** Le même plateau en vignette, pour un lien qui dit ailleurs ce qu'il ouvre : des visages, rien à lire. */
+export const MiniBoard = ({ units }: { units: SeatView[] }) => (
+  <span className={styles.frame} aria-hidden="true">
+    <span className={styles.board}>
+      <Cells />
+      {units.map(({ unit, row, col }) => (
+        <span key={`${row}-${col}`} className={styles.seat} style={at(row, col)} data-cost={costOf(unit.cost)}>
+          <span className={styles.unit}>
+            <span className={styles.hex}>
+              <img src={unit.icon} alt="" width={128} height={128} loading="lazy" decoding="async" />
+            </span>
+          </span>
+        </span>
+      ))}
+    </span>
+  </span>
+);
+
 /** Plateau de 4 rangées de 7 cases, comme en jeu : la rangée du haut fait face à l'adversaire. */
 export function HexBoard({ units, label }: { units: SeatView[]; label: string }) {
   return (
     <div className={styles.frame}>
       <div className={styles.board}>
-        <div aria-hidden="true">
-          {CELLS.map(({ row, col }) => (
-            <span key={`${row}-${col}`} className={styles.cell} style={at(row, col)} />
-          ))}
-        </div>
+        <Cells />
         <ul aria-label={label}>
           {units.map(({ unit, stars, items, row, col }, i) => (
-            <li key={`${unit.id}-${i}`} className={styles.seat} style={at(row, col)} data-cost={unit.cost > 5 ? 7 : unit.cost}>
+            <li key={`${unit.id}-${i}`} className={styles.seat} style={at(row, col)} data-cost={costOf(unit.cost)}>
               <Link href={unitHref(unit.id)} className={styles.unit} data-tip={`unit:${unit.id}`}>
                 <span className={styles.hex}>
                   <img src={unit.icon} alt={unit.name} width={128} height={128} decoding="async" />

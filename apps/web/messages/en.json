@@ -1306,5 +1306,19 @@
     "unlockNever": "Not seen on any board",
     "unlockComps": "Comps with {name}",
     "unlocksNote": "The most expensive ones often place high because you unlock them when the game is already going well: their placement does not say they win it."
+  },
+  "toolsPage": {
+    "title": "Tools",
+    "description": "Four tools to keep open during a game: board planner, recipe table, reroll odds, opening.",
+    "lead": "Keep them open during your game. Press what you have, the tool opens on it.",
+    "planner": "Start from a current comp",
+    "items": "Press a component to see what it makes",
+    "reroll": "3-star odds with {gold} gold and {owned} copies in hand",
+    "openings": "Tier of your three augments",
+    "encounters": "<b>{count}</b> encounters",
+    "unlocks": "<b>{count}</b> champions to unlock",
+    "patchName": "Patch {patch}",
+    "patchText": "{count, plural, one {# change} other {# changes}}, and what they moved.",
+    "patch": "On the rise"
   }
 }

@@ -1306,5 +1306,19 @@
     "unlockNever": "Vu sur aucun plateau",
     "unlockComps": "Compos avec {name}",
     "unlocksNote": "Les plus chers finissent souvent haut parce qu'on les débloque quand la partie va déjà bien : leur place ne dit pas qu'ils la font gagner."
+  },
+  "toolsPage": {
+    "title": "Outils",
+    "description": "Quatre outils à garder ouverts pendant la partie : planificateur de plateau, table des recettes, calcul de reroll, début de partie.",
+    "lead": "À garder ouverts pendant la partie. Touche ce que tu as, l'outil s'ouvre dessus.",
+    "planner": "Pars d'une compo du moment",
+    "items": "Touche un composant pour voir ce qu'il fabrique",
+    "reroll": "Chances du 3 étoiles avec {gold} PO et {owned} exemplaires en main",
+    "openings": "Rang de tes trois augments",
+    "encounters": "<b>{count}</b> rencontres",
+    "unlocks": "<b>{count}</b> champions à débloquer",
+    "patchName": "Patch {patch}",
+    "patchText": "{count, plural, one {# changement} other {# changements}}, et ce qu'ils ont bougé.",
+    "patch": "Ceux qui montent"
   }
 }
