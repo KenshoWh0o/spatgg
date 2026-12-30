@@ -25,6 +25,16 @@ export function siteUrl(env: Record<string, string | undefined> = process.env): 
 }
 
 /**
+ * Où écrire pour faire retirer un profil : SPATGG_CONTACT, une adresse e-mail ou une page en https. Sans elle, la page
+ * Données et vie privée n'annonce aucun contact.
+ */
+export function contactOf(env: Record<string, string | undefined> = process.env): { text: string; href: string } | null {
+  const given = env.SPATGG_CONTACT?.trim() ?? '';
+  if (/^[^\s@:]+@[^\s@:]+\.[^\s@:]+$/.test(given)) return { text: given, href: `mailto:${given}` };
+  return /^https:\/\/\S+$/.test(given) ? { text: given.replace(/^https:\/\//, ''), href: given } : null;
+}
+
+/**
  * robots.txt : tout est ouvert aux robots, y compris /api (les pages y chargent les données du jeu, qu'un moteur
  * doit pouvoir lire pour les afficher) ; c'est la balise « noindex » des pages qui les tient hors des résultats
  * pendant la bêta, et un robot ne la lit que s'il a le droit d'ouvrir la page. Le plan du site n'est annoncé

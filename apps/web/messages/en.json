@@ -1293,7 +1293,7 @@
       "gold": "{count} gold",
       "prismatic": "{count} prismatic"
     },
-    "oddsNote": "Odds read from the game files. Riot publishes neither the encounter nor the augments of a game: nobody can measure which ones win.",
+    "oddsNote": "Odds read from the game files. Riot publishes neither the encounter nor the augments of a game: we cannot measure which ones win.",
     "assume": "For the augments the encounter does not mention, we assume the draw is unchanged.",
     "unlocksTitle": "Champions to unlock",
     "unlocksText": "They only enter your shop once their condition is met. Type what you play to see which ones are within reach.",
@@ -1320,5 +1320,87 @@
     "patchName": "Patch {patch}",
     "patchText": "{count, plural, one {# change} other {# changes}}, and what they moved.",
     "patch": "On the rise"
+  },
+  "aboutPage": {
+    "title": "Data and privacy",
+    "description": "Where spatgg's numbers come from, how to read them, what they don't say, and what the site keeps about players.",
+    "lead": "Where the numbers come from, how to read them, what they don't say, and what the site keeps.",
+    "sampleTitle": "Where the numbers come from",
+    "games": "ranked games",
+    "boards": "final boards",
+    "patch": "patch, {dates}",
+    "sampleText": "spatgg computes its own statistics, from solo ranked games read through Riot's official access. No number is taken from another site.",
+    "sampleSeeds": "These games are found through EUW players: {emerald} through Emerald players, {diamond} through Diamond players, {master} through Master and above. All eight players of each game count.",
+    "samplePrevious": "To compare before and after the patch: {games} games of {patch} ({dates}).",
+    "sampleGame": "The rules of the game (recipes, shop, abilities, items, unlock conditions) are read in the game files published by <files>CommunityDragon</files>, for patch {patch}. Patch changes follow <notes>Riot's official notes</notes>, reworded and checked against those files.",
+    "readTitle": "How to read them",
+    "read": {
+      "place": {
+        "name": "Average place",
+        "text": "From 1, a win, to 8. The eight players of a game always average 4.5: below that is better than normal."
+      },
+      "tier": {
+        "name": "Tier",
+        "text": "S up to an average place of {s}, A up to {a}, B up to {b}, C up to {c}, D beyond. We chose these limits. With few games, a comp is pulled towards 4.5 before being ranked, as if {prudence} average games were added."
+      },
+      "comp": {
+        "name": "Comp",
+        "text": "Each board joins the known comp it looks most like, by its champions, their stars and their items. {unclassified} boards out of {boards} look like none."
+      },
+      "effect": {
+        "name": "Effect of an item",
+        "text": "The place of the champions holding it, minus that of the same champions with as many items."
+      },
+      "color": {
+        "name": "In colour or grey",
+        "text": "A gap takes a colour when it exceeds the 95% margin of error. In grey, it may be mere chance."
+      },
+      "grade": {
+        "name": "Profile grades",
+        "text": "The player's position among those of our sample: B above 45% of them, A above 65%, S above 88%. We chose these limits too."
+      }
+    },
+    "limitsTitle": "What they don't say",
+    "limits": {
+      "cause": {
+        "name": "The cause",
+        "text": "A comp, champion or item that places well is not necessarily what wins: the most expensive ones often come when the game is already going well. These gaps are observations, not proof."
+      },
+      "augments": {
+        "name": "Augments and the encounter",
+        "text": "Riot does not say which ones a game had. So we cannot measure which ones win."
+      },
+      "cells": {
+        "name": "Positioning",
+        "text": "Riot gives the final board without the cells. The positions shown are our proposal, based on each champion's role and range."
+      },
+      "course": {
+        "name": "How the game unfolded",
+        "text": "No gold, no rolls, no level at each round. The levelling guidelines come from player guides, not from a measurement."
+      },
+      "damage": {
+        "name": "Damage",
+        "text": "In every game we read, Riot returns zero for damage and eliminations. No profile shows them."
+      },
+      "elsewhere": {
+        "name": "Elsewhere, and since",
+        "text": "A single region, and games that stop on {date}. What changed after that is not measured."
+      }
+    },
+    "playersTitle": "What the site keeps about players",
+    "playersText": "A <players>profile</players> exists as soon as a player appears in a ranked game we read, or when their Riot ID is updated. Everything comes from the access Riot opens to player sites.",
+    "playersKept": "We keep: the current Riot ID, the region, a technical identifier given by Riot, the ranked games read with their eight boards, and the rank recorded at each update.",
+    "playersNever": "A new Riot ID replaces the old one, which we do not keep. Profiles ask search engines not to list them.",
+    "playersContact": "To have a profile removed: <link>{contact}</link>.",
+    "deviceTitle": "What stays on your device",
+    "deviceText": "The players you follow or viewed, your pinned comps, your filters and sort orders stay in this browser. They are never sent to us.",
+    "deviceKept": "{players, plural, =0 {No player} one {# player} other {# players}}, {pins, plural, =0 {no pinned comp} one {# pinned comp} other {# pinned comps}}, {choices, plural, =0 {no filter} one {# filter or sort} other {# filters or sorts}}",
+    "deviceEmpty": "Nothing is kept in this browser.",
+    "deviceReading": "Reading this browser…",
+    "deviceClear": "Clear everything",
+    "deviceNever": "No account, no ads, no audience measurement, no cookies.",
+    "servicesTitle": "Who runs the site",
+    "servicesHosts": "Vercel hosts the pages, Supabase the player database, in Ireland. Like any host, they see requests go through, IP address included.",
+    "servicesFonts": "When a player name contains characters our fonts lack, our server asks Google Fonts for their shapes to draw the share image. Google receives those characters, nothing about you."
   }
 }

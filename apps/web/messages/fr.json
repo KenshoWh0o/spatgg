@@ -1293,7 +1293,7 @@
       "gold": "{count} d'or",
       "prismatic": "{count} prismatiques"
     },
-    "oddsNote": "Chances lues dans les fichiers du jeu. Riot ne publie ni la rencontre ni les augments d'une partie : personne ne peut mesurer lesquels font gagner.",
+    "oddsNote": "Chances lues dans les fichiers du jeu. Riot ne publie ni la rencontre ni les augments d'une partie : nous ne pouvons pas mesurer lesquels font gagner.",
     "assume": "Pour les augments que la rencontre ne cite pas, on suppose que le tirage ne change pas.",
     "unlocksTitle": "Champions à débloquer",
     "unlocksText": "Ils n'entrent dans ta boutique qu'une fois leur condition remplie. Tape ce que tu joues pour voir ceux à ta portée.",
@@ -1320,5 +1320,87 @@
     "patchName": "Patch {patch}",
     "patchText": "{count, plural, one {# changement} other {# changements}}, et ce qu'ils ont bougé.",
     "patch": "Ceux qui montent"
+  },
+  "aboutPage": {
+    "title": "Données et vie privée",
+    "description": "D'où viennent les chiffres de spatgg, comment les lire, ce qu'ils ne disent pas, et ce que le site garde sur les joueurs.",
+    "lead": "D'où viennent les chiffres, comment les lire, ce qu'ils ne disent pas, et ce que le site garde.",
+    "sampleTitle": "D'où viennent les chiffres",
+    "games": "parties classées",
+    "boards": "plateaux finaux",
+    "patch": "patch, {dates}",
+    "sampleText": "spatgg calcule lui-même ses statistiques, à partir de parties classées en solo lues par l'accès officiel de Riot. Aucun chiffre n'est repris d'un autre site.",
+    "sampleSeeds": "Ces parties sont trouvées par des joueurs d'EUW : {emerald} par des joueurs Émeraude, {diamond} par des joueurs Diamant, {master} par des joueurs Maître et plus. Les huit joueurs de chaque partie comptent.",
+    "samplePrevious": "Pour comparer avant et après le patch : {games} parties du {patch} ({dates}).",
+    "sampleGame": "Les règles du jeu (recettes, boutique, sorts, objets, conditions de déblocage) sont lues dans les fichiers du jeu que publie <files>CommunityDragon</files>, pour le patch {patch}. Les changements d'un patch suivent les <notes>notes officielles de Riot</notes>, reformulées et comparées à ces fichiers.",
+    "readTitle": "Comment les lire",
+    "read": {
+      "place": {
+        "name": "Place moyenne",
+        "text": "De 1, la victoire, à 8. Les huit joueurs d'une partie font toujours 4,5 de moyenne : en dessous, c'est mieux que la normale."
+      },
+      "tier": {
+        "name": "Tier",
+        "text": "S jusqu'à {s} de place moyenne, A jusqu'à {a}, B jusqu'à {b}, C jusqu'à {c}, D au-delà. Nous avons choisi ces seuils. Avec peu de parties, une compo est ramenée vers 4,5 avant d'être classée, comme si on lui ajoutait {prudence} parties moyennes."
+      },
+      "comp": {
+        "name": "Compo",
+        "text": "Chaque plateau rejoint la compo connue qui lui ressemble le plus, par ses champions, leurs étoiles et leurs objets. {unclassified} plateaux sur {boards} ne ressemblent à aucune."
+      },
+      "effect": {
+        "name": "Effet d'un objet",
+        "text": "La place des champions qui le portent, moins celle des mêmes champions avec autant d'objets."
+      },
+      "color": {
+        "name": "En couleur ou en gris",
+        "text": "Un écart prend une couleur quand il dépasse la marge d'erreur à 95 %. En gris, il peut n'être qu'un hasard."
+      },
+      "grade": {
+        "name": "Notes d'un profil",
+        "text": "La position du joueur parmi ceux de notre échantillon : B au-dessus de 45 % d'entre eux, A au-dessus de 65 %, S au-dessus de 88 %. Nous avons aussi choisi ces seuils."
+      }
+    },
+    "limitsTitle": "Ce qu'ils ne disent pas",
+    "limits": {
+      "cause": {
+        "name": "La cause",
+        "text": "Une compo, un champion ou un objet qui finit bien n'est pas forcément ce qui fait gagner : les plus chers se posent souvent quand la partie va déjà bien. Ces écarts sont des constats, pas des preuves."
+      },
+      "augments": {
+        "name": "Les augments et la rencontre",
+        "text": "Riot ne dit pas lesquels une partie a eus. Nous ne pouvons donc pas mesurer lesquels font gagner."
+      },
+      "cells": {
+        "name": "Le placement",
+        "text": "Riot donne le plateau final sans les cases. Les placements montrés sont notre proposition, tirée du rôle et de la portée de chaque champion."
+      },
+      "course": {
+        "name": "Le déroulé de la partie",
+        "text": "Ni l'or, ni les relances, ni le niveau à chaque manche. Les repères de montée de niveau viennent des guides de joueurs, pas d'une mesure."
+      },
+      "damage": {
+        "name": "Les dégâts",
+        "text": "Dans toutes les parties lues, Riot renvoie zéro pour les dégâts et les éliminations. Aucun profil ne les montre."
+      },
+      "elsewhere": {
+        "name": "Ailleurs, et depuis",
+        "text": "Une seule région, et des parties qui s'arrêtent au {date}. Ce qui a changé après n'est pas mesuré."
+      }
+    },
+    "playersTitle": "Ce que le site garde sur les joueurs",
+    "playersText": "Un <players>profil</players> existe dès qu'un joueur apparaît dans une partie classée que nous avons lue, ou qu'on met son Riot ID à jour. Tout vient de l'accès que Riot ouvre aux sites de joueurs.",
+    "playersKept": "Nous gardons : le Riot ID du moment, la région, un identifiant technique donné par Riot, les parties classées lues avec leurs huit plateaux, et le rang relevé à chaque mise à jour.",
+    "playersNever": "Un nouveau Riot ID remplace l'ancien, que nous ne gardons pas. Les profils demandent aux moteurs de recherche de ne pas les afficher.",
+    "playersContact": "Pour faire retirer un profil : <link>{contact}</link>.",
+    "deviceTitle": "Ce qui reste sur ton appareil",
+    "deviceText": "Les joueurs que tu suis ou que tu as vus, tes compos épinglées, tes filtres et tes tris restent dans ce navigateur. Ils ne nous sont jamais envoyés.",
+    "deviceKept": "{players, plural, =0 {Aucun joueur} one {# joueur} other {# joueurs}}, {pins, plural, =0 {aucune compo épinglée} one {# compo épinglée} other {# compos épinglées}}, {choices, plural, =0 {aucun filtre} one {# filtre ou tri} other {# filtres ou tris}}",
+    "deviceEmpty": "Rien n'est gardé dans ce navigateur.",
+    "deviceReading": "Lecture de ce navigateur…",
+    "deviceClear": "Tout effacer",
+    "deviceNever": "Pas de compte, pas de publicité, pas de mesure d'audience, aucun cookie.",
+    "servicesTitle": "Qui fait marcher le site",
+    "servicesHosts": "Vercel héberge les pages, Supabase la base des joueurs, en Irlande. Comme tout hébergeur, ils voient passer les requêtes, adresse IP comprise.",
+    "servicesFonts": "Quand un nom de joueur contient des caractères que nos polices n'ont pas, notre serveur demande leur dessin à Google Fonts pour l'image à partager. Google reçoit ces caractères, rien sur toi."
   }
 }

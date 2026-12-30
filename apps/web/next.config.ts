@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { redirects } from './src/lib/redirects';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
@@ -11,6 +12,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   transpilePackages: ['@spatgg/tokens', '@spatgg/game-data', '@spatgg/stats'],
+  redirects: async () => redirects(),
   outputFileTracingIncludes: {
     '/api/players/card': CARD_FILES,
     '/api/comps/card/*': [...CARD_FILES, ...TILE_FILES],
