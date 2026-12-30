@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { layoutBoard, type SeatUnit } from '@/lib/board-layout';
+import { freeSeat, layoutBoard, lineOf, type SeatUnit } from '@/lib/board-layout';
 
 const tank = (id: string, items = 0): SeatUnit => ({ id, role: 'APTank', range: 1, items, main: null });
 const ranged = (id: string, items = 0): SeatUnit => ({ id, role: 'APCaster', range: 4, items, main: null });
@@ -35,5 +35,23 @@ describe('placement proposé sur le plateau (4 rangées, la première face à l�
 
   it('garde deux exemplaires du même champion', () => {
     expect(layoutBoard([tank('x'), tank('x')])).toHaveLength(2);
+  });
+});
+
+describe('case proposée pour un champion qu’on ajoute', () => {
+  const empty = () => false;
+  it('dépend de son rôle et de sa portée', () => {
+    expect(lineOf(tank('t'))).toBe('front');
+    expect(lineOf(melee('m'))).toBe('melee');
+    expect(lineOf(ranged('r'))).toBe('back');
+    expect(freeSeat('front', empty)).toEqual({ row: 0, col: 3 });
+    expect(freeSeat('melee', empty)).toEqual({ row: 1, col: 3 });
+    expect(freeSeat('back', empty)).toEqual({ row: 3, col: 0 });
+  });
+
+  it('évite les cases prises, change de rangée quand la sienne est pleine, et rend null sur un plateau plein', () => {
+    expect(freeSeat('front', (row, col) => row === 0 && col === 3)).toEqual({ row: 0, col: 2 });
+    expect(freeSeat('front', (row) => row === 0)).toEqual({ row: 1, col: 3 });
+    expect(freeSeat('back', () => true)).toBeNull();
   });
 });

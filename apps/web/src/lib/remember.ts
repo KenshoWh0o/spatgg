@@ -17,8 +17,8 @@ function subscribe(onChange: () => void) {
   };
 }
 
-/** Comme useState, mais retenu. La page du serveur montre le choix de départ, le navigateur reprend le sien ensuite. */
-export function useRemembered<T extends string>(name: string, allowed: readonly T[], initial: T): [T, (value: T) => void] {
+/** Un texte que l'appareil retient ; null tant qu'il n'y en a pas, et sur la page du serveur. */
+export function useStored(name: string): [string | null, (value: string) => void] {
   const stored = useSyncExternalStore(
     subscribe,
     () => {
@@ -32,7 +32,7 @@ export function useRemembered<T extends string>(name: string, allowed: readonly 
     () => null,
   );
   const set = useCallback(
-    (value: T) => {
+    (value: string) => {
       try {
         window.localStorage.setItem(keyOf(name), value);
       } catch {
@@ -42,5 +42,11 @@ export function useRemembered<T extends string>(name: string, allowed: readonly 
     },
     [name],
   );
+  return [stored, set];
+}
+
+/** Comme useState, mais retenu. La page du serveur montre le choix de départ, le navigateur reprend le sien ensuite. */
+export function useRemembered<T extends string>(name: string, allowed: readonly T[], initial: T): [T, (value: T) => void] {
+  const [stored, set] = useStored(name);
   return [pick(stored, allowed, initial), set];
 }

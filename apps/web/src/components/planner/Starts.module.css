@@ -1,0 +1,110 @@
+.starts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.last {
+  flex-wrap: wrap;
+}
+
+.glimpse {
+  display: flex;
+  gap: var(--border-thick);
+}
+
+.comps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.comps h2 {
+  font: var(--type-title-s);
+}
+
+.comps ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--space-11) * 2.4)), 1fr));
+  gap: var(--space-1);
+}
+
+.comp {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+  color: var(--ink);
+  text-align: start;
+  transition: background-color 120ms;
+}
+
+.comp:hover {
+  background: var(--surface-raised);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  font: var(--type-strong);
+}
+
+.name span {
+  color: var(--ink-muted);
+}
+
+.code {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--list-width);
+}
+
+.code label {
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.paste {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.paste > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.error {
+  color: var(--loss);
+}
+
+.error:empty {
+  display: none;
+}
+
+/* Téléphone : les compos défilent sur une ligne, les champions restent en vue juste dessous. */
+@media (max-width: 719px) {
+  .comps ul {
+    display: flex;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .comps li {
+    flex: none;
+    max-width: 78vw;
+    scroll-snap-align: start;
+  }
+}

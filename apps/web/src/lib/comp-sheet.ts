@@ -6,20 +6,21 @@ import type { Comp, Lever } from '@spatgg/stats';
 import type { ItemView, UnitView } from '@/components/stage/Portrait';
 import type { ArtView } from '@/components/stage/StageArt';
 import type { TraitView } from '@/components/stage/TraitMark';
-import { layoutBoard } from './board-layout';
 import { changesOf, changeView, type ChangeView } from './changes';
 import { compNames, comps, mainBoard, styleKey, type StyleKey } from './comps';
 import { championById, traitById } from './game';
 import { levelPlan, type LevelPlan } from './leveling';
 import { pivots } from './pivots';
+import { BOARD_COLS, computeTraits, type BoardUnit } from './planner';
+import { compBoard, plannerChampion, plannerHref, plannerTrait } from './planner-catalog';
 import { oddsAt, rerollCost, type RerollCost } from './pool';
-import { computeTraits, type BoardUnit, type PlannerChampion, type PlannerTrait } from './planner';
 import { isSure, trendOf, type Trend } from './trend';
 import { artView, itemView, traitView, unitView } from './views';
 
 export type SeatView = { unit: UnitView; stars: number; items: ItemView[]; row: number; col: number };
 export type ActiveTrait = { trait: TraitView; count: number; style: number };
-export type BoardView = { level: number; n: number; avg: number; units: SeatView[]; traits: ActiveTrait[] };
+/** `planner` : l'adresse qui ouvre ce plateau dans le planificateur. */
+export type BoardView = { level: number; n: number; avg: number; units: SeatView[]; traits: ActiveTrait[]; planner: string };
 export type CarrierView = {
   unit: UnitView;
   role: 'carry' | 'tank';
@@ -50,15 +51,8 @@ export type CompSheet = {
   changes: ChangeView[];
 };
 
-const plannerChampions = new Map<string, PlannerChampion>(
-  [...championById.values()].map((c) => [
-    c.id,
-    { id: c.id, name: c.name.en, cost: c.cost, traits: c.traits, forms: c.forms, icon: c.icon, code: c.plannerCode },
-  ]),
-);
-const plannerTraits = new Map<string, PlannerTrait>(
-  [...traitById.values()].map((t) => [t.id, { ...t, name: t.name.en }]),
-);
+const plannerChampions = new Map([...championById.values()].map((c) => [c.id, plannerChampion(c, 'en')]));
+const plannerTraits = new Map([...traitById.values()].map((t) => [t.id, plannerTrait(t, 'en')]));
 
 /** Traits actifs d'un plateau, du plus haut palier au plus bas ; les traits propres à un champion n'y sont pas. */
 export function activeTraits(units: { id: string; star: number }[], locale: string): ActiveTrait[] {
@@ -75,32 +69,29 @@ const CORE = 0.3;
 
 export function compSheet(comp: Comp, locale: string): CompSheet {
   const names = compNames(comp, locale);
-  const holding = new Map(comp.carriers.map((c) => [c.id, c]));
-  const itemsPerUnit = new Map(comp.units.map((u) => [u.id, u.items]));
   const main = mainBoard(comp);
 
   const boards = comp.boards.map((board): BoardView => {
-    const seats = layoutBoard(
-      board.units.map((u) => ({
-        id: u.id,
-        role: championById.get(u.id)?.role ?? null,
-        range: championById.get(u.id)?.range ?? 1,
-        items: itemsPerUnit.get(u.id) ?? 0,
-        main: holding.get(u.id)?.role ?? null,
-      })),
-    );
+    const placed = compBoard(comp, board);
     return {
       level: board.level,
       n: board.n,
       avg: board.avg,
-      units: board.units.map((u, i) => ({
-        unit: unitView(u.id, locale),
-        stars: u.star,
-        items: (holding.get(u.id)?.builds[0]?.items ?? []).map((id) => itemView(id, locale)),
-        row: seats[i].row,
-        col: seats[i].col,
-      })),
+      units: placed.flatMap((u, cell) =>
+        u
+          ? [
+              {
+                unit: unitView(u.id, locale),
+                stars: u.stars,
+                items: (u.items ?? []).map((id) => itemView(id, locale)),
+                row: Math.floor(cell / BOARD_COLS),
+                col: cell % BOARD_COLS,
+              },
+            ]
+          : [],
+      ),
       traits: activeTraits(board.units, locale),
+      planner: plannerHref(placed),
     };
   });
 

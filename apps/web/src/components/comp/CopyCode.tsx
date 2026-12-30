@@ -19,10 +19,13 @@ export function CopyCode({
   code,
   missing = [],
   primary = false,
+  short = false,
 }: {
   code: string | null;
   missing?: string[];
   primary?: boolean;
+  /** « Copier le code », là où la place manque. */
+  short?: boolean;
 }) {
   const t = useTranslations('copy');
   const format = useFormatter();
@@ -36,7 +39,7 @@ export function CopyCode({
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setState('idle'), SHOWN);
   };
-  const reason = code ? null : t('missing', { names: format.list(missing, { type: 'conjunction' }), count: missing.length });
+  const reason = code || !missing.length ? null : t('missing', { names: format.list(missing, { type: 'conjunction' }), count: missing.length });
 
   return (
     <span className={styles.copy}>
@@ -47,7 +50,7 @@ export function CopyCode({
         onClick={onClick}
       >
         <Icon name={state === 'done' ? 'check' : 'copy'} small />
-        {t('label')}
+        {t(short ? 'short' : 'label')}
       </button>
       {reason ? <span className={styles.reason}>{reason}</span> : null}
       <span role="status" className={styles.status} data-shown={state === 'idle' ? undefined : true}>

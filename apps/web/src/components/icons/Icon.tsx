@@ -63,6 +63,7 @@ const PATHS = {
       <circle cx="18" cy="11" r="1.6" />
     </>
   ),
+  undo: <path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 010 11H9" />,
   refresh: <path d="M20 12a8 8 0 11-2.5-5.8L20 8.5M20 4v4.5h-4.5" />,
   clock: (
     <>

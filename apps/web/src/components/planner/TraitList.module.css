@@ -1,0 +1,82 @@
+/* Téléphone : une bande d'hexagones qu'on fait glisser. Ordinateur : la colonne du jeu, avec noms et paliers. */
+.traits {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.none {
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.trait {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-small);
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+}
+
+.trait:hover {
+  background: var(--surface-raised);
+}
+
+.trait[aria-pressed='true'] {
+  background: var(--select);
+  box-shadow: inset 0 0 0 var(--border-hairline) var(--light-cyan);
+}
+
+.trait[data-idle] {
+  color: var(--ink-subtle);
+}
+
+.name,
+.steps {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .trait {
+    min-height: var(--touch-target);
+  }
+}
+
+@media (min-width: 720px) {
+  .traits {
+    display: grid;
+    align-content: start;
+    gap: var(--border-thick);
+    overflow: visible;
+  }
+
+  .trait {
+    display: grid;
+    grid-template-columns: calc(var(--trait-size) + var(--space-6)) minmax(0, 1fr) auto;
+    width: 100%;
+  }
+
+  .name {
+    display: block;
+    font: var(--type-label);
+    overflow-wrap: anywhere;
+  }
+
+  .steps {
+    display: flex;
+    gap: var(--space-1);
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  .steps [data-on] {
+    color: var(--ink);
+    font-weight: var(--type-strong-weight);
+  }
+}

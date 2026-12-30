@@ -1,0 +1,131 @@
+/* Même appareil que « J'ai quoi ? » : une ligne de saisie, puis des touches qui s'allument. */
+.pool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--surface-panel);
+}
+
+.search,
+.only {
+  flex: none;
+}
+
+.only {
+  align-self: start;
+}
+
+/* Ce que veut dire le petit hexagone posé sur un portrait. */
+.legend {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-muted);
+  font: var(--type-small);
+}
+
+.sample {
+  flex: none;
+  width: var(--icon-small);
+  aspect-ratio: 0.88;
+  background: var(--trait-bronze);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.bank {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.group h3 {
+  padding-block-end: var(--space-1);
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--portrait-md) + var(--space-1)), 1fr));
+  gap: var(--space-1);
+}
+
+.none {
+  color: var(--ink-muted);
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--border-thick);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  transition:
+    background-color 120ms,
+    transform 80ms;
+}
+
+.tile img {
+  -webkit-user-drag: none;
+}
+
+.tile:hover {
+  background: var(--surface-hover);
+}
+
+.tile:active {
+  transform: scale(0.95);
+}
+
+/* Déjà posé : la touche s'éteint et porte une coche. */
+.tile[aria-pressed='true'] {
+  background: var(--select);
+}
+
+.tile[aria-pressed='true'] > :first-child {
+  opacity: 0.45;
+}
+
+.check {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+.marks {
+  --trait-size: var(--item-sm);
+
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: flex;
+  gap: 0;
+  filter: drop-shadow(0 0 var(--border-hairline) var(--surface-deep)) drop-shadow(0 0 var(--border-hairline) var(--surface-deep));
+}
+
+@media (min-width: 1100px) {
+  .pool {
+    position: sticky;
+    top: var(--sticky-top);
+    max-height: calc(100dvh - var(--sticky-top) - var(--space-4));
+  }
+
+  .bank {
+    overflow-y: auto;
+    margin-inline-end: calc(-1 * var(--space-2));
+    padding-inline-end: var(--space-2);
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
+  }
+}

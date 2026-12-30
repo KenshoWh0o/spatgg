@@ -1,0 +1,127 @@
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.editor > header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+}
+
+.who h2 {
+  font: var(--type-title-m);
+}
+
+.who h2 a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+}
+
+.who p {
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.line,
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.line fieldset {
+  margin: 0;
+  border: 0;
+}
+
+.slots {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.slot {
+  width: calc(var(--item-lg) + 2 * var(--border-thick));
+  height: calc(var(--item-lg) + 2 * var(--border-thick));
+  border: var(--border-hairline) dashed var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-y: auto;
+  gap: var(--space-1);
+  max-height: calc(var(--item-lg) * 4.6);
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--border-thick);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+.item:hover {
+  background: var(--surface-hover);
+}
+
+.item[aria-disabled] {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.item[aria-disabled]:hover {
+  background: transparent;
+}
+
+/* Objet équipé : appuyer le retire, la croix le dit au survol et au clavier. */
+.cross {
+  position: absolute;
+  inset: var(--border-thick);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xs);
+  background: var(--surface-veil);
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+.item:hover .cross,
+.item:focus-visible .cross {
+  opacity: 1;
+}
+
+.find {
+  flex: 1;
+  min-width: calc(var(--space-11) * 1.5);
+}
+
+.none {
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+@media (max-width: 719px) {
+  .wide {
+    position: absolute;
+    overflow: hidden;
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

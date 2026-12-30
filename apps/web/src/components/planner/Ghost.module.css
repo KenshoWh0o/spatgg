@@ -1,0 +1,23 @@
+.ghost {
+  position: fixed;
+  z-index: 60;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+
+.ghost > * {
+  translate: -50% -50%;
+  rotate: -4deg;
+  filter: drop-shadow(0 0 var(--space-3) var(--surface-deep));
+}
+
+/* Au doigt : au-dessus de lui, pour voir la case visée. */
+.ghost[data-finger] > * {
+  translate: -50% -120%;
+}
+
+/* Hors du plateau : lâcher retire le champion, il s'efface déjà. */
+.ghost[data-leaving] > * {
+  opacity: 0.45;
+  scale: 0.8;
+}
