@@ -5,10 +5,12 @@ import { checkGameData } from '../src/check';
 import { toPlain } from '../src/cdragon';
 import { augmentTierOdds } from '../src/rules';
 import patchFile from '../data/patches.json' with { type: 'json' };
-import type { GameData, PatchData } from '../src/types';
+import notesFile from '../overrides/patches/19.2.json' with { type: 'json' };
+import type { GameData, PatchChange, PatchData, PatchFile } from '../src/types';
 
 const game = data as unknown as GameData;
 const patches = patchFile as unknown as PatchData;
+const notes = notesFile as unknown as PatchFile;
 const champion = (id: string) => game.champions.find((c) => c.id === id)!;
 
 describe('données générées', () => {
@@ -130,7 +132,68 @@ describe('données générées', () => {
     const annie = patches.current.changes.find((c) => c.id === 'DA_Annie19');
     expect(annie?.direction).toBe('down');
     expect(patches.current).toMatchObject({ from: '19.1', to: '19.2' });
-    expect(patches.current.changes.length).toBeGreaterThan(100);
+  });
+
+  describe('patch 19.2, d’après les notes de Riot', () => {
+    const change = (id: string) => patches.current.changes.find((c) => c.id === id)!;
+    const values = (c: PatchChange) =>
+      [c.text?.en ?? [], ...(c.rows ?? []).map((r) => r.text.en)]
+        .flat()
+        .flatMap((p) => (typeof p === 'object' && !Array.isArray(p) ? [`${p.from} > ${p.to}`] : []));
+
+    it('compte exactement les éléments annoncés, avec leurs dates et leur source', () => {
+      expect(patches.current.changes.map((c) => c.id).sort()).toEqual(Object.keys(notes.changes!).sort());
+      expect(patches.current.notes).toMatchObject({ published: '2026-12-15', updates: ['2026-12-18'], url: game.meta.patchNotes.url });
+      expect(patches.current.changes.filter((c) => c.on).map((c) => [c.id, c.on])).toEqual([['DA_Annie19', '2026-12-18']]);
+    });
+
+    it('montre la vraie valeur d’avant, même quand l’export 19.1 est plus ancien', () => {
+      expect(values(change('DA_Ziggs19'))).toEqual(['37/56/84 > 33/50/75']);
+      expect(values(change('DA_SeraphineIndie19'))).toEqual(['550/825/1160 > 520/780/1150']);
+      expect(values(change('DA_Smeech19'))).toEqual(['200/300/40000 > 250/325/40000', '200/300/2600 > 215/330/2600']);
+      expect(values(change('DA_Thresh19'))).toEqual(['320/440/2000 > 340/475/1500']);
+      expect(values(change('DA_Vi19'))).toEqual(['130/200/1500 > 130/200/8000']);
+      expect(values(change('DA_Annie19'))).toEqual(['325/375/525 > 300/350/475']);
+    });
+
+    it('ne prête pas au 19.2 ce qui date du 2 ou du 8 décembre, ou d’avant la sortie du set', () => {
+      for (const id of ['DA_Vayne19', 'DA_Illaoi19', 'DA_Yunara19', 'DA_Ezreal19', 'DA_Malzahar19', 'DA_MissFortune19']) expect(change(id)).toBeUndefined();
+    });
+
+    it('lit le sens là où il se joue', () => {
+      const direction = (id: string) => change(id).direction;
+      expect(direction('DA_Thresh19')).toBe('up');
+      expect(direction('DA_Nunu19')).toBe('up');
+      expect(direction('DA_Aurora19')).toBe('down');
+      expect(direction('DA_DrMundo19')).toBe('up');
+      expect(direction('DA_TrueDamage19')).toBe('up');
+      expect(direction('DA_KDA19_StarPower')).toBe('removed');
+      const three = patches.current.changes.filter((c) => c.onlyThreeStars).map((c) => c.name.en);
+      expect(three.sort()).toEqual(['Garen', 'Leona', 'Nidalee', 'Pyke', 'Shyvana', 'Vi', 'Vladimir', 'Yorick', 'Zac']);
+    });
+
+    it('explique la face B de True Damage avec ses vraies valeurs', () => {
+      const row = game.traits.find((t) => t.id === 'DA_TrueDamage19')!.rows.filter((r) => /B-Side/.test(JSON.stringify(r.text.en)));
+      expect(row.length).toBeGreaterThan(0);
+      expect(JSON.stringify(row)).not.toMatch(/lose 0%|perdez 0%/);
+      expect(values(change('DA_TrueDamage19'))).toEqual(expect.arrayContaining(['20 > 22', '20 > 10']));
+    });
+
+    it('écrit chaque raison et chaque précision dans les deux langues, sans tiret long ni point médian', () => {
+      const texts = [
+        ...patches.current.changes.flatMap((c) => [c.why, ...(c.extra ?? []).map((e) => e.text)]),
+        ...patches.current.system!.flatMap((s) => [s.why, ...s.extra.map((e) => e.text)]),
+        patches.current.notes!.aim,
+      ].filter((t) => t != null);
+      expect(texts.length).toBeGreaterThan(80);
+      for (const text of texts) {
+        for (const lang of ['fr', 'en'] as const) {
+          expect(text[lang].length, JSON.stringify(text)).toBeGreaterThan(3);
+          expect(text[lang]).not.toMatch(/[—·]/);
+        }
+        expect(text.en).not.toBe(text.fr);
+      }
+    });
   });
 
   it('donnent les chances des rangs d’augment et des rencontres', () => {

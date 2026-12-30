@@ -43,6 +43,15 @@ describe('renderText', () => {
     expect(toPlain(renderText('Gagne 20% de vos PV en XP ({Set19.Trait.X}@X@ XP).', {}, 'fr'))).toBe('Gagne 20% de vos PV en XP.');
   });
 
+  it('sépare le mot qui remplace une icône, et ne l’écrit pas deux fois', () => {
+    const v = { N: 0.03, Boost: 0.5 };
+    expect(toPlain(renderText('gagnent @N*100@%%i:scaleCrit% de chances de coup critique.', v, 'fr'))).toBe('gagnent 3% de chances de coup critique.');
+    expect(toPlain(renderText('gain @N*100@%%i:scaleCrit% Critical Strike Chance. At 100%%i:scaleCrit%, she wins.', v, 'en'))).toBe(
+      'gain 3% Critical Strike Chance. At 100% crit chance, she wins.',
+    );
+    expect(toPlain(renderText('(@Boost*100@%%i:scaleAP%)', v, 'fr'))).toBe('(50% AP)');
+  });
+
   it('décode les entités', () => {
     expect(toPlain(renderText('22&nbsp;armure &amp; plus', {}))).toBe('22 armure & plus');
   });

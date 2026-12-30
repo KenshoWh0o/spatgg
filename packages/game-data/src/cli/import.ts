@@ -5,7 +5,8 @@
  *    et les recettes d'emblèmes (données d'objets de Blitz, lues dans les fichiers du jeu).
  * 2. Ajoute les compléments du dépôt (overrides/set<N>.json, overrides/derived-set<N>.json).
  * 3. Copie les images (réduites, en WebP) dans apps/web/public/game/<version>/.
- * 4. Écrit data/current.json, lu par le site, et data/patches.json (ce qui change d'une version à l'autre).
+ * 4. Écrit data/current.json, lu par le site, et data/patches.json (ce qui change d'une version à l'autre,
+ *    d'après les notes de Riot reformulées dans overrides/patches/<patch>.json et les valeurs des fichiers).
  * 5. Si SUPABASE_URL et SUPABASE_SECRET_KEY sont définies (dans l'environnement ou dans le fichier
  *    .env.local à la racine du dépôt), envoie aussi les données dans Supabase.
  */
@@ -16,9 +17,9 @@ import { pushToSupabase } from '../supabase';
 import { checkGameData } from '../check';
 import { localizeAssets } from '../assets';
 import { parseCdragon, type CdFile, type ParsedGame } from '../cdragon';
-import { diffGames } from '../patch-diff';
+import { archive, beforePatch, diffGames, withNotes } from '../patch-diff';
 import { assetFile, championRecordPaths, encounterAssets, encounterCurves, plannerCodeIn } from '../rules';
-import type { PatchData } from '../types';
+import type { PatchData, PatchFile } from '../types';
 
 // Clés locales (jamais envoyées sur GitHub) : .env.local à la racine, s'il existe.
 // Une variable déjà définie dans l'environnement garde sa valeur.
@@ -38,6 +39,14 @@ if (!overrides) {
   process.exit(1);
 }
 const derived = readJson<Derived>(`../../overrides/derived-set${SET}.json`);
+const notes = readJson<PatchFile>(`../../overrides/patches/${overrides.cdragon.current}.json`);
+if (!notes) {
+  // La date et l'adresse des notes ne sont pas dans les fichiers du jeu. `changes` peut attendre : sans lui, on compare les exports.
+  console.error(
+    `Fichier overrides/patches/${overrides.cdragon.current}.json introuvable. Il lui faut au moins : patch, previous, published, updates, url, checkedAt.`,
+  );
+  process.exit(1);
+}
 
 console.log('Data Dragon : recherche de la dernière version…');
 const version = process.env.DDRAGON_VERSION ?? (await latestVersion());
@@ -129,6 +138,7 @@ const built = buildGameData({
   encounterFiles,
   itemData,
   overrides,
+  patchNotes: { published: notes.published, updates: notes.updates, url: notes.url, checkedAt: notes.checkedAt, ...(notes.newer ? { newer: notes.newer } : {}) },
   derived,
   generatedAt: new Date().toISOString(),
 });
@@ -153,14 +163,27 @@ console.log(
     `${data.unlocks.length} déblocages.`,
 );
 
-// Ce qui change d'une version à l'autre, calculé sur les valeurs des fichiers.
+// Ce qui change d'une version à l'autre : la liste vient des notes de Riot, les valeurs des fichiers.
+const raw = diffGames(previous.parsed, current.parsed, cdv.calculated);
+const told = notes.changes;
 const patches: PatchData = {
   generatedAt: data.meta.generatedAt,
-  current: { from: cdv.previous, to: cdv.current, changes: diffGames(previous.parsed, current.parsed, cdv.calculated) },
+  current: {
+    from: cdv.previous,
+    to: cdv.current,
+    notes: { ...data.meta.patchNotes, ...(notes.aim ? { aim: notes.aim } : {}) },
+    ...(notes.system ? { system: notes.system } : {}),
+    changes: told ? withNotes(diffGames(beforePatch(previous.parsed, current.parsed, told), current.parsed, cdv.calculated), current.parsed, told) : raw,
+  },
   next: next ? { from: cdv.current, to: cdv.next!, changes: diffGames(current.parsed, next.parsed, cdv.calculated) } : null,
+  past: archive(readJson<PatchData>('../../data/patches.json'), cdv.current),
 };
 fs.writeFileSync(new URL('../../data/patches.json', import.meta.url), JSON.stringify(patches, null, 1) + '\n');
-console.log(`Écrit data/patches.json : ${patches.current.changes.length} changements, ${patches.next?.changes.length ?? 0} à venir.`);
+console.log(
+  `Écrit data/patches.json : ${patches.current.changes.length} changements, ${patches.next?.changes.length ?? 0} à venir, ${patches.past!.length} patch(s) archivé(s).`,
+);
+const untold = told ? raw.filter((c) => !told[c.id]) : [];
+if (untold.length) console.log(`Écarts entre les deux exports que les notes ne citent pas (${untold.length}) : ${untold.map((c) => c.name.fr).join(', ')}.`);
 
 if (process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY) {
   await pushToSupabase(data, process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY);

@@ -1,11 +1,11 @@
 /** Données du set telles que le site les lit (fichier data/current.json, généré par `pnpm data:import`). */
 import type { AugmentTier, ItemStat, LocalizedRich } from './cdragon';
-import type { PatchChange } from './patch-diff';
+import type { PatchChange, PatchEntries, PatchExtra } from './patch-diff';
 import type { AugmentSequence } from './rules';
 
 export type { AugmentTier, ItemStat, ItemStatKey, LocalizedRich, Rich, Tone } from './cdragon';
 export type { AugmentSequence } from './rules';
-export type { Change, Direction, DiffKind, LocalizedDiff, PatchChange, RichDiff, StatKey } from './patch-diff';
+export type { Change, Direction, DiffKind, LocalizedDiff, PatchChange, PatchExtra, RichDiff, StatKey } from './patch-diff';
 
 export const LOCALES = ['fr', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -130,13 +130,46 @@ export type Augment = {
   upcoming: boolean;
 };
 
+/** Ce qu'un patch change en dehors des champions, traits, objets et augments. */
+export type PatchSystem = {
+  name: Localized;
+  /** Rencontre concernée, s'il s'agit d'une rencontre. */
+  encounter?: string;
+  why?: Localized;
+  extra: PatchExtra[];
+};
+
+/**
+ * Notes de patch de Riot, lues et reformulées par nous (overrides/patches/<patch>.json).
+ * Sans `changes`, le patch se lit en comparant les deux exports du jeu.
+ */
+export type PatchFile = PatchNotes & {
+  patch: string;
+  previous: string;
+  /** D'où viennent les valeurs, et ce qui a été laissé de côté (pour qui met le fichier à jour). */
+  about?: Localized;
+  /** Ce que Riot cherche avec ce patch. */
+  aim?: Localized;
+  system?: PatchSystem[];
+  changes?: PatchEntries;
+};
+
 /** Ce qui change entre deux versions du jeu (fichier data/patches.json). */
-export type PatchDiff = { from: string; to: string; changes: PatchChange[] };
+export type PatchDiff = {
+  from: string;
+  to: string;
+  changes: PatchChange[];
+  /** Notes officielles ; absentes tant que le patch n'est que sur le serveur de test. */
+  notes?: PatchNotes & { aim?: Localized };
+  system?: PatchSystem[];
+};
 export type PatchData = {
   generatedAt: string;
   current: PatchDiff;
   /** Prochain patch, lu sur le serveur de test : provisoire. */
   next: PatchDiff | null;
+  /** Patchs terminés, du plus récent au plus ancien. */
+  past?: PatchDiff[];
 };
 
 export type Encounter = {

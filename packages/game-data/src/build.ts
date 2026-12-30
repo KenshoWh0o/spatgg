@@ -53,6 +53,8 @@ export type RawInputs = {
   /** Données d'objets d'une source tierce (recettes d'emblèmes, étiquettes), si overrides.itemData est défini. */
   itemData?: Pair<Record<string, ItemDataEntry>>;
   overrides: Overrides;
+  /** Dates et adresse des notes de Riot (overrides/patches/<patch>.json). */
+  patchNotes: PatchNotes;
   derived: Derived | null;
   generatedAt: string;
 };
@@ -62,7 +64,6 @@ export type RuleTable = (typeof RULE_TABLES)[number];
 
 export type Overrides = {
   patch: string;
-  patchNotes: PatchNotes;
   set: number;
   setCoreName: string;
   setName: Localized;
@@ -380,7 +381,7 @@ export function buildGameData(raw: RawInputs): GameData {
   return {
     meta: {
       patch: ov.patch,
-      patchNotes: ov.patchNotes,
+      patchNotes: raw.patchNotes,
       set,
       setName: ov.setName,
       setCoreName: ov.setCoreName,

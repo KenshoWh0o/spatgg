@@ -403,7 +403,7 @@ Effet : Lorsque vous êtes sur la face A, vous gagnez du bling en remportant des
 - 3 (bronze) : Face A : victoire Les membres de True Damage infligent 18% de dégâts bruts bonus. Gagnez 2 de bling à chaque élimination + 15 si vous remportez le combat.
 - 5 (or) : 30% de dégâts bruts. 4 de bling par élimination + 20 si vous remportez le combat.
 - 5 (or) : 67% de dégâts bruts. Vous gagnez 10 de bling par élimination + 30 si vous remportez le combat. Prismatique : « KNOW MY NAME » retentit depuis le tourne-disque !
-- 3 (bronze) : Face B : défaite Après une défaite, vous gagnez 22 de bling + 4 par défaite consécutive sur la face B. Si vous gagnez, vous perdez 0% de votre bling.
+- 3 (bronze) : Face B : défaite Après une défaite, vous gagnez 22 de bling + 4 par défaite consécutive sur la face B. Si vous gagnez, vous perdez 10% de votre bling.
 - 5 (or) : À chaque manche après le combat, vous vous soignez de 2 PV de Tacticien et vous gagnez 2 XP.
 - 5 (or) : À chaque manche après le combat, vous recevez 2 PV de Tacticien et gagnez 2 XP. Prismatique : GIANTS résonne depuis la platine !
 
@@ -840,7 +840,7 @@ Composants (10) : BF Glaive, Cotte de mailles, Poêle à frire, Ceinture du géa
 - **Portail de Zz'Rot** : +150 PV. Invoquez une grosse engeance du Néant. Sa force grandit à chaque phase.
 - **Porte-bonheur** : À utiliser sur un champion Ionic Spark pour lui octroyer 10% de chances de coup critique.
 - **Présage de Randuin** : +150 PV. Octroie 40 d'armure et de résistance magique au porteur et aux alliés situés dans un rayon de 1 hexagone.
-- **Quête prismatique de K/DA** : Atteignez 21★ niveaux d'étoiles de K/DA !
+- **Quête prismatique de K/DA** : Atteignez 21 ★ niveaux d'étoiles de K/DA !
 - **Quête prismatique HEARTSTEEL** : Aidez les membres de HEARTSTEEL à se préparer pour leur prochain comeback !
 - **Quête prismatique Ionic Spark** : Devenez le fan n°1 d'Ionic Spark !
 - **Quête prismatique Pentakill** : Réussissez un quintuplé !
@@ -972,7 +972,7 @@ Rang : fichiers du jeu. « À venir » : présent dans Data Dragon sans être pr
 
 ### Or (135)
 
-- **100% de chances de carnage** : Vous gagnez une Kai'Sa et une Evelynn. Lorsque votre Kai'Sa la plus puissante attaque, elle et votre Evelynn la plus puissante gagnent 3%chances de coup critique de chances de coup critique. À 100 %chances de coup critique, Evelynn exécute les ennemis ayant moins de 12% de leurs PV.
+- **100% de chances de carnage** : Vous gagnez une Kai'Sa et une Evelynn. Lorsque votre Kai'Sa la plus puissante attaque, elle et votre Evelynn la plus puissante gagnent 3% de chances de coup critique. À 100 % chances de coup critique, Evelynn exécute les ennemis ayant moins de 12% de leurs PV.
 - **Achat 3 étoiles** : Le prochain champion à 1 PO que vous achetez sera 3 étoiles. Vous gagnez 2 PO.
 - **Acier doré** : Vous gagnez 2 champions à 5 PO. Si vous placez au moins un champion à 5 PO sur le plateau, vos champions de 1 à 4 PO gagnent 8% de durabilité.
 - **Aléatoirement vôtre** : Vous gagnez 2 champions à 5 PO aléatoires et 2 copies d'un composant aléatoire.

@@ -176,6 +176,18 @@ export function renderText(
   return renderTemplate(template, variableWriter(variables, lang, fallbacks), lang);
 }
 
+/** Les textes anglais disent parfois autrement le mot que l'icône remplace. */
+const SAME_WORD: Record<string, string> = { 'crit chance': 'critical strike chance' };
+
+/** Mot qui remplace une suite d'icônes ; rien si le texte le dit déjà juste après (« 3 % [icône] de chances de coup critique »). */
+function iconWord(group: string, before: string, after: string, lang: Locale): string {
+  const word = [...group.matchAll(/%i:([A-Za-z]+)%/g)].map((m) => ICONS[m[1]]?.[lang] ?? '').filter(Boolean).join(' + ');
+  if (!word) return '';
+  const next = after.replace(/^\s*(?:de |d['’])?/i, '').toLowerCase();
+  if ([word, SAME_WORD[word]].some((w) => w && next.startsWith(w.toLowerCase()))) return '';
+  return /[%@\d]$/.test(before) ? ` ${word}` : word;
+}
+
 export function renderTemplate(template: string, write: VariableWriter, lang: Locale): Rich {
   const source = template
     .replace(/&nbsp;/g, '\u00a0')
@@ -185,9 +197,7 @@ export function renderTemplate(template: string, write: VariableWriter, lang: Lo
     .replace(/\bsecet\b/g, 'sec et')
     .replace(/<rules>[\s\S]*?<\/rules>/gi, '')
     .replace(/<\/?row>/gi, '')
-    .replace(/(?:%i:[A-Za-z]+%)+/g, (group) =>
-      [...group.matchAll(/%i:([A-Za-z]+)%/g)].map((m) => ICONS[m[1]]?.[lang] ?? '').filter(Boolean).join(' + '),
-    )
+    .replace(/(?:%i:[A-Za-z]+%)+/g, (group: string, at: number, text: string) => iconWord(group, text.slice(0, at), text.slice(at + group.length), lang))
     .replace(/@([^@*\s]+)(?:\*(-?[\d.]+))?@(\s*%)?/g, (_, name: string, factor?: string, unit?: string) => {
       const text = write(name, factor ? Number(factor) : 1, Boolean(unit));
       return text === VARIES[lang] ? text : text + (unit ?? '');
@@ -298,9 +308,14 @@ function parseTrait(id: string, fr: CdTrait, en: CdTrait): ParsedTrait {
   const render = (trait: CdTrait, lang: Locale) => {
     const raw = rowsOf(trait.desc);
     const used = new Set<number>();
+    let last = 0;
     const rows = raw.map((row, i) => {
       const lead = /(?:^|>)\s*\(?(?:@MinUnits@|(\d+))(?:%i:star%)?\)/.exec(row);
       const wanted = lead?.[1] ? Number(lead[1]) : effects[i]?.minUnits;
+      // Un seuil qui repart du début ouvre l'autre face du trait (True Damage) : elle relit les mêmes effets.
+      // Les suivants du fichier décrivent l'état d'après la quête prismatique.
+      if (wanted !== undefined && wanted < last) used.clear();
+      last = wanted ?? last;
       let k = effects.findIndex((e, j) => e.minUnits === wanted && !used.has(j));
       if (k < 0) k = effects.findIndex((e) => e.minUnits === wanted);
       if (k >= 0) used.add(k);

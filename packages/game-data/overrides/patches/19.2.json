@@ -1,0 +1,1247 @@
+{
+ "patch": "19.2",
+ "previous": "19.1",
+ "published": "2026-12-15",
+ "updates": [
+  "2026-12-18"
+ ],
+ "url": {
+  "fr": "https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-2/",
+  "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/"
+ },
+ "checkedAt": "2026-12-30",
+ "about": {
+  "fr": "Notes officielles de Riot (FR et EN), lues le 30 décembre 2026 et reformulées. L'export 19.1 de CommunityDragon vient d'une version de test du 27 novembre, d'avant la sortie du set : quand il ne donne pas la valeur en vigueur le 14 décembre, elle est écrite ici d'après Riot (« before »). Les écarts que Riot n'annonce pas (Yunara, Ezreal, Malzahar, Galio…) datent d'avant la sortie du set ou des mises à jour des 2 et 8 décembre : ils ne sont pas dans cette liste.",
+  "en": "Riot's official notes (FR and EN), read on December 30, 2026 and reworded. CommunityDragon's 19.1 export comes from a test build of November 27, before the set went live: when it does not hold the value that was live on December 14, it is written here from Riot's notes (\"before\"). Gaps that Riot does not announce (Yunara, Ezreal, Malzahar, Galio…) predate the launch or the December 2 and 8 updates: they are not listed."
+ },
+ "aim": {
+  "fr": "Riot veut ouvrir la méta : davantage de champions capables de porter une partie, et des traits complets qui valent le coup.",
+  "en": "Riot wants to open up the meta: more champions able to carry a game, and full traits that are worth it."
+ },
+ "system": [
+  {
+   "name": {
+    "fr": "Rencontre Abonnement en or",
+    "en": "Gold Subscription encounter"
+   },
+   "encounter": "DA_19_GoldSubscription",
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Donne ses PO à chaque phase. Avant, à cause d'un bug, une phase sur deux.",
+      "en": "Grants its gold every stage. Before, because of a bug, every other stage."
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "fr": "Rencontre Superstar",
+    "en": "Superstar encounter"
+   },
+   "encounter": "DA_19_SuperstarEncounter",
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Un exemplaire tous les 3 combats, tous comptés. Avant : tous les 2 combats contre un joueur.",
+      "en": "One copy every 3 combats, all of them counted. Before: every 2 player combats."
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "fr": "Diadèmes et couronnes",
+    "en": "Circlets and crowns"
+   },
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Le champion offert arrive sur le banc, et non plus dans un orbe.",
+      "en": "The champion they grant now lands on your bench instead of in an orb."
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "fr": "Double Up",
+    "en": "Double Up"
+   },
+   "extra": [
+    {
+     "way": "down",
+     "text": {
+      "fr": "Moins de butin et des cadeaux moins généreux, pour voir moins de champions à 4 PO en 3★.",
+      "en": "Less loot and less generous gifts, to see fewer 3★ 4-cost champions."
+     }
+    },
+    {
+     "way": "up",
+     "text": {
+      "fr": "Le canon à 1 PO revient après 2 manches (avant : 3).",
+      "en": "The 1-cost cannon is back after 2 rounds (was 3)."
+     }
+    }
+   ]
+  }
+ ],
+ "changes": {
+  "DA_Arcanist19": {
+   "before": true,
+   "why": {
+    "fr": "Riot veut que le trait complet se joue, comme c'est déjà le cas des Gardes du corps et des Bourreaux.",
+    "en": "Riot wants the full trait to see play, as Bodyguard and Slayer already do."
+   }
+  },
+  "DA_Virtuosos19": {
+   "before": true,
+   "why": {
+    "fr": "Thresh devenait presque impossible à tuer dans Classique : une partie de sa résistance devient des dégâts au palier 6.",
+    "en": "Thresh had become nearly unkillable in Classical: part of that toughness turns into damage at 6 units."
+   }
+  },
+  "DA_Heartsteel19": {
+   "before": true,
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Dans les fichiers du 19.2, seul le texte dit 140 % : la valeur appliquée y reste à 120 %, et passe à 140 % dans ceux du 19.3. Ce renfort n'est donc peut-être pas encore actif.",
+      "en": "In the 19.2 files only the text says 140%: the applied value is still 120% there, and becomes 140% in the 19.3 files. This buff may not be active yet."
+     }
+    }
+   ]
+  },
+  "DA_Hitmaker19": {
+   "before": true,
+   "why": {
+    "fr": "Riot veut donner une raison de dépasser Hitmaker (2).",
+    "en": "Riot wants to give a reason to go past Hitmaker (2)."
+   }
+  },
+  "DA_Illbeats19": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Chance de gagner des PO à chaque élimination : jusqu'à 24 % selon le mix (avant : 18 %).",
+      "en": "Chance to earn gold on each kill: up to 24% depending on the mix (was 18%)."
+     }
+    },
+    {
+     "way": "down",
+     "text": {
+      "fr": "PO par élimination : 1 à la phase 4 (avant : 2), puis 2 à partir de la phase 6 (avant : 3, 4, puis 6).",
+      "en": "Gold per kill: 1 on stage 4 (was 2), then 2 from stage 6 on (was 3, 4, then 6)."
+     }
+    }
+   ]
+  },
+  "DA_IonicSpark19": {
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Dernier palier : les vagues de fans grossissent au fil du combat.",
+      "en": "Last tier: the waves of fans now grow as the fight goes on."
+     }
+    },
+    {
+     "way": "up",
+     "text": {
+      "fr": "Ces vagues visent mieux et ignorent la moitié de la résistance magique.",
+      "en": "Those waves aim better and ignore half of magic resist."
+     }
+    }
+   ]
+  },
+  "DA_Jazz19": {
+   "why": {
+    "fr": "Smeech mis à part, les champions Jazz brillaient rarement : ce palier pousse à leur confier les objets, emblème Jazz compris.",
+    "en": "Smeech aside, Jazz champions rarely shone: this tier pushes you to itemize them, Jazz emblem holders included."
+   },
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Palier 4 refait : le bonus ne grandit plus pour toute l'équipe, il devient 50 % plus fort pour les seuls champions Jazz.",
+      "en": "Tier 4 reworked: the bonus no longer grows for the whole team, it becomes 50% stronger for Jazz champions only."
+     }
+    }
+   ]
+  },
+  "DA_TrueDamage19": {
+   "before": true,
+   "why": {
+    "fr": "Le trait punissait trop une victoire au milieu des défaites. Il remplit aussi la cagnotte plus vite, pour débloquer Akali plus tôt.",
+    "en": "The trait punished a win in the middle of a loss streak too much. It also fills the pot faster, to unlock Akali sooner."
+   },
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Une fois la quête prismatique finie, gagner sur la face B ne coûte plus de bling.",
+      "en": "Once the prismatic quest is done, winning on the B-Side no longer costs bling."
+     }
+    }
+   ]
+  },
+  "DA_Lillia19": {
+   "before": true,
+   "why": {
+    "fr": "K/DA a déjà perdu de la force le 8 décembre, et en perd encore dans ce patch : Riot en rend un peu à ses unités les moins chères.",
+    "en": "K/DA already lost power on December 8 and loses more in this patch: Riot gives some back to its cheapest units."
+   }
+  },
+  "DA_Neeko19": {
+   "before": true,
+   "why": {
+    "fr": "K/DA a déjà perdu de la force le 8 décembre, et en perd encore dans ce patch : Riot en rend un peu à ses unités les moins chères.",
+    "en": "K/DA already lost power on December 8 and loses more in this patch: Riot gives some back to its cheapest units."
+   }
+  },
+  "DA_Varus19": {
+   "before": true,
+   "why": {
+    "fr": "Un coup de pouce pour les débuts de partie, surtout avec Bis.",
+    "en": "A small push for early games, especially with Encore."
+   }
+  },
+  "DA_Ziggs19": {
+   "before": {
+    "AADamageAP": [
+     37,
+     56,
+     84
+    ],
+    "MagicDamageCalc3": [
+     37,
+     56,
+     84
+    ]
+   },
+   "why": {
+    "fr": "Riot le juge meilleur champion de début de partie, pour les compos qui filent au niveau 9 comme pour Hyperpop.",
+    "en": "Riot calls him the best opener in the game, for fast 9 comps and for Hyperpop alike."
+   }
+  },
+  "DA_Annie19": {
+   "before": true,
+   "on": "2026-12-18",
+   "why": {
+    "fr": "Elle encaissait trop dans la compo reroll Annie, Ashe et Lulu. Des tanks trop solides ferment la porte à beaucoup de compos.",
+    "en": "She tanked too much in the Annie, Ashe and Lulu reroll comp. Tanks that are too sturdy shut many comps out."
+   }
+  },
+  "DA_Ashe19": {
+   "before": true,
+   "why": {
+    "fr": "Lulu applique désormais son bonus à chacune des trois flèches. Sans cette baisse, le duo serait devenu trop fort ; Riot pense qu'il y gagne quand même.",
+    "en": "Lulu now applies her bonus to each of the three arrows. Without this cut the duo would be too strong; Riot thinks it still comes out ahead."
+   },
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Les notes de Riot annoncent 45 % ; les fichiers du jeu disent 40 %.",
+      "en": "Riot's notes say 45%; the game files say 40%."
+     }
+    }
+   ]
+  },
+  "DA_Camille19": {
+   "before": true
+  },
+  "DA_Gragas19": {
+   "before": true,
+   "why": {
+    "fr": "C'est lui qui fait tenir K/DA : Riot baisse sa résistance pour pouvoir renforcer les autres.",
+    "en": "He is what holds K/DA together: Riot lowers his toughness to make room for buffs around him."
+   }
+  },
+  "DA_Jax19": {
+   "before": true,
+   "why": {
+    "fr": "Fort en début de partie, il décollait avec EDM bien plus que prévu. Le 18 décembre, Riot baisse aussi ses dégâts de base : il était dans la plupart des parties.",
+    "en": "Strong early, he took off with EDM far more than intended. On December 18 Riot also cut his base damage: he was in most lobbies."
+   },
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "La baisse des dégâts d'EDM date du 15 décembre, celle des dégâts de base du 18.",
+      "en": "The EDM damage cut dates from December 15, the base damage cut from the 18th."
+     }
+    }
+   ]
+  },
+  "DA_Lulu19": {
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Le bonus de Fantaisie suit désormais l'efficacité à l'impact propre à chaque champion (Ashe, Graves) : c'était un bug.",
+      "en": "Whimsy's bonus now follows each champion's own on-hit effectiveness (Ashe, Graves): it was a bug."
+     }
+    }
+   ]
+  },
+  "DA_RenataGlasc19": {
+   "before": true,
+   "why": {
+    "fr": "En reroll, elle ne servait qu'à tomber sur le duo Jax et Vi : plus de dégâts pour qu'elle mérite des objets.",
+    "en": "In reroll comps she was only there for the Jax and Vi duo: more damage so she earns items."
+   }
+  },
+  "DA_SeraphineIndie19": {
+   "before": {
+    "DamageAP": [
+     550,
+     825,
+     1160
+    ],
+    "MagicDamageCalc1": [
+     550,
+     825,
+     1160
+    ]
+   },
+   "why": {
+    "fr": "Riot veut qu'elle aide la compo sans en devenir le carry : la baisse vise surtout ses versions 1★ et 2★.",
+    "en": "Riot wants her to help the comp without becoming its carry: the cut mostly targets her 1★ and 2★ versions."
+   }
+  },
+  "DA_Tristana19": {
+   "before": {
+    "ADDamage": [
+     135,
+     205,
+     310
+    ],
+    "PhysicalDamageCalc1": [
+     150,
+     225,
+     340
+    ],
+    "PhysicalDamageCalc2": [
+     300,
+     450,
+     680
+    ]
+   },
+   "why": {
+    "fr": "Pour qu'on ait enfin envie de lui donner des objets, avec Hitmaker (4) renforcé en même temps.",
+    "en": "So that you finally want to give her items, with Hitmaker (4) buffed at the same time."
+   }
+  },
+  "DA_Briar19": {
+   "before": true
+  },
+  "DA_Ekko19": {
+   "before": true
+  },
+  "DA_Evelynn19": {
+   "before": true
+  },
+  "DA_KSante19": {
+   "before": true,
+   "why": {
+    "fr": "Pour qu'il sorte de l'ombre d'un Nasus 2★.",
+    "en": "To get him out of the shadow of a 2★ Nasus."
+   }
+  },
+  "DA_Aurora19": {
+   "before": true,
+   "direction": "down",
+   "why": {
+    "fr": "Elle sautait parfois au fond du plateau et tuait un carry, sans qu'on sache pourquoi. Riot rend son bond prévisible et parle bien d'un affaiblissement.",
+    "en": "She would sometimes leap to the back of the board and kill a carry, seemingly at random. Riot makes her leap predictable and does call it a nerf."
+   },
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Le projectile de ses attaques va plus vite.",
+      "en": "The projectile of her attacks travels faster."
+     }
+    }
+   ]
+  },
+  "DA_Graves19": {
+   "before": true,
+   "why": {
+    "fr": "Surtout pour freiner Hydre titanesque. Avec Lulu corrigée, leur duo devrait quand même y gagner, d'après Riot.",
+    "en": "Mostly to slow down Titanic Hydra. With Lulu fixed, their duo should still come out ahead, says Riot."
+   }
+  },
+  "DA_Jinx19": {
+   "before": true
+  },
+  "DA_Kayle19": {
+   "why": {
+    "fr": "Une correction, à puissance égale : le bug retardait parfois ses gros dégâts de fin de sort.",
+    "en": "A fix meant to be power neutral: the bug sometimes delayed the big damage at the end of her spell."
+   },
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Son sort dure toujours 4,5 s. Avant : 4 à 4,4 s selon sa vitesse d'attaque.",
+      "en": "Her spell always lasts 4.5s. Before: 4 to 4.4s depending on her attack speed."
+     }
+    }
+   ]
+  },
+  "DA_Thresh19": {
+   "before": {
+    "APHeal": [
+     320,
+     440,
+     2000
+    ],
+    "HealthCalc1": [
+     320,
+     440,
+     2000
+    ]
+   },
+   "why": {
+    "fr": "En échange de la baisse de Classique (4) : il meurt moins vite en début de combat, et devient moins immortel ensuite.",
+    "en": "In exchange for the Classical (4) cut: he dies less quickly early in the fight, and is less immortal later on."
+   }
+  },
+  "DA_Yuumi19": {
+   "before": true
+  },
+  "DA_Garen19": {
+   "before": {
+    "HealAP": [
+     375,
+     435,
+     2400
+    ],
+    "HealthCalc1": [
+     531,
+     715.8,
+     2905.44
+    ],
+    "Damage": [
+     70,
+     105,
+     2800
+    ],
+    "PhysicalDamageCalc1": [
+     70,
+     105,
+     2800
+    ]
+   }
+  },
+  "DA_Leona19": {
+   "before": {
+    "ShieldAP": [
+     625,
+     775,
+     2000
+    ],
+    "ShieldCalc1": [
+     625,
+     775,
+     2000
+    ]
+   }
+  },
+  "DA_Shyvana19": {
+   "before": true
+  },
+  "DA_Yorick19": {
+   "before": {
+    "APHeal": [
+     475,
+     565,
+     2000
+    ],
+    "HealthCalc1": [
+     579,
+     752.2,
+     2336.96
+    ]
+   }
+  },
+  "DA_Zac19": {
+   "before": true
+  },
+  "DA_AkaliKDA19": {
+   "before": true,
+   "why": {
+    "fr": "Ses 10 % de dégâts subis en plus rendaient mortels même les petits dégâts sur l'arrière.",
+    "en": "Her 10% extra damage taken made even chip damage lethal for the backline."
+   }
+  },
+  "DA_Aphelios19": {
+   "before": {
+    "ad": 60,
+    "ADDamage": [
+     315,
+     475,
+     3000
+    ],
+    "PhysicalDamageCalc1": [
+     375,
+     565,
+     3300
+    ],
+    "PhysicalDamageCalc2": [
+     56.25,
+     84.75,
+     3300
+    ]
+   }
+  },
+  "DA_DrMundo19": {
+   "before": true,
+   "why": {
+    "fr": "Pour un docteur censé empiler les PV, il n'était pas assez solide.",
+    "en": "For a doctor who is meant to stack health, he was not sturdy enough."
+   }
+  },
+  "DA_Nunu19": {
+   "why": {
+    "fr": "Nunu vaut bien plus avec des objets : Riot cite trois Casques adaptatifs.",
+    "en": "Nunu is much better with items: Riot mentions triple Adaptive Helm."
+   },
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Disco démarre après 5 lancers de sort (avant : 6).",
+      "en": "Disco starts after 5 casts (was 6)."
+     }
+    }
+   ]
+  },
+  "DA_Smeech19": {
+   "before": {
+    "BaseDamagePerStrike": [
+     200,
+     300,
+     2600
+    ],
+    "PhysicalDamageCalc3": [
+     200,
+     300,
+     2600
+    ],
+    "ShieldAP": [
+     200,
+     300,
+     40000
+    ],
+    "ShieldCalc1": [
+     200,
+     300,
+     40000
+    ]
+   },
+   "why": {
+    "fr": "Le nerf du 8 décembre allait trop loin : ses dégâts de zone restent réduits, ceux sur une seule cible reviennent.",
+    "en": "The December 8 nerf went too far: his area damage stays reduced, his single-target damage comes back."
+   }
+  },
+  "DA_TwistedFate19": {
+   "before": true,
+   "why": {
+    "fr": "Moins de gros lots, plus de dégâts réguliers.",
+    "en": "Fewer jackpots, more steady damage."
+   },
+   "extra": [
+    {
+     "way": "down",
+     "text": {
+      "fr": "Cinq cartes identiques : 1 Twisted Fate, 1 enclume à composants et 12 PO (avant : 2 Twisted Fate, 1 enclume et 5 PO).",
+      "en": "Five of a kind: 1 Twisted Fate, 1 component anvil and 12 gold (was 2 Twisted Fates, 1 anvil and 5 gold)."
+     }
+    }
+   ]
+  },
+  "DA_Nidalee19": {
+   "before": {
+    "SpearDamageAP": [
+     360,
+     540,
+     3000
+    ],
+    "MagicDamageCalc1": [
+     360,
+     540,
+     3000
+    ],
+    "PounceDamageAP": [
+     150,
+     225,
+     2000
+    ],
+    "MagicDamageCalc2": [
+     150,
+     225,
+     2000
+    ]
+   }
+  },
+  "DA_Pyke19": {
+   "before": {
+    "BigBoomADDamage": [
+     300,
+     470,
+     4000
+    ],
+    "PhysicalDamageCalc1": [
+     300,
+     470,
+     4000
+    ],
+    "DashADDamage": [
+     90,
+     135,
+     800
+    ],
+    "PhysicalDamageCalc2": [
+     90,
+     135,
+     800
+    ],
+    "ShadowADDamage": [
+     320,
+     480,
+     1600
+    ]
+   }
+  },
+  "DA_Vi19": {
+   "before": {
+    "ADDamageOnTarget": [
+     130,
+     200,
+     1500
+    ],
+    "PhysicalDamageCalc1": [
+     130,
+     200,
+     1500
+    ]
+   }
+  },
+  "DA_Vladimir19": {
+   "before": {
+    "APDamage": [
+     110,
+     165,
+     999
+    ],
+    "MagicDamageCalc1": [
+     110,
+     165,
+     999
+    ]
+   }
+  },
+  "DA_AdaptiveHelm": {
+   "before": true,
+   "why": {
+    "fr": "Les objets à base de cape négatron étaient boudés : Riot renforce les deux moins fabriqués.",
+    "en": "Items built from a Negatron Cloak felt bad: Riot buffs the two that were built least."
+   }
+  },
+  "DA_AdaptiveHelm_Radiant": {
+   "before": true
+  },
+  "DA_DragonsClaw": {
+   "before": true,
+   "why": {
+    "fr": "Les objets à base de cape négatron étaient boudés : Riot renforce les deux moins fabriqués.",
+    "en": "Items built from a Negatron Cloak felt bad: Riot buffs the two that were built least."
+   }
+  },
+  "DA_NashorsTooth": {
+   "before": true,
+   "why": {
+    "fr": "Le moins bon objet d'AP d'après Riot. Plus d'AP l'aurait rendu trop fort avec ses chances de coup critique : il gagne donc de la vitesse d'attaque.",
+    "en": "The weakest AP item according to Riot. More AP would make it too strong with its crit chance, so it gains attack speed instead."
+   }
+  },
+  "DA_SteadfastHeart": {
+   "before": true
+  },
+  "DA_Artifact_BlightingJewel": {
+   "before": true,
+   "why": {
+    "fr": "Trop de champions en profitent dans ce set.",
+    "en": "Too many champions make good use of it this set."
+   }
+  },
+  "DA_Artifact_ForbiddenIdol": {
+   "before": true
+  },
+  "DA_Artifact_LichBane": {
+   "before": true,
+   "extra": [
+    {
+     "way": "down",
+     "text": {
+      "fr": "La baisse de 25 vaut à chaque phase : 275, 375, 475, puis 575 à partir de la phase 6.",
+      "en": "The cut of 25 applies on every stage: 275, 375, 475, then 575 from stage 6 on."
+     }
+    }
+   ]
+  },
+  "DA_Artifact_RapidFireCannon": {
+   "before": true,
+   "why": {
+    "fr": "De belles combinaisons avec les champions qui foncent (Graves, Briar), mais des résultats trop faibles.",
+    "en": "Cool interactions with champions who dash (Graves, Briar), but results below par."
+   }
+  },
+  "DA_Artifact_SeekersArmguard": {
+   "before": true
+  },
+  "DA_RanduinsOmen": {
+   "before": true
+  },
+  "DA_Artifact_TheIndomitable": {
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "L'infobulle le dit enfin : un seul par champion.",
+      "en": "The tooltip finally says it: only one per champion."
+     }
+    }
+   ]
+  },
+  "DA_19_HundredPercentChanceOfSlay": {
+   "before": null,
+   "why": {
+    "fr": "Une compo reroll taillée pour Kai'Sa et Evelynn.",
+    "en": "A reroll comp made for Kai'Sa and Evelynn."
+   }
+  },
+  "DA_KDA19_StarPower": {
+   "gone": true,
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Désactivé par Riot. Une version refaite est prévue au 19.3.",
+      "en": "Disabled by Riot. A reworked version is planned for 19.3."
+     }
+    }
+   ]
+  },
+  "DA_19_TrueDamagePrismaticTour": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Plus facile à voir : 40 PV suffisent (avant : 50), et la condition des quatre défaites disparaît.",
+      "en": "Easier to see: 40 health is enough (was 50), and the four-loss condition is gone."
+     }
+    }
+   ]
+  },
+  "DA_19_IonicSparkPrismaticTour": {
+   "why": {
+    "fr": "C'était la quête prismatique la plus facile et la moins forte. Elle devient plus rare et plus puissante.",
+    "en": "It was the easiest prismatic quest and the weakest one. It becomes rarer and stronger."
+   },
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Dégâts des vagues de fans : 700 (avant : 595).",
+      "en": "Damage of the waves of fans: 700 (was 595)."
+     }
+    },
+    {
+     "way": "down",
+     "text": {
+      "fr": "La case du panneau demande un champion 2★.",
+      "en": "The fan sign hex requires a 2★ champion."
+     }
+    }
+   ]
+  },
+  "DA_19_KDAPrismaticTourPlus": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Relances offertes : 8 (avant : 6).",
+      "en": "Free rerolls: 8 (was 6)."
+     }
+    },
+    {
+     "way": "down",
+     "text": {
+      "fr": "Ne donne plus de duplicateur de champion riquiqui.",
+      "en": "No longer grants a Tiny Champion Duplicator."
+     }
+    }
+   ]
+  },
+  "DA_19_PentakillPrismaticTour": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Dégâts des goules : 12 % des PV max (avant : 10 %).",
+      "en": "Ghoul damage: 12% of max health (was 10%)."
+     }
+    }
+   ]
+  },
+  "DA_Elise19_HeroAugment": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Multiplicateur de dégâts des tanks : 40 % (avant : 30 %).",
+      "en": "Tank damage multiplier: 40% (was 30%)."
+     }
+    }
+   ]
+  },
+  "DA_Olaf19_HeroAugment": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Dégâts du sort : 165/250/400 (avant : 155/235/375).",
+      "en": "Ability damage: 165/250/400 (was 155/235/375)."
+     }
+    }
+   ]
+  },
+  "DA_Swiftstriker19_DeathByAThousandCuts": {
+   "before": true
+  },
+  "DA_19_AimHigh": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Acheter le champion débloqué rapporte aussi 7 PO.",
+      "en": "Buying the unlocked champion also grants 7 gold."
+     }
+    }
+   ]
+  },
+  "DA_CheatCode": {
+   "why": {
+    "fr": "Riot le veut un peu plus facile à jouer, et moins rentable en fin de partie.",
+    "en": "Riot wants it slightly easier to play, and less rewarding late in the game."
+   },
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Codes plus courts à partir de la phase 5.",
+      "en": "Shorter codes from stage 5 on."
+     }
+    },
+    {
+     "way": "down",
+     "text": {
+      "fr": "Moins de PO à partir de la phase 6.",
+      "en": "Less gold from stage 6 on."
+     }
+    }
+   ]
+  },
+  "DA_CheatCodeGold": {
+   "why": {
+    "fr": "Riot le veut un peu plus facile à jouer, et moins rentable en fin de partie.",
+    "en": "Riot wants it slightly easier to play, and less rewarding late in the game."
+   },
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Codes plus courts à partir de la phase 5.",
+      "en": "Shorter codes from stage 5 on."
+     }
+    },
+    {
+     "way": "up",
+     "text": {
+      "fr": "Plus de PO aux phases 3 et 4.",
+      "en": "More gold on stages 3 and 4."
+     }
+    },
+    {
+     "way": "down",
+     "text": {
+      "fr": "Moins de PO à partir de la phase 6.",
+      "en": "Less gold from stage 6 on."
+     }
+    }
+   ]
+  },
+  "DA_CheatCodePrismatic": {
+   "why": {
+    "fr": "Riot le veut un peu plus facile à jouer, et moins rentable en fin de partie.",
+    "en": "Riot wants it slightly easier to play, and less rewarding late in the game."
+   },
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Codes plus courts à partir de la phase 5.",
+      "en": "Shorter codes from stage 5 on."
+     }
+    },
+    {
+     "way": "up",
+     "text": {
+      "fr": "Plus de PO des phases 2 à 5.",
+      "en": "More gold on stages 2 to 5."
+     }
+    },
+    {
+     "way": "down",
+     "text": {
+      "fr": "Moins de PO à la phase 6.",
+      "en": "Less gold on stage 6."
+     }
+    }
+   ]
+  },
+  "DA_Cloning": {
+   "why": {
+    "fr": "Moins de contrôle, plus de hasard : les unités chères arrivent plus tôt.",
+    "en": "Less control, more variance: expensive units come sooner."
+   },
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Un peu plus de chances de copier une unité chère.",
+      "en": "Slightly more likely to copy an expensive unit."
+     }
+    }
+   ]
+  },
+  "DA_CognitiveOverload": {
+   "before": true
+  },
+  "DA_Jazz19_DigOnThis": {
+   "before": true
+  },
+  "DA_Dummify": {
+   "before": true
+  },
+  "DA_Epoch": {
+   "before": true
+  },
+  "DA_EpochPlus": {
+   "before": true
+  },
+  "DA_18_FOURcing": {
+   "before": true
+  },
+  "DA_LevelUp": {
+   "before": true
+  },
+  "DA_MadScience": {
+   "before": true
+  },
+  "DA_MakeshiftArmorI": {
+   "why": {
+    "fr": "Un renfort pour Rock.",
+    "en": "A buff for Rock."
+   },
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Vaut aussi pour les alliés qui ne sont pas des champions.",
+      "en": "Also applies to allies who are not champions."
+     }
+    }
+   ]
+  },
+  "DA_MakeshiftArmorII": {
+   "before": true,
+   "why": {
+    "fr": "Un renfort pour Rock.",
+    "en": "A buff for Rock."
+   },
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Vaut aussi pour les alliés qui ne sont pas des champions.",
+      "en": "Also applies to allies who are not champions."
+     }
+    }
+   ]
+  },
+  "DA_Augment19_Manager_ManagementTrackPlus": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "PO à dépenser pour toucher la récompense : 20 (avant : 25).",
+      "en": "Gold required for the cashout: 20 (was 25)."
+     }
+    }
+   ]
+  },
+  "DA_TrueDamage19_PainIntoPassion": {
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Les PO arrivent au début de la préparation suivante, et non plus à la fin du combat.",
+      "en": "The gold now comes in the next planning phase instead of at the end of combat."
+     }
+    }
+   ]
+  },
+  "DA_PromisedProtection": {
+   "before": true
+  },
+  "DA_19_PyramidScheme": {
+   "before": true
+  },
+  "DA_Augment19_Heartsteel_SmallSquad": {
+   "before": true
+  },
+  "DA_SubmitToThePit": {
+   "before": true
+  },
+  "DA_18_WeightTheWorth": {
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Ne peut plus être proposé avec Doublure.",
+      "en": "Can no longer be offered alongside Double Trouble."
+     }
+    }
+   ]
+  },
+  "DA_PandorasBench": {
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Les chances de recevoir une unité de plusieurs étoiles suivent ce qu'il reste dans la réserve.",
+      "en": "The odds of rolling higher star units now follow what is left in the pool."
+     }
+    }
+   ]
+  },
+  "DA_19_ArcanistCirclet": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Swain et Karthus (avant : Swain).",
+      "en": "Grants Swain and Karthus (was Swain)."
+     }
+    }
+   ]
+  },
+  "DA_19_ArcanistCrown": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Swain et Ziggs (avant : Swain).",
+      "en": "Grants Swain and Ziggs (was Swain)."
+     }
+    }
+   ]
+  },
+  "DA_19_OceanSongCirclet": {
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Offre Renekton (avant : Syndra).",
+      "en": "Grants Renekton (was Syndra)."
+     }
+    }
+   ]
+  },
+  "DA_19_OceanSongCrown": {
+   "extra": [
+    {
+     "way": "down",
+     "text": {
+      "fr": "Offre une Larme de la déesse (avant : un Buff bleu).",
+      "en": "Grants a Tear of the Goddess (was a Blue Buff)."
+     }
+    }
+   ]
+  },
+  "DA_19_HeartsteelCirclet": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre K'Santé et Ezreal (avant : K'Santé).",
+      "en": "Grants K'Sante and Ezreal (was K'Sante)."
+     }
+    }
+   ]
+  },
+  "DA_19_HeartsteelCrown": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre K'Santé et Kayn (avant : K'Santé).",
+      "en": "Grants K'Sante and Kayn (was K'Sante)."
+     }
+    }
+   ]
+  },
+  "DA_19_HitmakerCirclet": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Senna et Lucian (avant : Senna).",
+      "en": "Grants Senna and Lucian (was Senna)."
+     }
+    }
+   ]
+  },
+  "DA_19_HitmakerCrown": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Senna et Lucian (avant : Senna).",
+      "en": "Grants Senna and Lucian (was Senna)."
+     }
+    }
+   ]
+  },
+  "DA_19_IllBeatsCrown": {
+   "extra": [
+    {
+     "way": "down",
+     "text": {
+      "fr": "Offre une B.F. Glaive (avant : une Lance de Shojin).",
+      "en": "Grants a B.F. Sword (was a Spear of Shojin)."
+     }
+    }
+   ]
+  },
+  "DA_19_IonicSparkCrown": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Elise et Annie (avant : Elise).",
+      "en": "Grants Elise and Annie (was Elise)."
+     }
+    }
+   ]
+  },
+  "DA_19_JazzCirclet": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Bard et Lucian 2★ (avant : Bard).",
+      "en": "Grants Bard and a 2★ Lucian (was Bard)."
+     }
+    }
+   ]
+  },
+  "DA_19_JazzCrown": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Galio et Lucian (avant : Galio).",
+      "en": "Grants Galio and Lucian (was Galio)."
+     }
+    }
+   ]
+  },
+  "DA_19_KDACrown": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Neeko et Gragas (avant : Neeko).",
+      "en": "Grants Neeko and Gragas (was Neeko)."
+     }
+    }
+   ]
+  },
+  "DA_19_PentakillCirclet": {
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Offre Karthus (avant : Viego).",
+      "en": "Grants Karthus (was Viego)."
+     }
+    }
+   ]
+  },
+  "DA_19_RenegadeCrown": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre 2 Qiyana (avant : 1 Qiyana).",
+      "en": "Grants 2 Qiyanas (was 1 Qiyana)."
+     }
+    }
+   ]
+  },
+  "DA_19_SwiftstrikerCirclet": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Bard et Yunara 2★ (avant : Bard).",
+      "en": "Grants Bard and a 2★ Yunara (was Bard)."
+     }
+    }
+   ]
+  },
+  "DA_19_SwiftstrikerCrown": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Bard et Jax (avant : Bard).",
+      "en": "Grants Bard and Jax (was Bard)."
+     }
+    }
+   ]
+  },
+  "DA_19_TrueDamageCirclet": {
+   "extra": [
+    {
+     "way": "up",
+     "text": {
+      "fr": "Offre Ekko et Qiyana (avant : Ekko).",
+      "en": "Grants Ekko and Qiyana (was Ekko)."
+     }
+    }
+   ]
+  }
+ }
+}
