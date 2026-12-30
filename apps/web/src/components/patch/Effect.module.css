@@ -80,3 +80,39 @@ span.badge > * {
   color: var(--ink-muted);
   font: var(--type-label);
 }
+
+/* Dans le détail du mur, il y a la place de nommer les compos : une par ligne. */
+.effect[data-named] > .linked {
+  flex-basis: 100%;
+}
+
+.effect[data-named] ul:has(a) {
+  display: grid;
+  gap: var(--border-thick);
+}
+
+.effect[data-named] .linked a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.effect[data-named] .linked a:hover {
+  background: var(--surface-raised);
+}
+
+.name {
+  overflow: hidden;
+  font: var(--type-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name > span {
+  color: var(--ink-muted);
+  font-weight: normal;
+}

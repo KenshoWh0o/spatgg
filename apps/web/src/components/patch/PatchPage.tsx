@@ -209,6 +209,7 @@ export async function PatchPage({ version }: { version: string }) {
               })}
             </p>
             <p>{t('method.cause')}</p>
+            <p>{t('method.touched')}</p>
           </>
         ) : null}
       </section>

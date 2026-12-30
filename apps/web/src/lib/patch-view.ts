@@ -8,8 +8,7 @@ import type { Comp, Mean, Previous, Tier } from '@spatgg/stats';
 import type { UnitView } from '@/components/stage/Portrait';
 import type { ArtView } from '@/components/stage/StageArt';
 import type { TraitView } from '@/components/stage/TraitMark';
-import { changeById, changeView, patches, type ChangeView } from './changes';
-import { elementsOf } from './comp-sheet';
+import { changeById, changesOf, changeView, patches, touches, type ChangeView } from './changes';
 import { compNames, comps, stats } from './comps';
 import { augmentById, championById, game } from './game';
 import { patchDay } from './patch';
@@ -84,10 +83,7 @@ const compOf = (comp: Comp, locale: string): TouchedComp => ({
   trait: comp.trait ? traitView(comp.trait, locale) : null,
 });
 
-/** Les compos qui dépendent de chaque élément (même règle que leur fiche), la plus jouée d'abord. */
-const dependents = new Map<string, Comp[]>();
-for (const comp of [...comps].sort((a, b) => b.n - a.n))
-  for (const id of elementsOf(comp)) dependents.set(id, [...(dependents.get(id) ?? []), comp]);
+const byPlay = [...comps].sort((a, b) => b.n - a.n);
 
 export type CompShift = Shift &
   TouchedComp & {
@@ -112,7 +108,7 @@ export const compShifts = (locale: string) =>
     comps.flatMap((comp): CompShift[] => {
       const shift = shiftOf(comp, comp.previous);
       if (!shift) return [];
-      const changed = [...elementsOf(comp)].flatMap((id) => changeById.get(id) ?? []).filter((c) => !c.onlyThreeStars);
+      const changed = changesOf(comp).filter((c) => !c.onlyThreeStars);
       const count = (way: 'up' | 'down') => changed.filter((c) => c.direction === way).length;
       return [{ ...shift, ...compOf(comp, locale), touches: { up: count('up'), down: count('down') } }];
     }),
@@ -199,7 +195,7 @@ export function patchView(diff: PatchDiff, locale: string): PatchView {
     if (!view) return [];
     const own = measured(change);
     const pending = change.on !== undefined && change.on >= lastDay;
-    const touched = (dependents.get(change.id) ?? []).map((comp) => views.get(comp.id)!);
+    const touched = byPlay.filter((comp) => touches(comp, change)).map((comp) => views.get(comp.id)!);
     const augment = change.kind === 'augment';
     return [
       {

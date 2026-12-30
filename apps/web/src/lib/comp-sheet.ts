@@ -7,7 +7,7 @@ import type { ItemView, UnitView } from '@/components/stage/Portrait';
 import type { ArtView } from '@/components/stage/StageArt';
 import type { TraitView } from '@/components/stage/TraitMark';
 import { layoutBoard } from './board-layout';
-import { changeView, type ChangeView } from './changes';
+import { changesOf, changeView, type ChangeView } from './changes';
 import { compNames, comps, mainBoard, styleKey, type StyleKey } from './comps';
 import { championById, traitById } from './game';
 import { levelPlan, type LevelPlan } from './leveling';
@@ -72,14 +72,6 @@ export function activeTraits(units: { id: string; star: number }[], locale: stri
 const HELD = 0.03;
 /** Unités de la compo : présentes dans au moins ce tiers des plateaux. */
 const CORE = 0.3;
-
-/** Ce dont la compo dépend : ses champions et ses traits habituels, et les objets que ses porteurs prennent souvent. */
-export const elementsOf = (comp: Comp): Set<string> =>
-  new Set([
-    ...comp.units.filter((u) => u.freq >= CORE).map((u) => u.id),
-    ...comp.traits.filter((t) => t.freq >= CORE).map((t) => t.id),
-    ...comp.carriers.flatMap((c) => c.items.filter((i) => i.rate >= 0.25).map((i) => i.id)),
-  ]);
 
 export function compSheet(comp: Comp, locale: string): CompSheet {
   const names = compNames(comp, locale);
@@ -190,6 +182,6 @@ export function compSheet(comp: Comp, locale: string): CompSheet {
       };
     }),
     trend: trendOf(comp),
-    changes: [...elementsOf(comp)].map((id) => changeView(id, locale)).filter((change) => change !== null),
+    changes: changesOf(comp).map(({ id }) => changeView(id, locale)).filter((change) => change !== null),
   };
 }

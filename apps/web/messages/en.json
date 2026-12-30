@@ -928,18 +928,15 @@
       "text": "Share of boards playing each comp, before ({before}) and after ({after}). More played does not mean stronger: the average place tells whether it finishes better.",
       "up": "Played more and more",
       "down": "Played less and less",
-      "comp": "Comp",
       "play": "Play rate",
       "place": "Average place",
-      "touches": "In this patch",
       "touchesUp": "{count, plural, one {# piece buffed} other {# pieces buffed}}",
       "touchesDown": "{count, plural, one {# piece nerfed} other {# pieces nerfed}}",
       "from": "before",
       "to": "after",
       "steady": "within the margin of error",
       "unitsTitle": "The champions that followed",
-      "unitsText": "Play rate points gained or lost. A triangle: the patch touched them. Without one, only the meta carried or dropped them.",
-      "points": "{value} pts"
+      "unitsText": "Play rate points gained or lost. A triangle: the patch touched them. Without one, only the meta carried or dropped them."
     },
     "list": {
       "title": "Every change",
@@ -967,7 +964,6 @@
       "before": "before",
       "now": "now",
       "pending": "Changed on {date}, after our last games: no measured effect yet.",
-      "on": "on {date}",
       "play": "Play rate",
       "place": "Place",
       "comps": "Comps it hits",
@@ -980,14 +976,14 @@
     },
     "nextTitle": "Next, patch {patch}",
     "nextLink": "See what is coming",
-    "backLink": "Back to patch {patch}",
     "method": {
       "title": "Reading these numbers",
       "source": "The list, the reasons (tagged “Riot”) and the previous values come from Riot's official notes, read on {date} and reworded; the new values come from the game files.",
       "values": "Values are the ones the game displays, base bonuses included, so they can be higher than in the notes. In bold, the most played star level.",
       "sample": "Before: {gamesBefore} ranked games on patch {previous}, {before}. After: {gamesAfter} games on patch {patch}, {after}. Emerald and above, EUW.",
       "cause": "A gap adds up everything the patch changed, and what players felt like trying: it does not prove the effect of a single change. In grey, it is within the margin of error.",
-      "upcoming": "Read by comparing the live game files with the test server. Riot has not published anything yet: the list is provisional and probably incomplete."
+      "upcoming": "Read by comparing the live game files with the test server. Riot has not published anything yet: the list is provisional and probably incomplete.",
+      "touched": "A comp counts as affected when the element is on at least one in four of its boards; for a trait, it must also reach the tier that changed."
     }
   }
 }

@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { Portrait } from '@/components/stage/Portrait';
+import { TierMark } from '@/components/stage/TierMark';
 import { TraitMark } from '@/components/stage/TraitMark';
 import { Link } from '@/i18n/navigation';
 import { numbers } from '@/lib/format';
@@ -10,14 +11,17 @@ import styles from './Effect.module.css';
 /** Compos montrées ; les autres sont comptées. */
 const COMPS = 4;
 
-/** Ce que nos parties ont mesuré avant et après, puis les compos qui en dépendent (ou, pour un objet, ses porteurs). */
-export function Effect({ row }: { row: PatchRow }) {
+/**
+ * Ce que nos parties ont mesuré avant et après, puis les compos qui jouent l'élément (ou, pour un objet, ses porteurs).
+ * `named` : chaque compo sur sa ligne, avec son nom et son tier.
+ */
+export function Effect({ row, named = false }: { row: PatchRow; named?: boolean }) {
   const t = useTranslations('patchPage.row');
   const n = numbers(useLocale());
   const { shift } = row;
   if (!shift && !row.on && !row.comps.length && !row.holders.length) return null;
   return (
-    <div className={styles.effect}>
+    <div className={styles.effect} data-named={named || undefined}>
       {shift ? (
         <dl>
           <dt>{t('play')}</dt>
@@ -45,14 +49,23 @@ export function Effect({ row }: { row: PatchRow }) {
                       </span>
                     ) : null}
                   </Portrait>
-                  <span className="sr-only">{comp.names.full}</span>
+                  {named ? (
+                    <>
+                      <span className={styles.name}>
+                        {comp.names.lead} <span>{comp.names.trait}</span>
+                      </span>
+                      <TierMark tier={comp.tier} size="sm" />
+                    </>
+                  ) : (
+                    <span className="sr-only">{comp.names.full}</span>
+                  )}
                 </Link>
               </li>
             ))}
             {row.comps.length > COMPS ? (
               <li className={styles.more}>
-                <span aria-hidden="true">+{row.comps.length - COMPS}</span>
-                <span className="sr-only">{t('more', { count: row.comps.length - COMPS })}</span>
+                {named ? null : <span aria-hidden="true">+{row.comps.length - COMPS}</span>}
+                <span className={named ? undefined : 'sr-only'}>{t('more', { count: row.comps.length - COMPS })}</span>
               </li>
             ) : null}
             {row.comps.length

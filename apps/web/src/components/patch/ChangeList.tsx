@@ -29,14 +29,14 @@ function Levels({ text, star }: { text: string; star: number | null }) {
 
 /**
  * Ce qui change : chaque valeur, l'ancienne barrée et la nouvelle en couleur, puis ce que les valeurs ne disent pas.
- * `tag` : le sens déjà écrit à côté du nom ; une phrase ne le répète que si elle dit l'inverse.
+ * `tagged` : le sens est déjà écrit à côté du nom ; une phrase ne le répète que si elle dit l'inverse.
  */
-export function ChangeValues({ change, tag }: { change: ChangeView; tag?: 'up' | 'down' }) {
+export function ChangeValues({ change, tagged = false }: { change: ChangeView; tagged?: boolean }) {
   const t = useTranslations('patchPage');
   const n = numbers(useLocale());
   return (
     <ul className={styles.values}>
-      {change.direction === 'added' ? <li className={styles.new}>{t('ways.added')}</li> : null}
+      {change.direction === 'added' && !tagged ? <li className={styles.new}>{t('ways.added')}</li> : null}
       {change.values.map((v, i) => (
         <li key={i} data-way={v.way ?? undefined}>
           {v.label || v.before ? <span className={styles.quiet}>{[v.label, v.before].filter(Boolean).join(', ')} </span> : null}
@@ -53,7 +53,7 @@ export function ChangeValues({ change, tag }: { change: ChangeView; tag?: 'up' |
         </li>
       ))}
       {change.extra.map((x) => (
-        <li key={x.text} className={styles.extra} data-way={x.way === 'neutral' || x.way === tag ? undefined : x.way}>
+        <li key={x.text} className={styles.extra} data-way={x.way === 'neutral' || (tagged && x.way === change.direction) ? undefined : x.way}>
           {x.text}
         </li>
       ))}

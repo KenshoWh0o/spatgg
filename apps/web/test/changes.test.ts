@@ -22,6 +22,18 @@ describe('valeurs changées d’un patch', () => {
     expect(changeValues(change, 'en')).toEqual([{ label: null, before: 'Heals', from: '305/375/575', to: '330/400/600', after: '', way: 'up' }]);
   });
 
+  it('dit à quel palier change une valeur que le texte d’un trait ne montre pas', () => {
+    const change: PatchChange = {
+      ...base,
+      kind: 'trait',
+      name: { fr: 'HEARTSTEEL', en: 'HEARTSTEEL' },
+      minUnits: 7,
+      hidden: [{ name: 'StanPercentIncrease', from: '1.2', to: '1.4' }],
+    };
+    const value = { label: '7 unités', before: '', from: '120 %', to: '140 %', after: 'de bonus pour les champions HEARTSTEEL', way: 'up' };
+    expect(plain(changeValues(change, 'fr'))).toEqual([value]);
+  });
+
   it('nomme la partie du sort (Passif, Amélioration EDM…) et s’arrête à la fin du groupe de mots', () => {
     const change: PatchChange = {
       ...base,

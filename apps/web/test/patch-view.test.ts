@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { atStar, changeValues, patches } from '@/lib/changes';
 import { compSheet } from '@/lib/comp-sheet';
-import { comps, stats } from '@/lib/comps';
+import { compById, comps, stats } from '@/lib/comps';
 import { championById } from '@/lib/game';
 import { compShifts, patchFaces, patchOf, patchVersions, patchView, unitShifts } from '@/lib/patch-view';
 import { foldRows, keepRow } from '@/lib/patch-filter';
@@ -59,6 +59,22 @@ describe('page d’un patch', () => {
     for (const comp of comps) {
       const own = view.rows.filter((r) => r.comps.some((c) => c.id === comp.id)).map((r) => r.ref);
       expect(own.sort(), comp.id).toEqual(compSheet(comp, 'fr').changes.map((c) => c.ref).sort());
+    }
+  });
+
+  it('ne cite pour un trait que les compos qui atteignent le palier changé', () => {
+    // HEARTSTEEL ne change qu'à 7 unités ; une quinzaine de compos n'en jouent qu'une, K'Santé.
+    const deep = ['aphelios-heartsteel', 'ksante-heartsteel', 'sett-heartsteel'];
+    expect(row('DA_Heartsteel19').comps.map((c) => c.id).sort()).toEqual(deep);
+    const next = patchView(patches.next!, 'fr').rows.find((r) => r.id === 'DA_Heartsteel19')!;
+    expect(next.comps.map((c) => c.id).sort()).toEqual(deep);
+    // Le palier 6 d'Arcaniste et le palier 10 d'Ionic Spark ne touchent que ceux qui y vont.
+    for (const id of ['DA_Arcanist19', 'DA_IonicSpark19']) {
+      const { minUnits } = patches.current.changes.find((c) => c.id === id)!;
+      for (const { id: comp } of row(id).comps) {
+        const reached = compById.get(comp)!.traits.filter((t) => t.id === id && t.units >= minUnits!);
+        expect(reached.reduce((sum, t) => sum + t.freq, 0), `${id} ${comp}`).toBeGreaterThanOrEqual(0.25);
+      }
     }
   });
 

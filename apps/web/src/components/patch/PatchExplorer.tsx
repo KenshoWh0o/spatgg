@@ -105,9 +105,9 @@ function Spotlight({ ref, row }: { ref: React.Ref<HTMLElement>; row: PatchRow })
         </Link>
         <WayTag change={row} />
       </div>
-      <ChangeValues change={row} tag={row.way === 'other' ? undefined : row.way} />
+      <ChangeValues change={row} tagged />
       {row.why ? <Reason text={row.why} /> : null}
-      <Effect row={row} />
+      <Effect row={row} named />
     </aside>
   );
 }

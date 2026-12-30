@@ -38,7 +38,7 @@ function Row({ row }: { row: PatchRow }) {
         </Link>
       </div>
       <div className={styles.story}>
-        <ChangeValues change={row} tag={row.way === 'other' ? undefined : row.way} />
+        <ChangeValues change={row} tagged />
         {row.why ? <Reason text={row.why} /> : null}
       </div>
       {augment ? null : <Effect row={row} />}

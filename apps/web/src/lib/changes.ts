@@ -5,6 +5,7 @@
  */
 import raw from '@spatgg/game-data/patches.json';
 import type { PatchChange, PatchData, Rich, RichDiff } from '@spatgg/game-data';
+import type { Comp } from '@spatgg/stats';
 import { stats } from './comps';
 import { augmentById, championById, itemById, traitById, tr, type AppLocale } from './game';
 import { statName, statValue } from './game-text';
@@ -12,6 +13,43 @@ import { slugify } from './slugs';
 
 export const patches = raw as unknown as PatchData;
 export const changeById = new Map<string, PatchChange>(patches.current.changes.map((c) => [c.id, c]));
+
+/** On dit qu'une compo « joue » un élément s'il est sur au moins un de ses plateaux sur quatre. */
+const USUAL = 0.25;
+
+/**
+ * Ce que joue une compo : ses champions, puis ses traits avec le nombre d'unités qu'elle atteint, puis les objets de
+ * ses porteurs.
+ */
+const played = new Map<Comp, Map<string, number>>();
+function playedBy(comp: Comp): Map<string, number> {
+  const known = played.get(comp);
+  if (known) return known;
+  const reached = new Map<string, number>();
+  for (const { id } of comp.traits) {
+    const steps = comp.traits.filter((t) => t.id === id).sort((a, b) => b.units - a.units);
+    let share = 0;
+    const deepest = steps.find((step) => (share += step.freq) >= USUAL);
+    if (deepest) reached.set(id, deepest.units);
+  }
+  const elements = new Map<string, number>([
+    ...comp.units.filter((u) => u.freq >= USUAL).map((u) => [u.id, Infinity] as const),
+    ...reached,
+    ...comp.carriers.flatMap((c) => c.items.filter((i) => i.rate >= USUAL).map((i) => [i.id, Infinity] as const)),
+  ]);
+  played.set(comp, elements);
+  return elements;
+}
+
+/**
+ * Le changement touche-t-il la compo ? Elle doit jouer l'élément ; pour un trait, atteindre le palier qui change :
+ * une compo qui n'a que K'Santé ne sent pas HEARTSTEEL (7).
+ */
+export const touches = (comp: Comp, change: PatchChange): boolean => (playedBy(comp).get(change.id) ?? 0) >= (change.minUnits ?? 1);
+
+/** Les changements du patch en cours qui touchent une compo : ses champions, ses traits, puis ses objets. */
+export const changesOf = (comp: Comp): PatchChange[] =>
+  [...playedBy(comp).keys()].flatMap((id) => changeById.get(id) ?? []).filter((change) => touches(comp, change));
 
 export type ChangeValue = {
   /** Statistique, palier du trait ou partie du sort (« Passif ») ; null quand les mots autour suffisent. */
@@ -59,7 +97,7 @@ const HIDDEN: Record<string, { fr: string; en: string; share?: boolean }> = {
   EpochPlusRerolls: { fr: 'relances offertes', en: 'free rerolls' },
   Armor_Gold: { fr: 'armure', en: 'armor' },
   MR_Gold: { fr: 'résistance magique', en: 'magic resist' },
-  StanPercentIncrease: { fr: 'multiplicateur de fans', en: 'fan multiplier' },
+  StanPercentIncrease: { fr: 'de bonus pour les champions HEARTSTEEL', en: 'bonus for HEARTSTEEL champions', share: true },
 };
 
 const PERCENT = { fr: '\u00a0%', en: '%' };
@@ -143,9 +181,9 @@ export function changeValues(change: PatchChange, locale: string): ChangeValue[]
         return known && Number.isFinite(number) ? statValue(h.name, number, locale, known.share ?? false) : value;
       };
       const way = wayOf(h.from, h.to, h);
-      return known
-        ? { label: known[lang], from: write(h.from), to: write(h.to), way }
-        : { label: h.name, from: h.from, to: h.to, internal: true, way };
+      if (!known) return { label: h.name, from: h.from, to: h.to, internal: true, way };
+      const [from, to] = [write(h.from), write(h.to)];
+      return change.minUnits ? { label: `${change.minUnits} ${units}`, before: '', from, to, after: known[lang], way } : { label: known[lang], from, to, way };
     }),
   ]);
 }
