@@ -4,6 +4,7 @@ import { ItemIcon } from '@/components/stage/ItemIcon';
 import { PlaceTile } from '@/components/stage/PlaceTile';
 import { Portrait } from '@/components/stage/Portrait';
 import { TierMark } from '@/components/stage/TierMark';
+import controls from '@/components/ui/controls.module.css';
 import { Link } from '@/i18n/navigation';
 import { numbers } from '@/lib/format';
 import { playerHref } from '@/lib/players/address';
@@ -140,7 +141,11 @@ export function MatchDetail({ view, level = 4 }: { view: MatchView; level?: Leve
   const { Title } = headings(level);
   return (
     <div className={styles.detail}>
-      {view.review ? <ReviewPart review={view.review} level={level} /> : <p className={styles.note}>{t('noReview')}</p>}
+      {view.review ? (
+        <ReviewPart review={view.review} level={level} />
+      ) : view.lines.some((line) => line.mine) ? (
+        <p className={styles.note}>{t('noReview')}</p>
+      ) : null}
       <section className={styles.lobby}>
         <Title>{t('lobbyTitle')}</Title>
         <ol>
@@ -163,8 +168,21 @@ export function MatchDetail({ view, level = 4 }: { view: MatchView; level?: Leve
                   </span>
                 </span>
               </div>
-              <BoardStrip units={line.units} />
-              <TraitStrip traits={line.traits} max={8} />
+              <Link
+                href={line.planner}
+                prefetch={false}
+                className={`${controls.button} ${controls.quiet} ${controls.square} ${styles.open}`}
+                aria-label={t('openBoard', { place: line.place })}
+                title={t('open')}
+              >
+                <Icon name="planner" />
+              </Link>
+              <div className={styles.units}>
+                <BoardStrip units={line.units} />
+              </div>
+              <div className={styles.traits}>
+                <TraitStrip traits={line.traits} max={8} />
+              </div>
             </li>
           ))}
         </ol>

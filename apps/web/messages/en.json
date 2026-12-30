@@ -286,7 +286,8 @@
       "top4": "top 4",
       "win": "wins"
     },
-    "changeNew": "New"
+    "changeNew": "New",
+    "openPlanner": "Open in the team planner"
   },
   "playerSearch": {
     "title": "Player search",
@@ -537,7 +538,9 @@
     "failed": "The boards are not loading.",
     "noPlayer": "Ranked game",
     "when": "{date}, {minutes} minutes of play",
-    "description": "The eight boards of the game played by {name}#{tag}."
+    "description": "The eight boards of the game played by {name}#{tag}.",
+    "open": "Open in the team planner",
+    "openBoard": "Open the {place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place board in the team planner"
   },
   "playersPage": {
     "title": "Find a player",

@@ -199,11 +199,13 @@
 /* Les deux écrans : la répartition des places, puis le mur des parties. */
 .screens {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-7);
 }
 
 .columns {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-9) var(--space-8);
 }
 

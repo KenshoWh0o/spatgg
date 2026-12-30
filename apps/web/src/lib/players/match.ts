@@ -1,13 +1,22 @@
 /** Une partie dépliée : les huit plateaux, et ce que la partie d'un joueur dit à côté des chiffres de sa compo. */
 import { baseItem, playedItems, type Comp, type Mean } from '@spatgg/stats';
 import type { ItemView, UnitView } from '@/components/stage/Portrait';
+import { boardHref } from '@/lib/planner-catalog';
 import { itemView, unitView } from '@/lib/views';
 import type { RiotId } from './address';
 import { boardLine, playedComp, type BoardLine, type PlayedComp } from './profile';
 import { readBoard, type Reading } from './recognise';
 import type { Lobby } from './types';
 
-export type LobbyLine = BoardLine & { place: number; name: string | null; tag: string | null; seconds: number; mine: boolean };
+export type LobbyLine = BoardLine & {
+  place: number;
+  name: string | null;
+  tag: string | null;
+  seconds: number;
+  mine: boolean;
+  /** Adresse qui ouvre ce plateau dans le planificateur. */
+  planner: string;
+};
 export type Review = {
   comp: PlayedComp & { avg: number };
   /** Joueurs du lobby sur la compo, lui compris, et place moyenne qui va avec. */
@@ -94,6 +103,7 @@ export function matchView(lobby: Lobby, who: RiotId | null, locale: string): Mat
       tag: b.tag,
       seconds: b.seconds,
       mine,
+      planner: boardHref(b.units.map(([id, star, ...items]) => ({ id, star, items }))),
     })),
     review: me && comp ? reviewOf({ ...me.reading, comp }, read.filter((r) => r.reading.comp?.id === comp.id).length, locale) : null,
   };

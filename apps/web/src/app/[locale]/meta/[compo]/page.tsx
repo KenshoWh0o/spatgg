@@ -17,6 +17,7 @@ import { Stars } from '@/components/stage/Stars';
 import { TierMark } from '@/components/stage/TierMark';
 import { TraitMark } from '@/components/stage/TraitMark';
 import { Tabs } from '@/components/ui/Tabs';
+import controls from '@/components/ui/controls.module.css';
 import { JumpNav } from '@/components/ui/JumpNav';
 import { Link } from '@/i18n/navigation';
 import { CARD } from '@/lib/cards/format';
@@ -150,6 +151,10 @@ export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]
                       </li>
                     ))}
                   </ul>
+                  <Link href={board.planner} prefetch={false} className={`${controls.button} ${styles.open}`}>
+                    <Icon name="planner" small />
+                    {t('openPlanner')}
+                  </Link>
                 </div>
               </div>
             ),

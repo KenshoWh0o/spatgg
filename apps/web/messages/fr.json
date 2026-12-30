@@ -286,7 +286,8 @@
       "top4": "top 4",
       "win": "victoires"
     },
-    "changeNew": "Nouveau"
+    "changeNew": "Nouveau",
+    "openPlanner": "Ouvrir dans le planificateur"
   },
   "playerSearch": {
     "title": "Recherche de joueur",
@@ -537,7 +538,9 @@
     "failed": "Les plateaux n'arrivent pas.",
     "noPlayer": "Partie classée",
     "when": "{date}, {minutes} minutes de jeu",
-    "description": "Les huit plateaux de la partie de {name}#{tag}."
+    "description": "Les huit plateaux de la partie de {name}#{tag}.",
+    "open": "Ouvrir dans le planificateur",
+    "openBoard": "Ouvrir le plateau de la {place, plural, one {#re} other {#e}} place dans le planificateur"
   },
   "playersPage": {
     "title": "Cherche un joueur",

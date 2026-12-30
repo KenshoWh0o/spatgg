@@ -1,5 +1,6 @@
 .sheet {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
   min-width: 0;
   padding-block-end: var(--space-9);
@@ -152,11 +153,13 @@
 /* Plateau */
 .boards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 
 .board {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5) var(--space-7);
 }
 
@@ -170,6 +173,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-5);
+}
+
+.open {
+  justify-self: start;
 }
 
 .traits a {

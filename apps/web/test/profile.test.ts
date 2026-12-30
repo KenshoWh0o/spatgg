@@ -231,6 +231,13 @@ describe('relecture d’une partie', () => {
     expect(view.lines.find((l) => l.mine)!.name).toBe(name);
   });
 
+  it('donne, pour chaque plateau, l’adresse qui l’ouvre dans le planificateur', () => {
+    const mine = withJax().lines.find((l) => l.mine)!;
+    expect(mine.planner).toMatch(/^\/tools\/planner\?b=/);
+    expect(mine.planner.split('=')[1].split(',')).toHaveLength(mine.units.length);
+    expect(mine.planner).toMatch(/Jax19\.\d+\.3\.\w+\.\w+\.\w+/);
+  });
+
   it('compare la partie à ce que fait la compo : concurrence, niveau, étoiles, objets', () => {
     const view = withJax((units) => units.map((u) => (u[0] === 'DA_Jax19' ? ['DA_Jax19', 2, 'DA_TitansResolve', 'DA_WarmogsArmor'] : u)));
     const review = view.review!;
