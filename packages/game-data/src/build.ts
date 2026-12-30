@@ -2,6 +2,7 @@
  * Assemble les données du set à partir des fichiers bruts (Data Dragon FR/EN, recettes CommunityDragon)
  * et des compléments du dépôt (overrides/). Fonction pure : aucun accès réseau ici, pour pouvoir la tester.
  */
+import { typeset } from './typeset';
 import type { Fallbacks, LocalizedRich, ParsedGame } from './cdragon';
 import { imageUrl } from './ddragon';
 import { emblemTraitMap, uniqueTraitOwnerPrefix, type InferredTrait } from './infer';
@@ -302,7 +303,7 @@ export function buildGameData(raw: RawInputs): GameData {
   const augments: Augment[] = Object.values(raw.augments.fr.data).map((fr) => {
     const en = raw.augments.en.data[fr.id];
     const file = files.augments[fr.id];
-    const plain: LocalizedRich = { fr: [plainText(fr.description ?? '')], en: [plainText(en?.description ?? '')] };
+    const plain: LocalizedRich = { fr: [typeset(plainText(fr.description ?? ''))], en: [plainText(en?.description ?? '')] };
     return {
       id: fr.id,
       name: loc(fr.name, en?.name),

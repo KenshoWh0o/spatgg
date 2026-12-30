@@ -1,0 +1,220 @@
+.lists {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block-end: var(--space-3);
+  font: var(--type-title-s);
+}
+
+/* Triangles du site : vers le haut en menthe, vers le bas en corail, losange quand rien ne penche. */
+.title::before,
+.touches > span::before,
+.touched::before {
+  content: '';
+  flex: none;
+  width: var(--star-size);
+  height: var(--star-size);
+  background: var(--ink-subtle);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.title[data-way='up']::before,
+.touches > [data-way='up']::before,
+.touched[data-way='up']::before {
+  background: var(--gain);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.title[data-way='down']::before,
+.touches > [data-way='down']::before,
+.touched[data-way='down']::before {
+  background: var(--loss);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.move {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--ink-subtle);
+  font: var(--type-strong);
+  white-space: nowrap;
+}
+
+.move s {
+  font: var(--type-label);
+}
+
+.move[data-way='up'] b {
+  color: var(--gain);
+}
+
+.move[data-way='down'] b {
+  color: var(--loss);
+}
+
+.comps li {
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+}
+
+.comps a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'face name play'
+    'face range range'
+    'face place touches';
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.comps a:hover {
+  background: var(--surface-panel);
+}
+
+.comps a > :first-child {
+  grid-area: face;
+}
+
+.name {
+  grid-area: name;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font: var(--type-strong);
+}
+
+.name > span > span {
+  color: var(--ink-muted);
+}
+
+.comps a > .move {
+  grid-area: play;
+}
+
+/* De la part d'avant (anneau) à celle d'après (point plein), sur une échelle commune aux deux listes. */
+.range {
+  --start: var(--from);
+  --end: var(--to);
+  --tone: var(--gain);
+  --dot: var(--space-3);
+
+  grid-area: range;
+  position: relative;
+  height: var(--dot);
+  margin-inline-end: var(--dot);
+  background: linear-gradient(var(--line-soft), var(--line-soft)) center / 100% var(--border-hairline) no-repeat;
+}
+
+.range[data-way='down'] {
+  --start: var(--to);
+  --end: var(--from);
+  --tone: var(--loss);
+}
+
+.range::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(50% - var(--border-thick));
+  inset-inline: calc(var(--start) + var(--dot) / 2) calc(100% - var(--end) - var(--dot) / 2);
+  border-radius: var(--radius-pill);
+  background: var(--tone);
+}
+
+.range::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--to);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: var(--radius-pill);
+  background: var(--tone);
+}
+
+.place {
+  grid-area: place;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.touches {
+  grid-area: touches;
+  display: flex;
+  justify-self: end;
+  gap: var(--space-3);
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.touches > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.units {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.units ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.units li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  min-width: var(--portrait-lg);
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.units [data-way='up'] b {
+  color: var(--gain);
+}
+
+.units [data-way='down'] b {
+  color: var(--loss);
+}
+
+.touched {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-1));
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: var(--icon-small);
+  height: var(--icon-small);
+  border-radius: var(--radius-pill);
+  background: var(--surface-deep);
+}
+
+@media (min-width: 1024px) {
+  .lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-9);
+  }
+
+  .units {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-9);
+  }
+}

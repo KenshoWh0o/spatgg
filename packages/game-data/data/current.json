@@ -19,7 +19,7 @@
   },
   "setCoreName": "TFTSet19",
   "ddragonVersion": "16.24.1",
-  "generatedAt": "2026-12-30T16:03:35.292Z",
+  "generatedAt": "2026-12-30T16:35:59.478Z",
   "sources": [
    {
     "label": "Data Dragon 16.24.1 (Riot)",
@@ -205,7 +205,7 @@
        "120/180/270 (AD)",
        "physical"
       ],
-      " dégâts physiques et confère à Gnar 9% (AP) de vitesse d'attaque."
+      " dégâts physiques et confère à Gnar 9 % (AP) de vitesse d'attaque."
      ],
      "en": [
       [
@@ -355,7 +355,7 @@
        "120/185/285 (AD + AP)",
        "physical"
       ],
-      " dégâts physiques aux ennemis sur une ligne de 2 hexagones.\nAmélioration HEARTSTEEL : à 70% de ses PV, Kayn se transforme en Assassin de l'ombre, devient brièvement impossible à cibler et inflige 35% dégâts magiques bonus pour le reste du combat."
+      " dégâts physiques aux ennemis sur une ligne de 2 hexagones.\nAmélioration HEARTSTEEL : à 70 % de ses PV, Kayn se transforme en Assassin de l'ombre, devient brièvement impossible à cibler et inflige 35 % dégâts magiques bonus pour le reste du combat."
      ],
      "en": [
       "Dash and swipe, dealing ",
@@ -488,7 +488,7 @@
        "Passif :",
        "strong"
       ],
-      " votre Kobuko le plus puissant gagne des PV bonus équivalents à 75% de votre hype Hyperpop.\n",
+      " votre Kobuko le plus puissant gagne des PV bonus équivalents à 75 % de votre hype Hyperpop.\n",
       [
        "Actif :",
        "strong"
@@ -654,7 +654,7 @@
        "74/110/165 (AP)",
        "magic"
       ],
-      " dégâts magiques. Si cela élimine la cible, Neeko gagne définitivement 1% de puissance."
+      " dégâts magiques. Si cela élimine la cible, Neeko gagne définitivement 1 % de puissance."
      ],
      "en": [
       "Convene the K/DA fan club, throwing 3 confetti streams at the target that each deal ",
@@ -722,7 +722,7 @@
        "19/28/46 (PV + AP)",
        "health"
       ],
-      ".\nS'il devait mourir, il se soigne entièrement à la place et gagne 100% de vitesse d'attaque, mais perd continuellement 22% de ses PV max par seconde."
+      ".\nS'il devait mourir, il se soigne entièrement à la place et gagne 100 % de vitesse d'attaque, mais perd continuellement 22 % de ses PV max par seconde."
      ],
      "en": [
       [
@@ -788,7 +788,7 @@
        "Passif :",
        "strong"
       ],
-      " Sett gagne 30% de PV max bonus provenant de toutes les sources.\n",
+      " Sett gagne 30 % de PV max bonus provenant de toutes les sources.\n",
       [
        "Actif :",
        "strong"
@@ -803,7 +803,7 @@
        "49/88/159 (PV)",
        "physical"
       ],
-      " dégâts physiques à chaque coup.\nAmélioration HEARTSTEEL : toutes les 4 sec, se soigne de 4% de ses PV max, augmentés de jusqu'à 100% en fonction des PV manquants."
+      " dégâts physiques à chaque coup.\nAmélioration HEARTSTEEL : toutes les 4 sec, se soigne de 4 % de ses PV max, augmentés de jusqu'à 100 % en fonction des PV manquants."
      ],
      "en": [
       [
@@ -1323,7 +1323,7 @@
     },
     "text": {
      "fr": [
-      "Les 6 prochaines attaques de Ashe bénéficient de 50% (AP) de vitesse d'attaque et sont remplacées par des volées de 3 flèches. Chaque flèche inflige ",
+      "Les 6 prochaines attaques de Ashe bénéficient de 50 % (AP) de vitesse d'attaque et sont remplacées par des volées de 3 flèches. Chaque flèche inflige ",
       [
        "35/53/80 (AD)",
        "physical"
@@ -1487,7 +1487,7 @@
        "76/114/175 (AD + AP)",
        "physical"
       ],
-      " dégâts physiques aux ennemis situées dans un rayon de 1 hexagone.\nAmélioration HEARTSTEEL : la détonation inflige 25% de dégâts bonus. Tous les 3 lancements, l'explosion touche les ennemis dans rayon de 2 hexagones à la place."
+      " dégâts physiques aux ennemis situées dans un rayon de 1 hexagone.\nAmélioration HEARTSTEEL : la détonation inflige 25 % de dégâts bonus. Tous les 3 lancements, l'explosion touche les ennemis dans rayon de 2 hexagones à la place."
      ],
      "en": [
       "Fire a missile that marks the target, then fire a second blast that detonates it. The explosion deals ",
@@ -1560,7 +1560,7 @@
        "117/183/285 (PV + AP)",
        "magic"
       ],
-      " dégâts magiques bonus.\nPour chaque allié K/DA 3 étoiles, ces deux effets augmentent de 12%."
+      " dégâts magiques bonus.\nPour chaque allié K/DA 3 étoiles, ces deux effets augmentent de 12 %."
      ],
      "en": [
       "Become boisterous for 5 seconds, restoring ",
@@ -1642,7 +1642,7 @@
        "Quête :",
        "strong"
       ],
-      " lorsqu'elle lance sa compétence pendant un combat contre un joueur, Illaoi gagne 3 de célébrité + 1 pour chaque tranche de 10 PO que vous possédez, jusqu'à 70 PO. À 175 de célébrité, Illaoi obtient un disque de platine, gagnant 15% de durabilité et générant 1 PO à la place."
+      " lorsqu'elle lance sa compétence pendant un combat contre un joueur, Illaoi gagne 3 de célébrité + 1 pour chaque tranche de 10 PO que vous possédez, jusqu'à 70 PO. À 175 de célébrité, Illaoi obtient un disque de platine, gagnant 15 % de durabilité et générant 1 PO à la place."
      ],
      "en": [
       [
@@ -1722,15 +1722,15 @@
       ],
       " dégâts magiques et se soignant de ",
       [
-       "20%",
+       "20 %",
        "health"
       ],
-      " des dégâts infligés. Jax gagne 15% de vitesse d'attaque pour le reste du combat.\nAmélioration EDM : Il tire des rayons sur les 2 ennemis les plus proches qui infligent ",
+      " des dégâts infligés. Jax gagne 15 % de vitesse d'attaque pour le reste du combat.\nAmélioration EDM : Il tire des rayons sur les 2 ennemis les plus proches qui infligent ",
       [
        "42/63/100 (AP)",
        "magic"
       ],
-      " dégâts magiques, réduits de 40% pour chaque ennemi traversé."
+      " dégâts magiques, réduits de 40 % pour chaque ennemi traversé."
      ],
      "en": [
       "Bash the current target, dealing ",
@@ -1803,7 +1803,7 @@
        "440/660/1000 (AP)",
        "magic"
       ],
-      " dégâts magiques à sa cible actuelle. Si cette dernière meurt, Karthus relance cette compétence à 70% d'efficacité."
+      " dégâts magiques à sa cible actuelle. Si cette dernière meurt, Karthus relance cette compétence à 70 % d'efficacité."
      ],
      "en": [
       "After a brief delay, deal ",
@@ -1930,7 +1930,7 @@
        "Fantaisie ! :",
        "strong"
       ],
-      " Lulu octroie à un allié 80/90/100% (AP) de vitesse d'attaque décroissante et ",
+      " Lulu octroie à un allié 80/90/100 % (AP) de vitesse d'attaque décroissante et ",
       [
        "20/30/45 (AP)",
        "magic"
@@ -2218,12 +2218,12 @@
        "Rouge :",
        "physical"
       ],
-      " elle inflige 20% de dégâts bonus.\n",
+      " elle inflige 20 % de dégâts bonus.\n",
       [
        "Vert :",
        "health"
       ],
-      " elle se soigne de 20% des dégâts infligés.\n",
+      " elle se soigne de 20 % des dégâts infligés.\n",
       [
        "Bleu :",
        "magic"
@@ -2786,7 +2786,7 @@
        "265/400/690 (AP)",
        "magic"
       ],
-      " dégâts magiques aux ennemis touchés, réduits de 30% pour chaque ennemi traversé (25% minimum)."
+      " dégâts magiques aux ennemis touchés, réduits de 30 % pour chaque ennemi traversé (25 % minimum)."
      ],
      "en": [
       [
@@ -2926,7 +2926,7 @@
        "95/145/230 (AD)",
        "physical"
       ],
-      " dégâts physiques dans une zone de 1 hexagones.\nEnsuite, Briar la mord, gagnant 200% de vitesse d'attaque pour les 3 prochaines attaques, qui sont remplacées par des entailles infligeant ",
+      " dégâts physiques dans une zone de 1 hexagones.\nEnsuite, Briar la mord, gagnant 200 % de vitesse d'attaque pour les 3 prochaines attaques, qui sont remplacées par des entailles infligeant ",
       [
        "83/125/210 (AD)",
        "physical"
@@ -3077,7 +3077,7 @@
        "Passif :",
        "strong"
       ],
-      " Ekko rembobine 35% des dégâts subis en 4 sec.\n",
+      " Ekko rembobine 35 % des dégâts subis en 4 sec.\n",
       [
        "Actif :",
        "strong"
@@ -3168,7 +3168,7 @@
        "Passif :",
        "strong"
       ],
-      " au début du combat, Evelynn se téléporte derrière la cible actuelle, puis se dissimule pendant 15 sec. Lorsqu'Evelynn est dissimulée, elle devient impossible à cibler par les attaques et gagne 50% de durabilité si au moins 3 autres alliés sont en vie.\n",
+      " au début du combat, Evelynn se téléporte derrière la cible actuelle, puis se dissimule pendant 15 sec. Lorsqu'Evelynn est dissimulée, elle devient impossible à cibler par les attaques et gagne 50 % de durabilité si au moins 3 autres alliés sont en vie.\n",
       [
        "Actif :",
        "strong"
@@ -3183,7 +3183,7 @@
        "90/135/215 (AP)",
        "magic"
       ],
-      " dégâts magiques aux autres ennemis dans un demi-cercle. Ces attaques ignorent 35% de la résistance magique ennemie."
+      " dégâts magiques aux autres ennemis dans un demi-cercle. Ces attaques ignorent 35 % de la résistance magique ennemie."
      ],
      "en": [
       [
@@ -3405,7 +3405,7 @@
        "Actif :",
        "strong"
       ],
-      " Kai'Sa gagne 15% de vitesse d'attaque pour le reste du combat."
+      " Kai'Sa gagne 15 % de vitesse d'attaque pour le reste du combat."
      ],
      "en": [
       [
@@ -3565,7 +3565,7 @@
        "300/450/765 (AD + AP)",
        "physical"
       ],
-      " dégâts.\nLors de l'explosion ou en éliminant un ennemi marqué, Senna gagne 8% d'amplification des dégâts jusqu'à la fin du combat."
+      " dégâts.\nLors de l'explosion ou en éliminant un ennemi marqué, Senna gagne 8 % d'amplification des dégâts jusqu'à la fin du combat."
      ],
      "en": [
       "Blast the target, dealing ",
@@ -3799,12 +3799,12 @@
        "Passif :",
        "strong"
       ],
-      " à 30% de PV ou lorsque votre Annie la plus puissante meurt, Tibbers s'enrage, gagnant ",
+      " à 30 % de PV ou lorsque votre Annie la plus puissante meurt, Tibbers s'enrage, gagnant ",
       [
        "300/500/800",
        "health"
       ],
-      " PV max, 100% de dégâts d'attaque et 200% de vitesse d'attaque. Ces bonus diminuent ensuite en 6 secondes.\n",
+      " PV max, 100 % de dégâts d'attaque et 200 % de vitesse d'attaque. Ces bonus diminuent ensuite en 6 secondes.\n",
       [
        "Actif :",
        "strong"
@@ -4035,7 +4035,7 @@
        "285/320/2000 (AP)",
        "health"
       ],
-      " PV, augmenté jusqu'à 100% en fonction de ses PV manquants. Puis il frappe la cible, projetant en l'air les ennemis situés dans un rayon de 3 hexagones autour d'elle pendant 1,5/1,75/8 secondes et infligeant ",
+      " PV, augmenté jusqu'à 100 % en fonction de ses PV manquants. Puis il frappe la cible, projetant en l'air les ennemis situés dans un rayon de 3 hexagones autour d'elle pendant 1,5/1,75/8 secondes et infligeant ",
       [
        "100/150/2500 (AP)",
        "magic"
@@ -4343,7 +4343,7 @@
     },
     "text": {
      "fr": [
-      "Pour les 2 prochaines attaques, Graves gagne 125% de vitesse d'attaque. Il fonce vers les cibles et remplace ses attaques par un cône de 5 balles infligeant chacune ",
+      "Pour les 2 prochaines attaques, Graves gagne 125 % de vitesse d'attaque. Il fonce vers les cibles et remplace ses attaques par un cône de 5 balles infligeant chacune ",
       [
        "47/70/360 (AD + AP)",
        "physical"
@@ -4425,7 +4425,7 @@
        "94/141/848 (AD + AP)",
        "physical"
       ],
-      " dégâts physiques et réinitialisant les violons.\nÀ partir de la quatrième séquence, tous les violons restent actifs, Jhin bénéficie d'une portée infinie et les attaques perforent leur cible, infligeant 60% de dégâts de moins pour chaque cible touchée."
+      " dégâts physiques et réinitialisant les violons.\nÀ partir de la quatrième séquence, tous les violons restent actifs, Jhin bénéficie d'une portée infinie et les attaques perforent leur cible, infligeant 60 % de dégâts de moins pour chaque cible touchée."
      ],
      "en": [
       [
@@ -4574,7 +4574,7 @@
        "Actif :",
        "strong"
       ],
-      " pendant 4 sec, Kayle gagne 80% de vitesse d'attaque, une portée infinie et invoque une épée à chaque attaque. Ensuite, Kayle fait pleuvoir des épées sur la cible, infligeant ",
+      " pendant 4 sec, Kayle gagne 80 % de vitesse d'attaque, une portée infinie et invoque une épée à chaque attaque. Ensuite, Kayle fait pleuvoir des épées sur la cible, infligeant ",
       [
        "180/270/2000 (AP)",
        "magic"
@@ -4734,7 +4734,7 @@
        "50/75/500 (AP)",
        "magic"
       ],
-      " dégâts magiques bonus. Tous les dégâts que Locke inflige aux ennemis sont augmentés de 15% pour chaque marque qu'il leur a appliquée.\n",
+      " dégâts magiques bonus. Tous les dégâts que Locke inflige aux ennemis sont augmentés de 15 % pour chaque marque qu'il leur a appliquée.\n",
       [
        "Actif :",
        "strong"
@@ -4831,7 +4831,7 @@
        "19/29/200 (AP)",
        "magic"
       ],
-      " dégâts magiques et appliquant un effet cumulé de Blues. Tous les 3 effets cumulés de Blues, les ennemis subissent 5% de dégâts supplémentaires de cette compétence."
+      " dégâts magiques et appliquant un effet cumulé de Blues. Tous les 3 effets cumulés de Blues, les ennemis subissent 5 % de dégâts supplémentaires de cette compétence."
      ],
      "en": [
       "Fire 30/30/60 missiles split between the 3 closest enemies that each deal ",
@@ -4893,12 +4893,12 @@
        "Passif :",
        "strong"
       ],
-      " à 70/70/95% de PV, Shyvana prend sa forme de dragon. Lorsqu'elle est transformée, Shyvana gagne ",
+      " à 70/70/95 % de PV, Shyvana prend sa forme de dragon. Lorsqu'elle est transformée, Shyvana gagne ",
       [
        "250/450/2000",
        "health"
       ],
-      " de PV max, 150/150/250% de vitesse d'attaque, et chaque 3e attaque inflige ",
+      " de PV max, 150/150/250 % de vitesse d'attaque, et chaque 3e attaque inflige ",
       [
        "100/150/3000 (AP)",
        "magic"
@@ -5009,7 +5009,7 @@
        "50/75/1000 (AP)",
        "true"
       ],
-      " PV max à jusqu'à 3 ennemis proches en 3 sec. Pendant le drain, Thresh gagne 15% de durabilité."
+      " PV max à jusqu'à 3 ennemis proches en 3 sec. Pendant le drain, Thresh gagne 15 % de durabilité."
      ],
      "en": [
       [
@@ -5095,7 +5095,7 @@
        "Passif :",
        "strong"
       ],
-      " au lancement ou lorsque Vayne est touchée, elle effectue une roulade et gagne 40% (AP) de durabilité pendant 2 sec  \n",
+      " au lancement ou lorsque Vayne est touchée, elle effectue une roulade et gagne 40 % (AP) de durabilité pendant 2 sec  \n",
       [
        "Actif :",
        "strong"
@@ -5107,7 +5107,7 @@
       ],
       " dégâts physiques + ",
       [
-       "1,5/2,5/20%",
+       "1,5/2,5/20 %",
        "true"
       ],
       " des PV max de la cible en dégâts bruts."
@@ -5424,7 +5424,7 @@
        "235/350/1500 (AD)",
        "physical"
       ],
-      " dégâts physiques à la cible.\nAmélioration HEARTSTEEL : l'attaque est lancée 2 fois de plus et ignore 30% de l'armure."
+      " dégâts physiques à la cible.\nAmélioration HEARTSTEEL : l'attaque est lancée 2 fois de plus et ignore 30 % de l'armure."
      ],
      "en": [
       [
@@ -5601,12 +5601,12 @@
       ],
       " dégâts magiques et se cumule sur la tête de la cible, réduisant sa résistance magique de 1 par seconde.\nLorsque la cible porte 5 disques, la pile s'effondre, infligeant ",
       [
-       "45%",
+       "45 %",
        "magic"
       ],
       " des dégâts totaux des disques cumulés à la cible, plus ",
       [
-       "45%",
+       "45 %",
        "magic"
       ],
       " dégâts répartis entre 4 ennemis proches."
@@ -5677,7 +5677,7 @@
     },
     "text": {
      "fr": [
-      "Zac charge son attaque pendant 2/2/1 sec, gagnant 15/15/50% de durabilité et se soignant de ",
+      "Zac charge son attaque pendant 2/2/1 sec, gagnant 15/15/50 % de durabilité et se soignant de ",
       [
        "631/806/2005 (AP + PV)",
        "health"
@@ -5764,7 +5764,7 @@
        "550/835/9999 (AP)",
        "magic"
       ],
-      " dégâts magiques, augmentés de 50% contre les tanks. Pendant qu'elle lance sa compétence, Akali gagne 30% de durabilité et devient impossible à cibler par les attaques.\nEnsuite, Akali se téléporte derrière la cible et lance une bombe qui inflige ",
+      " dégâts magiques, augmentés de 50 % contre les tanks. Pendant qu'elle lance sa compétence, Akali gagne 30 % de durabilité et devient impossible à cibler par les attaques.\nEnsuite, Akali se téléporte derrière la cible et lance une bombe qui inflige ",
       [
        "560/875/9999 (AP)",
        "magic"
@@ -5931,7 +5931,7 @@
        "9/14/200 (AD)",
        "physical"
       ],
-      " dégâts physiques bonus par chakram équipé. Après en avoir collecté 15, Aphelios gagne 30/30/500% de dégâts d'attaque et une portée infinie.\n",
+      " dégâts physiques bonus par chakram équipé. Après en avoir collecté 15, Aphelios gagne 30/30/500 % de dégâts d'attaque et une portée infinie.\n",
       [
        "Actif :",
        "strong"
@@ -5946,7 +5946,7 @@
        "56/85/8300 (AD + AP)",
        "physical"
       ],
-      " dégâts physiques aux ennemis traversés. Aphelios gagne 75% de vitesse d'attaque pendant 4 sec.\nAmélioration HEARTSTEEL : commence le combat avec 5 chakrams équipés."
+      " dégâts physiques aux ennemis traversés. Aphelios gagne 75 % de vitesse d'attaque pendant 4 sec.\nAmélioration HEARTSTEEL : commence le combat avec 5 chakrams équipés."
      ],
      "en": [
       [
@@ -6027,7 +6027,7 @@
        "Passif :",
        "strong"
       ],
-      " lorsque Dr. Mundo possède 3000 PV max ou plus, il devient encore plus fort, ce qui lui octroie 25/25/300% de PV max et permet à ses attaques d'infliger ",
+      " lorsque Dr. Mundo possède 3000 PV max ou plus, il devient encore plus fort, ce qui lui octroie 25/25/300 % de PV max et permet à ses attaques d'infliger ",
       [
        "89/145/5212 (PV)",
        "magic"
@@ -6320,7 +6320,7 @@
       ],
       " dégâts physiques à la cible. Les autres ennemis situés dans un rayon de 2 hexagones subissent ",
       [
-       "40%",
+       "40 %",
        "physical"
       ],
       " des dégâts.\n",
@@ -6335,7 +6335,7 @@
       ],
       " dégâts physiques à la cible, en la projetant en l'air pendant 1/1/10 sec. Les autres ennemis à moins de 1 hexagone subissent ",
       [
-       "50%",
+       "50 %",
        "physical"
       ],
       " des dégâts.\n",
@@ -6348,7 +6348,7 @@
        "484/765/23760 (AD + AP)",
        "physical"
       ],
-      " dégâts physiques à la cible et lui applique une marque. Si la cible était déjà marquée, le coup de poing la frappe en son centre, infligeant 400% de dégâts bruts bonus."
+      " dégâts physiques à la cible et lui applique une marque. Si la cible était déjà marquée, le coup de poing la frappe en son centre, infligeant 400 % de dégâts bruts bonus."
      ],
      "en": [
       "Unleash a devastating 2/2/99-part combo attack, starting from Dragon Slam and performing moves in sequence. Subsequent casts increase the length of the combo.\n",
@@ -6446,7 +6446,7 @@
        "165/250/2245 (AD + AP)",
        "physical"
       ],
-      " dégâts physiques. Après avoir touché un ennemi, la boule continue de rebondir jusqu'à infliger des dégâts à des ennemis 12 fois, en réduisant ses dégâts de 30% à chaque coup. (Dégâts minimum : 20%)"
+      " dégâts physiques. Après avoir touché un ennemi, la boule continue de rebondir jusqu'à infliger des dégâts à des ennemis 12 fois, en réduisant ses dégâts de 30 % à chaque coup. (Dégâts minimum : 20 %)"
      ],
      "en": [
       "Fire a pinball towards the target, dealing ",
@@ -6503,17 +6503,17 @@
     },
     "text": {
      "fr": [
-      "Mordekaiser gagne brièvement 40% de durabilité. Mordekaiser invoque une griffe qui inflige ",
+      "Mordekaiser gagne brièvement 40 % de durabilité. Mordekaiser invoque une griffe qui inflige ",
       [
        "100/150/800 (AP)",
        "magic"
       ],
       " dégâts magiques sur une ligne massive. Les 4 ennemis les plus proches subissent ",
       [
-       "25%",
+       "25 %",
        "magic"
       ],
-      " % de dégâts bonus et sont attirés vers Mordekaiser.\nJusqu'à la fin du combat, Mordekaiser gagne 20% d'omnivampirisme, 1 de portée d'attaque, et remplace ses attaques avec une percussion au sol qui inflige ",
+      " % de dégâts bonus et sont attirés vers Mordekaiser.\nJusqu'à la fin du combat, Mordekaiser gagne 20 % d'omnivampirisme, 1 de portée d'attaque, et remplace ses attaques avec une percussion au sol qui inflige ",
       [
        "315/500/3000 (AP)",
        "magic"
@@ -6605,7 +6605,7 @@
        "150/225/4000 (AP)",
        "magic"
       ],
-      " dégâts magiques, augmentés de 40/40/75% à chaque bond.\n",
+      " dégâts magiques, augmentés de 40/40/75 % à chaque bond.\n",
       [
        "Danse de la vie :",
        "strong"
@@ -6721,7 +6721,7 @@
        "Actif :",
        "strong"
       ],
-      " pour le reste du combat, Nunu se déplace plus rapidement et la taille ainsi que les dégâts de la boule disco augmentent de 30/30/200%."
+      " pour le reste du combat, Nunu se déplace plus rapidement et la taille ainsi que les dégâts de la boule disco augmentent de 30/30/200 %."
      ],
      "en": [
       [
@@ -6792,7 +6792,7 @@
        "Passif :",
        "strong"
       ],
-      " lorsqu'un ennemi passe sous 10/10/93% (AP) de ses PV max, Pyke lance instantanément sa compétence sur lui, puis effectue une ruée pour retourner vers la cible actuelle.\n",
+      " lorsqu'un ennemi passe sous 10/10/93 % (AP) de ses PV max, Pyke lance instantanément sa compétence sur lui, puis effectue une ruée pour retourner vers la cible actuelle.\n",
       [
        "Actif :",
        "strong"
@@ -6807,7 +6807,7 @@
        "90/135/1000 (AD)",
        "physical"
       ],
-      " à tout autre ennemi dans une zone en forme de X. Il exécute tout ennemi ayant moins de 10/10/93% (AP) PV."
+      " à tout autre ennemi dans une zone en forme de X. Il exécute tout ennemi ayant moins de 10/10/93 % (AP) PV."
      ],
      "en": [
       [
@@ -6992,7 +6992,7 @@
       ],
       " + ",
       [
-       "3/4/50% (AP)",
+       "3/4/50 % (AP)",
        "magic"
       ],
       " des PV max en dégâts magiques et sont brièvement projetés en l'air."
@@ -7087,7 +7087,7 @@
        "460/725/13337 (AP)",
        "magic"
       ],
-      " dégâts magiques, réduits de 20% par hexagone de distance par rapport au centre."
+      " dégâts magiques, réduits de 20 % par hexagone de distance par rapport au centre."
      ],
      "en": [
       [
@@ -7173,7 +7173,7 @@
        "Actif :",
        "strong"
       ],
-      " les 5 prochaines attaques gagnent 100% de vitesse d'attaque et sont remplacées par des cartes qui infligent ",
+      " les 5 prochaines attaques gagnent 100 % de vitesse d'attaque et sont remplacées par des cartes qui infligent ",
       [
        "125/190/2000 (AP)",
        "magic"
@@ -7265,7 +7265,7 @@
        "35/55/500 (AD)",
        "physical"
       ],
-      " dégâts à tous les autres ennemis dans un rayon de 2 hexagones.\nAmélioration EDM : elle frappe une fois de plus et reçoit des soins équivalents à 15% des dégâts infligés par cette compétence."
+      " dégâts à tous les autres ennemis dans un rayon de 2 hexagones.\nAmélioration EDM : elle frappe une fois de plus et reçoit des soins équivalents à 15 % des dégâts infligés par cette compétence."
      ],
      "en": [
       "Summon 2 giant hologram fists. Gain 300/400/2500 (AP) Shield for 2 seconds and grant 125/165/215 (AP) Shield to 2/2/10 nearby allies. Slam the target 5/5/40 times, each dealing ",
@@ -7332,7 +7332,7 @@
        "Passif :",
        "strong"
       ],
-      " Vladimir gagne 30/30/100% d'omnivampirisme. Les ennemis affectés par un ",
+      " Vladimir gagne 30/30/100 % d'omnivampirisme. Les ennemis affectés par un ",
       [
        "debuff",
        "key"
@@ -7362,7 +7362,7 @@
        "400/640/9999 (AP)",
        "magic"
       ],
-      " dégâts magiques à tous les ennemis, réduits de 10% par hexagone les séparant de l'épicentre."
+      " dégâts magiques à tous les ennemis, réduits de 10 % par hexagone les séparant de l'épicentre."
      ],
      "en": [
       [
@@ -7454,7 +7454,7 @@
        "155/235/1500 (AD + AP)",
        "physical"
       ],
-      " dégâts physiques aux ennemis touchés et ignorant 35% de leur armure."
+      " dégâts physiques aux ennemis touchés et ignorant 35 % de leur armure."
      ],
      "en": [
       "Quickly dash around the arena, aiming 6 lasers at the current target. Lasers fire in rapid succession, each dealing ",
@@ -7869,7 +7869,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Début du combat : si votre Alistar le plus fort possède plus de 450 PV bonus, il gagne 15% de durabilité.\n PV"
+     "Début du combat : si votre Alistar le plus fort possède plus de 450 PV bonus, il gagne 15 % de durabilité.\n PV"
     ],
     "en": [
      "Combat start: If your strongest Alistar has over 450 bonus Health, he gains 15% Durability.\nHP"
@@ -7966,7 +7966,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "12% AP, 25% AP pour les Arcanistes."
+       "12 % AP, 25 % AP pour les Arcanistes."
       ],
       "en": [
        "12% AP, 25% AP for Arcanists"
@@ -7977,7 +7977,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "18% AP, 50% AP pour les Arcanistes."
+       "18 % AP, 50 % AP pour les Arcanistes."
       ],
       "en": [
        "18% AP, 50% AP for Arcanists"
@@ -7988,7 +7988,7 @@
      "min": 6,
      "text": {
       "fr": [
-       "35% AP, 80% AP pour les Arcanistes."
+       "35 % AP, 80 % AP pour les Arcanistes."
       ],
       "en": [
        "35% AP, 80% AP for Arcanists"
@@ -8023,7 +8023,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Le Baron Nashor occupe 2 emplacements d'équipe et est inarrêtable.\nAprès sa première incantation, le baron Nashor enveloppe le plateau de son chant, volant 5% de dégâts d'attaque, de puissance, de vitesse d'attaque et de chances de coup critique à tous les ennemis."
+     "Le Baron Nashor occupe 2 emplacements d'équipe et est inarrêtable.\nAprès sa première incantation, le baron Nashor enveloppe le plateau de son chant, volant 5 % de dégâts d'attaque, de puissance, de vitesse d'attaque et de chances de coup critique à tous les ennemis."
     ],
     "en": [
      "Baron Nashor takes up 2 team slots and is unstoppable.\nAfter the first time Baron Nashor casts, he envelops the board in song, stealing 5% Attack Damage, Ability Power, Attack Speed, and Critical Strike Chance from all enemies."
@@ -8181,7 +8181,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "Bouclier de 150 ; 6% dégâts infligés"
+       "Bouclier de 150 ; 6 % dégâts infligés"
       ],
       "en": [
        "150 Shield; 6% damage dealt"
@@ -8192,7 +8192,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "Bouclier de 225 ; 9% dégâts infligés"
+       "Bouclier de 225 ; 9 % dégâts infligés"
       ],
       "en": [
        "225 Shield; 9% damage dealt"
@@ -8203,7 +8203,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "Bouclier de 375 ; 13% dégâts infligés"
+       "Bouclier de 375 ; 13 % dégâts infligés"
       ],
       "en": [
        "375 Shield; 13% damage dealt"
@@ -8214,7 +8214,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "Bouclier de 550 ; 18% dégâts infligés"
+       "Bouclier de 550 ; 18 % dégâts infligés"
       ],
       "en": [
        "550 Shield; 18% damage dealt"
@@ -8272,7 +8272,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "12% AD + AP"
+       "12 % AD + AP"
       ],
       "en": [
        "12% AD + AP"
@@ -8283,7 +8283,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "25% AD + AP"
+       "25 % AD + AP"
       ],
       "en": [
        "25% AD + AP"
@@ -8363,7 +8363,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "Elle se soigne de 10% des dégâts infligés par les champions Rock."
+       "Elle se soigne de 10 % des dégâts infligés par les champions Rock."
       ],
       "en": [
        "He heals for 10% of damage dealt by Rock champions."
@@ -8385,7 +8385,7 @@
      "min": 7,
      "text": {
       "fr": [
-       "Toutes les 3 sec passées en vie, 2 éclairs frappent les ennemis à proximité, reproduisant 18% des dégâts infligés par les champions Rock sous forme de dégâts magiques."
+       "Toutes les 3 sec passées en vie, 2 éclairs frappent les ennemis à proximité, reproduisant 18 % des dégâts infligés par les champions Rock sous forme de dégâts magiques."
       ],
       "en": [
        "Every 3 seconds he lives, 2 bolts blast nearby enemies, repeating 18% of damage dealt by Rock champions as magic damage."
@@ -8420,7 +8420,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Dr. Mundo obtient un contrat maintenant et toutes les 4 manches. Les champions sous contrat gagnent 5% d'amplification des dégâts et leurs éliminations confèrent à Dr. Mundo 25 PV permanents."
+     "Dr. Mundo obtient un contrat maintenant et toutes les 4 manches. Les champions sous contrat gagnent 5 % d'amplification des dégâts et leurs éliminations confèrent à Dr. Mundo 25 PV permanents."
     ],
     "en": [
      "Gain a Record Contract now and every 4 rounds. Contracted champions gain 5% Damage Amp and their kills grant Dr. Mundo 25 permanent Health."
@@ -8516,7 +8516,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "25% d'efficacité."
+       "25 % d'efficacité."
       ],
       "en": [
        "25% effectiveness"
@@ -8527,7 +8527,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "50% d'efficacité."
+       "50 % d'efficacité."
       ],
       "en": [
        "50% effectiveness"
@@ -8591,7 +8591,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "15% PV, augmenté à 25% PV"
+       "15 % PV, augmenté à 25 % PV"
       ],
       "en": [
        "15% HP, increased to 25% HP"
@@ -8602,7 +8602,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "22% PV, augmenté à 40% PV"
+       "22 % PV, augmenté à 40 % PV"
       ],
       "en": [
        "22% HP, increased to 40% HP"
@@ -8613,7 +8613,7 @@
      "min": 6,
      "text": {
       "fr": [
-       "35% PV, augmenté à 60% PV"
+       "35 % PV, augmenté à 60 % PV"
       ],
       "en": [
        "35% HP, increased to 60% HP"
@@ -8648,7 +8648,7 @@
    "note": null,
    "text": {
     "fr": [
-     "À 35% de PV, Garen gagne un bouclier pendant 4 sec, égal à 40% des soins et boucliers reçus pendant ce combat."
+     "À 35 % de PV, Garen gagne un bouclier pendant 4 sec, égal à 40 % des soins et boucliers reçus pendant ce combat."
     ],
     "en": [
      "At 35% Health, gain Shield for 4 seconds equal to 40% of Healing and Shielding received this combat."
@@ -8720,7 +8720,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "100 PV, 10% vitesse d'attaque"
+       "100 PV, 10 % vitesse d'attaque"
       ],
       "en": [
        "100 HP, 10% attack speed"
@@ -8731,7 +8731,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "150 PV, 15% vitesse d'attaque, 1,5x hype"
+       "150 PV, 15 % vitesse d'attaque, 1,5x hype"
       ],
       "en": [
        "150 HP, 15% attack speed, 1.5x Hype"
@@ -8742,7 +8742,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "200 PV, 20% vitesse d'attaque, 2,5x hype"
+       "200 PV, 20 % vitesse d'attaque, 2,5x hype"
       ],
       "en": [
        "200 HP, 20% attack speed, 2.5x Hype"
@@ -8753,7 +8753,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "350 PV, 33% vitesse d'attaque, 3x hype"
+       "350 PV, 33 % vitesse d'attaque, 3x hype"
       ],
       "en": [
        "350 HP, 33% attack speed, 3x Hype"
@@ -8788,7 +8788,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Pendant les 12 premières secondes de combat, votre Gwen la plus puissante est entourée de brume et ne peut pas être ciblée par des attaques. Les alliés gagnent 10% de durabilité lorsqu'ils se trouvent dans la brume."
+     "Pendant les 12 premières secondes de combat, votre Gwen la plus puissante est entourée de brume et ne peut pas être ciblée par des attaques. Les alliés gagnent 10 % de durabilité lorsqu'ils se trouvent dans la brume."
     ],
     "en": [
      "For the first 12 seconds of combat, your strongest Gwen is surrounded by Mist and cannot be targeted by attacks. Allies gain 10% Durability while within the Mist."
@@ -8889,7 +8889,7 @@
      "min": 7,
      "text": {
       "fr": [
-       "Les champions HEARTSTEEL gagnent 140% supplémentaires des bonus HEARTSTEEL actifs."
+       "Les champions HEARTSTEEL gagnent 140 % supplémentaires des bonus HEARTSTEEL actifs."
       ],
       "en": [
        "Heartsteel champions gain an additional 140% of active Heartsteel bonuses."
@@ -8900,7 +8900,7 @@
      "min": 7,
      "text": {
       "fr": [
-       "Les champions HEARTSTEEL bénéficient d'un bonus de 140% sur l'effet des bonus de HEARTSTEEL actifs.\n",
+       "Les champions HEARTSTEEL bénéficient d'un bonus de 140 % sur l'effet des bonus de HEARTSTEEL actifs.\n",
        [
         "Prismatique :",
         "strong"
@@ -8985,7 +8985,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "et 2% PV par niveau."
+       "et 2 % PV par niveau."
       ],
       "en": [
        "and 2% HP per level."
@@ -9040,7 +9040,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Les Hitmakers gagnent 12% de dégâts d'attaque. Les Hitmakers ayant le plus d'objets deviennent des superstars, gagnant encore plus de dégâts d'attaque."
+     "Les Hitmakers gagnent 12 % de dégâts d'attaque. Les Hitmakers ayant le plus d'objets deviennent des superstars, gagnant encore plus de dégâts d'attaque."
     ],
     "en": [
      "Hitmakers gain 12% Attack Damage. The Hitmakers with the most items become Big Shots, gaining even more Attack Damage."
@@ -9051,7 +9051,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "1 superstar, 20% AD"
+       "1 superstar, 20 % AD"
       ],
       "en": [
        "1 Big Shot, 20% AD"
@@ -9062,7 +9062,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "2 superstars, 45% AD"
+       "2 superstars, 45 % AD"
       ],
       "en": [
        "2 Big Shots, 45% AD"
@@ -9115,7 +9115,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Ouvrez le mixeur Illbeats pour attribuer des décibels. Les champions Illbeats reçoivent différentes stats selon votre mix. Votre équipe gagne 50% du mix."
+     "Ouvrez le mixeur Illbeats pour attribuer des décibels. Les champions Illbeats reçoivent différentes stats selon votre mix. Votre équipe gagne 50 % du mix."
     ],
     "en": [
      "Open the Illbeats Mixer to allocate Decibels. Illbeats champions receive different stats based on your mix. Your team gains 50% of the mix."
@@ -9148,7 +9148,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "18 décibels. Le mélange est 50% plus puissant."
+       "18 décibels. Le mélange est 50 % plus puissant."
       ],
       "en": [
        "18 Decibels. The mix is 50% stronger."
@@ -9221,7 +9221,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "100 PV ; des lettres qui restaurent 2% de PV et confèrent 7% vitesse d'attaque."
+       "100 PV ; des lettres qui restaurent 2 % de PV et confèrent 7 % vitesse d'attaque."
       ],
       "en": [
        "100 HP; Letters that restore 2% Health and grant 7% attack speed"
@@ -9232,7 +9232,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "225 PV ; des cadeaux personnalisés qui accordent 25% AD ou 25% AP."
+       "225 PV ; des cadeaux personnalisés qui accordent 25 % AD ou 25 % AP."
       ],
       "en": [
        "225 HP; Personalized gifts that grant 25% AD or 25% AP"
@@ -9352,7 +9352,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "1% PV, 1% dégâts infligés"
+       "1 % PV, 1 % dégâts infligés"
       ],
       "en": [
        "1% HP, 1% damage dealt"
@@ -9363,7 +9363,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "1,5% PV, 1,5% dégâts infligés"
+       "1,5 % PV, 1,5 % dégâts infligés"
       ],
       "en": [
        "1.5% HP, 1.5% damage dealt"
@@ -9374,7 +9374,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "Le bonus est 50% plus efficace pour les champions Jazz."
+       "Le bonus est 50 % plus efficace pour les champions Jazz."
       ],
       "en": [
        "Jazz champions gain 50% more from this bonus."
@@ -9438,7 +9438,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "De 18% durabilité à 25% durabilité"
+       "De 18 % durabilité à 25 % durabilité"
       ],
       "en": [
        "18% durability to 25% durability"
@@ -9449,7 +9449,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "De 28% durabilité à 35% durabilité"
+       "De 28 % durabilité à 35 % durabilité"
       ],
       "en": [
        "28% durability to 35% durability"
@@ -9460,7 +9460,7 @@
      "min": 6,
      "text": {
       "fr": [
-       "De 35% durabilité à 48% durabilité"
+       "De 35 % durabilité à 48 % durabilité"
       ],
       "en": [
        "35% durability to 48% durability"
@@ -9563,7 +9563,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "POP/STARS : les compétences coûtent 8% mana en moins."
+       "POP/STARS : les compétences coûtent 8 % mana en moins."
       ],
       "en": [
        "POP/STARS: Abilities cost 8% less Mana."
@@ -9574,7 +9574,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "DRUM GO DUM : bouclier de 12% PV."
+       "DRUM GO DUM : bouclier de 12 % PV."
       ],
       "en": [
        "DRUM GO DUM: 12% HP Shield for 8 seconds."
@@ -9585,7 +9585,7 @@
      "min": 7,
      "text": {
       "fr": [
-       "VILLAIN : 45% vitesse d'attaque qui diminue en 8 sec."
+       "VILLAIN : 45 % vitesse d'attaque qui diminue en 8 sec."
       ],
       "en": [
        "VILLAIN: 45% attack speed that decays over 8 seconds."
@@ -9596,7 +9596,7 @@
      "min": 10,
      "text": {
       "fr": [
-       "I'LL SHOW YOU : augmente tous les effets précédents de 25%."
+       "I'LL SHOW YOU : augmente tous les effets précédents de 25 %."
       ],
       "en": [
        "I'LL SHOW YOU: Boost all previous effects by 25%."
@@ -9618,7 +9618,7 @@
      "min": 15,
      "text": {
       "fr": [
-       "FIRESTARTER : les ennemis subissent des dégâts magiques équivalents à 8% de leurs PV max en 8 secondes."
+       "FIRESTARTER : les ennemis subissent des dégâts magiques équivalents à 8 % de leurs PV max en 8 secondes."
       ],
       "en": [
        "FIRESTARTER: Enemies take 8% max Health magic damage over 8 seconds."
@@ -9664,7 +9664,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Des instruments mystiques peuvent apparaître dans votre boutique. Il y en a un de chaque rareté.\nPour chaque instrument que vous possédez, votre équipe gagne 3% de puissance. Malzahar en gagne le double.\nS'il a infligé 60000 dégâts et que vous possédez les 5 instruments, Malzahar écrit son chef-d'œuvre, débloquant le Baron Nashor."
+     "Des instruments mystiques peuvent apparaître dans votre boutique. Il y en a un de chaque rareté.\nPour chaque instrument que vous possédez, votre équipe gagne 3 % de puissance. Malzahar en gagne le double.\nS'il a infligé 60000 dégâts et que vous possédez les 5 instruments, Malzahar écrit son chef-d'œuvre, débloquant le Baron Nashor."
     ],
     "en": [
      "Mystical Instruments can appear in your Shop. There is one of each rarity.\nFor each one you have, your team gains 3% Ability Power. Malzahar gains double.\nIf he has dealt 60000 damage and you have all 5 instruments, Malzahar writes his masterpiece, unlocking Baron Nashor."
@@ -9727,7 +9727,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "6% AD + AP"
+       "6 % AD + AP"
       ],
       "en": [
        "6% AD + AP"
@@ -9836,7 +9836,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Les Bourreaux gagnent de la vitesse d'attaque et de l'omnivampirisme. Ces bonus augmentent jusqu'à 100%, en fonction de leurs PV manquants."
+     "Les Bourreaux gagnent de la vitesse d'attaque et de l'omnivampirisme. Ces bonus augmentent jusqu'à 100 %, en fonction de leurs PV manquants."
     ],
     "en": [
      "Slayers gain Attack Speed and Omnivamp, which increases up to 100%, based on their missing Health."
@@ -9847,7 +9847,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "20% vitesse d'attaque, 8% omnivampirisme"
+       "20 % vitesse d'attaque, 8 % omnivampirisme"
       ],
       "en": [
        "20% attack speed, 8% omnivamp"
@@ -9858,7 +9858,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "35% vitesse d'attaque, 10% omnivampirisme"
+       "35 % vitesse d'attaque, 10 % omnivampirisme"
       ],
       "en": [
        "35% attack speed, 10% omnivamp"
@@ -9869,7 +9869,7 @@
      "min": 6,
      "text": {
       "fr": [
-       "55% vitesse d'attaque, 12% omnivampirisme"
+       "55 % vitesse d'attaque, 12 % omnivampirisme"
       ],
       "en": [
        "55% attack speed, 12% omnivamp"
@@ -9928,7 +9928,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Lorsque Nidalee lance sa compétence alors qu'elle a plus de 75% de PV, elle prend sa forme de couguar et lance Fête du bond. Sinon, elle lance Danse de la vie.\nChaque fois qu'elle passe en dessous de 50% de ses PV, elle bondit en arrière et reprend sa forme humaine."
+     "Lorsque Nidalee lance sa compétence alors qu'elle a plus de 75 % de PV, elle prend sa forme de couguar et lance Fête du bond. Sinon, elle lance Danse de la vie.\nChaque fois qu'elle passe en dessous de 50 % de ses PV, elle bondit en arrière et reprend sa forme humaine."
     ],
     "en": [
      "When Nidalee casts her Ability while above 75% Health, she transforms into Cougar Form and casts Pounce Party. Otherwise, she casts Dance of Life.\nWhenever she drops below 50% Health, she leaps away and transforms back to Human form."
@@ -9962,7 +9962,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Votre équipe récupère 0,8% de ses PV max par seconde.\nNunu entre en mode fièvre du disco après avoir lancé sa compétence 5 fois, conférant à votre équipe 125% de vitesse d'attaque."
+     "Votre équipe récupère 0,8 % de ses PV max par seconde.\nNunu entre en mode fièvre du disco après avoir lancé sa compétence 5 fois, conférant à votre équipe 125 % de vitesse d'attaque."
     ],
     "en": [
      "Your team heals for 0.8% max Health per second.\nEnter Disco Fever after casting 5 times, granting your team 125% Attack Speed."
@@ -10014,7 +10014,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Vous obtenez des instruments qui peuvent être placés sur le plateau et qui renforcent les alliés adjacents. Les alliés renforcés régénèrent 2% de PV toutes les 3 sec.\nLes champions Fête à la piscine renforcés gagnent de la vitesse d'attaque et régénèrent également du mana toutes les 3 sec."
+     "Vous obtenez des instruments qui peuvent être placés sur le plateau et qui renforcent les alliés adjacents. Les alliés renforcés régénèrent 2 % de PV toutes les 3 sec.\nLes champions Fête à la piscine renforcés gagnent de la vitesse d'attaque et régénèrent également du mana toutes les 3 sec."
     ],
     "en": [
      "Gain placeable instruments that empower adjacent allies. Empowered allies regenerate 2% Health every 3 seconds.\nEmpowered Beach Pop champions gain Attack Speed and also regenerate Mana every 3 seconds."
@@ -10025,7 +10025,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "1 instrument ; 25% vitesse d'attaque, 5 mana"
+       "1 instrument ; 25 % vitesse d'attaque, 5 mana"
       ],
       "en": [
        "1 Instrument; 25% attack speed, 5 mana"
@@ -10036,7 +10036,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "2 instruments ; 45% vitesse d'attaque, 9 mana"
+       "2 instruments ; 45 % vitesse d'attaque, 9 mana"
       ],
       "en": [
        "2 Instruments; 45% attack speed, 9 mana"
@@ -10047,7 +10047,7 @@
      "min": 7,
      "text": {
       "fr": [
-       "ET toutes les 10 secondes, une brise marine soigne les champions Fête à la piscine de 20% PV et leur confère 30 mana."
+       "ET toutes les 10 secondes, une brise marine soigne les champions Fête à la piscine de 20 % PV et leur confère 30 mana."
       ],
       "en": [
        "AND every 10 seconds, an ocean breeze heals Beach Pop champions for 20% HP and grants them 30 mana"
@@ -10100,7 +10100,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Les membres de Pentakill gagnent des dégâts d'attaque et de la puissance.\nLes premiers ennemis à passer sous 10% de PV sont exécutés et invoquent une goule alliée à leur place."
+     "Les membres de Pentakill gagnent des dégâts d'attaque et de la puissance.\nLes premiers ennemis à passer sous 10 % de PV sont exécutés et invoquent une goule alliée à leur place."
     ],
     "en": [
      "Pentakill members gain Attack Damage and Ability Power.\nThe first few enemies to drop below 10% Health are executed and summon an allied ghoul in their place."
@@ -10111,7 +10111,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "15% AD + AP, 2 ennemis"
+       "15 % AD + AP, 2 ennemis"
       ],
       "en": [
        "15% AD + AP, 2 enemies"
@@ -10122,7 +10122,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "35% AD + AP, 3 ennemis."
+       "35 % AD + AP, 3 ennemis."
       ],
       "en": [
        "35% AD + AP, 3 enemies"
@@ -10133,7 +10133,7 @@
      "min": 7,
      "text": {
       "fr": [
-       "40% AD + AP, 4 ennemis. Le premier ennemi à mourir invoque à la place une grande goule."
+       "40 % AD + AP, 4 ennemis. Le premier ennemi à mourir invoque à la place une grande goule."
       ],
       "en": [
        "40% AD + AP, 4 enemies. The first enemy to die summons the Iron Maiden instead."
@@ -10144,7 +10144,7 @@
      "min": 7,
      "text": {
       "fr": [
-       "40% AD + AP. POGO !!!!!!!"
+       "40 % AD + AP. POGO !!!!!!!"
       ],
       "en": [
        "40% AD + AP. MOSH PIT!!!!!!!"
@@ -10250,7 +10250,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "6 régénération de mana ; l'allié avec le moins de PV est soigné de 10% des dégâts infligés par les Prodiges."
+       "6 régénération de mana ; l'allié avec le moins de PV est soigné de 10 % des dégâts infligés par les Prodiges."
       ],
       "en": [
        "6 mana regen; The lowest Health ally heals for 10% of damage dealt by Prodigies' abilties."
@@ -10285,7 +10285,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Rakan est accompagné de 2 clones déployables qui possèdent 50% de ses PV max, infligent 30% de ses dégâts et copient ses emblèmes, objets complets et objets de la lumière."
+     "Rakan est accompagné de 2 clones déployables qui possèdent 50 % de ses PV max, infligent 30 % de ses dégâts et copient ses emblèmes, objets complets et objets de la lumière."
     ],
     "en": [
      "Rakan is accompanied by 2 placeable clones that have 50% of his max Health, deal 30% damage, and copy his completed, Radiant, and Emblem items."
@@ -10319,7 +10319,7 @@
    "note": null,
    "text": {
     "fr": [
-     "À 50% de ses PV max, Rell se met en selle et se soigne complètement en 1,5 sec.\nLorsqu'elle est en selle, son mana max est réduit de 45 et chaque 3e attaque inflige des dégâts magiques sur une ligne équivalents à 70/105/500% de son total d'armure et de résistance magique."
+     "À 50 % de ses PV max, Rell se met en selle et se soigne complètement en 1,5 sec.\nLorsqu'elle est en selle, son mana max est réduit de 45 et chaque 3e attaque inflige des dégâts magiques sur une ligne équivalents à 70/105/500 % de son total d'armure et de résistance magique."
     ],
     "en": [
      "At 50% Health, Rell mounts up and fully heals over 1.5 seconds.\nWhile mounted, her max Mana is reduced by 45 and every 3rd attack deals 70/105/500% of her total Armor and Magic Resist as magic damage in a line."
@@ -10401,7 +10401,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "15% chances de coup critique, 12% dégâts critiques"
+       "15 % chances de coup critique, 12 % dégâts critiques"
       ],
       "en": [
        "15% crit chance, 12% crit damage"
@@ -10412,7 +10412,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "20% chances de coup critique, 16% dégâts critiques"
+       "20 % chances de coup critique, 16 % dégâts critiques"
       ],
       "en": [
        "20% crit chance, 16% crit damage"
@@ -10423,7 +10423,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "25% chances de coup critique, 20% dégâts critiques"
+       "25 % chances de coup critique, 20 % dégâts critiques"
       ],
       "en": [
        "25% crit chance, 20% crit damage"
@@ -10434,7 +10434,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "35% chances de coup critique, 22% dégâts critiques, les Renégats gagnent 10% de durabilité."
+       "35 % chances de coup critique, 22 % dégâts critiques, les Renégats gagnent 10 % de durabilité."
       ],
       "en": [
        "35% crit chance, 22% crit damage Additionally, Renegades gain 10% Durability."
@@ -10485,7 +10485,7 @@
      "min": 1,
      "text": {
       "fr": [
-       "Les compétences infligent 6% de dégâts en moins à votre équipe."
+       "Les compétences infligent 6 % de dégâts en moins à votre équipe."
       ],
       "en": [
        "Your team takes 6% less damage from Abilities."
@@ -10496,7 +10496,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "Vos Mel et Rell les plus puissantes sont liées par l'âme. 70% des dégâts subis par Mel sont redirigés vers Rell. Rell récupère des PV équivalents à 25% des dégâts infligés par Mel."
+       "Vos Mel et Rell les plus puissantes sont liées par l'âme. 70 % des dégâts subis par Mel sont redirigés vers Rell. Rell récupère des PV équivalents à 25 % des dégâts infligés par Mel."
       ],
       "en": [
        "Your strongest Mel and Rell are soul-linked. 70% of damage Mel takes is redirected to Rell. Rell heals for 25% of damage dealt by Mel."
@@ -10694,7 +10694,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Votre équipe gagne 10% de vitesse d'attaque.\nLes Attaquants en gagnent davantage toutes les 2 sec, jusqu'à 5 fois."
+     "Votre équipe gagne 10 % de vitesse d'attaque.\nLes Attaquants en gagnent davantage toutes les 2 sec, jusqu'à 5 fois."
     ],
     "en": [
      "Your team gains 10% Attack Speed.\nSwiftstrikers gain more every 2 seconds, up to 5 times."
@@ -10705,7 +10705,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "5% vitesse d'attaque par effet cumulé."
+       "5 % vitesse d'attaque par effet cumulé."
       ],
       "en": [
        "5% attack speed per stack"
@@ -10716,7 +10716,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "8% vitesse d'attaque par effet cumulé."
+       "8 % vitesse d'attaque par effet cumulé."
       ],
       "en": [
        "8% attack speed per stack"
@@ -10727,7 +10727,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "15% vitesse d'attaque par effet cumulé."
+       "15 % vitesse d'attaque par effet cumulé."
       ],
       "en": [
        "15% attack speed per stack"
@@ -10738,7 +10738,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "22% vitesse d'attaque par effet cumulé."
+       "22 % vitesse d'attaque par effet cumulé."
       ],
       "en": [
        "22% attack speed per stack"
@@ -10844,7 +10844,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "1 ricochet ; 22% des dégâts précédents."
+       "1 ricochet ; 22 % des dégâts précédents."
       ],
       "en": [
        "1 richochet; 22% of previous damage"
@@ -10855,7 +10855,7 @@
      "min": 3,
      "text": {
       "fr": [
-       "1 ricochet ; 30% des dégâts précédents."
+       "1 ricochet ; 30 % des dégâts précédents."
       ],
       "en": [
        "1 richochet; 30% of previous damage"
@@ -10866,7 +10866,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "2 ricochets ; 30% des dégâts précédents."
+       "2 ricochets ; 30 % des dégâts précédents."
       ],
       "en": [
        "2 richochets; 30% of previous damage"
@@ -10925,7 +10925,7 @@
         "Face A : victoire",
         "strong"
        ],
-       "\nLes membres de True Damage infligent 18% de dégâts bruts bonus. Gagnez 2 de bling à chaque élimination + 15 si vous remportez le combat."
+       "\nLes membres de True Damage infligent 18 % de dégâts bruts bonus. Gagnez 2 de bling à chaque élimination + 15 si vous remportez le combat."
       ],
       "en": [
        [
@@ -10940,7 +10940,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "30% de dégâts bruts. 4 de bling par élimination + 20 si vous remportez le combat."
+       "30 % de dégâts bruts. 4 de bling par élimination + 20 si vous remportez le combat."
       ],
       "en": [
        "30% true damage. 4 Bling on kill + 20 if you win combat."
@@ -10951,7 +10951,7 @@
      "min": 5,
      "text": {
       "fr": [
-       "67% de dégâts bruts. Vous gagnez 10 de bling par élimination + 30 si vous remportez le combat.\n",
+       "67 % de dégâts bruts. Vous gagnez 10 de bling par élimination + 30 si vous remportez le combat.\n",
        [
         "Prismatique :",
         "strong"
@@ -10976,7 +10976,7 @@
         "Face B : défaite",
         "strong"
        ],
-       "\nAprès une défaite, vous gagnez 22 de bling + 4 par défaite consécutive sur la face B. Si vous gagnez, vous perdez 10% de votre bling."
+       "\nAprès une défaite, vous gagnez 22 de bling + 4 par défaite consécutive sur la face B. Si vous gagnez, vous perdez 10 % de votre bling."
       ],
       "en": [
        [
@@ -11047,7 +11047,7 @@
    "note": null,
    "text": {
     "fr": [
-     "Twisted Fate désigne l'allié le plus proche comme son partenaire de tango. Ils enflamment leur passion, gagnant 15% de vitesse d'attaque. Leurs dégâts infligent 1 % de ",
+     "Twisted Fate désigne l'allié le plus proche comme son partenaire de tango. Ils enflamment leur passion, gagnant 15 % de vitesse d'attaque. Leurs dégâts infligent 1 % de ",
      [
       "brûlure",
       "key"
@@ -11124,7 +11124,7 @@
       "captivent",
       "key"
      ],
-     " les ennemis de manière unique. Ils gagnent de l'amplification des dégâts, augmentée de 1% toutes les 6 sec qu'un ennemi est captivé."
+     " les ennemis de manière unique. Ils gagnent de l'amplification des dégâts, augmentée de 1 % toutes les 6 sec qu'un ennemi est captivé."
     ],
     "en": [
      "Classical champions ",
@@ -11140,7 +11140,7 @@
      "min": 2,
      "text": {
       "fr": [
-       "8% dégâts infligés ; les ennemis captivés infligent 10% de dégâts en moins."
+       "8 % dégâts infligés ; les ennemis captivés infligent 10 % de dégâts en moins."
       ],
       "en": [
        "8% damage dealt; the Captivated deal 10% reduced damage."
@@ -11151,7 +11151,7 @@
      "min": 4,
      "text": {
       "fr": [
-       "20% dégâts infligés ; les ennemis captivés lancent des roses à leur mort, soignant un champion Classique de 8% PV."
+       "20 % dégâts infligés ; les ennemis captivés lancent des roses à leur mort, soignant un champion Classique de 8 % PV."
       ],
       "en": [
        "20% damage dealt; the Captivated throw roses on death, healing a Classical champion for 8% HP"
@@ -11162,7 +11162,7 @@
      "min": 6,
      "text": {
       "fr": [
-       "38% dégâts infligés ; les ennemis captivés ont 15% de chances rejoindre votre banc à leur mort."
+       "38 % dégâts infligés ; les ennemis captivés ont 15 % de chances rejoindre votre banc à leur mort."
       ],
       "en": [
        "38% damage dealt; the Captivated have a 15% chance to join your bench on death."
@@ -11197,7 +11197,7 @@
    "note": null,
    "text": {
     "fr": [
-     "La première fois que votre Zeri la plus puissante inflige des dégâts à un ennemi à chaque combat, des chauves-souris vampiriques volent 8% de dégâts d'attaque à cet ennemi et les rapportent à Zeri."
+     "La première fois que votre Zeri la plus puissante inflige des dégâts à un ennemi à chaque combat, des chauves-souris vampiriques volent 8 % de dégâts d'attaque à cet ennemi et les rapportent à Zeri."
     ],
     "en": [
      "The first time your strongest Zeri damages an enemy each combat, vampiric bats steal 8% Attack Damage from them, bringing it back to her."
@@ -11223,7 +11223,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur gagne 15% de mana bonus, toutes sources confondues. Le porteur gagne un bonus supplémentaire en fonction de son rôle :\nTanks et combattants : gagne 35 d'armure et de résistance magique.\nAutres rôles : gagne 10% de dégâts d'attaque et de puissance."
+     "Le porteur gagne 15 % de mana bonus, toutes sources confondues. Le porteur gagne un bonus supplémentaire en fonction de son rôle :\nTanks et combattants : gagne 35 d'armure et de résistance magique.\nAutres rôles : gagne 10 % de dégâts d'attaque et de puissance."
     ],
     "en": [
      "Gain an additional 15% Mana from all sources. The wearer gains an additional bonus based on their Role:\nTanks and Fighters: Gain 35 Armor and Magic Resistance.\nOther Roles: Gain 10% Attack Damage and Ability Power."
@@ -11257,7 +11257,7 @@
     "fr": [
      "Le porteur gagne ",
      [
-      "30%",
+      "30 %",
       "strong"
      ],
      " de mana bonus, toutes sources confondues. Le porteur gagne un bonus supplémentaire en fonction de son rôle :\nTanks et combattants : gagne ",
@@ -11267,7 +11267,7 @@
      ],
      " d'armure et de résistance magique.\nAutres rôles : gagne ",
      [
-      "35%",
+      "35 %",
       "strong"
      ],
      " de dégâts d'attaque et de puissance."
@@ -11457,7 +11457,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Toutes les 2,5 sec, le porteur vole 3 de résistance magique aux ennemis dans un rayon de 1 hexagone et inflige des dégâts magiques équivalents à 18% de la résistance magique du porteur.\nSi le porteur est également équipé d'une Égide de l'aube, l'effet de cet objet est déclenché toutes les 1,25 sec à la place."
+     "Toutes les 2,5 sec, le porteur vole 3 de résistance magique aux ennemis dans un rayon de 1 hexagone et inflige des dégâts magiques équivalents à 18 % de la résistance magique du porteur.\nSi le porteur est également équipé d'une Égide de l'aube, l'effet de cet objet est déclenché toutes les 1,25 sec à la place."
     ],
     "en": [
      "Every 2.5 seconds, steal 3 Magic Resist from enemies within 1-hex and deal 18% of the holder's Magic Resist as magic damage.\nIf Aegis of Dawn is also equipped, trigger this item's effect every 1.25 seconds instead."
@@ -11517,7 +11517,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur se coiffe d'un chapeau à chaque élimination. Le porteur gagne 1% de dégâts d'attaque et de puissance par chapeau. En cas de mort, le porteur perd 20% de ses chapeaux."
+     "Le porteur se coiffe d'un chapeau à chaque élimination. Le porteur gagne 1 % de dégâts d'attaque et de puissance par chapeau. En cas de mort, le porteur perd 20 % de ses chapeaux."
     ],
     "en": [
      "The holder dons a Hat on each takedown. The holder gains 1% Attack Damage and Ability Power per Hat. On death lose 20% of all Hats."
@@ -11589,7 +11589,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "50% des dégâts qui devraient être infligés au porteur sont à la place subis en 4 sec sous forme de dégâts non mortels."
+     "50 % des dégâts qui devraient être infligés au porteur sont à la place subis en 4 sec sous forme de dégâts non mortels."
     ],
     "en": [
      "50% of the damage the holder receives is instead dealt over 4 seconds as non-lethal damage."
@@ -11629,7 +11629,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Une fois par combat, le porteur se lie au champion allié ayant le plus de PV max. S'il meurt, le porteur gagne 10 de régénération de mana et 40% de puissance.\nLorsque l'allié utilise sa compétence, le porteur gagne 10 de mana. Toutes les 6 sec, le porteur octroie à l'allié un bouclier équivalent à 200% de la puissance du porteur."
+     "Une fois par combat, le porteur se lie au champion allié ayant le plus de PV max. S'il meurt, le porteur gagne 10 de régénération de mana et 40 % de puissance.\nLorsque l'allié utilise sa compétence, le porteur gagne 10 de mana. Toutes les 6 sec, le porteur octroie à l'allié un bouclier équivalent à 200 % de la puissance du porteur."
     ],
     "en": [
      "Once per combat, bind to the highest Max Health allied champion. If they die, gain 10 Mana regen and 40% Ability Power.\nWhen the ally uses their ability, gain 10 Mana. Every 6 seconds, shield the ally for 200% of the holder's Ability Power."
@@ -11693,7 +11693,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Convertit 50% de la valeur des boucliers en PV max à la place."
+     "Convertit 50 % de la valeur des boucliers en PV max à la place."
     ],
     "en": [
      "Shields have 50% of their value converted to max Health instead."
@@ -11725,7 +11725,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur gagne 1% de vitesse d'attaque bonus par PO que vous avez en banque (jusqu'à 30 PO).\nChacune de ses attaques a 6% de chances de vous faire gagner 1 PO."
+     "Le porteur gagne 1 % de vitesse d'attaque bonus par PO que vous avez en banque (jusqu'à 30 PO).\nChacune de ses attaques a 6 % de chances de vous faire gagner 1 PO."
     ],
     "en": [
      "Grant 1% bonus Attack Speed per gold in your bank (up to 30 gold).\nEach attack has a 6% chance to drop 1 gold."
@@ -11753,7 +11753,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les attaques et les compétences du porteur exécutent les ennemis qui ont moins de 12% de leurs PV max. Chaque exécution sur un champion a 25% de chances de générer 1 PO."
+     "Les attaques et les compétences du porteur exécutent les ennemis qui ont moins de 12 % de leurs PV max. Chaque exécution sur un champion a 25 % de chances de générer 1 PO."
     ],
     "en": [
      "Attacks and Abilities execute enemies below 12% of their maximum Health. Executions on champions have a 25% chance to drop 1 gold."
@@ -11785,7 +11785,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les attaques infligent 3% des PV max du porteur en dégâts physiques bonus. Tous les 1% PV manquants, le porteur gagne 1,5% de vitesse d'attaque."
+     "Les attaques infligent 3 % des PV max du porteur en dégâts physiques bonus. Tous les 1 % PV manquants, le porteur gagne 1,5 % de vitesse d'attaque."
     ],
     "en": [
      "Attacks deal 3% of the holder's max Health as bonus physical damage. For every 1% missing Health, gain 1.5% Attack Speed."
@@ -11817,7 +11817,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Étourdir un ennemi le frappe aussi avec un éclair, lui infligeant des dégâts magiques équivalents à 30% de ses PV max."
+     "Étourdir un ennemi le frappe aussi avec un éclair, lui infligeant des dégâts magiques équivalents à 30 % de ses PV max."
     ],
     "en": [
      "Stunning an enemy causes lightning to strike them, dealing 30% of their max Health as magic damage."
@@ -11857,7 +11857,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Début du combat : si le porteur n'a pas d'allié adjacent, il gagne 500 PV, 15% de dégâts d'attaque et 15% de puissance."
+     "Début du combat : si le porteur n'a pas d'allié adjacent, il gagne 500 PV, 15 % de dégâts d'attaque et 15 % de puissance."
     ],
     "en": [
      "Combat Start: If there are no adjacent allies, gain 500 Health, 15% Attack Damage, and 15% Ability Power."
@@ -11974,7 +11974,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Toutes les 3 sec, l'allié qui a le pourcentage de PV le plus bas gagne pendant 5 sec un bouclier équivalent à 70% de l'armure et de la résistance magique combinées du porteur.\nÀ la mort du porteur, tous les alliés gagnent ce bouclier."
+     "Toutes les 3 sec, l'allié qui a le pourcentage de PV le plus bas gagne pendant 5 sec un bouclier équivalent à 70 % de l'armure et de la résistance magique combinées du porteur.\nÀ la mort du porteur, tous les alliés gagnent ce bouclier."
     ],
     "en": [
      "Every 3 seconds, Shield the lowest percent Health ally for 70% of the holder’s combined Armor and Magic Resist for 5 seconds.\nOn death, grant this Shield to all allies."
@@ -12006,7 +12006,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "100% des dégâts excédentaires plus 130 sont infligés sous forme de dégâts magiques aux deux ennemis les plus proches de sa cible."
+     "100 % des dégâts excédentaires plus 130 sont infligés sous forme de dégâts magiques aux deux ennemis les plus proches de sa cible."
     ],
     "en": [
      "100% of overkill damage plus 130 is dealt as magic damage to the two enemies nearest the target."
@@ -12138,7 +12138,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les attaques du champion octroient 4% de vitesse d'attaque cumulable. Toutes les 3 attaques octroient 2% de dégâts d'attaque et 2% de puissance."
+     "Les attaques du champion octroient 4 % de vitesse d'attaque cumulable. Toutes les 3 attaques octroient 2 % de dégâts d'attaque et 2 % de puissance."
     ],
     "en": [
      "Attacks grant 4% stacking Attack Speed. Every 3 attacks also grant 2% Attack Damage and 2% Ability Power."
@@ -12282,7 +12282,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Toutes les 3 attaques, le porteur inflige 15 + des dégâts magiques équivalents à 35% de la puissance du porteur à 6 ennemis."
+     "Toutes les 3 attaques, le porteur inflige 15 + des dégâts magiques équivalents à 35 % de la puissance du porteur à 6 ennemis."
     ],
     "en": [
      "Every 3rd attack deals 15 + 35% of the holder's Ability Power as additional magic damage to 6 enemies."
@@ -12314,7 +12314,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "La vitesse de déplacement du porteur est réduite de manière drastique.\nLe porteur gagne 15% de PV max, il devient inarrêtable et attire la cible actuelle à portée de mêlée."
+     "La vitesse de déplacement du porteur est réduite de manière drastique.\nLe porteur gagne 15 % de PV max, il devient inarrêtable et attire la cible actuelle à portée de mêlée."
     ],
     "en": [
      "The holder's Move Speed is drastically reduced.\nGain 15% max Health, become unstoppable, and pull the current target into melee range."
@@ -12342,7 +12342,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les attaques infligent 2% des PV max du porteur plus 4% de ses dégâts d'attaque sous forme de dégâts physiques bonus à la cible et aux ennemis adjacents."
+     "Les attaques infligent 2 % des PV max du porteur plus 4 % de ses dégâts d'attaque sous forme de dégâts physiques bonus à la cible et aux ennemis adjacents."
     ],
     "en": [
      "Attacks deal 2% of the holder's max Health plus 4% of their Attack Damage as bonus physical damage to the target and adjacent enemies."
@@ -12378,7 +12378,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur stocke 30% de PV max plus 2,5% par seconde. Lorsque le porteur meurt, il inflige des dégâts magiques en fonction des PV stockés, répartis entre les ennemis dans un rayon de 4 hexagones."
+     "Le porteur stocke 30 % de PV max plus 2,5 % par seconde. Lorsque le porteur meurt, il inflige des dégâts magiques en fonction des PV stockés, répartis entre les ennemis dans un rayon de 4 hexagones."
     ],
     "en": [
      "Store 30% max Health plus 2.5% more every second. On death, unleash the stored Health as magic damage split between enemies within 4 hexes."
@@ -12406,7 +12406,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les attaques du porteur infligent 25+ pts de dégâts magiques bonus.\nLe porteur récupère des PV équivalents à 25 % de tous les dégâts magiques qu'il inflige."
+     "Les attaques du porteur infligent 25+ pts de dégâts magiques bonus.\nLe porteur récupère des PV équivalents à 25 % de tous les dégâts magiques qu'il inflige."
     ],
     "en": [
      "Attacks deal 25+ bonus magic damage.\nHeals the holder for 25% of all magic damage dealt."
@@ -12446,7 +12446,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Une fois par combat, quand le porteur tombe à 40% de ses PV, il devient invulnérable, impossible à arrêter et impossible à cibler pendant 3 sec."
+     "Une fois par combat, quand le porteur tombe à 40 % de ses PV, il devient invulnérable, impossible à arrêter et impossible à cibler pendant 3 sec."
     ],
     "en": [
      "Once per combat at 40% Health, become invulnerable, unstoppable, and untargetable for 3 seconds."
@@ -12508,7 +12508,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Une fois par combat, quand le porteur tombe sous 50% de ses PV, il gagne un bouclier de 25% de ses PV max. Après l'activation de cet effet, le porteur gagne 15% d'omnivampirisme pour le reste du combat."
+     "Une fois par combat, quand le porteur tombe sous 50 % de ses PV, il gagne un bouclier de 25 % de ses PV max. Après l'activation de cet effet, le porteur gagne 15 % d'omnivampirisme pour le reste du combat."
     ],
     "en": [
      "Once per combat at 50% Health, gain a 25% max Health Shield. After this effect triggers gain 15% Omnivamp for the rest of combat."
@@ -12548,14 +12548,14 @@
    "trait": null,
    "text": {
     "fr": [
-     "Une fois par combat, quand le porteur tombe sous 50% de ses PV, il gagne un bouclier de ",
+     "Une fois par combat, quand le porteur tombe sous 50 % de ses PV, il gagne un bouclier de ",
      [
-      "50%",
+      "50 %",
       "strong"
      ],
      " de ses PV max. Après l'activation de cet effet, le porteur gagne ",
      [
-      "30%",
+      "30 %",
       "strong"
      ],
      " d'omnivampirisme pour le reste du combat."
@@ -12704,7 +12704,7 @@
    "trait": "DA_Bodyguard19",
    "text": {
     "fr": [
-     "Le porteur devient aussi un Garde du corps.\nIl gagne des dégâts d'attaque équivalents à 20% de son total d'armure et de la puissance équivalente à 20% de son total de résistance magique."
+     "Le porteur devient aussi un Garde du corps.\nIl gagne des dégâts d'attaque équivalents à 20 % de son total d'armure et de la puissance équivalente à 20 % de son total de résistance magique."
     ],
     "en": [
      "The holder gains the Bodyguard trait.\nGain Attack Damage equal to 20% of total Armor and Ability Power equal to 20% of total Magic Resist."
@@ -12739,7 +12739,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur gagne 6% de PV max.\nLes attaques lui infligent 5% de dégâts en moins. Quand le porteur est touché par une attaque, il inflige ",
+     "Le porteur gagne 6 % de PV max.\nLes attaques lui infligent 5 % de dégâts en moins. Quand le porteur est touché par une attaque, il inflige ",
      [
       "100",
       "magic"
@@ -12789,12 +12789,12 @@
     "fr": [
      "Le porteur gagne ",
      [
-      "12%",
+      "12 %",
       "strong"
      ],
      " de PV max.\nLes attaques lui infligent ",
      [
-      "10%",
+      "10 %",
       "strong"
      ],
      " de dégâts en moins. Quand le porteur est touché par une attaque, il inflige ",
@@ -12845,7 +12845,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Octroie 25% de puissance et 1 de régénération de mana au porteur et aux alliés dans un rayon de 2 hexagones sur la même rangée."
+     "Octroie 25 % de puissance et 1 de régénération de mana au porteur et aux alliés dans un rayon de 2 hexagones sur la même rangée."
     ],
     "en": [
      "Grant 25% Ability Power and 1 Mana Regen to the holder and allies within 2 hexes in the same row."
@@ -12873,7 +12873,7 @@
    "trait": "DA_Choreographer19",
    "text": {
     "fr": [
-     "Le porteur obtient le type Chorégraphe ainsi qu'un bonus supplémentaire selon qu'il est placé sur les 2 premières ou les 2 dernières rangées.\nÀ l'avant : soins et boucliers augmentés de 25%.\nÀ l'arrière : 20% de vitesse d'attaque et de déplacement bonus."
+     "Le porteur obtient le type Chorégraphe ainsi qu'un bonus supplémentaire selon qu'il est placé sur les 2 premières ou les 2 dernières rangées.\nÀ l'avant : soins et boucliers augmentés de 25 %.\nÀ l'arrière : 20 % de vitesse d'attaque et de déplacement bonus."
     ],
     "en": [
      "The holder gains the Choreographer trait and an additional bonus based on if they're placed in the front 2 rows or back 2 rows.\nFront: 25% increased healing and shielding.\nBack: 20% Attack Speed and additional movement speed."
@@ -13200,7 +13200,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Début du combat : le porteur gagne un bouclier de 20 % de ses PV max pendant 8 sec.\nTous les soins et boucliers reçus par le porteur sont augmentés de 20%."
+     "Début du combat : le porteur gagne un bouclier de 20 % de ses PV max pendant 8 sec.\nTous les soins et boucliers reçus par le porteur sont augmentés de 20 %."
     ],
     "en": [
      "Combat start: Gain a 20% max Health Shield for 8 seconds.\nAll healing and shielding applied to the holder is increased by 20%."
@@ -13243,7 +13243,7 @@
      ],
      " de ses PV max pendant 8 sec.\nTous les soins et boucliers reçus par le porteur sont augmentés de ",
      [
-      "50%",
+      "50 %",
       "strong"
      ],
      "."
@@ -13295,7 +13295,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur gagne 15% de dégâts d'attaque bonus provenant de toutes les sources."
+     "Le porteur gagne 15 % de dégâts d'attaque bonus provenant de toutes les sources."
     ],
     "en": [
      "Gain 15% additional Attack Damage from all sources."
@@ -13325,7 +13325,7 @@
     "fr": [
      "Le porteur gagne ",
      [
-      "30%",
+      "30 %",
       "strong"
      ],
      " de dégâts d'attaque bonus provenant de toutes les sources."
@@ -13403,7 +13403,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Ce champion gagne 9% de PV max. Toutes les 2 sec, il récupère 2,5% de PV max."
+     "Ce champion gagne 9 % de PV max. Toutes les 2 sec, il récupère 2,5 % de PV max."
     ],
     "en": [
      "Gain 9% max Health. Every 2 seconds, heal 2.5% max Health."
@@ -13433,12 +13433,12 @@
     "fr": [
      "Le porteur gagne ",
      [
-      "28%",
+      "28 %",
       "strong"
      ],
      " PV max.\nToutes les 2 sec, il récupère ",
      [
-      "5%",
+      "5 %",
       "strong"
      ],
      " de ses PV max."
@@ -13482,7 +13482,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Quand le porteur tombe à 40% de ses PV, il devient brièvement impossible à cibler, dissipe les effets négatifs qui l'affectent et récupère 15% de ses PV manquants."
+     "Quand le porteur tombe à 40 % de ses PV, il devient brièvement impossible à cibler, dissipe les effets négatifs qui l'affectent et récupère 15 % de ses PV manquants."
     ],
     "en": [
      "At 40% Health, briefly become untargetable, shed negative effects, and heal 15% missing health."
@@ -13522,7 +13522,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Quand le porteur tombe à 40% de ses PV, il devient brièvement impossible à cibler, dissipe les effets négatifs qui l'affectent et ",
+     "Quand le porteur tombe à 40 % de ses PV, il devient brièvement impossible à cibler, dissipe les effets négatifs qui l'affectent et ",
      [
       "récupère tous ses PV manquants",
       "strong"
@@ -13575,7 +13575,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur applique 30 % de ",
+     "Le porteur applique 30 % de ",
      [
       "scission",
       "key"
@@ -13617,7 +13617,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur applique 30 % de ",
+     "Le porteur applique 30 % de ",
      [
       "scission",
       "key"
@@ -13697,7 +13697,7 @@
    "trait": "DA_Frontman19",
    "text": {
     "fr": [
-     "Le porteur devient aussi une Tête d'affiche.\nToutes les 5 sec, sa prochaine attaque inflige 12% de ses PV max sous forme de dégâts magiques."
+     "Le porteur devient aussi une Tête d'affiche.\nToutes les 5 sec, sa prochaine attaque inflige 12 % de ses PV max sous forme de dégâts magiques."
     ],
     "en": [
      "The holder gains the Frontman trait.\nEvery 5 seconds, the next attack deals 12% of the holder's max Health as magic damage."
@@ -13823,7 +13823,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur gagne 15% d'amplification des dégâts bonus contre les tanks."
+     "Le porteur gagne 15 % d'amplification des dégâts bonus contre les tanks."
     ],
     "en": [
      "Gain 15% additional Damage Amp against Tanks."
@@ -13861,7 +13861,7 @@
     "fr": [
      "Le porteur gagne ",
      [
-      "30%",
+      "30 %",
       "strong"
      ],
      " d'amplification des dégâts bonus contre les tanks."
@@ -13908,7 +13908,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur gagne 7 % de vitesse d'attaque cumulable toutes les secondes."
+     "Le porteur gagne 7 % de vitesse d'attaque cumulable toutes les secondes."
     ],
     "en": [
      "Gain 7% stacking Attack Speed every second."
@@ -13942,7 +13942,7 @@
     "fr": [
      "Le porteur gagne ",
      [
-      "16 %",
+      "16 %",
       "strong"
      ],
      " de vitesse d'attaque cumulable toutes les secondes."
@@ -13985,7 +13985,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur gagne 2 effets :\n• 18% de dégâts d'attaque et 18% de puissance.\n• 12% d'omnivampirisme.\nQuand il a plus de 50% de ses PV, ces dégâts d'attaque et cette puissance sont doublés. Quand il a moins de 50% de ses PV, l'omnivampirisme est doublé."
+     "Le porteur gagne 2 effets :\n• 18 % de dégâts d'attaque et 18 % de puissance.\n• 12 % d'omnivampirisme.\nQuand il a plus de 50 % de ses PV, ces dégâts d'attaque et cette puissance sont doublés. Quand il a moins de 50 % de ses PV, l'omnivampirisme est doublé."
     ],
     "en": [
      "Gain 2 effects:\n• 18% Attack Damage and 18% Ability Power.\n• 12% Omnivamp.\nWhile above 50% health, double the Attack Damage and Ability Power. While below 50% Health, double the Omnivamp."
@@ -14031,20 +14031,20 @@
     "fr": [
      "Le porteur gagne 2 effets :\n• ",
      [
-      "35%",
+      "35 %",
       "strong"
      ],
      " de dégâts d'attaque et ",
      [
-      "35%",
+      "35 %",
       "strong"
      ],
      " de puissance.\n• ",
      [
-      "25%",
+      "25 %",
       "strong"
      ],
-     " d'omnivampirisme.\nQuand il a plus de 50% de ses PV, ces dégâts d'attaque et cette puissance sont doublés. Quand il a moins de 50% de ses PV, l'omnivampirisme est doublé."
+     " d'omnivampirisme.\nQuand il a plus de 50 % de ses PV, ces dégâts d'attaque et cette puissance sont doublés. Quand il a moins de 50 % de ses PV, l'omnivampirisme est doublé."
     ],
     "en": [
      "Gain 2 effects:\n• ",
@@ -14106,7 +14106,7 @@
    "trait": "DA_Heartsteel19",
    "text": {
     "fr": [
-     "Le porteur obtient le type HEARTSTEEL.\nEffet de favori : il obtient 125% de chaque bonus HEARTSTEEL."
+     "Le porteur obtient le type HEARTSTEEL.\nEffet de favori : il obtient 125 % de chaque bonus HEARTSTEEL."
     ],
     "en": [
      "The holder gains the Heartsteel trait.\nBias Effect: Gain 125% of every Heartsteel bonus."
@@ -14169,7 +14169,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Vous gagnez immédiatement un montant d'XP égal à 20% de vos PV de Tacticien. ",
+     "Vous gagnez immédiatement un montant d'XP égal à 20 % de vos PV de Tacticien. ",
      [
       "La Bête qui dévore toute chanson",
       "key"
@@ -14275,7 +14275,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur rend des PV équivalents à 20% des dégâts qu'il inflige à l'allié qui a le pourcentage de PV le plus bas."
+     "Le porteur rend des PV équivalents à 20 % des dégâts qu'il inflige à l'allié qui a le pourcentage de PV le plus bas."
     ],
     "en": [
      "Heal the lowest percent Health ally for 20% of damage dealt."
@@ -14317,7 +14317,7 @@
     "fr": [
      "Le porteur rend des PV équivalents à ",
      [
-      "40%",
+      "40 %",
       "strong"
      ],
      " des dégâts qu'il inflige à l'allié qui a le pourcentage de PV le plus bas."
@@ -14521,12 +14521,12 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur applique 30% de ",
+     "Le porteur applique 30 % de ",
      [
       "scission magique",
       "key"
      ],
-     " sur les ennemis dans un rayon de 2 hexagones. Quand les ennemis lancent une compétence, le porteur leur inflige des dégâts magiques équivalents à 150% du mana dépensé."
+     " sur les ennemis dans un rayon de 2 hexagones. Quand les ennemis lancent une compétence, le porteur leur inflige des dégâts magiques équivalents à 150 % du mana dépensé."
     ],
     "en": [
      "30% ",
@@ -14629,7 +14629,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "À utiliser sur une unité Ionic Spark pour lui conférer 50% de puissance."
+     "À utiliser sur une unité Ionic Spark pour lui conférer 50 % de puissance."
     ],
     "en": [
      "Use on an Ionic Spark unit to give them 50% Ability Power."
@@ -14652,7 +14652,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "À utiliser sur une unité Ionic Spark pour lui octroyer 50% de vitesse d'attaque."
+     "À utiliser sur une unité Ionic Spark pour lui octroyer 50 % de vitesse d'attaque."
     ],
     "en": [
      "Use on an Ionic Spark unit to give them 50% Attack Speed."
@@ -14675,7 +14675,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "À utiliser sur une unité Ionic Spark pour lui conférer 50% de chances de coup critique."
+     "À utiliser sur une unité Ionic Spark pour lui conférer 50 % de chances de coup critique."
     ],
     "en": [
      "Use on an Ionic Spark unit to give them 50% Critical Strike Chance."
@@ -14698,7 +14698,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "À utiliser sur une unité Ionic Spark pour lui octroyer 50% de PV max."
+     "À utiliser sur une unité Ionic Spark pour lui octroyer 50 % de PV max."
     ],
     "en": [
      "Use on an Ionic Spark unit to give them 50% max Health."
@@ -14767,7 +14767,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "À utiliser sur un champion Ionic Spark pour lui octoyer 15% de dégâts d'attaque."
+     "À utiliser sur un champion Ionic Spark pour lui octoyer 15 % de dégâts d'attaque."
     ],
     "en": [
      "Use on an Ionic Spark champion to give them 15% Attack Damage."
@@ -14790,7 +14790,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "À utiliser sur un champion Ionic Spark pour lui octroyer 15% de puissance."
+     "À utiliser sur un champion Ionic Spark pour lui octroyer 15 % de puissance."
     ],
     "en": [
      "Use on an Ionic Spark champion to give them 15% Ability Power."
@@ -14813,7 +14813,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "À utiliser sur un champion Ionic Spark pour lui octroyer 12% de vitesse d'attaque."
+     "À utiliser sur un champion Ionic Spark pour lui octroyer 12 % de vitesse d'attaque."
     ],
     "en": [
      "Use on an Ionic Spark champion to give them 12% Attack Speed."
@@ -14836,7 +14836,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "À utiliser sur un champion Ionic Spark pour lui octroyer 10% de chances de coup critique."
+     "À utiliser sur un champion Ionic Spark pour lui octroyer 10 % de chances de coup critique."
     ],
     "en": [
      "Use on an Ionic Spark champion to give them 10% Critical Strike Chance."
@@ -14859,7 +14859,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "À utiliser sur un champion Ionic Spark pour lui octroyer 15% de PV max."
+     "À utiliser sur un champion Ionic Spark pour lui octroyer 15 % de PV max."
     ],
     "en": [
      "Use on an Ionic Spark champion to give them 15% max Health."
@@ -14882,14 +14882,14 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur applique 30% de ",
+     "Le porteur applique 30 % de ",
      [
       "scission magique",
       "key"
      ],
      " sur les ennemis dans un rayon de 2 hexagones. Quand les ennemis lancent une compétence, le porteur leur inflige des dégâts magiques équivalents à ",
      [
-      "300%",
+      "300 %",
       "strong"
      ],
      " du mana dépensé."
@@ -14938,7 +14938,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Après 22 sec, ce champion gagne 100% de PV max, 12 de régénération de mana et 120% d'amplification des dégâts jusqu'à la fin du combat."
+     "Après 22 sec, ce champion gagne 100 % de PV max, 12 de régénération de mana et 120 % d'amplification des dégâts jusqu'à la fin du combat."
     ],
     "en": [
      "After 22 seconds gain 100% max Health, 12 Mana Regen, and 120% Damage Amp for the rest of combat."
@@ -15093,7 +15093,7 @@
    "trait": "DA_Juggernaut19",
    "text": {
     "fr": [
-     "Le porteur devient aussi un Colosse et devient inarrêtable.\nIl gagne également 5% d'amplification des dégâts par tranche de 1000 PV max."
+     "Le porteur devient aussi un Colosse et devient inarrêtable.\nIl gagne également 5 % d'amplification des dégâts par tranche de 1000 PV max."
     ],
     "en": [
      "The holder gains the Juggernaut trait and becomes unstoppable.\nThey also gain 5% Damage Amp per 1,000 max Health."
@@ -15186,7 +15186,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les attaques du porteur lui octroient 3,5 % de dégâts d'attaque cumulable, jusqu'à 15 attaques. Après 15 attaques, le porteur gagne 15% de vitesse d'attaque."
+     "Les attaques du porteur lui octroient 3,5 % de dégâts d'attaque cumulable, jusqu'à 15 attaques. Après 15 attaques, le porteur gagne 15 % de vitesse d'attaque."
     ],
     "en": [
      "Attacks grant 3.5% stacking Attack Damage, up to 15 attacks. After 15 attacks, gain 15% Attack Speed."
@@ -15224,12 +15224,12 @@
     "fr": [
      "Les attaques du porteur lui octroient ",
      [
-      "7 %",
+      "7 %",
       "strong"
      ],
      " de dégâts d'attaque cumulable, jusqu'à 15 attaques. Après 15 attaques, le porteur gagne ",
      [
-      "30%",
+      "30 %",
       "strong"
      ],
      " de vitesse d'attaque."
@@ -15281,7 +15281,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les attaques et les compétences infligent 30 % de ",
+     "Les attaques et les compétences infligent 30 % de ",
      [
       "scission",
       "key"
@@ -15327,7 +15327,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les dégâts des attaques et des compétences infligent 30 % de ",
+     "Les dégâts des attaques et des compétences infligent 30 % de ",
      [
       "scission",
       "key"
@@ -15432,12 +15432,12 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les attaques et les compétences du porteur appliquent 1 % de ",
+     "Les attaques et les compétences du porteur appliquent 1 % de ",
      [
       "brûlure",
       "key"
      ],
-     " et 33 % d'",
+     " et 33 % d'",
      [
       "hémorragie",
       "key"
@@ -15490,10 +15490,10 @@
     "fr": [
      "Les attaques et les compétences du porteur appliquent ",
      [
-      "2 %",
+      "2 %",
       "strong"
      ],
-     " de brûlure et 33 % d'hémorragie sur les ennemis pendant 10 sec."
+     " de brûlure et 33 % d'hémorragie sur les ennemis pendant 10 sec."
     ],
     "en": [
      "Attacks and Abilities deal ",
@@ -15537,7 +15537,7 @@
    "trait": "DA_Mosher19",
    "text": {
     "fr": [
-     "Le porteur obtient le type Bourreau.\nIl inflige jusqu'à 40% de dégâts bonus aux ennemis en fonction de leurs PV manquants."
+     "Le porteur obtient le type Bourreau.\nIl inflige jusqu'à 40 % de dégâts bonus aux ennemis en fonction de leurs PV manquants."
     ],
     "en": [
      "The holder gains the Slayer trait.\nDeal up to 40% more damage to enemies based on their missing Health."
@@ -15776,7 +15776,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Début du combat : le porteur gagne 20 pts de mana.\nQuand le porteur tombe à 40% de PV, il gagne 15 pts de mana et un bouclier de 20% de ses PV max."
+     "Début du combat : le porteur gagne 20 pts de mana.\nQuand le porteur tombe à 40 % de PV, il gagne 15 pts de mana et un bouclier de 20 % de ses PV max."
     ],
     "en": [
      "Combat Start: Gain 20 Mana.\nAt 40% Health, gain 15 Mana and a Shield equal to 20% max Health."
@@ -15821,14 +15821,14 @@
       "40",
       "strong"
      ],
-     " pts de mana.\nQuand le porteur tombe à 40% de PV, il gagne ",
+     " pts de mana.\nQuand le porteur tombe à 40 % de PV, il gagne ",
      [
       "30 pts de mana",
       "strong"
      ],
      " et un bouclier de ",
      [
-      "50% de ses PV max",
+      "50 % de ses PV max",
       "strong"
      ],
      "."
@@ -15898,7 +15898,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur devient inarrêtable pendant les 18 premières secondes du combat.\nLe porteur gagne 3% de vitesse d'attaque cumulable toutes les secondes."
+     "Le porteur devient inarrêtable pendant les 18 premières secondes du combat.\nLe porteur gagne 3 % de vitesse d'attaque cumulable toutes les secondes."
     ],
     "en": [
      "Become Unstoppable for the first 18 seconds of combat.\nGain 3% stacking Attack Speed every second."
@@ -15941,7 +15941,7 @@
      ],
      " premières secondes du combat.\nLe porteur gagne ",
      [
-      "6%",
+      "6 %",
       "strong"
      ],
      " de vitesse d'attaque cumulable toutes les secondes."
@@ -15993,7 +15993,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur gagne 15% de puissance supplémentaire provenant de toutes les sources."
+     "Le porteur gagne 15 % de puissance supplémentaire provenant de toutes les sources."
     ],
     "en": [
      "Gain 15% additional Ability Power from all sources."
@@ -16023,7 +16023,7 @@
     "fr": [
      "Le porteur gagne ",
      [
-      "30%",
+      "30 %",
       "strong"
      ],
      " de puissance supplémentaire provenant de toutes les sources."
@@ -16113,12 +16113,12 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les attaques et les compétences du porteur appliquent 1 % de ",
+     "Les attaques et les compétences du porteur appliquent 1 % de ",
      [
       "brûlure",
       "key"
      ],
-     " et 33 % d'",
+     " et 33 % d'",
      [
       "hémorragie",
       "key"
@@ -16167,7 +16167,7 @@
     "fr": [
      "Les attaques et les compétences du porteur appliquent ",
      [
-      "2 %",
+      "2 %",
       "strong"
      ],
      " de ",
@@ -16175,7 +16175,7 @@
       "brûlure",
       "key"
      ],
-     " et 33 % d'",
+     " et 33 % d'",
      [
       "hémorragie",
       "key"
@@ -16253,7 +16253,7 @@
    "trait": "DA_Renegade19",
    "text": {
     "fr": [
-     "Le porteur devient aussi un Renégat.\nLes coups critiques ont 50% de chances d'infliger 40% de dégâts de coup critique bonus."
+     "Le porteur devient aussi un Renégat.\nLes coups critiques ont 50 % de chances d'infliger 40 % de dégâts de coup critique bonus."
     ],
     "en": [
      "The holder gains the Renegade trait.\nCritical Strikes have a 50% chance to deal 40% bonus Critical Strike Damage."
@@ -16402,7 +16402,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur récupère 2 % de ses PV manquants chaque seconde."
+     "Le porteur récupère 2 % de ses PV manquants chaque seconde."
     ],
     "en": [
      "Regenerate 2% of missing Health each second."
@@ -16436,7 +16436,7 @@
     "fr": [
      "Le porteur récupère ",
      [
-      "4 %",
+      "4 %",
       "strong"
      ],
      " de ses PV manquants chaque seconde."
@@ -16479,7 +16479,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur gagne 5 % de durabilité. Quand le porteur a plus de 50% de ses PV, il gagne à la place 15 % de durabilité."
+     "Le porteur gagne 5 % de durabilité. Quand le porteur a plus de 50 % de ses PV, il gagne à la place 15 % de durabilité."
     ],
     "en": [
      "Gain 5% Durability. While above 50% Health, instead gain 15% Durability."
@@ -16520,12 +16520,12 @@
       "10",
       "strong"
      ],
-     " % de durabilité. Quand le porteur a plus de 50% de ses PV, il gagne à la place ",
+     " % de durabilité. Quand le porteur a plus de 50 % de ses PV, il gagne à la place ",
      [
       "30",
       "strong"
      ],
-     " % de durabilité."
+     " % de durabilité."
     ],
     "en": [
      "Gain ",
@@ -16574,7 +16574,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Lorsqu'il tombe sous 60% de ses PV, le porteur gagne un bouclier de 40% de ses PV max. Ce bouclier se désagrège rapidement en 4 sec."
+     "Lorsqu'il tombe sous 60 % de ses PV, le porteur gagne un bouclier de 40 % de ses PV max. Ce bouclier se désagrège rapidement en 4 sec."
     ],
     "en": [
      "At 60% Health, gain a Shield equal to 40% of the wearer's maximum Health that rapidly decays over 4 seconds."
@@ -16606,9 +16606,9 @@
    "trait": null,
    "text": {
     "fr": [
-     "Lorsqu'il tombe sous 60% de ses PV, le porteur gagne un bouclier de ",
+     "Lorsqu'il tombe sous 60 % de ses PV, le porteur gagne un bouclier de ",
      [
-      "80%",
+      "80 %",
       "strong"
      ],
      " de ses PV max. Ce bouclier se désagrège rapidement en ",
@@ -16661,7 +16661,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les coups critiques octroient 5% d'amplification des dégâts pendant 5 sec, cumulable 4 fois."
+     "Les coups critiques octroient 5 % d'amplification des dégâts pendant 5 sec, cumulable 4 fois."
     ],
     "en": [
      "Critical Strikes grant 5% Damage Amp for 5 seconds, stacking up to 4 times."
@@ -16703,7 +16703,7 @@
     "fr": [
      "Les coups critiques octroient ",
      [
-      "10%",
+      "10 %",
       "strong"
      ],
      " d'amplification des dégâts pendant 5 sec, cumulable 4 fois."
@@ -16754,12 +16754,12 @@
    "trait": null,
    "text": {
     "fr": [
-     "Le porteur gagne 8% de PV max.\nToutes les 2 sec, le porteur applique 1 % de ",
+     "Le porteur gagne 8 % de PV max.\nToutes les 2 sec, le porteur applique 1 % de ",
      [
       "brûlure",
       "key"
      ],
-     " et 33 % d'",
+     " et 33 % d'",
      [
       "hémorragie",
       "key"
@@ -16808,12 +16808,12 @@
     "fr": [
      "Le porteur gagne ",
      [
-      "16%",
+      "16 %",
       "strong"
      ],
      " de PV max.\nToutes les 2 sec, le porteur applique ",
      [
-      "2 %",
+      "2 %",
       "strong"
      ],
      " de ",
@@ -16821,7 +16821,7 @@
       "brûlure",
       "key"
      ],
-     " et 33 % d'",
+     " et 33 % d'",
      [
       "hémorragie",
       "key"
@@ -16912,7 +16912,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "La taille maximale de votre équipe augmente de 1.\n10% de chances de générer 1 PO après 10 sec en combat."
+     "La taille maximale de votre équipe augmente de 1.\n10 % de chances de générer 1 PO après 10 sec en combat."
     ],
     "en": [
      "Your team gains +1 maximum team size.\n10% chance to drop 1 gold after 10 seconds of combat."
@@ -16938,7 +16938,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "La taille maximale de votre équipe augmente de 1.\n10% de chances de générer 1 PO quand vous gagnez un combat."
+     "La taille maximale de votre équipe augmente de 1.\n10 % de chances de générer 1 PO quand vous gagnez un combat."
     ],
     "en": [
      "Your team gains +1 maximum team size.\n10% chance to drop 1 gold when you win combat."
@@ -16964,7 +16964,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "La taille maximale de votre équipe augmente de 1.\n10% de chances de générer 1 PO quand le porteur meurt."
+     "La taille maximale de votre équipe augmente de 1.\n10 % de chances de générer 1 PO quand le porteur meurt."
     ],
     "en": [
      "Your team gains +1 maximum team size.\n10% chance to drop 1 gold when the holder dies."
@@ -17067,7 +17067,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Quand le porteur attaque ou subit des dégâts, il gagne 2% de dégâts d'attaque et de puissance (cumulable jusqu'à 25 fois).\nAu maximum d'effets cumulés, il gagne 15% de PV max et devient inarrêtable."
+     "Quand le porteur attaque ou subit des dégâts, il gagne 2 % de dégâts d'attaque et de puissance (cumulable jusqu'à 25 fois).\nAu maximum d'effets cumulés, il gagne 15 % de PV max et devient inarrêtable."
     ],
     "en": [
      "Gain 2% Attack Damage and Ability Power when attacking or taking damage, stacking up to 25 times.\nAt full stacks, gain 15% max Health and become Unstoppable."
@@ -17099,7 +17099,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Quand le porteur attaque ou subit des dégâts, il gagne 4% de dégâts d'attaque et de puissance (cumulable jusqu'à 25 fois).\nAu maximum d'effets cumulés, il gagne 30% de PV max et devient inarrêtable."
+     "Quand le porteur attaque ou subit des dégâts, il gagne 4 % de dégâts d'attaque et de puissance (cumulable jusqu'à 25 fois).\nAu maximum d'effets cumulés, il gagne 30 % de PV max et devient inarrêtable."
     ],
     "en": [
      "Gain 4% Attack Damage and Ability Power when attacking or taking damage, stacking up to 25 times.\nAt full stacks, gain 30% max Health and become Unstoppable."
@@ -17242,7 +17242,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les attaques et les compétences infligent 30 % de ",
+     "Les attaques et les compétences infligent 30 % de ",
      [
       "scission magique",
       "key"
@@ -17288,7 +17288,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Les dégâts des attaques et des compétences infligent 30 % de ",
+     "Les dégâts des attaques et des compétences infligent 30 % de ",
      [
       "scission magique",
       "key"
@@ -17347,7 +17347,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Ce champion gagne 18% de PV max."
+     "Ce champion gagne 18 % de PV max."
     ],
     "en": [
      "Gain 18% max Health."
@@ -17377,7 +17377,7 @@
     "fr": [
      "Ce champion gagne ",
      [
-      "36%",
+      "36 %",
       "strong"
      ],
      " de PV max."
@@ -17413,7 +17413,7 @@
    "trait": null,
    "text": {
     "fr": [
-     "Octroie 33% de vitesse d'attaque au porteur et aux alliés à moins de 2 hexagones sur la même rangée."
+     "Octroie 33 % de vitesse d'attaque au porteur et aux alliés à moins de 2 hexagones sur la même rangée."
     ],
     "en": [
      "Grant 33% Attack Speed to the holder and allies within 2 hexes in the same row."
@@ -17495,7 +17495,7 @@
    "trait": "DA_Prodigy19",
    "text": {
     "fr": [
-     "Le porteur devient aussi un Prodige.\nÀ chaque lancement, il gagne 1% de PV max par tranche de 15 mana dépensé."
+     "Le porteur devient aussi un Prodige.\nÀ chaque lancement, il gagne 1 % de PV max par tranche de 15 mana dépensé."
     ],
     "en": [
      "The holder gains the Prodigy trait.\nOn cast, gain 1% max Health for every 15 Mana spent."
@@ -17527,7 +17527,7 @@
    "trait": "DA_Manager19",
    "text": {
     "fr": [
-     "Le porteur devient aussi un Manager.\nAu lancement de sa compétence, octroie à l'allié sur l'hexagone projecteur 20% du mana dépensé."
+     "Le porteur devient aussi un Manager.\nAu lancement de sa compétence, octroie à l'allié sur l'hexagone projecteur 20 % du mana dépensé."
     ],
     "en": [
      "The holder gains the Manager trait.\nOn cast, grant the ally in the Spotlight Hex 20% of Mana spent."
@@ -17892,12 +17892,12 @@
   {
    "id": "DA_19_HundredPercentChanceOfSlay",
    "name": {
-    "fr": "100% de chances de carnage",
+    "fr": "100 % de chances de carnage",
     "en": "100% Chance of Slay"
    },
    "text": {
     "fr": [
-     "Vous gagnez une Kai'Sa et une Evelynn. Lorsque votre Kai'Sa la plus puissante attaque, elle et votre Evelynn la plus puissante gagnent 3% de chances de coup critique. À 100 % chances de coup critique, Evelynn exécute les ennemis ayant moins de 12% de leurs PV."
+     "Vous gagnez une Kai'Sa et une Evelynn. Lorsque votre Kai'Sa la plus puissante attaque, elle et votre Evelynn la plus puissante gagnent 3 % de chances de coup critique. À 100 % chances de coup critique, Evelynn exécute les ennemis ayant moins de 12 % de leurs PV."
     ],
     "en": [
      "Gain a Kai'Sa and an Evelynn. When your strongest Kai'Sa attacks, she and your strongest Evelynn gain 3% Critical Strike Chance. At 100% crit chance, Evelynn executes enemies below 12% Health."
@@ -18355,7 +18355,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 40 PV et 3 % de vitesse d'attaque par champion déverrouillable unique déployé."
+     "Votre équipe gagne 40 PV et 3 % de vitesse d'attaque par champion déverrouillable unique déployé."
     ],
     "en": [
      "Your team gains 40 Health and 3% Attack Speed per unique unlockable champion fielded."
@@ -18677,7 +18677,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez une Pistolame Hextech. Le soin des alliés de vos Pistolames est désormais accordé à une seconde cible avec 75% d'efficacité."
+     "Vous gagnez une Pistolame Hextech. Le soin des alliés de vos Pistolames est désormais accordé à une seconde cible avec 75 % d'efficacité."
     ],
     "en": [
      "Gain a Hextech Gunblade. Your Gunblades' ally heal is now granted to a second target at 75% effectiveness."
@@ -18715,7 +18715,7 @@
    },
    "text": {
     "fr": [
-     "Après 12 sec de combat, votre équipe gagne 35% % d'amplification des dégâts."
+     "Après 12 sec de combat, votre équipe gagne 35 % % d'amplification des dégâts."
     ],
     "en": [
      "After 12 seconds of combat, your team gains 35% Damage Amp."
@@ -18734,7 +18734,7 @@
    },
    "text": {
     "fr": [
-     "Tous les favoris HEARTSTEEL sont augmentés de 150% par vos bonus actifs de HEARTSTEEL. Vous gagnez un Sett, un Kayn et un Ezreal."
+     "Tous les favoris HEARTSTEEL sont augmentés de 150 % par vos bonus actifs de HEARTSTEEL. Vous gagnez un Sett, un Kayn et un Ezreal."
     ],
     "en": [
      "Your Heartsteel Biases gain 150% more of all active Heartsteel bonuses. Gain a Sett, a Kayn, and an Ezreal."
@@ -18755,7 +18755,7 @@
    },
    "text": {
     "fr": [
-     "Lorsque vous déployez 3 champions HEARTSTEEL ou moins, vous augmentez leurs bonus de 140%. Vous gagnez un Sett et un Ezreal."
+     "Lorsque vous déployez 3 champions HEARTSTEEL ou moins, vous augmentez leurs bonus de 140 %. Vous gagnez un Sett et un Ezreal."
     ],
     "en": [
      "When you field 3 or fewer Heartsteel champions, increase their bonuses by 140%. Gain a Sett and an Ezreal."
@@ -18776,7 +18776,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un Emblème de Manager et une Leona. Lorsque les champions reçoivent des bonus de Manager, vous avez 50% de chances de gagner 1 PO.\nAprès avoir gagné 35 PO grâce au type Manager, vous gagnez un Dr. Mundo et une Armure de Warmog."
+     "Vous gagnez un Emblème de Manager et une Leona. Lorsque les champions reçoivent des bonus de Manager, vous avez 50 % de chances de gagner 1 PO.\nAprès avoir gagné 35 PO grâce au type Manager, vous gagnez un Dr. Mundo et une Armure de Warmog."
     ],
     "en": [
      "Gain a Manager Emblem and a Leona. When champions gain bonuses from Manager there is a 50% chance to gain 1 gold.\nAfter collecting 35 gold from the Manager trait, gain a Dr. Mundo and a Warmog's Armor."
@@ -18797,7 +18797,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un Emblème de Manager et une Leona. Lorsque les champions reçoivent des bonus de Manager, vous avez 50% de chances de gagner 1 PO.\nAprès avoir gagné 20 PO grâce au type Manager, vous gagnez un Dr. Mundo et une Armure de Warmog."
+     "Vous gagnez un Emblème de Manager et une Leona. Lorsque les champions reçoivent des bonus de Manager, vous avez 50 % de chances de gagner 1 PO.\nAprès avoir gagné 20 PO grâce au type Manager, vous gagnez un Dr. Mundo et une Armure de Warmog."
     ],
     "en": [
      "Gain a Manager Emblem and a Leona. When champions gain bonuses from Manager there is a 50% chance to gain 1 gold.\nAfter collecting 20 gold from the Manager trait, gain a Dr. Mundo and a Warmog's Armor."
@@ -18818,7 +18818,7 @@
    },
    "text": {
     "fr": [
-     "Gagnez 2 hexagones de Manager bonus. Les Managers placés sur des hexagones de Manager gagnent 10% de PV max et bénéficient de 50% supplémentaires des bonus d'hexagone. Dans 4 manches, gagnez une Leona et 2 champions Prodige."
+     "Gagnez 2 hexagones de Manager bonus. Les Managers placés sur des hexagones de Manager gagnent 10 % de PV max et bénéficient de 50 % supplémentaires des bonus d'hexagone. Dans 4 manches, gagnez une Leona et 2 champions Prodige."
     ],
     "en": [
      "Gain 2 additional Manager hexes. Managers placed in Manager hexes gain 10% max Health and an additional 50% of hex bonuses. In 4 rounds gain a Leona and 2 Prodigy champions."
@@ -18837,7 +18837,7 @@
    },
    "text": {
     "fr": [
-     "Gagnez 2 hexagones de Manager bonus. Les Managers placés sur des hexagones de Manager gagnent 10% de PV max et bénéficient de 50% supplémentaires des bonus d'hexagone. Gagnez une Leona et 2 champions Prodige."
+     "Gagnez 2 hexagones de Manager bonus. Les Managers placés sur des hexagones de Manager gagnent 10 % de PV max et bénéficient de 50 % supplémentaires des bonus d'hexagone. Gagnez une Leona et 2 champions Prodige."
     ],
     "en": [
      "Gain 2 additional Manager hexes. Managers placed in Manager hexes gain 10% max Health and an additional 50% of hex bonuses. Gain a Leona and 2 Prodigy champions."
@@ -18989,7 +18989,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un objet de tank aléatoire. Après 8 sec de combat, votre équipe gagne 4% de dégâts d'attaque et de puissance bonus par seconde jusqu'à la fin du combat."
+     "Vous gagnez un objet de tank aléatoire. Après 8 sec de combat, votre équipe gagne 4 % de dégâts d'attaque et de puissance bonus par seconde jusqu'à la fin du combat."
     ],
     "en": [
      "Gain a random Tank item. After 8 seconds of combat, your team gains 4% bonus Attack Damage and Ability Power every second for the rest of combat."
@@ -19008,7 +19008,7 @@
    },
    "text": {
     "fr": [
-     "Si vous avez 2 groupes actifs ou plus, votre équipe gagne 18% de dégâts d'attaque et de puissance."
+     "Si vous avez 2 groupes actifs ou plus, votre équipe gagne 18 % de dégâts d'attaque et de puissance."
     ],
     "en": [
      "If you have 2 or more active Bands, your team gains 18% Attack Damage and Ability Power."
@@ -19160,7 +19160,7 @@
    },
    "text": {
     "fr": [
-     "Chaque fois que vous ouvrez un orbe de butin, vous avez 35% de chances d'obtenir un orbe de butin gris. Vous gagnez 1 orbes de butin gris."
+     "Chaque fois que vous ouvrez un orbe de butin, vous avez 35 % de chances d'obtenir un orbe de butin gris. Vous gagnez 1 orbes de butin gris."
     ],
     "en": [
      "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 1 gray loot orbs."
@@ -19179,7 +19179,7 @@
    },
    "text": {
     "fr": [
-     "Chaque fois que vous ouvrez un orbe de butin, vous avez 35% de chances d'obtenir un orbe de butin gris. Vous gagnez 2 orbes de butin gris."
+     "Chaque fois que vous ouvrez un orbe de butin, vous avez 35 % de chances d'obtenir un orbe de butin gris. Vous gagnez 2 orbes de butin gris."
     ],
     "en": [
      "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 2 gray loot orbs."
@@ -19445,7 +19445,7 @@
    },
    "text": {
     "fr": [
-     "Vous emmagasinez un montant de PO équivalent aux intérêts que vous gagnez. À la manche 3-3, vous gagnez un montant de PO égal à 100% des PO emmagasinées. Vous gagnez immédiatement 1 PO."
+     "Vous emmagasinez un montant de PO équivalent aux intérêts que vous gagnez. À la manche 3-3, vous gagnez un montant de PO égal à 100 % des PO emmagasinées. Vous gagnez immédiatement 1 PO."
     ],
     "en": [
      "Store gold equal to the interest you earn. On 3-3, gain gold equal to 100% of the stored gold. Gain 1 gold now."
@@ -19464,7 +19464,7 @@
    },
    "text": {
     "fr": [
-     "Vous emmagasinez un montant de PO équivalent aux intérêts que vous gagnez. À la manche 3-3, vous gagnez un montant de PO égal à 125% des PO emmagasinées. Vous gagnez immédiatement 3 PO."
+     "Vous emmagasinez un montant de PO équivalent aux intérêts que vous gagnez. À la manche 3-3, vous gagnez un montant de PO égal à 125 % des PO emmagasinées. Vous gagnez immédiatement 3 PO."
     ],
     "en": [
      "Store gold equal to the interest you earn. On 3-3, gain gold equal to 125% of the stored gold. Gain 3 gold now."
@@ -19559,7 +19559,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 12% d'omnivampirisme. L'excédent de soins est converti en un bouclier de jusqu'à 200 PV."
+     "Votre équipe gagne 12 % d'omnivampirisme. L'excédent de soins est converti en un bouclier de jusqu'à 200 PV."
     ],
     "en": [
      "Your team gains 12% Omnivamp. Excess healing is converted to a shield up to 200 Health."
@@ -19578,7 +19578,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 18% d'omnivampirisme. L'excédent de soins est converti en un bouclier de jusqu'à 400 PV."
+     "Votre équipe gagne 18 % d'omnivampirisme. L'excédent de soins est converti en un bouclier de jusqu'à 400 PV."
     ],
     "en": [
      "Your team gains 18% Omnivamp. Excess healing is converted to a shield up to 400 Health."
@@ -19597,7 +19597,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 25% d'omnivampirisme. L'excédent de soins est converti en un bouclier de jusqu'à 1000 PV."
+     "Votre équipe gagne 25 % d'omnivampirisme. L'excédent de soins est converti en un bouclier de jusqu'à 1000 PV."
     ],
     "en": [
      "Your team gains 25% Omnivamp. Excess healing is converted to a shield up to 1000 Health."
@@ -19616,7 +19616,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un Calice de puissance, un objet qui confère 25 % de puissance et 1 de régénération de mana au porteur et aux alliés situés dans un rayon de 2 hexagones sur la même rangée."
+     "Vous gagnez un Calice de puissance, un objet qui confère 25 % de puissance et 1 de régénération de mana au porteur et aux alliés situés dans un rayon de 2 hexagones sur la même rangée."
     ],
     "en": [
      "Gain a Chalice of Power, an item which grants 25% Ability Power and 1 Mana Regen to the holder and allies within 2 hexes in the same row."
@@ -19768,7 +19768,7 @@
    },
    "text": {
     "fr": [
-     "Lorsque vous remportez un combat, chaque champion survivant a 5% de chances de générer 1 PO. Ces chances augmentent de 15% pour chaque Chorégraphe déployé sur le plateau. Vous gagnez 2 Chorégraphes."
+     "Lorsque vous remportez un combat, chaque champion survivant a 5 % de chances de générer 1 PO. Ces chances augmentent de 15 % pour chaque Chorégraphe déployé sur le plateau. Vous gagnez 2 Chorégraphes."
     ],
     "en": [
      "When you win combat, each surviving champion has a 5% chance to drop 1 gold. The chance increases by 15% for each Choreographer you're fielding. Gain 2 Choreographers."
@@ -19886,7 +19886,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 4 PV et 0,4% de vitesse d'attaque par PV de Tacticien manquant."
+     "Votre équipe gagne 4 PV et 0,4 % de vitesse d'attaque par PV de Tacticien manquant."
     ],
     "en": [
      "Your team gains 4 Health and 0.4% Attack Speed per missing player Health."
@@ -20019,7 +20019,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez 8 PO. Votre équipe gagne 1% de chances de coup critique."
+     "Vous gagnez 8 PO. Votre équipe gagne 1 % de chances de coup critique."
     ],
     "en": [
      "Gain 8 gold. Your team gains 1% Critical Strike Chance."
@@ -20076,7 +20076,7 @@
    },
    "text": {
     "fr": [
-     "Les champions équipés d'un objet gagnent 100 PV et 15% dégâts d'attaque. Vous gagnez un BF Glaive."
+     "Les champions équipés d'un objet gagnent 100 PV et 15 % dégâts d'attaque. Vous gagnez un BF Glaive."
     ],
     "en": [
      "Your champions holding an item gain 100 Health and 15% Attack Damage. Gain a B.F. Sword."
@@ -20114,7 +20114,7 @@
    },
    "text": {
     "fr": [
-     "Les alliés qui commencent le combat isolés par paires gagnent 3% de durabilité et 5% d'amplification des dégâts."
+     "Les alliés qui commencent le combat isolés par paires gagnent 3 % de durabilité et 5 % d'amplification des dégâts."
     ],
     "en": [
      "Allies that start combat isolated in pairs gain 3% Durability and 5% Damage Amp."
@@ -20133,7 +20133,7 @@
    },
    "text": {
     "fr": [
-     "Les alliés qui commencent le combat isolés par paires gagnent 5% de durabilité et 8% d'amplification des dégâts."
+     "Les alliés qui commencent le combat isolés par paires gagnent 5 % de durabilité et 8 % d'amplification des dégâts."
     ],
     "en": [
      "Allies that start combat isolated in pairs gain 5% Durability and 8% Damage Amp."
@@ -20152,7 +20152,7 @@
    },
    "text": {
     "fr": [
-     "Les alliés qui commencent le combat isolés par paires gagnent 8% de durabilité et 14% d'amplification des dégâts."
+     "Les alliés qui commencent le combat isolés par paires gagnent 8 % de durabilité et 14 % d'amplification des dégâts."
     ],
     "en": [
      "Allies that start combat isolated in pairs gain 8% Durability and 14% Damage Amp."
@@ -20171,7 +20171,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez une Lame funeste. Les Lames funestes gagnent 1% de dégâts d'attaque de manière permanente à chaque fois que leur porteur participe à une élimination."
+     "Vous gagnez une Lame funeste. Les Lames funestes gagnent 1 % de dégâts d'attaque de manière permanente à chaque fois que leur porteur participe à une élimination."
     ],
     "en": [
      "Gain a Deathblade. Deathblades permanently gain 1% Attack Damage whenever their holders score a takedown."
@@ -20190,7 +20190,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez une Coiffe de Rabadon. Les Coiffes de Rabadon octroient 1 de régénération de mana et 1% de puissance de manière permanente à chaque fois que leur porteur participe à une élimination."
+     "Vous gagnez une Coiffe de Rabadon. Les Coiffes de Rabadon octroient 1 de régénération de mana et 1 % de puissance de manière permanente à chaque fois que leur porteur participe à une élimination."
     ],
     "en": [
      "Gain a Rabadon's Deathcap. Rabadon's Deathcaps grant 1 Mana Regen and permanently gain 1% Ability Power whenever their holders score a takedown."
@@ -20251,7 +20251,7 @@
    },
    "text": {
     "fr": [
-     "Si vous avez exactement 2 exemplaires d'un champion sur le plateau, ils gagnent tous les deux 30% de dégâts d'attaque et de puissance, ainsi que 30 d'armure et de résistance magique. Quand vous faites passer une unité à 3 étoiles, vous en gagnez une copie 2 étoiles."
+     "Si vous avez exactement 2 exemplaires d'un champion sur le plateau, ils gagnent tous les deux 30 % de dégâts d'attaque et de puissance, ainsi que 30 d'armure et de résistance magique. Quand vous faites passer une unité à 3 étoiles, vous en gagnez une copie 2 étoiles."
     ],
     "en": [
      "When you field exactly 2 copies of a champion, they both gain 30% Attack Damage and Ability Power and 30 Armor, and Magic Resist. When you 3-star, gain a 2-star copy."
@@ -20270,7 +20270,7 @@
    },
    "text": {
     "fr": [
-     "Vous perdez tous les champions sur votre plateau et sur votre banc. Vous gagnez un Mannequin d'entraînement doté de 75% de leurs PV combinés. Le mannequin gagne 1150 PV par phase. Vous gagnez un champion 2 étoiles à 2 PO non tank aléatoire."
+     "Vous perdez tous les champions sur votre plateau et sur votre banc. Vous gagnez un Mannequin d'entraînement doté de 75 % de leurs PV combinés. Le mannequin gagne 1150 PV par phase. Vous gagnez un champion 2 étoiles à 2 PO non tank aléatoire."
     ],
     "en": [
      "Lose all champions on your board and bench. Gain a Training Dummy with 75% of their combined health. The dummy gains 1150 Health per stage. Gain a random non-tank 2-star 2 cost champion."
@@ -20327,7 +20327,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 3 % de dégâts d'attaque et de puissance. Augmente de 1 % après chaque combat contre un joueur. Le bonus est doublé sur les champions à 1 PO."
+     "Votre équipe gagne 3 % de dégâts d'attaque et de puissance. Augmente de 1 % après chaque combat contre un joueur. Le bonus est doublé sur les champions à 1 PO."
     ],
     "en": [
      "Your team gains 3% Attack Damage & Ability Power. This increases by 1% after each player combat. 1-cost champions gain double."
@@ -20574,7 +20574,7 @@
    },
    "text": {
     "fr": [
-     "Vos combattants et assassins se déplacent plus rapidement et gagnent 10% de vitesse d'attaque. Ces bonus sont doublés lorsqu'ils ont moins de 50% de leurs PV."
+     "Vos combattants et assassins se déplacent plus rapidement et gagnent 10 % de vitesse d'attaque. Ces bonus sont doublés lorsqu'ils ont moins de 50 % de leurs PV."
     ],
     "en": [
      "Your Fighters and Assassins move faster and gain 10% Attack Speed. These bonuses are doubled while below 50% Health."
@@ -20593,7 +20593,7 @@
    },
    "text": {
     "fr": [
-     "Vos combattants et assassins se déplacent plus rapidement et gagnent 18% de vitesse d'attaque. Ces bonus sont doublés lorsqu'ils ont moins de 50% de leurs PV."
+     "Vos combattants et assassins se déplacent plus rapidement et gagnent 18 % de vitesse d'attaque. Ces bonus sont doublés lorsqu'ils ont moins de 50 % de leurs PV."
     ],
     "en": [
      "Your Fighters and Assassins move faster and gain 18% Attack Speed. These bonuses are doubled while below 50% Health."
@@ -20612,7 +20612,7 @@
    },
    "text": {
     "fr": [
-     "Votre champion qui commence le combat au centre de la première rangée gagne 15% d'amplification des dégâts et 25% de PV max."
+     "Votre champion qui commence le combat au centre de la première rangée gagne 15 % d'amplification des dégâts et 25 % de PV max."
     ],
     "en": [
      "Your champion that starts combat in the center of the front row gains 15% Damage Amp and 25% max Health."
@@ -20669,7 +20669,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 10% de dégâts d'attaque. Toutes les 5 sec, elle en gagne 4% de plus."
+     "Votre équipe gagne 10 % de dégâts d'attaque. Toutes les 5 sec, elle en gagne 4 % de plus."
     ],
     "en": [
      "Your team gains 10% Attack Damage. Every 5 seconds, they gain 4% more."
@@ -20802,7 +20802,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe devient grande, les unités gagnent 225 PV et 10% de PV max."
+     "Votre équipe devient grande, les unités gagnent 225 PV et 10 % de PV max."
     ],
     "en": [
      "Your team becomes large, gaining 225 Health and 10% max Health."
@@ -20821,7 +20821,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez 2 champions à 5 PO. Si vous placez au moins un champion à 5 PO sur le plateau, vos champions de 1 à 4 PO gagnent 8% de durabilité."
+     "Vous gagnez 2 champions à 5 PO. Si vous placez au moins un champion à 5 PO sur le plateau, vos champions de 1 à 4 PO gagnent 8 % de durabilité."
     ],
     "en": [
      "Gain two 5-cost champions. If you field at least one 5-cost champion, your 1 to 4-cost champions gain 8% Durability."
@@ -20840,7 +20840,7 @@
    },
    "text": {
     "fr": [
-     "Les alliés commençant le combat sur la dernière rangée commencent avec 80% de leurs PV, mais gagnent 25% d'amplification des dégâts."
+     "Les alliés commençant le combat sur la dernière rangée commencent avec 80 % de leurs PV, mais gagnent 25 % d'amplification des dégâts."
     ],
     "en": [
      "Allies that start combat in the back row begin combat at 80% Health but gain 25% Damage Amp."
@@ -20859,7 +20859,7 @@
    },
    "text": {
     "fr": [
-     "Les alliés commençant le combat sur la dernière rangée commencent avec 80% de leurs PV, mais gagnent 16% d'amplification des dégâts."
+     "Les alliés commençant le combat sur la dernière rangée commencent avec 80 % de leurs PV, mais gagnent 16 % d'amplification des dégâts."
     ],
     "en": [
      "Allies that start combat in the back row begin combat at 80% Health but gain 16% Damage Amp."
@@ -21013,7 +21013,7 @@
    },
    "text": {
     "fr": [
-     "Les champions sans objets ont 45% de chances de générer 1 PO en mourant."
+     "Les champions sans objets ont 45 % de chances de générer 1 PO en mourant."
     ],
     "en": [
      "Champions that aren't holding items have a 45% chance to drop 1 gold on death."
@@ -21262,7 +21262,7 @@
    },
    "text": {
     "fr": [
-     "Les alliés sur les 2 dernières rangées gagnent 11% de puissance et 11% de dégâts d'attaque pour chaque allié placé sur la première rangée au début de combat."
+     "Les alliés sur les 2 dernières rangées gagnent 11 % de puissance et 11 % de dégâts d'attaque pour chaque allié placé sur la première rangée au début de combat."
     ],
     "en": [
      "Allies in your back 2 rows gain 11% Ability Power and 11% Attack Damage for each ally that starts combat in your front row."
@@ -21300,7 +21300,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez immédiatement 5 PO. À la phase 3-7, vous gagnez une Force de l'infini. La Force de l'infini octroie aux alliés sur la même rangée un bouclier de 15% des PV."
+     "Vous gagnez immédiatement 5 PO. À la phase 3-7, vous gagnez une Force de l'infini. La Force de l'infini octroie aux alliés sur la même rangée un bouclier de 15 % des PV."
     ],
     "en": [
      "Gain 5 gold now. On Stage 3-7, gain an Infinity Force. Infinity Force gives allies in the same row a 15% Health shield."
@@ -21416,7 +21416,7 @@
    },
    "text": {
     "fr": [
-     "Toutes les 3 sec, les 3 ennemis ayant le plus de PV subissent des dégâts magiques équivalents à 5% de leurs PV max + 1% pour chaque champion Ionic Spark que vous avez sur le plateau. Vous gagnez une Elise, une Yunara et une Annie."
+     "Toutes les 3 sec, les 3 ennemis ayant le plus de PV subissent des dégâts magiques équivalents à 5 % de leurs PV max + 1 % pour chaque champion Ionic Spark que vous avez sur le plateau. Vous gagnez une Elise, une Yunara et une Annie."
     ],
     "en": [
      "Every 3 seconds, the 3 highest Health enemies take 5% max Health magic damage + 1% for every Ionic Spark champion you have fielded. Gain an Elise, a Yunara, and an Annie."
@@ -21437,7 +21437,7 @@
    },
    "text": {
     "fr": [
-     "Chaque fois que les champions Ionic Spark dépensent collectivement 650 mana, ils gagnent tous un bouclier de 10% de leurs PV max pendant 6 sec. Vous gagnez une Elise, une Yunara et une Annie."
+     "Chaque fois que les champions Ionic Spark dépensent collectivement 650 mana, ils gagnent tous un bouclier de 10 % de leurs PV max pendant 6 sec. Vous gagnez une Elise, une Yunara et une Annie."
     ],
     "en": [
      "Every time Ionic Spark champions collectively spend 650 Mana, they all gain a 10% max Health Shield for 6 seconds. Gain an Elise, a Yunara, and an Annie."
@@ -21496,7 +21496,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un hexagone de championnat dans le coin inférieur droit. Le champion sous le projecteur gagne 15% d'amplification des dégâts et 15% de vitesse d'attaque, et génère 1 PO toutes les 5 éliminations."
+     "Vous gagnez un hexagone de championnat dans le coin inférieur droit. Le champion sous le projecteur gagne 15 % d'amplification des dégâts et 15 % de vitesse d'attaque, et génère 1 PO toutes les 5 éliminations."
     ],
     "en": [
      "Gain a championship hex in the bottom right corner. The champion in it gains 15% Damage Amp and 15% Attack Speed, and drops 1 gold every 5 takedowns."
@@ -21515,7 +21515,7 @@
    },
    "text": {
     "fr": [
-     "Vos champions Jazz gagnent 220% de PV supplémentaires et de l'amplification des dégâts grâce au type Jazz. Vous gagnez un Lucian et un Galio."
+     "Vos champions Jazz gagnent 220 % de PV supplémentaires et de l'amplification des dégâts grâce au type Jazz. Vous gagnez un Lucian et un Galio."
     ],
     "en": [
      "Your Jazz champions gain 220% increased Health and Damage Amp from the Jazz trait. Gain a Lucian and a Galio."
@@ -21563,7 +21563,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 25% de chances de coup critique, 10% de dégâts de coup critique, et ",
+     "Votre équipe gagne 25 % de chances de coup critique, 10 % de dégâts de coup critique, et ",
      [
       "Précision",
       "key"
@@ -21710,7 +21710,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez 2 XP au début des manches de combat contre un joueur. Vos champions à 5 PO gagnent 12% de PV et 12% de vitesse d'attaque."
+     "Vous gagnez 2 XP au début des manches de combat contre un joueur. Vos champions à 5 PO gagnent 12 % de PV et 12 % de vitesse d'attaque."
     ],
     "en": [
      "Gain 2 XP at the start of player combat rounds. Your 5-cost champions gain 12% Health and 12% Attack Speed."
@@ -21767,7 +21767,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un emblème aléatoire. Vos champions à 3 PO et tous les alliés équipés d'un emblème gagnent 150 PV et 12% de vitesse d'attaque."
+     "Vous gagnez un emblème aléatoire. Vos champions à 3 PO et tous les alliés équipés d'un emblème gagnent 150 PV et 12 % de vitesse d'attaque."
     ],
     "en": [
      "Gain a random Emblem. Your 3-cost champions and all allies equipped with an Emblem gain 150 Health and 12% Attack Speed."
@@ -21843,7 +21843,7 @@
    },
    "text": {
     "fr": [
-     "Gants de voleur donnera toujours des objets idéaux à vos champions. Vous gagnez 2 Gants d'entraînement et 4 PO."
+     "Gants de voleur donnera toujours des objets idéaux à vos champions. Vous gagnez 2 Gants d'entraînement et 4 PO."
     ],
     "en": [
      "Thief's Gloves will always give your champions ideal items. Gain 2 Sparring Gloves and 4 gold."
@@ -21900,7 +21900,7 @@
    },
    "text": {
     "fr": [
-     "Chaque allié devient aléatoirement gigantesque ou minuscule.\nLes unités gigantesques gagnent 12% de PV max et 16% de dégâts d'attaque et de puissance. Les unités minuscules gagnent 11% de durabilité et 16% de vitesse d'attaque."
+     "Chaque allié devient aléatoirement gigantesque ou minuscule.\nLes unités gigantesques gagnent 12 % de PV max et 16 % de dégâts d'attaque et de puissance. Les unités minuscules gagnent 11 % de durabilité et 16 % de vitesse d'attaque."
     ],
     "en": [
      "Each ally randomly becomes huge or tiny.\nHuge allies gain 12% max Health and 16% Attack Damage and Ability Power. Tiny allies gain 11% Durability and 16% Attack Speed"
@@ -22147,7 +22147,7 @@
    },
    "text": {
     "fr": [
-     "Les champions qui se battent dans un combat contre un joueur ne peuvent pas être placés sur le banc ni être vendus. Vos champions gagnent 1% PV, et 1% de dégâts d'attaque et de puissance après un combat contre un joueur."
+     "Les champions qui se battent dans un combat contre un joueur ne peuvent pas être placés sur le banc ni être vendus. Vos champions gagnent 1 % PV, et 1 % de dégâts d'attaque et de puissance après un combat contre un joueur."
     ],
     "en": [
      "Champions that fight in player combat cannot be benched or sold. Your champions gain 1% Health, and 1% Attack Damage and Ability Power after player combat."
@@ -22206,7 +22206,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un Mannequin d'entraînement avec 60% de durabilité. Tant qu'il est en vie, tous les dégâts que vos champions devraient subir sont redirigés vers le mannequin."
+     "Vous gagnez un Mannequin d'entraînement avec 60 % de durabilité. Tant qu'il est en vie, tous les dégâts que vos champions devraient subir sont redirigés vers le mannequin."
     ],
     "en": [
      "Gain a Training Dummy with 60% Durability. While it lives, all damage your champions would take is redirected to the dummy."
@@ -22415,7 +22415,7 @@
    },
    "text": {
     "fr": [
-     "Après 12 sec de combat, votre équipe gagne 20% % d'amplification des dégâts."
+     "Après 12 sec de combat, votre équipe gagne 20 % % d'amplification des dégâts."
     ],
     "en": [
      "After 12 seconds of combat, your team gains 20% Damage Amp."
@@ -22531,7 +22531,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 10 d'armure et de résistance magique. Quand vos unités tombent sous 50% de leurs PV, le bonus augmente à 40 jusqu'à la fin du combat."
+     "Votre équipe gagne 10 d'armure et de résistance magique. Quand vos unités tombent sous 50 % de leurs PV, le bonus augmente à 40 jusqu'à la fin du combat."
     ],
     "en": [
      "Your team gains 10 Armor and Magic Resist. After falling below 50% Health, increase this to 40 for the rest of combat."
@@ -22607,7 +22607,7 @@
    },
    "text": {
     "fr": [
-     "Chaque fois que votre boutique est relancée, vous avez 45 % de chances de gagner une relance gratuite."
+     "Chaque fois que votre boutique est relancée, vous avez 45 % de chances de gagner une relance gratuite."
     ],
     "en": [
      "Each time your shop is rerolled you have a 45% chance to gain a free reroll."
@@ -22626,7 +22626,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un Vœu du protecteur. Les Vœux du protecteur octroient à leur porteur 15% de mana supplémentaire de toutes les sources et 175 PV max."
+     "Vous gagnez un Vœu du protecteur. Les Vœux du protecteur octroient à leur porteur 15 % de mana supplémentaire de toutes les sources et 175 PV max."
     ],
     "en": [
      "Gain a Protector's Vow. Protector's Vow grants its holder 15% additional Mana from all sources and 175 max Health."
@@ -22913,7 +22913,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un Bâton de l'archange. Les Bâtons de l'archange confèrent 2 régénération de mana supplémentaire si le porteur possède 110% de puissance ou plus."
+     "Vous gagnez un Bâton de l'archange. Les Bâtons de l'archange confèrent 2 régénération de mana supplémentaire si le porteur possède 110 % de puissance ou plus."
     ],
     "en": [
      "Gain an Archangel's Staff. Archangel's Staff grants 2 additional Mana Regen if its holder has 110% or more Ability Power."
@@ -23179,7 +23179,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un Lithoplastron de gargouille. Les alliés portant un Lithoplastron de gargouille gagnent 17% de PV max s'ils commencent le combat seuls sur leur rangée."
+     "Vous gagnez un Lithoplastron de gargouille. Les alliés portant un Lithoplastron de gargouille gagnent 17 % de PV max s'ils commencent le combat seuls sur leur rangée."
     ],
     "en": [
      "Gain a Gargoyle Stoneplate. Allies holding Gargoyle Stoneplate gain 17% max Health if they start combat alone in their row."
@@ -23198,7 +23198,7 @@
    },
    "text": {
     "fr": [
-     "Début du combat : votre équipe gagne 1,5% de dégâts d'attaque et de puissance par seconde pendant 10 sec. Au max d'effets cumulés, votre équipe inflige 10% de dégâts bruts bonus."
+     "Début du combat : votre équipe gagne 1,5 % de dégâts d'attaque et de puissance par seconde pendant 10 sec. Au max d'effets cumulés, votre équipe inflige 10 % de dégâts bruts bonus."
     ],
     "en": [
      "Combat start: Your team gains 1.5% Attack Damage and Ability Power per second for 10 seconds. At max stacks, deal 10% bonus true damage."
@@ -23236,7 +23236,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un Visage spirituel. Toutes les 5 sec, vos Visages spirituels régénèrent 8% des PV manquants des alliés dans un rayon de 1 hexagone(s)."
+     "Vous gagnez un Visage spirituel. Toutes les 5 sec, vos Visages spirituels régénèrent 8 % des PV manquants des alliés dans un rayon de 1 hexagone(s)."
     ],
     "en": [
      "Gain a Spirit Visage. Every 5 seconds, Spirit Visage heals allies within 1 hex for 8% of their missing Health."
@@ -23407,7 +23407,7 @@
    },
    "text": {
     "fr": [
-     "Vos deux premières rangées ainsi que celles de votre adversaire font un pogo. Les alliés gagnent 2,5% de dégâts d'attaque et puissance pour chaque seconde passée dans le pogo."
+     "Vos deux premières rangées ainsi que celles de votre adversaire font un pogo. Les alliés gagnent 2,5 % de dégâts d'attaque et puissance pour chaque seconde passée dans le pogo."
     ],
     "en": [
      "Your and your opponent’s front 2 rows are The Pit. Allies gain 2.5% Attack Damage and Ability Power for every second they are in The Pit."
@@ -23466,7 +23466,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez 4 BF Glaives. Vos BF Glaives octroient 4% de vitesse d'attaque."
+     "Vous gagnez 4 BF Glaives. Vos BF Glaives octroient 4 % de vitesse d'attaque."
     ],
     "en": [
      "Gain 4 BF Swords. Your BF Swords grant +4% Attack Speed."
@@ -23580,7 +23580,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un Arc courbe. Votre équipe gagne 10% de vitesse d'attaque. Après 12 sec de combat, ce bonus augmente à 30%."
+     "Vous gagnez un Arc courbe. Votre équipe gagne 10 % de vitesse d'attaque. Après 12 sec de combat, ce bonus augmente à 30 %."
     ],
     "en": [
      "Gain a Recurve Bow. Your team gains 10% Attack Speed. After 12 seconds of combat, increase this to 30%."
@@ -23599,7 +23599,7 @@
    },
    "text": {
     "fr": [
-     "Après 12 sec de combat, votre équipe se soigne de 12% de ses PV max et les ennemis subissent des dégâts bruts équivalents à 8% de leurs PV max."
+     "Après 12 sec de combat, votre équipe se soigne de 12 % de ses PV max et les ennemis subissent des dégâts bruts équivalents à 8 % de leurs PV max."
     ],
     "en": [
      "After 12 seconds of combat, your team heals 12% max Health and enemies take 8% max Health true damage."
@@ -23618,7 +23618,7 @@
    },
    "text": {
     "fr": [
-     "Après 12 sec de combat, votre équipe se soigne de 16% de ses PV max et les ennemis subissent 12% de leurs PV max sous forme de dégâts bruts."
+     "Après 12 sec de combat, votre équipe se soigne de 16 % de ses PV max et les ennemis subissent 12 % de leurs PV max sous forme de dégâts bruts."
     ],
     "en": [
      "After 12 seconds of combat, your team heals 16% max Health and enemies take 12% max Health true damage."
@@ -23637,7 +23637,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez des Mailles du magnat. Les champions portant des Mailles du magnat occupent 1 place de plus dans l'équipe, mais gagnent 600 PV et 15% de durabilité."
+     "Vous gagnez des Mailles du magnat. Les champions portant des Mailles du magnat occupent 1 place de plus dans l'équipe, mais gagnent 600 PV et 15 % de durabilité."
     ],
     "en": [
      "Gain a Mogul's Mail. Champions holding Mogul's Mail take up +1 team slot but gain 600 Health and 15% Durability."
@@ -23656,7 +23656,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez un Mannequin d'entraînement géant. Toutes les 4 sec, le mannequin frappe les 3 ennemis les plus proches, infligeant 5% des PV max en dégâts bruts."
+     "Vous gagnez un Mannequin d'entraînement géant. Toutes les 4 sec, le mannequin frappe les 3 ennemis les plus proches, infligeant 5 % des PV max en dégâts bruts."
     ],
     "en": [
      "Gain a giant Training Dummy. Every 4 seconds, it zaps the 3 nearest enemies dealing 5% max Health true damage."
@@ -23770,7 +23770,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 44 PV, 4% de dégâts d'attaque, 4% de puissance, 4 d'armure, 4 de résistance magique, 4% de vitesse d'attaque et 4 de mana."
+     "Votre équipe gagne 44 PV, 4 % de dégâts d'attaque, 4 % de puissance, 4 d'armure, 4 de résistance magique, 4 % de vitesse d'attaque et 4 de mana."
     ],
     "en": [
      "Your team gains 44 Health, 4% Attack Damage, 4% Ability Power, 4 Armor, 4 Magic Resist, 4% Attack Speed, and 4 Mana."
@@ -23789,7 +23789,7 @@
    },
    "text": {
     "fr": [
-     "Votre équipe gagne 88 PV, 8% de dégâts d'attaque, 8% de puissance, 8 d'armure, 8 de résistance magique, 8% de vitesse d'attaque et 8 de mana."
+     "Votre équipe gagne 88 PV, 8 % de dégâts d'attaque, 8 % de puissance, 8 d'armure, 8 de résistance magique, 8 % de vitesse d'attaque et 8 de mana."
     ],
     "en": [
      "Your team gains 88 Health, 8% Attack Damage, 8% Ability Power, 8 Armor, 8 Magic Resist, 8% Attack Speed, and 8 Mana."
@@ -23924,7 +23924,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez une Spatule. Les champions équipés d'une Spatule et d'une Poêle à frire gagnent 20% de vitesse d'attaque et 3 de régénération de mana."
+     "Vous gagnez une Spatule. Les champions équipés d'une Spatule et d'une Poêle à frire gagnent 20 % de vitesse d'attaque et 3 de régénération de mana."
     ],
     "en": [
      "Gain a Spatula. Spatula and Frying Pan items gain 20% Attack Speed and 3 Mana Regen."
@@ -23962,7 +23962,7 @@
    },
    "text": {
     "fr": [
-     "Les champions gagnent 1% de dégâts d'attaque, 1% de puissance, 1,5 d'armure et 1,5 de résistance magique pour chaque allié partageant un type avec eux."
+     "Les champions gagnent 1 % de dégâts d'attaque, 1 % de puissance, 1,5 d'armure et 1,5 de résistance magique pour chaque allié partageant un type avec eux."
     ],
     "en": [
      "Champions gain 1% Attack Damage, 1% Ability Power, 1.5 Armor, and 1.5 Magic Resist for each ally that shares a trait with them."
@@ -23981,7 +23981,7 @@
    },
    "text": {
     "fr": [
-     "Les champions gagnent 2% de dégâts d'attaque, 2% de puissance, 2 d'armure et 2 de résistance magique pour chaque allié partageant un type avec eux."
+     "Les champions gagnent 2 % de dégâts d'attaque, 2 % de puissance, 2 d'armure et 2 de résistance magique pour chaque allié partageant un type avec eux."
     ],
     "en": [
      "Champions gain 2% Attack Damage, 2% Ability Power, 2 Armor, and 2 Magic Resist for each ally that shares a trait with them."
@@ -24000,7 +24000,7 @@
    },
    "text": {
     "fr": [
-     "Les champions gagnent 3,5% de dégâts d'attaque, 3,5% de puissance, 3 d'armure et 3 de résistance magique pour chaque allié partageant un type avec eux."
+     "Les champions gagnent 3,5 % de dégâts d'attaque, 3,5 % de puissance, 3 d'armure et 3 de résistance magique pour chaque allié partageant un type avec eux."
     ],
     "en": [
      "Champions gain 3.5% Attack Damage, 3.5% Ability Power, 3 Armor, and 3 Magic Resist for each ally that shares a trait with them."
@@ -24114,7 +24114,7 @@
    },
    "text": {
     "fr": [
-     "Vous gagnez 4 Baguettes trop grosses. Vos Baguettes trop grosses octroient 5% de vitesse d'attaque."
+     "Vous gagnez 4 Baguettes trop grosses. Vos Baguettes trop grosses octroient 5 % de vitesse d'attaque."
     ],
     "en": [
      "Gain 4 Needlessly Large Rods. Your Needlessly Large Rods grant +5% Attack Speed."
@@ -24152,7 +24152,7 @@
    },
    "text": {
     "fr": [
-     "Obtenez un emblème d'une origine ou d'une classe aléatoire ainsi qu'une Enclume à objets complets. Les alliés possédant ce type gagnent 25% de vitesse d'attaque."
+     "Obtenez un emblème d'une origine ou d'une classe aléatoire ainsi qu'une Enclume à objets complets. Les alliés possédant ce type gagnent 25 % de vitesse d'attaque."
     ],
     "en": [
      "Gain an Emblem of a random trait and a completed item anvil. Allies with that trait gain 25% Attack Speed."
@@ -24266,7 +24266,7 @@
    },
    "text": {
     "fr": [
-     "Vous obtenez un Blason de Zeke, un objet qui confère 33 % de vitesse d'attaque au porteur et aux alliés situés dans les 2 hexagones sur la même rangée."
+     "Vous obtenez un Blason de Zeke, un objet qui confère 33 % de vitesse d'attaque au porteur et aux alliés situés dans les 2 hexagones sur la même rangée."
     ],
     "en": [
      "Gain a Zeke's Herald, an item which grants 33% Attack Speed to the holder and allies within 2 hexes in the same row."
@@ -24305,7 +24305,7 @@
     "en": "2 Cost Start"
    },
    "text": {
-    "fr": "Vous commencez cette partie avec un champion à 2 PO aléatoire.",
+    "fr": "Vous commencez cette partie avec un champion à 2 PO aléatoire.",
     "en": "Start with a random 2-cost champion this game."
    },
    "host": null,
@@ -24318,7 +24318,7 @@
     "en": "3 Cost Start"
    },
    "text": {
-    "fr": "Vous commencez cette partie avec un champion à 3 PO aléatoire.",
+    "fr": "Vous commencez cette partie avec un champion à 3 PO aléatoire.",
     "en": "Start with a random 3-cost champion this game."
    },
    "host": null,
@@ -24331,7 +24331,7 @@
     "en": "Star Attraction"
    },
    "text": {
-    "fr": "Vous gagnez un champion à 5 PO équipé d'un objet recommandé qui ne peut être placé sur le terrain qu'à partir de la phase 4-6.",
+    "fr": "Vous gagnez un champion à 5 PO équipé d'un objet recommandé qui ne peut être placé sur le terrain qu'à partir de la phase 4-6.",
     "en": "Gain a 5-cost champion holding a recommended item that cannot be fielded until Stage 4-6."
    },
    "host": null,
@@ -24357,7 +24357,7 @@
     "en": "Cheaper Levels"
    },
    "text": {
-    "fr": "Chaque niveau coûte 2 XP de moins.",
+    "fr": "Chaque niveau coûte 2 XP de moins.",
     "en": "Each level costs 2 XP less."
    },
    "host": "DA_Janna19",
@@ -24513,7 +24513,7 @@
     "en": "Prismatic Tour"
    },
    "text": {
-    "fr": "Toutes les optimisations de cette partie seront de palier Prismatique. Commencez avec 3 membres différents du Prismatic Tour à 1 PO.",
+    "fr": "Toutes les optimisations de cette partie seront de palier Prismatique. Commencez avec 3 membres différents du Prismatic Tour à 1 PO.",
     "en": "All augments offered this game will be prismatic tier. Start with 3 different 1-cost Prismatic Tour members."
    },
    "host": null,
@@ -24591,7 +24591,7 @@
     "en": "Beat Drop"
    },
    "text": {
-    "fr": "Vous obtenez un orbe de butin puissant à 40 PV de Tacticien.",
+    "fr": "Vous obtenez un orbe de butin puissant à 40 PV de Tacticien.",
     "en": "Get an orb of powerful loot at 40 player health."
    },
    "host": "DA_Braum19",
@@ -24617,7 +24617,7 @@
     "en": "Upgraded Start"
    },
    "text": {
-    "fr": "Vous commencez cette partie avec un champion à 2 étoiles !",
+    "fr": "Vous commencez cette partie avec un champion à 2 étoiles !",
     "en": "Start with a 2-star champion this game."
    },
    "host": "DA_Kobuko19",
@@ -24862,7 +24862,7 @@
    "conditions": [
     {
      "description": {
-      "fr": "Ayez 85 PO ou plus à la fin du combat.",
+      "fr": "Ayez 85 PO ou plus à la fin du combat.",
       "en": "Have 85 or more gold at the end of combat."
      },
      "requiredValue": 85
@@ -25364,15 +25364,15 @@
     "en": "Odds, XP and pool sizes are read from the 19.2 game files. Riot does not publish these tables in its patch notes."
    },
    {
-    "fr": "Officiel (notes 19.1) : un champion déverrouillable apparaît dans la case la plus à droite de la boutique et partage le même stock.",
+    "fr": "Officiel (notes 19.1) : un champion déverrouillable apparaît dans la case la plus à droite de la boutique et partage le même stock.",
     "en": "Official (19.1 notes): an unlockable champion appears in the rightmost shop slot and shares the same pool."
    },
    {
-    "fr": "La boutique contient une protection contre la malchance dont Riot ne décrit pas le fonctionnement : nos calculs supposent des tirages indépendants.",
+    "fr": "La boutique contient une protection contre la malchance dont Riot ne décrit pas le fonctionnement : nos calculs supposent des tirages indépendants.",
     "en": "The shop has a bad luck protection that Riot does not document: our maths assume independent rolls."
    },
    {
-    "fr": "Inconnu : la répartition exacte entre coût 5 et coût 7 dans la dernière colonne.",
+    "fr": "Inconnu : la répartition exacte entre coût 5 et coût 7 dans la dernière colonne.",
     "en": "Unknown: the exact split between 5-cost and 7-cost in the last column."
    }
   ],
@@ -25391,7 +25391,7 @@
   "slots": 10,
   "status": "files",
   "note": {
-   "fr": "Identifiants des 94 champions lus dans les fichiers du jeu. Riot ne documente pas le format du code ; il a été vérifié avec un code publié pour le set 19. Le code ne contient ni étoiles, ni objets, ni positions. Baron Nashor occupe deux places dans l’équipe mais une seule case du code.",
+   "fr": "Identifiants des 94 champions lus dans les fichiers du jeu. Riot ne documente pas le format du code ; il a été vérifié avec un code publié pour le set 19. Le code ne contient ni étoiles, ni objets, ni positions. Baron Nashor occupe deux places dans l’équipe mais une seule case du code.",
    "en": "IDs of the 94 champions read from the game files. Riot does not document the code format; it was checked against a published Set 19 code. The code holds no stars, items or positions. Baron Nashor takes two team slots but one code slot."
   },
   "sources": [

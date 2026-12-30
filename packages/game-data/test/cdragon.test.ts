@@ -30,7 +30,7 @@ describe('renderText', () => {
 
   it('dit « variable » pour une valeur calculée en jeu, et retire une ligne qui ne dit que cela', () => {
     expect(toPlain(renderText('Inflige @X@ dégâts.', { X: null }, 'fr'))).toBe('Inflige (variable) dégâts.');
-    expect(toPlain(renderText('Soin de 20%.<br><br>Soins aux alliés : @X@', { X: null }, 'fr'))).toBe('Soin de 20%.');
+    expect(toPlain(renderText('Soin de 20%.<br><br>Soins aux alliés : @X@', { X: null }, 'fr'))).toBe('Soin de 20 %.');
     expect(toPlain(renderText('Heals.<br>Ally Healing: @X@', {}, 'en'))).toBe('Heals.');
   });
 
@@ -40,16 +40,16 @@ describe('renderText', () => {
   });
 
   it('retire une clé de traduction oubliée et une parenthèse sans valeur connue', () => {
-    expect(toPlain(renderText('Gagne 20% de vos PV en XP ({Set19.Trait.X}@X@ XP).', {}, 'fr'))).toBe('Gagne 20% de vos PV en XP.');
+    expect(toPlain(renderText('Gagne 20% de vos PV en XP ({Set19.Trait.X}@X@ XP).', {}, 'fr'))).toBe('Gagne 20 % de vos PV en XP.');
   });
 
   it('sépare le mot qui remplace une icône, et ne l’écrit pas deux fois', () => {
     const v = { N: 0.03, Boost: 0.5 };
-    expect(toPlain(renderText('gagnent @N*100@%%i:scaleCrit% de chances de coup critique.', v, 'fr'))).toBe('gagnent 3% de chances de coup critique.');
+    expect(toPlain(renderText('gagnent @N*100@%%i:scaleCrit% de chances de coup critique.', v, 'fr'))).toBe('gagnent 3 % de chances de coup critique.');
     expect(toPlain(renderText('gain @N*100@%%i:scaleCrit% Critical Strike Chance. At 100%%i:scaleCrit%, she wins.', v, 'en'))).toBe(
       'gain 3% Critical Strike Chance. At 100% crit chance, she wins.',
     );
-    expect(toPlain(renderText('(@Boost*100@%%i:scaleAP%)', v, 'fr'))).toBe('(50% AP)');
+    expect(toPlain(renderText('(@Boost*100@%%i:scaleAP%)', v, 'fr'))).toBe('(50 % AP)');
   });
 
   it('décode les entités', () => {
@@ -146,7 +146,7 @@ describe('parseCdragon', () => {
     const jazz = now.traits.DA_Jazz19;
     expect(toPlain(jazz.intro.fr)).toContain('Pour chaque type actif');
     expect(jazz.rows.map((r) => r.min)).toEqual([2, 3, 4]);
-    expect(toPlain(jazz.rows[1].text.fr)).toMatch(/1,5%/);
+    expect(toPlain(jazz.rows[1].text.fr)).toMatch(/1,5 %/);
     expect(toPlain(jazz.rows[1].text.en)).toMatch(/1\.5%/);
   });
 

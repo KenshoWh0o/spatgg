@@ -3,7 +3,7 @@
   gap: var(--border-thick);
 }
 
-.changes li {
+.changes > li {
   display: grid;
   grid-template-columns: var(--portrait-sm) minmax(0, 1fr);
   align-items: center;
@@ -15,6 +15,7 @@
 
 .changes img {
   grid-row: span 2;
+  align-self: start;
   width: var(--portrait-sm);
   height: var(--portrait-sm);
   border-radius: var(--radius-sm);
@@ -22,35 +23,150 @@
 }
 
 .name {
+  justify-self: start;
+  color: var(--ink);
   font: var(--type-strong);
+  text-decoration: none;
+}
+
+.name:hover {
+  color: var(--light-cyan);
 }
 
 .values {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-4);
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* Une phrase commence par une majuscule, même quand elle vient d'un morceau du texte du jeu. */
+.values li::first-letter {
+  text-transform: uppercase;
+}
+
+/* L'ancienne valeur barrée, la nouvelle en couleur ; dans un triplet, seul le niveau le plus joué est en pleine lumière. */
+.values s,
+.now {
+  color: var(--ink-subtle);
+  font: var(--type-body);
+  white-space: nowrap;
+}
+
+.values s b {
+  color: var(--ink-muted);
+}
+
+.now b {
   color: var(--ink);
 }
 
-.values s {
-  color: var(--ink-subtle);
-}
-
-.values[data-way='up'] b {
+.values [data-way='up'] .now b,
+.values [data-way='up'] .gap {
   color: var(--gain);
 }
 
-.values[data-way='down'] b {
+.values [data-way='down'] .now b,
+.values [data-way='down'] .gap {
   color: var(--loss);
 }
 
-.quiet {
+.gap {
   color: var(--ink-subtle);
+  font: var(--type-label);
+  white-space: nowrap;
+}
+
+.quiet {
+  color: var(--ink-muted);
+}
+
+.new {
+  color: var(--light-cyan);
   font: var(--type-label);
 }
 
+/* Une phrase plutôt qu'une valeur : le sens est dit par un petit triangle. */
+.extra {
+  max-width: var(--reading-max);
+  color: var(--ink-muted);
+  font: var(--type-body);
+  white-space: pre-line;
+}
+
+.extra[data-way]::before {
+  content: '';
+  display: inline-block;
+  width: var(--star-size);
+  height: var(--star-size);
+  margin-inline-end: var(--space-2);
+  background: var(--gain);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.extra[data-way='down']::before {
+  background: var(--loss);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.story {
+  display: grid;
+  gap: var(--space-3);
+}
+
+
+/* La raison : c'est Riot qui parle, son nom est posé devant comme celui d'un interlocuteur. */
+.why {
+  max-width: var(--reading-max);
+  color: var(--ink-subtle);
+}
+
+.why span {
+  margin-inline-end: var(--space-1);
+  padding: var(--border-hairline) var(--space-2);
+  border-radius: var(--radius-xs);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: var(--type-small);
+}
+
+/* Le sens, écrit et teinté : jamais la couleur seule. */
+.way {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  white-space: nowrap;
+}
+
+.way::before {
+  content: '';
+  width: var(--star-size);
+  height: var(--star-size);
+  background: var(--ink-subtle);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.way[data-way='up'] {
+  color: var(--gain);
+}
+
+.way[data-way='up']::before {
+  background: var(--gain);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.way[data-way='down'] {
+  color: var(--loss);
+}
+
+.way[data-way='down']::before {
+  background: var(--loss);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
 @media (min-width: 720px) {
-  .changes li {
+  .changes > li {
     grid-template-columns: var(--portrait-sm) 1fr 3fr;
   }
 

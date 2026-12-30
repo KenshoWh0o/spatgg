@@ -3,7 +3,7 @@
  * `pnpm data:import`). Les composants client ne reçoivent que les champs dont ils ont besoin.
  */
 import raw from '@spatgg/game-data/data.json';
-import type { Champion, GameData, Item, Localized, Status, Trait } from '@spatgg/game-data';
+import type { Augment, Champion, GameData, Item, Localized, Status, Trait } from '@spatgg/game-data';
 
 const source = raw as unknown as GameData;
 
@@ -37,6 +37,7 @@ export function tr(text: Localized, locale: string): string {
 export const championById = new Map<string, Champion>(game.champions.map((c) => [c.id, c]));
 export const traitById = new Map<string, Trait>(game.traits.map((t) => [t.id, t]));
 export const itemById = new Map<string, Item>(game.items.map((i) => [i.id, i]));
+export const augmentById = new Map<string, Augment>(game.augments.map((a) => [a.id, a]));
 
 /** Les dix composants, dans l'ordre du jeu : attaque, défense, puis spatule et poêle. */
 const COMPONENT_ORDER = ['BFSword', 'RecurveBow', 'NeedlesslyLargeRod', 'TearOfTheGoddess', 'ChainVest', 'NegatronCloak', 'GiantsBelt', 'SparringGloves', 'Spatula', 'FryingPan'];

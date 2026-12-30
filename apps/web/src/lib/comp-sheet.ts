@@ -73,6 +73,14 @@ const HELD = 0.03;
 /** Unités de la compo : présentes dans au moins ce tiers des plateaux. */
 const CORE = 0.3;
 
+/** Ce dont la compo dépend : ses champions et ses traits habituels, et les objets que ses porteurs prennent souvent. */
+export const elementsOf = (comp: Comp): Set<string> =>
+  new Set([
+    ...comp.units.filter((u) => u.freq >= CORE).map((u) => u.id),
+    ...comp.traits.filter((t) => t.freq >= CORE).map((t) => t.id),
+    ...comp.carriers.flatMap((c) => c.items.filter((i) => i.rate >= 0.25).map((i) => i.id)),
+  ]);
+
 export function compSheet(comp: Comp, locale: string): CompSheet {
   const names = compNames(comp, locale);
   const holding = new Map(comp.carriers.map((c) => [c.id, c]));
@@ -147,12 +155,6 @@ export function compSheet(comp: Comp, locale: string): CompSheet {
     ]),
   ].slice(0, 3);
 
-  const touched = new Set([
-    ...comp.units.filter((u) => u.freq >= CORE).map((u) => u.id),
-    ...comp.traits.filter((t) => t.freq >= CORE).map((t) => t.id),
-    ...comp.carriers.flatMap((c) => c.items.filter((i) => i.rate >= 0.25).map((i) => i.id)),
-  ]);
-
   return {
     names,
     style: styleKey(comp),
@@ -188,6 +190,6 @@ export function compSheet(comp: Comp, locale: string): CompSheet {
       };
     }),
     trend: trendOf(comp),
-    changes: [...touched].map((id) => changeView(id, locale)).filter((change) => change !== null),
+    changes: [...elementsOf(comp)].map((id) => changeView(id, locale)).filter((change) => change !== null),
   };
 }

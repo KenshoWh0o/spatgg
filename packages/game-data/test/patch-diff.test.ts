@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from './fixtures/cdragon.json' with { type: 'json' };
 import { parseCdragon, toPlain as plain, type CdFile, type Rich } from '../src/cdragon';
-import { archive, beforePatch, diffGames, withNotes, type Change, type PatchEntry, type RichDiff } from '../src/patch-diff';
+import { archive, beforePatch, diffGames, siteIds, withNotes, type Change, type PatchEntry, type RichDiff } from '../src/patch-diff';
 
 const toPlain = (rich: Rich) => plain(rich).replace(/\u00a0/g, ' ');
 const v192 = fixture['19.2'] as unknown as { fr: CdFile; en: CdFile };
@@ -161,9 +161,43 @@ describe('notes de Riot', () => {
     expect(changes.map((c) => c.kind)).toEqual(['champion', 'champion', 'augment', 'augment']);
   });
 
+  it('suivent un champion sous l’identifiant du site, même si les fichiers en ont un autre', () => {
+    // Séraphine : « DA_Seraphine19_Indie » sur le site et dans les parties, « DA_SeraphineIndie19 » dans les fichiers.
+    const id = Object.keys(now.champions).find((key) => now.champions[key].id !== key && before.champions[key])!;
+    const old = structuredClone(before);
+    for (const key of [id, now.champions[id].id]) old.champions[key] = { ...structuredClone(now.champions[id]), mana: [0, 999] };
+    for (const entry of [{ before: true as const }, { before: { mana: 999 } }]) {
+      const changes = withNotes(diffGames(beforePatch(old, now, { [id]: entry }), now), now, { [id]: entry });
+      expect(changes.map((c) => [c.id, c.stats?.at(-1)?.from])).toEqual([[id, 999]]);
+    }
+    const raw = diffGames(old, now).filter((c) => c.kind === 'champion' && c.id === now.champions[id].id);
+    expect(siteIds(raw, now, [id])[0].id).toBe(id);
+  });
+
   it('laissent la notice trancher le sens quand elle le dit', () => {
     const entries = { DA_Annie19: { before: true as const, direction: 'text' as const } };
     expect(withNotes(diffGames(beforePatch(before, now, entries), now), now, entries)[0].direction).toBe('text');
+  });
+});
+
+describe('palier où un trait change', () => {
+  it('est le plus petit dont une valeur bouge', () => {
+    const next = structuredClone(now);
+    next.traits.DA_Heartsteel19.values['7:StanPercentIncrease'] = 1.6;
+    expect(diffGames(now, next)).toEqual([expect.objectContaining({ id: 'DA_Heartsteel19', minUnits: 7 })]);
+    next.traits.DA_Heartsteel19.values['3:SettHealth'] = 80;
+    expect(diffGames(now, next)[0].minUnits).toBe(3);
+    // Une valeur rangée à chaque palier, mais montrée au seul palier 7, ne change que lui.
+    const text = structuredClone(now);
+    for (const min of [1, 3, 5, 7]) text.traits.DA_Heartsteel19.values[`${min}:StanIncreaseTooltip1`] = 1.6;
+    for (const row of text.traits.DA_Heartsteel19.raw.rows) for (const lang of ['fr', 'en'] as const) row.text[lang].variables.StanIncreaseTooltip1 = 1.6;
+    expect(diffGames(now, text)[0]).toMatchObject({ rows: [{ min: 7 }, { min: 7 }], minUnits: 7 });
+  });
+
+  it('se dit à la main quand les fichiers ne montrent pas le changement', () => {
+    const extra = [{ way: 'neutral' as const, text: { fr: 'Palier 4 refait.', en: 'Tier 4 reworked.' } }];
+    expect(withNotes([], now, { DA_Jazz19: { extra, minUnits: 4 } })[0]).toMatchObject({ kind: 'trait', minUnits: 4 });
+    expect(() => withNotes([], now, { DA_Jazz19: { extra, minUnits: 5 } })).toThrow(/palier 5/);
   });
 });
 
@@ -200,6 +234,6 @@ describe('paliers d’un trait à deux faces', () => {
       } as never);
     }
     const rows = parseCdragon(files, 19).traits.DA_TrueDamage19.rows.map((r) => toPlain(r.text.fr).split('\n').at(-1));
-    expect(rows).toEqual(['15 de bling.', '20 de bling.', 'Perd 10%.', 'Perd 10%.']);
+    expect(rows).toEqual(['15 de bling.', '20 de bling.', 'Perd 10 %.', 'Perd 10 %.']);
   });
 });

@@ -1,0 +1,25 @@
+.element {
+  --box: var(--portrait-md);
+
+  display: grid;
+  place-items: center;
+  width: var(--box);
+  height: var(--box);
+  border-radius: var(--radius-sm);
+  background: var(--surface-hover);
+}
+
+.element[data-size='sm'] {
+  --box: var(--portrait-sm);
+}
+
+.element[data-size='lg'] {
+  --box: var(--portrait-lg);
+}
+
+/* Deux classes au moins : les briques reçoivent leur taille d'ici, quel que soit l'ordre des feuilles de style. */
+span.element > * {
+  --side: calc(var(--box) - 2 * var(--border-thick));
+  --fill: transparent;
+  --sign: var(--ink);
+}

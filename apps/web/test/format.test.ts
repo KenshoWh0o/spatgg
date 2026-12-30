@@ -31,6 +31,13 @@ describe('chiffres du site', () => {
     expect(fr.signed(-0.001)).toBe('0,00');
   });
 
+  it('signe un écart relatif, avec une décimale quand il est minuscule', () => {
+    expect(plain(fr.gap(25 / 375))).toBe('+7 %');
+    expect(plain(fr.gap(-0.4576))).toBe('−46 %');
+    expect(plain(fr.gap(-10 / 1160))).toBe('−0,9 %');
+    expect(en.gap(0.0145)).toBe('+1%');
+  });
+
   it('écrit les grands nombres avec un séparateur', () => {
     expect(plain(fr.count(32000))).toBe('32 000');
     expect(en.count(32000)).toBe('32,000');

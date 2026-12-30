@@ -1,32 +1,114 @@
+import { Fragment } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { Rich } from '@/components/stage/Rich';
+import { Link } from '@/i18n/navigation';
 import type { ChangeView } from '@/lib/changes';
-import { useTranslations } from 'next-intl';
+import { numbers } from '@/lib/format';
+import { patchDay } from '@/lib/patch';
 import styles from './ChangeList.module.css';
 
-/** Les valeurs d'un changement : ce qu'elles mesurent, l'avant barré, l'après en couleur. */
-export function ChangeValues({ change }: { change: ChangeView }) {
-  const t = useTranslations('comp');
-  if (change.direction === 'added' && !change.values.length) return <span className={styles.quiet}>{t('changeNew')}</span>;
+/** « 200/300/1500 », avec en gras le niveau d'étoile qu'on voit le plus. */
+function Levels({ text, star }: { text: string; star: number | null }) {
+  if (star === null) return <b>{text}</b>;
+  const unit = /[\s\u00a0\u202f]?%$/.exec(text)?.[0] ?? '';
   return (
-    <span className={styles.values} data-way={change.direction}>
+    <>
+      {text
+        .slice(0, text.length - unit.length)
+        .split('/')
+        .map((level, i) => (
+          <Fragment key={i}>
+            {i ? '/' : null}
+            {i === star - 1 ? <b>{level}</b> : level}
+          </Fragment>
+        ))}
+      {unit}
+    </>
+  );
+}
+
+/**
+ * Ce qui change : chaque valeur, l'ancienne barrée et la nouvelle en couleur, puis ce que les valeurs ne disent pas.
+ * `tag` : le sens déjà écrit à côté du nom ; une phrase ne le répète que si elle dit l'inverse.
+ */
+export function ChangeValues({ change, tag }: { change: ChangeView; tag?: 'up' | 'down' }) {
+  const t = useTranslations('patchPage');
+  const n = numbers(useLocale());
+  return (
+    <ul className={styles.values}>
+      {change.direction === 'added' ? <li className={styles.new}>{t('ways.added')}</li> : null}
       {change.values.map((v, i) => (
-        <span key={i}>
+        <li key={i} data-way={v.way ?? undefined}>
           {v.label || v.before ? <span className={styles.quiet}>{[v.label, v.before].filter(Boolean).join(', ')} </span> : null}
-          <s>{v.from}</s> <b>{v.to}</b>
+          <span className="sr-only">{t('row.before')} </span>
+          <s>
+            <Levels text={v.from} star={v.lead.star} />
+          </s>{' '}
+          <span className="sr-only">{t('row.now')} </span>
+          <span className={styles.now}>
+            <Levels text={v.to} star={v.lead.star} />
+          </span>
           {v.after ? <span className={styles.quiet}> {v.after}</span> : null}
-        </span>
+          {v.lead.gap === null ? null : <span className={styles.gap}> {n.gap(v.lead.gap)}</span>}
+        </li>
       ))}
+      {change.extra.map((x) => (
+        <li key={x.text} className={styles.extra} data-way={x.way === 'neutral' || x.way === tag ? undefined : x.way}>
+          {x.text}
+        </li>
+      ))}
+      {change.full ? (
+        <li className={styles.extra}>
+          <Rich text={change.full} />
+        </li>
+      ) : null}
+    </ul>
+  );
+}
+
+/** La raison d'un changement : c'est Riot qui parle, son nom est posé devant comme celui d'un interlocuteur. */
+export function Reason({ text }: { text: string }) {
+  return (
+    <p className={styles.why}>
+      <span>{useTranslations('patchPage.row')('why')}</span> {text}
+    </p>
+  );
+}
+
+/** Le sens d'un changement, écrit et teinté : jamais la couleur seule. */
+export function WayTag({ change: { direction } }: { change: Pick<ChangeView, 'direction'> }) {
+  const t = useTranslations('patchPage.ways');
+  const way = direction === 'up' || direction === 'down' ? direction : 'other';
+  return (
+    <span className={styles.way} data-way={way}>
+      {t(direction === 'added' || direction === 'removed' ? direction : way)}
     </span>
   );
 }
 
-/** Changements du patch, un élément par ligne. */
+/** Les valeurs, la raison donnée par Riot, et le jour si ce n'est pas celui du patch : pour la fiche d'un élément. */
+export function ChangeStory({ change }: { change: ChangeView }) {
+  const t = useTranslations('patchPage.row');
+  const locale = useLocale();
+  return (
+    <div className={styles.story}>
+      <ChangeValues change={change} />
+      {change.why ? <Reason text={change.why} /> : null}
+      {change.on ? <p className={styles.quiet}>{t('pending', { date: patchDay(change.on, locale) })}</p> : null}
+    </div>
+  );
+}
+
+/** Changements du patch, un élément par ligne ; chacun mène à son explication dans la page du patch. */
 export function ChangeList({ changes }: { changes: ChangeView[] }) {
   return (
     <ul className={styles.changes}>
       {changes.map((change) => (
-        <li key={change.ref} data-tip={change.ref}>
-          <img src={change.icon} alt="" width={64} height={64} loading="lazy" decoding="async" data-mask={change.ref.startsWith('trait:') || undefined} />
-          <span className={styles.name}>{change.name}</span>
+        <li key={change.ref}>
+          <img src={change.icon} alt="" width={64} height={64} loading="lazy" decoding="async" data-tip={change.ref} />
+          <Link href={`/patch#${change.anchor}`} className={styles.name} prefetch={false}>
+            {change.name}
+          </Link>
           <ChangeValues change={change} />
         </li>
       ))}

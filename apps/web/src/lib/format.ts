@@ -11,6 +11,8 @@ export type Numbers = {
   percent: (value: number) => string;
   /** Écart signé, avec un vrai signe moins : « −0,75 ». */
   signed: (value: number) => string;
+  /** Écart relatif signé : « +8 % ». */
+  gap: (value: number) => string;
   /** Grand nombre : « 32 000 ». */
   count: (value: number) => string;
   /** Petite quantité, une décimale : « 1,7 » ; deux sous 0,1, pour ne pas écrire « 0 ». */
@@ -49,6 +51,7 @@ export function numbers(locale: string): Numbers {
       if (text === two.format(0)) return text;
       return `${value < 0 ? '−' : '+'}${text}`;
     },
+    gap: (value) => `${value < 0 ? '−' : '+'}${(Math.abs(value) < 0.00995 ? fine : percent).format(Math.abs(value))}`,
     count: (value) => whole.format(value),
     short: (value) => (Math.abs(value) < 0.095 ? tiny : one).format(value),
   };

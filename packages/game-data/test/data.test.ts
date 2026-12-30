@@ -149,7 +149,7 @@ describe('données générées', () => {
 
     it('montre la vraie valeur d’avant, même quand l’export 19.1 est plus ancien', () => {
       expect(values(change('DA_Ziggs19'))).toEqual(['37/56/84 > 33/50/75']);
-      expect(values(change('DA_SeraphineIndie19'))).toEqual(['550/825/1160 > 520/780/1150']);
+      expect(values(change('DA_Seraphine19_Indie'))).toEqual(['550/825/1160 > 520/780/1150']);
       expect(values(change('DA_Smeech19'))).toEqual(['200/300/40000 > 250/325/40000', '200/300/2600 > 215/330/2600']);
       expect(values(change('DA_Thresh19'))).toEqual(['320/440/2000 > 340/475/1500']);
       expect(values(change('DA_Vi19'))).toEqual(['130/200/1500 > 130/200/8000']);
@@ -211,5 +211,20 @@ describe('données générées', () => {
     expect(itemText('Ally Healing: ?', 'en')).toBe('Ally Healing: (varies)');
     expect(itemText('Attacks deal ? bonus damage.', 'fr')).toBe('Attacks deal (variable) bonus damage.');
     expect(itemText('...why else would it be here?', 'en')).toBe('...why else would it be here?');
+  });
+});
+
+describe('typographie des textes français', () => {
+  it('ne laisse aucun signe double ni pourcentage se séparer de son mot', () => {
+    const loose: string[] = [];
+    const walk = (value: unknown, french = false) => {
+      if (typeof value === 'string') {
+        if (french && /\S [:;?!»%]|\d%/.test(value)) loose.push(value);
+      } else if (Array.isArray(value)) value.forEach((item) => walk(item, french));
+      else if (value && typeof value === 'object') for (const [key, item] of Object.entries(value)) walk(item, key === 'fr');
+    };
+    walk(data);
+    walk(patches);
+    expect(loose).toEqual([]);
   });
 });

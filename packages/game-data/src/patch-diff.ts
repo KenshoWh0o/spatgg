@@ -50,6 +50,8 @@ export type PatchChange = {
   direction: Direction;
   /** Vrai si une unité à 4 PO ou plus ne change qu'à 3★, un niveau que presque personne n'atteint à ce prix. */
   onlyThreeStars?: true;
+  /** Pour un trait : nombre d'unités à partir duquel le changement se sent ; absent s'il vaut pour tout le trait. */
+  minUnits?: number;
   /** Jour du changement, s'il est arrivé après la sortie du patch (AAAA-MM-JJ). */
   on?: string;
   /** Raison donnée par Riot, avec nos mots. */
@@ -297,6 +299,7 @@ export function diffGames(before: ParsedGame, after: ParsedGame, fallbacks: Fall
       .map((row, i) => ({ min: row.min, text: diffText(old.raw.rows[i]?.text ?? row.text, row.text, read) }))
       .filter((r) => r.text.fr.some(isChange));
     const hidden: NonNullable<PatchChange['hidden']> = [];
+    const touched = rows.map((r) => r.min);
     for (const t of tiers) {
       // Une valeur montrée dans la ligne d'un autre palier n'est pas répétée.
       const visible = new Set(rows.map((r) => r.min));
@@ -304,14 +307,19 @@ export function diffGames(before: ParsedGame, after: ParsedGame, fallbacks: Fall
         .map((r) => r.fr.template)
         .join(' ');
       for (const h of hiddenValues(t.own, t.every, template, t.read) ?? [])
-        if (!hidden.some((x) => x.name === h.name && x.from === h.from && x.to === h.to)) hidden.push(h);
+        if (!hidden.some((x) => x.name === h.name && x.from === h.from && x.to === h.to)) {
+          hidden.push(h);
+          touched.push(Number(t.min));
+        }
     }
+    const everywhere = intro.fr.some(isChange);
     out.push({
       kind: 'trait',
       id: now.id,
       name: now.name,
       direction: directionOf(tiers.flatMap((t) => SIGNS[t.direction])),
-      ...(intro.fr.some(isChange) ? { text: intro } : {}),
+      ...(touched.length && !everywhere ? { minUnits: Math.min(...touched) } : {}),
+      ...(everywhere ? { text: intro } : {}),
       ...(rows.length ? { rows } : {}),
       ...(hidden.length ? { hidden } : {}),
     });
@@ -375,6 +383,8 @@ export type PatchEntry = {
   gone?: true;
   /** Sens du changement, quand les valeurs seules induiraient en erreur. */
   direction?: Direction;
+  /** Palier du trait que le changement décrit dans `extra` concerne ; à dire quand les fichiers ne le montrent pas. */
+  minUnits?: number;
   on?: string;
   why?: Localized;
   extra?: PatchExtra[];
@@ -411,7 +421,8 @@ export function beforePatch(previous: ParsedGame, current: ParsedGame, entries: 
     if (before === true) {
       const old = previous[family][id];
       if (!old) throw new Error(`Notes de patch : « ${id} » n'est pas dans l'export précédent.`);
-      (game[family] as Record<string, unknown>)[id] = structuredClone(old);
+      // Un champion est rangé sous deux identifiants (nom du personnage et nom de la fiche) : les deux doivent suivre.
+      for (const key of new Set([id, current[family][id].id])) (game[family] as Record<string, unknown>)[key] = structuredClone(old);
       continue;
     }
     for (const [name, value] of Object.entries(before)) {
@@ -445,25 +456,34 @@ export function beforePatch(previous: ParsedGame, current: ParsedGame, entries: 
 /** Ajoute aux changements lus dans les fichiers ce que seules les notes de Riot disent. */
 export function withNotes(changes: PatchChange[], current: ParsedGame, entries: PatchEntries): PatchChange[] {
   const found = new Map(changes.map((c) => [c.id, c]));
-  const noted = Object.entries(entries).map(([id, { before, gone, direction, on, why, extra }]): PatchChange => {
+  const noted = Object.entries(entries).map(([id, { before, gone, direction, on, why, extra, minUnits }]): PatchChange => {
     const kind = kindOf(id, current);
-    const change = found.get(id);
+    if (minUnits && !current.traits[id]?.rows.some((r) => r.min === minUnits))
+      throw new Error(`Notes de patch : « ${id} » n'a pas de palier ${minUnits}.`);
+    const change = found.get(current[FAMILIES[kind]][id].id);
     if (before !== undefined && !change)
       throw new Error(`Notes de patch : le changement annoncé pour « ${id} » ne se voit pas dans les fichiers.`);
     const told = (extra ?? []).flatMap((e) => (e.way === 'neutral' ? [] : [e.way === 'up' ? 1 : -1]));
     const known = change?.direction ?? 'text';
     return {
-      kind,
-      id,
       name: current[FAMILIES[kind]][id].name,
       ...change,
+      kind,
+      id,
       direction: gone ? 'removed' : (direction ?? (known === 'added' ? known : directionOf([...SIGNS[known], ...told]))),
+      ...(minUnits ? { minUnits } : {}),
       ...(on ? { on } : {}),
       ...(why ? { why } : {}),
       ...(extra ? { extra } : {}),
     };
   });
   return KINDS.flatMap((kind) => noted.filter((c) => c.kind === kind));
+}
+
+/** Les fichiers du jeu nomment parfois un champion autrement que Data Dragon et les parties : on garde le nom du site. */
+export function siteIds(changes: PatchChange[], game: ParsedGame, ids: string[]): PatchChange[] {
+  const known = new Map(ids.filter((id) => game.champions[id]).map((id) => [game.champions[id].id, id]));
+  return changes.map((c) => (c.kind === 'champion' && known.has(c.id) ? { ...c, id: known.get(c.id)! } : c));
 }
 
 /** Patchs terminés, du plus récent au plus ancien : leur page garde la même adresse quand le suivant arrive. */

@@ -5,7 +5,7 @@
  */
 import { game, type Champion, type Item, type Trait } from './game';
 
-const slugify = (text: string) =>
+export const slugify = (text: string) =>
   text
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')

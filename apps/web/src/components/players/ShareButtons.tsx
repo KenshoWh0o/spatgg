@@ -9,8 +9,8 @@ import { writeClipboard } from '@/lib/clipboard';
 /** Durée d'affichage du résultat, en millisecondes. */
 const SHOWN = 2600;
 
-/** Partager un profil : le menu du téléphone s'il existe, sinon le lien copié ; et la carte en image. */
-export function ShareButtons({ title, card, file }: { title: string; card: string; file: string }) {
+/** Partager une page : le menu du téléphone s'il existe, sinon le lien copié ; et son image, nommée par `label`. */
+export function ShareButtons({ title, card, file, label }: { title: string; card: string; file: string; label?: string }) {
   const t = useTranslations('player.share');
   const [state, setState] = useState<'idle' | 'linkDone' | 'linkFailed'>('idle');
   const timer = useRef<number | undefined>(undefined);
@@ -36,7 +36,7 @@ export function ShareButtons({ title, card, file }: { title: string; card: strin
       </button>
       <a className={controls.button} href={card} download={file}>
         <Icon name="download" small />
-        {t('card')}
+        {label ?? t('card')}
       </a>
     </>
   );

@@ -5,6 +5,7 @@
  * Un texte du jeu est un gabarit : « <magicDamage>@Degats@ (%i:scaleAP%)</magicDamage> ». On en fait une suite
  * de morceaux — du texte simple, ou `[texte, ton]` quand la couleur porte un sens (dégâts magiques, physiques…).
  */
+import { typeset } from './typeset';
 import type { Locale, Localized } from './types';
 
 export type Tone = 'magic' | 'physical' | 'true' | 'health' | 'key' | 'strong';
@@ -200,7 +201,8 @@ export function renderTemplate(template: string, write: VariableWriter, lang: Lo
     .replace(/(?:%i:[A-Za-z]+%)+/g, (group: string, at: number, text: string) => iconWord(group, text.slice(0, at), text.slice(at + group.length), lang))
     .replace(/@([^@*\s]+)(?:\*(-?[\d.]+))?@(\s*%)?/g, (_, name: string, factor?: string, unit?: string) => {
       const text = write(name, factor ? Number(factor) : 1, Boolean(unit));
-      return text === VARIES[lang] ? text : text + (unit ?? '');
+      if (text === VARIES[lang]) return text;
+      return text + (unit && lang === 'fr' ? '\u00a0%' : (unit ?? ''));
     });
   const out: Rich = [];
   const stack: (Tone | null)[] = [];
@@ -214,7 +216,7 @@ export function renderTemplate(template: string, write: VariableWriter, lang: Lo
     } else if (typeof last === 'string') out[out.length - 1] = last + text;
     else out.push(text);
   };
-  for (const part of source.split(/(<[^>]+>)/)) {
+  for (const part of (lang === 'fr' ? typeset(source) : source).split(/(<[^>]+>)/)) {
     if (!part.startsWith('<')) {
       push(part);
       continue;

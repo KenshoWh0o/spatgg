@@ -10,6 +10,10 @@
   "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/"
  },
  "checkedAt": "2026-12-30",
+ "next": {
+  "patch": "19.3",
+  "expected": "2027-01-06"
+ },
  "about": {
   "fr": "Notes officielles de Riot (FR et EN), lues le 30 décembre 2026 et reformulées. L'export 19.1 de CommunityDragon vient d'une version de test du 27 novembre, d'avant la sortie du set : quand il ne donne pas la valeur en vigueur le 14 décembre, elle est écrite ici d'après Riot (« before »). Les écarts que Riot n'annonce pas (Yunara, Ezreal, Malzahar, Galio…) datent d'avant la sortie du set ou des mises à jour des 2 et 8 décembre : ils ne sont pas dans cette liste.",
   "en": "Riot's official notes (FR and EN), read on December 30, 2026 and reworded. CommunityDragon's 19.1 export comes from a test build of November 27, before the set went live: when it does not hold the value that was live on December 14, it is written here from Riot's notes (\"before\"). Gaps that Riot does not announce (Yunara, Ezreal, Malzahar, Galio…) predate the launch or the December 2 and 8 updates: they are not listed."
@@ -157,7 +161,8 @@
       "en": "Those waves aim better and ignore half of magic resist."
      }
     }
-   ]
+   ],
+   "minUnits": 10
   },
   "DA_Jazz19": {
    "why": {
@@ -172,7 +177,8 @@
       "en": "Tier 4 reworked: the bonus no longer grows for the whole team, it becomes 50% stronger for Jazz champions only."
      }
     }
-   ]
+   ],
+   "minUnits": 4
   },
   "DA_TrueDamage19": {
    "before": true,
@@ -297,7 +303,7 @@
     "en": "In reroll comps she was only there for the Jax and Vi duo: more damage so she earns items."
    }
   },
-  "DA_SeraphineIndie19": {
+  "DA_Seraphine19_Indie": {
    "before": {
     "DamageAP": [
      550,
@@ -415,7 +421,16 @@
    }
   },
   "DA_Yuumi19": {
-   "before": true
+   "before": true,
+   "extra": [
+    {
+     "way": "neutral",
+     "text": {
+      "fr": "Les notes de Riot disent 45 % avant et après pour les dégâts répartis ; dans les fichiers du jeu, ils passent de 40 à 45 %.",
+      "en": "Riot's notes say 45% before and after for the split damage; in the game files it goes from 40% to 45%."
+     }
+    }
+   ]
   },
   "DA_Garen19": {
    "before": {

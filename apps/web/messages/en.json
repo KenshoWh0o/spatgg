@@ -873,5 +873,121 @@
       }
     },
     "playsShare": "{name} ({share} of games)"
+  },
+  "patchPage": {
+    "title": "Patch {patch}",
+    "description": "The {count} changes in TFT patch {patch}: what changed, why, which comps it hits and what our games measure.",
+    "upcomingDescription": "What TFT patch {patch} is preparing, read from the test server: anything can still change.",
+    "headline": "{up} rises, {down} falls",
+    "released": "Released {date}",
+    "releasedUpdated": "Released {date}, updated {updates}",
+    "expected": "Expected {date}",
+    "soon": "Date not announced yet",
+    "upcomingText": "{count, plural, one {# change already visible} other {# changes already visible}} on the test server. Anything can still move before release.",
+    "official": "Read the official notes",
+    "versions": "Patches",
+    "current": "live",
+    "next": "upcoming",
+    "share": {
+      "image": "Download the image"
+    },
+    "sections": {
+      "label": "Page sections",
+      "wall": "At a glance",
+      "moves": "Meta",
+      "champion": "Champions",
+      "trait": "Traits",
+      "item": "Items",
+      "augment": "Augments",
+      "system": "Rules",
+      "next": "What is next"
+    },
+    "wall": {
+      "title": "Who wins, who loses",
+      "text": "Above the line, what the patch buffs; below, what it nerfs. The most played ones touch the line. Pick a tile to see what changes.",
+      "up": "{column}, buffed",
+      "down": "{column}, nerfed",
+      "none": "none",
+      "trait": "Traits",
+      "item": "Items",
+      "bothTitle": "Adjusted",
+      "bothText": "They gain on one side and lose on the other, or work differently.",
+      "threeTitle": "Only at 3★",
+      "threeText": "At 4 cost and up, fewer than one board in a hundred gets there.",
+      "spot": "Selected change"
+    },
+    "ways": {
+      "up": "buffed",
+      "down": "nerfed",
+      "other": "adjusted",
+      "added": "new",
+      "removed": "disabled"
+    },
+    "moves": {
+      "title": "What moved in the meta",
+      "text": "Share of boards playing each comp, before ({before}) and after ({after}). More played does not mean stronger: the average place tells whether it finishes better.",
+      "up": "Played more and more",
+      "down": "Played less and less",
+      "comp": "Comp",
+      "play": "Play rate",
+      "place": "Average place",
+      "touches": "In this patch",
+      "touchesUp": "{count, plural, one {# piece buffed} other {# pieces buffed}}",
+      "touchesDown": "{count, plural, one {# piece nerfed} other {# pieces nerfed}}",
+      "from": "before",
+      "to": "after",
+      "steady": "within the margin of error",
+      "unitsTitle": "The champions that followed",
+      "unitsText": "Play rate points gained or lost. A triangle: the patch touched them. Without one, only the meta carried or dropped them.",
+      "points": "{value} pts"
+    },
+    "list": {
+      "title": "Every change",
+      "filter": "Filter by name or by comp",
+      "placeholder": "Ahri, Jazz, Nashor…",
+      "wayLabel": "Direction of the change",
+      "all": "All {count}",
+      "up": "Buffed {count}",
+      "down": "Nerfed {count}",
+      "other": "Adjusted {count}",
+      "mine": "My comps",
+      "shown": "{count, plural, =0 {No change matches.} one {# change} other {# changes}}",
+      "none": "Nothing matches in this patch. Try another word or remove a filter.",
+      "clear": "Show everything",
+      "three": "Only change at 3★",
+      "augmentText": "Riot does not publish augment results: we can say what changes, not what it is worth.",
+      "rest": {
+        "champion": "{count, plural, one {See the other champion} other {See the other # champions}}",
+        "trait": "{count, plural, one {See the other trait} other {See the other # traits}}",
+        "item": "{count, plural, one {See the other item} other {See the other # items}}",
+        "augment": "{count, plural, one {See the other augment} other {See the other # augments}}"
+      }
+    },
+    "row": {
+      "before": "before",
+      "now": "now",
+      "pending": "Changed on {date}, after our last games: no measured effect yet.",
+      "on": "on {date}",
+      "play": "Play rate",
+      "place": "Place",
+      "comps": "Comps it hits",
+      "more": "and {count} more",
+      "holders": "Held by",
+      "why": "Riot"
+    },
+    "system": {
+      "title": "Game rules and encounters"
+    },
+    "nextTitle": "Next, patch {patch}",
+    "nextLink": "See what is coming",
+    "backLink": "Back to patch {patch}",
+    "method": {
+      "title": "Reading these numbers",
+      "source": "The list, the reasons (tagged “Riot”) and the previous values come from Riot's official notes, read on {date} and reworded; the new values come from the game files.",
+      "values": "Values are the ones the game displays, base bonuses included, so they can be higher than in the notes. In bold, the most played star level.",
+      "sample": "Before: {gamesBefore} ranked games on patch {previous}, {before}. After: {gamesAfter} games on patch {patch}, {after}. Emerald and above, EUW.",
+      "cause": "A gap adds up everything the patch changed, and what players felt like trying: it does not prove the effect of a single change. In grey, it is within the margin of error.",
+      "upcoming": "Read by comparing the live game files with the test server. Riot has not published anything yet: the list is provisional and probably incomplete."
+    }
   }
 }

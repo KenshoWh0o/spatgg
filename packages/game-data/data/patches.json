@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T16:03:35.292Z",
+ "generatedAt": "2026-12-30T16:35:59.478Z",
  "current": {
   "from": "19.1",
   "to": "19.2",
@@ -14,7 +14,7 @@
    },
    "checkedAt": "2026-12-30",
    "aim": {
-    "fr": "Riot veut ouvrir la méta : davantage de champions capables de porter une partie, et des traits complets qui valent le coup.",
+    "fr": "Riot veut ouvrir la méta : davantage de champions capables de porter une partie, et des traits complets qui valent le coup.",
     "en": "Riot wants to open up the meta: more champions able to carry a game, and full traits that are worth it."
    }
   },
@@ -45,7 +45,7 @@
      {
       "way": "neutral",
       "text": {
-       "fr": "Un exemplaire tous les 3 combats, tous comptés. Avant : tous les 2 combats contre un joueur.",
+       "fr": "Un exemplaire tous les 3 combats, tous comptés. Avant : tous les 2 combats contre un joueur.",
        "en": "One copy every 3 combats, all of them counted. Before: every 2 player combats."
       }
      }
@@ -75,14 +75,14 @@
      {
       "way": "down",
       "text": {
-       "fr": "Moins de butin et des cadeaux moins généreux, pour voir moins de champions à 4 PO en 3★.",
+       "fr": "Moins de butin et des cadeaux moins généreux, pour voir moins de champions à 4 PO en 3★.",
        "en": "Less loot and less generous gifts, to see fewer 3★ 4-cost champions."
       }
      },
      {
       "way": "up",
       "text": {
-       "fr": "Le canon à 1 PO revient après 2 manches (avant : 3).",
+       "fr": "Le canon à 1 PO revient après 2 manches (avant : 3).",
        "en": "The 1-cost cannon is back after 2 rounds (was 3)."
       }
      }
@@ -91,12 +91,12 @@
   ],
   "changes": [
    {
-    "kind": "champion",
-    "id": "DA_Lillia19",
     "name": {
      "fr": "Lillia",
      "en": "Lillia"
     },
+    "kind": "champion",
+    "id": "DA_Lillia19",
     "direction": "up",
     "text": {
      "fr": [
@@ -147,17 +147,17 @@
      ]
     },
     "why": {
-     "fr": "K/DA a déjà perdu de la force le 8 décembre, et en perd encore dans ce patch : Riot en rend un peu à ses unités les moins chères.",
+     "fr": "K/DA a déjà perdu de la force le 8 décembre, et en perd encore dans ce patch : Riot en rend un peu à ses unités les moins chères.",
      "en": "K/DA already lost power on December 8 and loses more in this patch: Riot gives some back to its cheapest units."
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Neeko19",
     "name": {
      "fr": "Neeko",
      "en": "Neeko"
     },
+    "kind": "champion",
+    "id": "DA_Neeko19",
     "direction": "up",
     "text": {
      "fr": [
@@ -171,7 +171,7 @@
        " (AP)",
        "magic"
       ],
-      " dégâts magiques. Si cela élimine la cible, Neeko gagne définitivement 1% de puissance."
+      " dégâts magiques. Si cela élimine la cible, Neeko gagne définitivement 1 % de puissance."
      ],
      "en": [
       "Convene the K/DA fan club, throwing 3 confetti streams at the target that each deal ",
@@ -188,17 +188,17 @@
      ]
     },
     "why": {
-     "fr": "K/DA a déjà perdu de la force le 8 décembre, et en perd encore dans ce patch : Riot en rend un peu à ses unités les moins chères.",
+     "fr": "K/DA a déjà perdu de la force le 8 décembre, et en perd encore dans ce patch : Riot en rend un peu à ses unités les moins chères.",
      "en": "K/DA already lost power on December 8 and loses more in this patch: Riot gives some back to its cheapest units."
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Varus19",
     "name": {
      "fr": "Varus",
      "en": "Varus"
     },
+    "kind": "champion",
+    "id": "DA_Varus19",
     "direction": "up",
     "stats": [
      {
@@ -214,12 +214,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Ziggs19",
     "name": {
      "fr": "Ziggs",
      "en": "Ziggs"
     },
+    "kind": "champion",
+    "id": "DA_Ziggs19",
     "direction": "down",
     "text": {
      "fr": [
@@ -293,12 +293,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Annie19",
     "name": {
      "fr": "Annie",
      "en": "Annie"
     },
+    "kind": "champion",
+    "id": "DA_Annie19",
     "direction": "down",
     "text": {
      "fr": [
@@ -355,12 +355,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Ashe19",
     "name": {
      "fr": "Ashe",
      "en": "Ashe"
     },
+    "kind": "champion",
+    "id": "DA_Ashe19",
     "direction": "down",
     "hidden": [
      {
@@ -370,26 +370,26 @@
      }
     ],
     "why": {
-     "fr": "Lulu applique désormais son bonus à chacune des trois flèches. Sans cette baisse, le duo serait devenu trop fort ; Riot pense qu'il y gagne quand même.",
+     "fr": "Lulu applique désormais son bonus à chacune des trois flèches. Sans cette baisse, le duo serait devenu trop fort ; Riot pense qu'il y gagne quand même.",
      "en": "Lulu now applies her bonus to each of the three arrows. Without this cut the duo would be too strong; Riot thinks it still comes out ahead."
     },
     "extra": [
      {
       "way": "neutral",
       "text": {
-       "fr": "Les notes de Riot annoncent 45 % ; les fichiers du jeu disent 40 %.",
+       "fr": "Les notes de Riot annoncent 45 % ; les fichiers du jeu disent 40 %.",
        "en": "Riot's notes say 45%; the game files say 40%."
       }
      }
     ]
    },
    {
-    "kind": "champion",
-    "id": "DA_Camille19",
     "name": {
      "fr": "Camille",
      "en": "Camille"
     },
+    "kind": "champion",
+    "id": "DA_Camille19",
     "direction": "up",
     "text": {
      "fr": [
@@ -449,12 +449,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Gragas19",
     "name": {
      "fr": "Gragas",
      "en": "Gragas"
     },
+    "kind": "champion",
+    "id": "DA_Gragas19",
     "direction": "down",
     "text": {
      "fr": [
@@ -473,7 +473,7 @@
        "117/183/285 (PV + AP)",
        "magic"
       ],
-      " dégâts magiques bonus.\nPour chaque allié K/DA 3 étoiles, ces deux effets augmentent de 12%."
+      " dégâts magiques bonus.\nPour chaque allié K/DA 3 étoiles, ces deux effets augmentent de 12 %."
      ],
      "en": [
       "Become boisterous for 5 seconds, restoring ",
@@ -495,17 +495,17 @@
      ]
     },
     "why": {
-     "fr": "C'est lui qui fait tenir K/DA : Riot baisse sa résistance pour pouvoir renforcer les autres.",
+     "fr": "C'est lui qui fait tenir K/DA : Riot baisse sa résistance pour pouvoir renforcer les autres.",
      "en": "He is what holds K/DA together: Riot lowers his toughness to make room for buffs around him."
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Jax19",
     "name": {
      "fr": "Jax",
      "en": "Jax"
     },
+    "kind": "champion",
+    "id": "DA_Jax19",
     "direction": "down",
     "text": {
      "fr": [
@@ -521,10 +521,10 @@
       ],
       " dégâts magiques et se soignant de ",
       [
-       "20%",
+       "20 %",
        "health"
       ],
-      " des dégâts infligés. Jax gagne 15% de vitesse d'attaque pour le reste du combat.\nAmélioration EDM : Il tire des rayons sur les 2 ennemis les plus proches qui infligent ",
+      " des dégâts infligés. Jax gagne 15 % de vitesse d'attaque pour le reste du combat.\nAmélioration EDM : Il tire des rayons sur les 2 ennemis les plus proches qui infligent ",
       {
        "from": "50/75/115",
        "to": "42/63/100",
@@ -534,7 +534,7 @@
        " (AP)",
        "magic"
       ],
-      " dégâts magiques, réduits de 40% pour chaque ennemi traversé."
+      " dégâts magiques, réduits de 40 % pour chaque ennemi traversé."
      ],
      "en": [
       "Bash the current target, dealing ",
@@ -566,7 +566,7 @@
      ]
     },
     "why": {
-     "fr": "Fort en début de partie, il décollait avec EDM bien plus que prévu. Le 18 décembre, Riot baisse aussi ses dégâts de base : il était dans la plupart des parties.",
+     "fr": "Fort en début de partie, il décollait avec EDM bien plus que prévu. Le 18 décembre, Riot baisse aussi ses dégâts de base : il était dans la plupart des parties.",
      "en": "Strong early, he took off with EDM far more than intended. On December 18 Riot also cut his base damage: he was in most lobbies."
     },
     "extra": [
@@ -580,30 +580,30 @@
     ]
    },
    {
-    "kind": "champion",
-    "id": "DA_Lulu19",
     "name": {
      "fr": "Lulu",
      "en": "Lulu"
     },
+    "kind": "champion",
+    "id": "DA_Lulu19",
     "direction": "text",
     "extra": [
      {
       "way": "neutral",
       "text": {
-       "fr": "Le bonus de Fantaisie suit désormais l'efficacité à l'impact propre à chaque champion (Ashe, Graves) : c'était un bug.",
+       "fr": "Le bonus de Fantaisie suit désormais l'efficacité à l'impact propre à chaque champion (Ashe, Graves) : c'était un bug.",
        "en": "Whimsy's bonus now follows each champion's own on-hit effectiveness (Ashe, Graves): it was a bug."
       }
      }
     ]
    },
    {
-    "kind": "champion",
-    "id": "DA_RenataGlasc19",
     "name": {
      "fr": "Renata Glasc",
      "en": "Renata Glasc"
     },
+    "kind": "champion",
+    "id": "DA_RenataGlasc19",
     "direction": "up",
     "text": {
      "fr": [
@@ -644,17 +644,17 @@
      ]
     },
     "why": {
-     "fr": "En reroll, elle ne servait qu'à tomber sur le duo Jax et Vi : plus de dégâts pour qu'elle mérite des objets.",
+     "fr": "En reroll, elle ne servait qu'à tomber sur le duo Jax et Vi : plus de dégâts pour qu'elle mérite des objets.",
      "en": "In reroll comps she was only there for the Jax and Vi duo: more damage so she earns items."
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_SeraphineIndie19",
     "name": {
      "fr": "Séraphine",
      "en": "Seraphine"
     },
+    "kind": "champion",
+    "id": "DA_Seraphine19_Indie",
     "direction": "down",
     "text": {
      "fr": [
@@ -693,17 +693,17 @@
      ]
     },
     "why": {
-     "fr": "Riot veut qu'elle aide la compo sans en devenir le carry : la baisse vise surtout ses versions 1★ et 2★.",
+     "fr": "Riot veut qu'elle aide la compo sans en devenir le carry : la baisse vise surtout ses versions 1★ et 2★.",
      "en": "Riot wants her to help the comp without becoming its carry: the cut mostly targets her 1★ and 2★ versions."
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Tristana19",
     "name": {
      "fr": "Tristana",
      "en": "Tristana"
     },
+    "kind": "champion",
+    "id": "DA_Tristana19",
     "direction": "up",
     "text": {
      "fr": [
@@ -759,12 +759,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Briar19",
     "name": {
      "fr": "Briar",
      "en": "Briar"
     },
+    "kind": "champion",
+    "id": "DA_Briar19",
     "direction": "up",
     "text": {
      "fr": [
@@ -778,7 +778,7 @@
        "95/145/230 (AD)",
        "physical"
       ],
-      " dégâts physiques dans une zone de 1 hexagones.\nEnsuite, Briar la mord, gagnant 200% de vitesse d'attaque pour les 3 prochaines attaques, qui sont remplacées par des entailles infligeant ",
+      " dégâts physiques dans une zone de 1 hexagones.\nEnsuite, Briar la mord, gagnant 200 % de vitesse d'attaque pour les 3 prochaines attaques, qui sont remplacées par des entailles infligeant ",
       {
        "from": "80/120/190",
        "to": "83/125/210",
@@ -816,12 +816,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Ekko19",
     "name": {
      "fr": "Ekko",
      "en": "Ekko"
     },
+    "kind": "champion",
+    "id": "DA_Ekko19",
     "direction": "up",
     "text": {
      "fr": [
@@ -834,7 +834,7 @@
        "from": "30",
        "to": "35"
       },
-      "% des dégâts subis en 4 sec.\n",
+      " % des dégâts subis en 4 sec.\n",
       [
        "Actif :",
        "strong"
@@ -881,12 +881,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Evelynn19",
     "name": {
      "fr": "Evelynn",
      "en": "Evelynn"
     },
+    "kind": "champion",
+    "id": "DA_Evelynn19",
     "direction": "down",
     "text": {
      "fr": [
@@ -894,7 +894,7 @@
        "Passif :",
        "strong"
       ],
-      " au début du combat, Evelynn se téléporte derrière la cible actuelle, puis se dissimule pendant 15 sec. Lorsqu'Evelynn est dissimulée, elle devient impossible à cibler par les attaques et gagne 50% de durabilité si au moins 3 autres alliés sont en vie.\n",
+      " au début du combat, Evelynn se téléporte derrière la cible actuelle, puis se dissimule pendant 15 sec. Lorsqu'Evelynn est dissimulée, elle devient impossible à cibler par les attaques et gagne 50 % de durabilité si au moins 3 autres alliés sont en vie.\n",
       [
        "Actif :",
        "strong"
@@ -914,7 +914,7 @@
        "from": "40",
        "to": "35"
       },
-      "% de la résistance magique ennemie."
+      " % de la résistance magique ennemie."
      ],
      "en": [
       [
@@ -946,12 +946,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_KSante19",
     "name": {
      "fr": "K'Santé",
      "en": "K'Sante"
     },
+    "kind": "champion",
+    "id": "DA_KSante19",
     "direction": "up",
     "text": {
      "fr": [
@@ -997,12 +997,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Aurora19",
     "name": {
      "fr": "Aurora",
      "en": "Aurora"
     },
+    "kind": "champion",
+    "id": "DA_Aurora19",
     "direction": "down",
     "hidden": [
      {
@@ -1026,12 +1026,12 @@
     ]
    },
    {
-    "kind": "champion",
-    "id": "DA_Graves19",
     "name": {
      "fr": "Graves",
      "en": "Graves"
     },
+    "kind": "champion",
+    "id": "DA_Graves19",
     "direction": "down",
     "hidden": [
      {
@@ -1046,12 +1046,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Jinx19",
     "name": {
      "fr": "Jinx",
      "en": "Jinx"
     },
+    "kind": "champion",
+    "id": "DA_Jinx19",
     "direction": "up",
     "text": {
      "fr": [
@@ -1083,34 +1083,34 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Kayle19",
     "name": {
      "fr": "Kayle",
      "en": "Kayle"
     },
+    "kind": "champion",
+    "id": "DA_Kayle19",
     "direction": "text",
     "why": {
-     "fr": "Une correction, à puissance égale : le bug retardait parfois ses gros dégâts de fin de sort.",
+     "fr": "Une correction, à puissance égale : le bug retardait parfois ses gros dégâts de fin de sort.",
      "en": "A fix meant to be power neutral: the bug sometimes delayed the big damage at the end of her spell."
     },
     "extra": [
      {
       "way": "neutral",
       "text": {
-       "fr": "Son sort dure toujours 4,5 s. Avant : 4 à 4,4 s selon sa vitesse d'attaque.",
+       "fr": "Son sort dure toujours 4,5 s. Avant : 4 à 4,4 s selon sa vitesse d'attaque.",
        "en": "Her spell always lasts 4.5s. Before: 4 to 4.4s depending on her attack speed."
       }
      }
     ]
    },
    {
-    "kind": "champion",
-    "id": "DA_Thresh19",
     "name": {
      "fr": "Thresh",
      "en": "Thresh"
     },
+    "kind": "champion",
+    "id": "DA_Thresh19",
     "direction": "up",
     "text": {
      "fr": [
@@ -1148,7 +1148,7 @@
        "50/75/1000 (AP)",
        "true"
       ],
-      " PV max à jusqu'à 3 ennemis proches en 3 sec. Pendant le drain, Thresh gagne 15% de durabilité."
+      " PV max à jusqu'à 3 ennemis proches en 3 sec. Pendant le drain, Thresh gagne 15 % de durabilité."
      ],
      "en": [
       [
@@ -1189,17 +1189,17 @@
      ]
     },
     "why": {
-     "fr": "En échange de la baisse de Classique (4) : il meurt moins vite en début de combat, et devient moins immortel ensuite.",
+     "fr": "En échange de la baisse de Classique (4) : il meurt moins vite en début de combat, et devient moins immortel ensuite.",
      "en": "In exchange for the Classical (4) cut: he dies less quickly early in the fight, and is less immortal later on."
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Yuumi19",
     "name": {
      "fr": "Yuumi",
      "en": "Yuumi"
     },
+    "kind": "champion",
+    "id": "DA_Yuumi19",
     "direction": "up",
     "text": {
      "fr": [
@@ -1220,7 +1220,7 @@
        "tone": "magic"
       },
       [
-       "%",
+       " %",
        "magic"
       ],
       " des dégâts totaux des disques cumulés à la cible, plus ",
@@ -1230,7 +1230,7 @@
        "tone": "magic"
       },
       [
-       "%",
+       " %",
        "magic"
       ],
       " dégâts répartis entre 4 ennemis proches."
@@ -1268,15 +1268,24 @@
       ],
       " split among 4 nearby enemies."
      ]
-    }
+    },
+    "extra": [
+     {
+      "way": "neutral",
+      "text": {
+       "fr": "Les notes de Riot disent 45 % avant et après pour les dégâts répartis ; dans les fichiers du jeu, ils passent de 40 à 45 %.",
+       "en": "Riot's notes say 45% before and after for the split damage; in the game files it goes from 40% to 45%."
+      }
+     }
+    ]
    },
    {
-    "kind": "champion",
-    "id": "DA_Garen19",
     "name": {
      "fr": "Garen",
      "en": "Garen"
     },
+    "kind": "champion",
+    "id": "DA_Garen19",
     "direction": "down",
     "onlyThreeStars": true,
     "text": {
@@ -1339,12 +1348,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Leona19",
     "name": {
      "fr": "Leona",
      "en": "Leona"
     },
+    "kind": "champion",
+    "id": "DA_Leona19",
     "direction": "down",
     "onlyThreeStars": true,
     "text": {
@@ -1377,12 +1386,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Shyvana19",
     "name": {
      "fr": "Shyvana",
      "en": "Shyvana"
     },
+    "kind": "champion",
+    "id": "DA_Shyvana19",
     "direction": "down",
     "onlyThreeStars": true,
     "text": {
@@ -1391,13 +1400,13 @@
        "Passif :",
        "strong"
       ],
-      " à 70/70/95% de PV, Shyvana prend sa forme de dragon. Lorsqu'elle est transformée, Shyvana gagne ",
+      " à 70/70/95 % de PV, Shyvana prend sa forme de dragon. Lorsqu'elle est transformée, Shyvana gagne ",
       {
        "from": "250/450/3000",
        "to": "250/450/2000",
        "tone": "health"
       },
-      " de PV max, 150/150/250% de vitesse d'attaque, et chaque 3e attaque inflige ",
+      " de PV max, 150/150/250 % de vitesse d'attaque, et chaque 3e attaque inflige ",
       [
        "100/150/3000 (AP)",
        "magic"
@@ -1435,12 +1444,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Yorick19",
     "name": {
      "fr": "Yorick",
      "en": "Yorick"
     },
+    "kind": "champion",
+    "id": "DA_Yorick19",
     "direction": "down",
     "onlyThreeStars": true,
     "text": {
@@ -1503,17 +1512,17 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Zac19",
     "name": {
      "fr": "Zac",
      "en": "Zac"
     },
+    "kind": "champion",
+    "id": "DA_Zac19",
     "direction": "down",
     "onlyThreeStars": true,
     "text": {
      "fr": [
-      "Zac charge son attaque pendant 2/2/1 sec, gagnant 15/15/50% de durabilité et se soignant de ",
+      "Zac charge son attaque pendant 2/2/1 sec, gagnant 15/15/50 % de durabilité et se soignant de ",
       {
        "from": "631/806/3005",
        "to": "631/806/2005",
@@ -1551,12 +1560,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_AkaliKDA19",
     "name": {
      "fr": "Akali",
      "en": "Akali"
     },
+    "kind": "champion",
+    "id": "DA_AkaliKDA19",
     "direction": "down",
     "text": {
      "fr": [
@@ -1607,17 +1616,17 @@
      ]
     },
     "why": {
-     "fr": "Ses 10 % de dégâts subis en plus rendaient mortels même les petits dégâts sur l'arrière.",
+     "fr": "Ses 10 % de dégâts subis en plus rendaient mortels même les petits dégâts sur l'arrière.",
      "en": "Her 10% extra damage taken made even chip damage lethal for the backline."
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Aphelios19",
     "name": {
      "fr": "Aphelios",
      "en": "Aphelios"
     },
+    "kind": "champion",
+    "id": "DA_Aphelios19",
     "direction": "up",
     "stats": [
      {
@@ -1637,7 +1646,7 @@
        "9/14/200 (AD)",
        "physical"
       ],
-      " dégâts physiques bonus par chakram équipé. Après en avoir collecté 15, Aphelios gagne 30/30/500% de dégâts d'attaque et une portée infinie.\n",
+      " dégâts physiques bonus par chakram équipé. Après en avoir collecté 15, Aphelios gagne 30/30/500 % de dégâts d'attaque et une portée infinie.\n",
       [
        "Actif :",
        "strong"
@@ -1662,7 +1671,7 @@
        " (AD + AP)",
        "physical"
       ],
-      " dégâts physiques aux ennemis traversés. Aphelios gagne 75% de vitesse d'attaque pendant 4 sec.\nAmélioration HEARTSTEEL : commence le combat avec 5 chakrams équipés."
+      " dégâts physiques aux ennemis traversés. Aphelios gagne 75 % de vitesse d'attaque pendant 4 sec.\nAmélioration HEARTSTEEL : commence le combat avec 5 chakrams équipés."
      ],
      "en": [
       [
@@ -1704,12 +1713,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_DrMundo19",
     "name": {
      "fr": "Dr. Mundo",
      "en": "Dr. Mundo"
     },
+    "kind": "champion",
+    "id": "DA_DrMundo19",
     "direction": "up",
     "stats": [
      {
@@ -1729,7 +1738,7 @@
        "Passif :",
        "strong"
       ],
-      " lorsque Dr. Mundo possède 3000 PV max ou plus, il devient encore plus fort, ce qui lui octroie 25/25/300% de PV max et permet à ses attaques d'infliger ",
+      " lorsque Dr. Mundo possède 3000 PV max ou plus, il devient encore plus fort, ce qui lui octroie 25/25/300 % de PV max et permet à ses attaques d'infliger ",
       [
        "89/145/5212 (PV)",
        "magic"
@@ -1803,34 +1812,34 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Nunu19",
     "name": {
      "fr": "Nunu et Willump",
      "en": "Nunu & Willump"
     },
+    "kind": "champion",
+    "id": "DA_Nunu19",
     "direction": "up",
     "why": {
-     "fr": "Nunu vaut bien plus avec des objets : Riot cite trois Casques adaptatifs.",
+     "fr": "Nunu vaut bien plus avec des objets : Riot cite trois Casques adaptatifs.",
      "en": "Nunu is much better with items: Riot mentions triple Adaptive Helm."
     },
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Disco démarre après 5 lancers de sort (avant : 6).",
+       "fr": "Disco démarre après 5 lancers de sort (avant : 6).",
        "en": "Disco starts after 5 casts (was 6)."
       }
      }
     ]
    },
    {
-    "kind": "champion",
-    "id": "DA_Smeech19",
     "name": {
      "fr": "Smeech",
      "en": "Smeech"
     },
+    "kind": "champion",
+    "id": "DA_Smeech19",
     "direction": "up",
     "text": {
      "fr": [
@@ -1909,17 +1918,17 @@
      ]
     },
     "why": {
-     "fr": "Le nerf du 8 décembre allait trop loin : ses dégâts de zone restent réduits, ceux sur une seule cible reviennent.",
+     "fr": "Le nerf du 8 décembre allait trop loin : ses dégâts de zone restent réduits, ceux sur une seule cible reviennent.",
      "en": "The December 8 nerf went too far: his area damage stays reduced, his single-target damage comes back."
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_TwistedFate19",
     "name": {
      "fr": "Twisted Fate",
      "en": "Twisted Fate"
     },
+    "kind": "champion",
+    "id": "DA_TwistedFate19",
     "direction": "mixed",
     "text": {
      "fr": [
@@ -1932,7 +1941,7 @@
        "Actif :",
        "strong"
       ],
-      " les 5 prochaines attaques gagnent 100% de vitesse d'attaque et sont remplacées par des cartes qui infligent ",
+      " les 5 prochaines attaques gagnent 100 % de vitesse d'attaque et sont remplacées par des cartes qui infligent ",
       {
        "from": "110/165/2000",
        "to": "125/190/2000",
@@ -1985,19 +1994,19 @@
      {
       "way": "down",
       "text": {
-       "fr": "Cinq cartes identiques : 1 Twisted Fate, 1 enclume à composants et 12 PO (avant : 2 Twisted Fate, 1 enclume et 5 PO).",
+       "fr": "Cinq cartes identiques : 1 Twisted Fate, 1 enclume à composants et 12 PO (avant : 2 Twisted Fate, 1 enclume et 5 PO).",
        "en": "Five of a kind: 1 Twisted Fate, 1 component anvil and 12 gold (was 2 Twisted Fates, 1 anvil and 5 gold)."
       }
      }
     ]
    },
    {
-    "kind": "champion",
-    "id": "DA_Nidalee19",
     "name": {
      "fr": "Nidalee",
      "en": "Nidalee"
     },
+    "kind": "champion",
+    "id": "DA_Nidalee19",
     "direction": "up",
     "onlyThreeStars": true,
     "text": {
@@ -2016,7 +2025,7 @@
        " (AP)",
        "magic"
       ],
-      " dégâts magiques, augmentés de 40/40/75% à chaque bond.\n",
+      " dégâts magiques, augmentés de 40/40/75 % à chaque bond.\n",
       [
        "Danse de la vie :",
        "strong"
@@ -2088,12 +2097,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Pyke19",
     "name": {
      "fr": "Pyke",
      "en": "Pyke"
     },
+    "kind": "champion",
+    "id": "DA_Pyke19",
     "direction": "up",
     "onlyThreeStars": true,
     "text": {
@@ -2102,7 +2111,7 @@
        "Passif :",
        "strong"
       ],
-      " lorsqu'un ennemi passe sous 10/10/93% (AP) de ses PV max, Pyke lance instantanément sa compétence sur lui, puis effectue une ruée pour retourner vers la cible actuelle.\n",
+      " lorsqu'un ennemi passe sous 10/10/93 % (AP) de ses PV max, Pyke lance instantanément sa compétence sur lui, puis effectue une ruée pour retourner vers la cible actuelle.\n",
       [
        "Actif :",
        "strong"
@@ -2127,7 +2136,7 @@
        " (AD)",
        "physical"
       ],
-      " à tout autre ennemi dans une zone en forme de X. Il exécute tout ennemi ayant moins de 10/10/93% (AP) PV."
+      " à tout autre ennemi dans une zone en forme de X. Il exécute tout ennemi ayant moins de 10/10/93 % (AP) PV."
      ],
      "en": [
       [
@@ -2164,12 +2173,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Vi19",
     "name": {
      "fr": "Vi",
      "en": "Vi"
     },
+    "kind": "champion",
+    "id": "DA_Vi19",
     "direction": "up",
     "onlyThreeStars": true,
     "text": {
@@ -2189,7 +2198,7 @@
        "35/55/500 (AD)",
        "physical"
       ],
-      " dégâts à tous les autres ennemis dans un rayon de 2 hexagones.\nAmélioration EDM : elle frappe une fois de plus et reçoit des soins équivalents à 15% des dégâts infligés par cette compétence."
+      " dégâts à tous les autres ennemis dans un rayon de 2 hexagones.\nAmélioration EDM : elle frappe une fois de plus et reçoit des soins équivalents à 15 % des dégâts infligés par cette compétence."
      ],
      "en": [
       "Summon 2 giant hologram fists. Gain 300/400/2500 (AP) Shield for 2 seconds and grant 125/165/215 (AP) Shield to 2/2/10 nearby allies. Slam the target 5/5/40 times, each dealing ",
@@ -2212,12 +2221,12 @@
     }
    },
    {
-    "kind": "champion",
-    "id": "DA_Vladimir19",
     "name": {
      "fr": "Vladimir",
      "en": "Vladimir"
     },
+    "kind": "champion",
+    "id": "DA_Vladimir19",
     "direction": "up",
     "onlyThreeStars": true,
     "text": {
@@ -2226,7 +2235,7 @@
        "Passif :",
        "strong"
       ],
-      " Vladimir gagne 30/30/100% d'omnivampirisme. Les ennemis affectés par un ",
+      " Vladimir gagne 30/30/100 % d'omnivampirisme. Les ennemis affectés par un ",
       [
        "debuff",
        "key"
@@ -2261,7 +2270,7 @@
        "400/640/9999 (AP)",
        "magic"
       ],
-      " dégâts magiques à tous les ennemis, réduits de 10% par hexagone les séparant de l'épicentre."
+      " dégâts magiques à tous les ennemis, réduits de 10 % par hexagone les séparant de l'épicentre."
      ],
      "en": [
       [
@@ -2308,13 +2317,14 @@
     }
    },
    {
-    "kind": "trait",
-    "id": "DA_Arcanist19",
     "name": {
      "fr": "Arcaniste",
      "en": "Arcanist"
     },
+    "kind": "trait",
+    "id": "DA_Arcanist19",
     "direction": "up",
+    "minUnits": 6,
     "rows": [
      {
       "min": 6,
@@ -2324,12 +2334,12 @@
          "from": "30",
          "to": "35"
         },
-        "% AP, ",
+        " % AP, ",
         {
          "from": "75",
          "to": "80"
         },
-        "% AP pour les Arcanistes."
+        " % AP pour les Arcanistes."
        ],
        "en": [
         {
@@ -2352,24 +2362,25 @@
     }
    },
    {
-    "kind": "trait",
-    "id": "DA_Virtuosos19",
     "name": {
      "fr": "Classique",
      "en": "Classical"
     },
+    "kind": "trait",
+    "id": "DA_Virtuosos19",
     "direction": "mixed",
+    "minUnits": 4,
     "rows": [
      {
       "min": 4,
       "text": {
        "fr": [
-        "20% dégâts infligés ; les ennemis captivés lancent des roses à leur mort, soignant un champion Classique de ",
+        "20 % dégâts infligés ; les ennemis captivés lancent des roses à leur mort, soignant un champion Classique de ",
         {
          "from": "10",
          "to": "8"
         },
-        "% PV."
+        " % PV."
        ],
        "en": [
         "20% damage dealt; the Captivated throw roses on death, healing a Classical champion for ",
@@ -2389,7 +2400,7 @@
          "from": "35",
          "to": "38"
         },
-        "% dégâts infligés ; les ennemis captivés ont 15% de chances rejoindre votre banc à leur mort."
+        " % dégâts infligés ; les ennemis captivés ont 15 % de chances rejoindre votre banc à leur mort."
        ],
        "en": [
         {
@@ -2402,18 +2413,19 @@
      }
     ],
     "why": {
-     "fr": "Thresh devenait presque impossible à tuer dans Classique : une partie de sa résistance devient des dégâts au palier 6.",
+     "fr": "Thresh devenait presque impossible à tuer dans Classique : une partie de sa résistance devient des dégâts au palier 6.",
      "en": "Thresh had become nearly unkillable in Classical: part of that toughness turns into damage at 6 units."
     }
    },
    {
-    "kind": "trait",
-    "id": "DA_Heartsteel19",
     "name": {
      "fr": "HEARTSTEEL",
      "en": "Heartsteel"
     },
+    "kind": "trait",
+    "id": "DA_Heartsteel19",
     "direction": "up",
+    "minUnits": 7,
     "rows": [
      {
       "min": 7,
@@ -2424,7 +2436,7 @@
          "from": "120",
          "to": "140"
         },
-        "% supplémentaires des bonus HEARTSTEEL actifs."
+        " % supplémentaires des bonus HEARTSTEEL actifs."
        ],
        "en": [
         "Heartsteel champions gain an additional ",
@@ -2445,7 +2457,7 @@
          "from": "120",
          "to": "140"
         },
-        "% sur l'effet des bonus de HEARTSTEEL actifs.\n",
+        " % sur l'effet des bonus de HEARTSTEEL actifs.\n",
         [
          "Prismatique :",
          "strong"
@@ -2472,20 +2484,21 @@
      {
       "way": "neutral",
       "text": {
-       "fr": "Dans les fichiers du 19.2, seul le texte dit 140 % : la valeur appliquée y reste à 120 %, et passe à 140 % dans ceux du 19.3. Ce renfort n'est donc peut-être pas encore actif.",
+       "fr": "Dans les fichiers du 19.2, seul le texte dit 140 % : la valeur appliquée y reste à 120 %, et passe à 140 % dans ceux du 19.3. Ce renfort n'est donc peut-être pas encore actif.",
        "en": "In the 19.2 files only the text says 140%: the applied value is still 120% there, and becomes 140% in the 19.3 files. This buff may not be active yet."
       }
      }
     ]
    },
    {
-    "kind": "trait",
-    "id": "DA_Hitmaker19",
     "name": {
      "fr": "Hitmaker",
      "en": "Hitmaker"
     },
+    "kind": "trait",
+    "id": "DA_Hitmaker19",
     "direction": "up",
+    "minUnits": 4,
     "rows": [
      {
       "min": 4,
@@ -2496,7 +2509,7 @@
          "from": "40",
          "to": "45"
         },
-        "% AD"
+        " % AD"
        ],
        "en": [
         "2 Big Shots, ",
@@ -2515,43 +2528,44 @@
     }
    },
    {
-    "kind": "trait",
-    "id": "DA_Illbeats19",
     "name": {
      "fr": "Illbeats",
      "en": "Illbeats"
     },
+    "kind": "trait",
+    "id": "DA_Illbeats19",
     "direction": "mixed",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Chance de gagner des PO à chaque élimination : jusqu'à 24 % selon le mix (avant : 18 %).",
+       "fr": "Chance de gagner des PO à chaque élimination : jusqu'à 24 % selon le mix (avant : 18 %).",
        "en": "Chance to earn gold on each kill: up to 24% depending on the mix (was 18%)."
       }
      },
      {
       "way": "down",
       "text": {
-       "fr": "PO par élimination : 1 à la phase 4 (avant : 2), puis 2 à partir de la phase 6 (avant : 3, 4, puis 6).",
+       "fr": "PO par élimination : 1 à la phase 4 (avant : 2), puis 2 à partir de la phase 6 (avant : 3, 4, puis 6).",
        "en": "Gold per kill: 1 on stage 4 (was 2), then 2 from stage 6 on (was 3, 4, then 6)."
       }
      }
     ]
    },
    {
-    "kind": "trait",
-    "id": "DA_IonicSpark19",
     "name": {
      "fr": "Ionic Spark",
      "en": "Ionic Spark"
     },
+    "kind": "trait",
+    "id": "DA_IonicSpark19",
     "direction": "up",
+    "minUnits": 10,
     "extra": [
      {
       "way": "neutral",
       "text": {
-       "fr": "Dernier palier : les vagues de fans grossissent au fil du combat.",
+       "fr": "Dernier palier : les vagues de fans grossissent au fil du combat.",
        "en": "Last tier: the waves of fans now grow as the fight goes on."
       }
      },
@@ -2565,35 +2579,37 @@
     ]
    },
    {
-    "kind": "trait",
-    "id": "DA_Jazz19",
     "name": {
      "fr": "Jazz",
      "en": "Jazz"
     },
+    "kind": "trait",
+    "id": "DA_Jazz19",
     "direction": "text",
+    "minUnits": 4,
     "why": {
-     "fr": "Smeech mis à part, les champions Jazz brillaient rarement : ce palier pousse à leur confier les objets, emblème Jazz compris.",
+     "fr": "Smeech mis à part, les champions Jazz brillaient rarement : ce palier pousse à leur confier les objets, emblème Jazz compris.",
      "en": "Smeech aside, Jazz champions rarely shone: this tier pushes you to itemize them, Jazz emblem holders included."
     },
     "extra": [
      {
       "way": "neutral",
       "text": {
-       "fr": "Palier 4 refait : le bonus ne grandit plus pour toute l'équipe, il devient 50 % plus fort pour les seuls champions Jazz.",
+       "fr": "Palier 4 refait : le bonus ne grandit plus pour toute l'équipe, il devient 50 % plus fort pour les seuls champions Jazz.",
        "en": "Tier 4 reworked: the bonus no longer grows for the whole team, it becomes 50% stronger for Jazz champions only."
       }
      }
     ]
    },
    {
-    "kind": "trait",
-    "id": "DA_TrueDamage19",
     "name": {
      "fr": "True Damage",
      "en": "True Damage"
     },
+    "kind": "trait",
+    "id": "DA_TrueDamage19",
     "direction": "up",
+    "minUnits": 3,
     "rows": [
      {
       "min": 3,
@@ -2614,7 +2630,7 @@
          "to": "10",
          "lower": true
         },
-        "% de votre bling."
+        " % de votre bling."
        ],
        "en": [
         [
@@ -2652,21 +2668,21 @@
     ]
    },
    {
-    "kind": "item",
-    "id": "DA_AdaptiveHelm",
     "name": {
      "fr": "Casque adaptatif",
      "en": "Adaptive Helm"
     },
+    "kind": "item",
+    "id": "DA_AdaptiveHelm",
     "direction": "up",
     "text": {
      "fr": [
-      "Le porteur gagne 15% de mana bonus, toutes sources confondues. Le porteur gagne un bonus supplémentaire en fonction de son rôle :\nTanks et combattants : gagne ",
+      "Le porteur gagne 15 % de mana bonus, toutes sources confondues. Le porteur gagne un bonus supplémentaire en fonction de son rôle :\nTanks et combattants : gagne ",
       {
        "from": "30",
        "to": "35"
       },
-      " d'armure et de résistance magique.\nAutres rôles : gagne 10% de dégâts d'attaque et de puissance."
+      " d'armure et de résistance magique.\nAutres rôles : gagne 10 % de dégâts d'attaque et de puissance."
      ],
      "en": [
       "Gain an additional 15% Mana from all sources. The wearer gains an additional bonus based on their Role:\nTanks and Fighters: Gain ",
@@ -2678,23 +2694,23 @@
      ]
     },
     "why": {
-     "fr": "Les objets à base de cape négatron étaient boudés : Riot renforce les deux moins fabriqués.",
+     "fr": "Les objets à base de cape négatron étaient boudés : Riot renforce les deux moins fabriqués.",
      "en": "Items built from a Negatron Cloak felt bad: Riot buffs the two that were built least."
     }
    },
    {
-    "kind": "item",
-    "id": "DA_AdaptiveHelm_Radiant",
     "name": {
      "fr": "Casque adaptatif de la lumière",
      "en": "Radiant Adaptive Helm"
     },
+    "kind": "item",
+    "id": "DA_AdaptiveHelm_Radiant",
     "direction": "up",
     "text": {
      "fr": [
       "Le porteur gagne ",
       [
-       "30%",
+       "30 %",
        "strong"
       ],
       " de mana bonus, toutes sources confondues. Le porteur gagne un bonus supplémentaire en fonction de son rôle :\nTanks et combattants : gagne ",
@@ -2705,7 +2721,7 @@
       },
       " d'armure et de résistance magique.\nAutres rôles : gagne ",
       [
-       "35%",
+       "35 %",
        "strong"
       ],
       " de dégâts d'attaque et de puissance."
@@ -2732,12 +2748,12 @@
     }
    },
    {
-    "kind": "item",
-    "id": "DA_DragonsClaw",
     "name": {
      "fr": "Griffe de dragon",
      "en": "Dragon's Claw"
     },
+    "kind": "item",
+    "id": "DA_DragonsClaw",
     "direction": "up",
     "text": {
      "fr": [
@@ -2746,7 +2762,7 @@
        "from": "6",
        "to": "9"
       },
-      "% de PV max. Toutes les 2 sec, il récupère 2,5% de PV max."
+      " % de PV max. Toutes les 2 sec, il récupère 2,5 % de PV max."
      ],
      "en": [
       "Gain ",
@@ -2758,17 +2774,17 @@
      ]
     },
     "why": {
-     "fr": "Les objets à base de cape négatron étaient boudés : Riot renforce les deux moins fabriqués.",
+     "fr": "Les objets à base de cape négatron étaient boudés : Riot renforce les deux moins fabriqués.",
      "en": "Items built from a Negatron Cloak felt bad: Riot buffs the two that were built least."
     }
    },
    {
-    "kind": "item",
-    "id": "DA_NashorsTooth",
     "name": {
      "fr": "Dent de Nashor",
      "en": "Nashor's Tooth"
     },
+    "kind": "item",
+    "id": "DA_NashorsTooth",
     "direction": "up",
     "stats": [
      {
@@ -2778,17 +2794,17 @@
      }
     ],
     "why": {
-     "fr": "Le moins bon objet d'AP d'après Riot. Plus d'AP l'aurait rendu trop fort avec ses chances de coup critique : il gagne donc de la vitesse d'attaque.",
+     "fr": "Le moins bon objet d'AP d'après Riot. Plus d'AP l'aurait rendu trop fort avec ses chances de coup critique : il gagne donc de la vitesse d'attaque.",
      "en": "The weakest AP item according to Riot. More AP would make it too strong with its crit chance, so it gains attack speed instead."
     }
    },
    {
-    "kind": "item",
-    "id": "DA_SteadfastHeart",
     "name": {
      "fr": "Cœur intrépide",
      "en": "Steadfast Heart"
     },
+    "kind": "item",
+    "id": "DA_SteadfastHeart",
     "direction": "up",
     "stats": [
      {
@@ -2799,12 +2815,12 @@
     ]
    },
    {
-    "kind": "item",
-    "id": "DA_Artifact_BlightingJewel",
     "name": {
      "fr": "Joyau putréfiant",
      "en": "Blighting Jewel"
     },
+    "kind": "item",
+    "id": "DA_Artifact_BlightingJewel",
     "direction": "down",
     "text": {
      "fr": [
@@ -2830,12 +2846,12 @@
     }
    },
    {
-    "kind": "item",
-    "id": "DA_Artifact_ForbiddenIdol",
     "name": {
      "fr": "Idole interdite",
      "en": "Forbidden Idol"
     },
+    "kind": "item",
+    "id": "DA_Artifact_ForbiddenIdol",
     "direction": "up",
     "text": {
      "fr": [
@@ -2844,7 +2860,7 @@
        "from": "40",
        "to": "50"
       },
-      "% de la valeur des boucliers en PV max à la place."
+      " % de la valeur des boucliers en PV max à la place."
      ],
      "en": [
       "Shields have ",
@@ -2857,12 +2873,12 @@
     }
    },
    {
-    "kind": "item",
-    "id": "DA_Artifact_LichBane",
     "name": {
      "fr": "Fléau de liche",
      "en": "Lich Bane"
     },
+    "kind": "item",
+    "id": "DA_Artifact_LichBane",
     "direction": "down",
     "text": {
      "fr": [
@@ -2886,19 +2902,19 @@
      {
       "way": "down",
       "text": {
-       "fr": "La baisse de 25 vaut à chaque phase : 275, 375, 475, puis 575 à partir de la phase 6.",
+       "fr": "La baisse de 25 vaut à chaque phase : 275, 375, 475, puis 575 à partir de la phase 6.",
        "en": "The cut of 25 applies on every stage: 275, 375, 475, then 575 from stage 6 on."
       }
      }
     ]
    },
    {
-    "kind": "item",
-    "id": "DA_Artifact_RapidFireCannon",
     "name": {
      "fr": "Canon ultrarapide",
      "en": "Rapid Firecannon"
     },
+    "kind": "item",
+    "id": "DA_Artifact_RapidFireCannon",
     "direction": "up",
     "stats": [
      {
@@ -2913,12 +2929,12 @@
     }
    },
    {
-    "kind": "item",
-    "id": "DA_Artifact_SeekersArmguard",
     "name": {
      "fr": "Protège-bras du savant",
      "en": "Seeker's Armguard"
     },
+    "kind": "item",
+    "id": "DA_Artifact_SeekersArmguard",
     "direction": "up",
     "stats": [
      {
@@ -2939,12 +2955,12 @@
     ]
    },
    {
-    "kind": "item",
-    "id": "DA_RanduinsOmen",
     "name": {
      "fr": "Présage de Randuin",
      "en": "Randuin's Omen"
     },
+    "kind": "item",
+    "id": "DA_RanduinsOmen",
     "direction": "up",
     "text": {
      "fr": [
@@ -2966,34 +2982,34 @@
     }
    },
    {
-    "kind": "item",
-    "id": "DA_Artifact_TheIndomitable",
     "name": {
      "fr": "L'indomptable",
      "en": "The Indomitable"
     },
+    "kind": "item",
+    "id": "DA_Artifact_TheIndomitable",
     "direction": "text",
     "extra": [
      {
       "way": "neutral",
       "text": {
-       "fr": "L'infobulle le dit enfin : un seul par champion.",
+       "fr": "L'infobulle le dit enfin : un seul par champion.",
        "en": "The tooltip finally says it: only one per champion."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_HundredPercentChanceOfSlay",
     "name": {
-     "fr": "100% de chances de carnage",
+     "fr": "100 % de chances de carnage",
      "en": "100% Chance of Slay"
     },
+    "kind": "augment",
+    "id": "DA_19_HundredPercentChanceOfSlay",
     "direction": "added",
     "full": {
      "fr": [
-      "Vous gagnez une Kai'Sa et une Evelynn. Lorsque votre Kai'Sa la plus puissante attaque, elle et votre Evelynn la plus puissante gagnent 3% de chances de coup critique. À 100 % chances de coup critique, Evelynn exécute les ennemis ayant moins de 12% de leurs PV."
+      "Vous gagnez une Kai'Sa et une Evelynn. Lorsque votre Kai'Sa la plus puissante attaque, elle et votre Evelynn la plus puissante gagnent 3 % de chances de coup critique. À 100 % chances de coup critique, Evelynn exécute les ennemis ayant moins de 12 % de leurs PV."
      ],
      "en": [
       "Gain a Kai'Sa and an Evelynn. When your strongest Kai'Sa attacks, she and your strongest Evelynn gain 3% Critical Strike Chance. At 100% crit chance, Evelynn executes enemies below 12% Health."
@@ -3009,12 +3025,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_KDA19_StarPower",
     "name": {
      "fr": "Puissance stellaire",
      "en": "Star Power"
     },
+    "kind": "augment",
+    "id": "DA_KDA19_StarPower",
     "direction": "removed",
     "extra": [
      {
@@ -3027,30 +3043,30 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_TrueDamagePrismaticTour",
     "name": {
      "fr": "True Damage Prismatic Tour",
      "en": "True Damage Prismatic Tour"
     },
+    "kind": "augment",
+    "id": "DA_19_TrueDamagePrismaticTour",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Plus facile à voir : 40 PV suffisent (avant : 50), et la condition des quatre défaites disparaît.",
+       "fr": "Plus facile à voir : 40 PV suffisent (avant : 50), et la condition des quatre défaites disparaît.",
        "en": "Easier to see: 40 health is enough (was 50), and the four-loss condition is gone."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_IonicSparkPrismaticTour",
     "name": {
      "fr": "Ionic Spark Prismatic Tour",
      "en": "Ionic Spark Prismatic Tour"
     },
+    "kind": "augment",
+    "id": "DA_19_IonicSparkPrismaticTour",
     "direction": "mixed",
     "why": {
      "fr": "C'était la quête prismatique la plus facile et la moins forte. Elle devient plus rare et plus puissante.",
@@ -3060,7 +3076,7 @@
      {
       "way": "up",
       "text": {
-       "fr": "Dégâts des vagues de fans : 700 (avant : 595).",
+       "fr": "Dégâts des vagues de fans : 700 (avant : 595).",
        "en": "Damage of the waves of fans: 700 (was 595)."
       }
      },
@@ -3074,18 +3090,18 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_KDAPrismaticTourPlus",
     "name": {
      "fr": "K/DA Prismatic Tour+",
      "en": "K/DA Prismatic Tour+"
     },
+    "kind": "augment",
+    "id": "DA_19_KDAPrismaticTourPlus",
     "direction": "mixed",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Relances offertes : 8 (avant : 6).",
+       "fr": "Relances offertes : 8 (avant : 6).",
        "en": "Free rerolls: 8 (was 6)."
       }
      },
@@ -3099,66 +3115,66 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_PentakillPrismaticTour",
     "name": {
      "fr": "Pentakill Prismatic Tour",
      "en": "Pentakill Prismatic Tour"
     },
+    "kind": "augment",
+    "id": "DA_19_PentakillPrismaticTour",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Dégâts des goules : 12 % des PV max (avant : 10 %).",
+       "fr": "Dégâts des goules : 12 % des PV max (avant : 10 %).",
        "en": "Ghoul damage: 12% of max health (was 10%)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_Elise19_HeroAugment",
     "name": {
      "fr": "Bite Marks",
      "en": "Bite Marks"
     },
+    "kind": "augment",
+    "id": "DA_Elise19_HeroAugment",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Multiplicateur de dégâts des tanks : 40 % (avant : 30 %).",
+       "fr": "Multiplicateur de dégâts des tanks : 40 % (avant : 30 %).",
        "en": "Tank damage multiplier: 40% (was 30%)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_Olaf19_HeroAugment",
     "name": {
      "fr": "Crescendo des haches",
      "en": "Axe Crescendo"
     },
+    "kind": "augment",
+    "id": "DA_Olaf19_HeroAugment",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Dégâts du sort : 165/250/400 (avant : 155/235/375).",
+       "fr": "Dégâts du sort : 165/250/400 (avant : 155/235/375).",
        "en": "Ability damage: 165/250/400 (was 155/235/375)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_Swiftstriker19_DeathByAThousandCuts",
     "name": {
      "fr": "Mort par mille coupures",
      "en": "Death by a Thousand Cuts"
     },
+    "kind": "augment",
+    "id": "DA_Swiftstriker19_DeathByAThousandCuts",
     "direction": "down",
     "text": {
      "fr": [
@@ -3180,30 +3196,30 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_19_AimHigh",
     "name": {
      "fr": "Visez haut",
      "en": "Aim High"
     },
+    "kind": "augment",
+    "id": "DA_19_AimHigh",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Acheter le champion débloqué rapporte aussi 7 PO.",
+       "fr": "Acheter le champion débloqué rapporte aussi 7 PO.",
        "en": "Buying the unlocked champion also grants 7 gold."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_CheatCode",
     "name": {
      "fr": "Code de triche",
      "en": "Cheat Code"
     },
+    "kind": "augment",
+    "id": "DA_CheatCode",
     "direction": "mixed",
     "why": {
      "fr": "Riot le veut un peu plus facile à jouer, et moins rentable en fin de partie.",
@@ -3227,12 +3243,12 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_CheatCodeGold",
     "name": {
      "fr": "Code de triche II",
      "en": "Cheat Code II"
     },
+    "kind": "augment",
+    "id": "DA_CheatCodeGold",
     "direction": "mixed",
     "why": {
      "fr": "Riot le veut un peu plus facile à jouer, et moins rentable en fin de partie.",
@@ -3263,12 +3279,12 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_CheatCodePrismatic",
     "name": {
      "fr": "Code de triche III",
      "en": "Cheat Code III"
     },
+    "kind": "augment",
+    "id": "DA_CheatCodePrismatic",
     "direction": "mixed",
     "why": {
      "fr": "Riot le veut un peu plus facile à jouer, et moins rentable en fin de partie.",
@@ -3299,15 +3315,15 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_Cloning",
     "name": {
      "fr": "Clonage",
      "en": "Cloning"
     },
+    "kind": "augment",
+    "id": "DA_Cloning",
     "direction": "text",
     "why": {
-     "fr": "Moins de contrôle, plus de hasard : les unités chères arrivent plus tôt.",
+     "fr": "Moins de contrôle, plus de hasard : les unités chères arrivent plus tôt.",
      "en": "Less control, more variance: expensive units come sooner."
     },
     "extra": [
@@ -3321,12 +3337,12 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_CognitiveOverload",
     "name": {
      "fr": "Surcharge cognitive",
      "en": "Cognitive Overload"
     },
+    "kind": "augment",
+    "id": "DA_CognitiveOverload",
     "direction": "up",
     "text": {
      "fr": [
@@ -3348,12 +3364,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_Jazz19_DigOnThis",
     "name": {
      "fr": "Kiffez ça",
      "en": "Dig on This"
     },
+    "kind": "augment",
+    "id": "DA_Jazz19_DigOnThis",
     "direction": "up",
     "text": {
      "fr": [
@@ -3362,7 +3378,7 @@
        "from": "150",
        "to": "220"
       },
-      "% de PV supplémentaires et de l'amplification des dégâts grâce au type Jazz. Vous gagnez un Lucian et un Galio."
+      " % de PV supplémentaires et de l'amplification des dégâts grâce au type Jazz. Vous gagnez un Lucian et un Galio."
      ],
      "en": [
       "Your Jazz champions gain ",
@@ -3375,12 +3391,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_Dummify",
     "name": {
      "fr": "Mannequinification",
      "en": "Dummify"
     },
+    "kind": "augment",
+    "id": "DA_Dummify",
     "direction": "up",
     "text": {
      "fr": [
@@ -3389,7 +3405,7 @@
        "from": "60",
        "to": "75"
       },
-      "% de leurs PV combinés. Le mannequin gagne 1150 PV par phase. Vous gagnez un champion 2 étoiles à 2 PO non tank aléatoire."
+      " % de leurs PV combinés. Le mannequin gagne 1150 PV par phase. Vous gagnez un champion 2 étoiles à 2 PO non tank aléatoire."
      ],
      "en": [
       "Lose all champions on your board and bench. Gain a Training Dummy with ",
@@ -3402,12 +3418,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_Epoch",
     "name": {
      "fr": "Cycle épique",
      "en": "Epoch"
     },
+    "kind": "augment",
+    "id": "DA_Epoch",
     "direction": "up",
     "text": {
      "fr": [
@@ -3429,12 +3445,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_EpochPlus",
     "name": {
      "fr": "Cycle épique+",
      "en": "Epoch+"
     },
+    "kind": "augment",
+    "id": "DA_EpochPlus",
     "direction": "up",
     "text": {
      "fr": [
@@ -3456,12 +3472,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_18_FOURcing",
     "name": {
      "fr": "Quatre équipé",
      "en": "FOURcing"
     },
+    "kind": "augment",
+    "id": "DA_18_FOURcing",
     "direction": "up",
     "text": {
      "fr": [
@@ -3483,12 +3499,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_LevelUp",
     "name": {
      "fr": "Niveau supérieur !",
      "en": "Level Up!"
     },
+    "kind": "augment",
+    "id": "DA_LevelUp",
     "direction": "down",
     "text": {
      "fr": [
@@ -3510,26 +3526,26 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_MadScience",
     "name": {
      "fr": "Science folle",
      "en": "Mad Science"
     },
+    "kind": "augment",
+    "id": "DA_MadScience",
     "direction": "down",
     "text": {
      "fr": [
-      "Chaque allié devient aléatoirement gigantesque ou minuscule.\nLes unités gigantesques gagnent 12% de PV max et ",
+      "Chaque allié devient aléatoirement gigantesque ou minuscule.\nLes unités gigantesques gagnent 12 % de PV max et ",
       {
        "from": "20",
        "to": "16"
       },
-      "% de dégâts d'attaque et de puissance. Les unités minuscules gagnent 11% de durabilité et ",
+      " % de dégâts d'attaque et de puissance. Les unités minuscules gagnent 11 % de durabilité et ",
       {
        "from": "20",
        "to": "16"
       },
-      "% de vitesse d'attaque."
+      " % de vitesse d'attaque."
      ],
      "en": [
       "Each ally randomly becomes huge or tiny.\nHuge allies gain 12% max Health and ",
@@ -3547,12 +3563,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_MakeshiftArmorI",
     "name": {
      "fr": "Armure improvisée",
      "en": "Makeshift Armor"
     },
+    "kind": "augment",
+    "id": "DA_MakeshiftArmorI",
     "direction": "up",
     "why": {
      "fr": "Un renfort pour Rock.",
@@ -3569,12 +3585,12 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_MakeshiftArmorII",
     "name": {
      "fr": "Armure improvisée II",
      "en": "Makeshift Armor II"
     },
+    "kind": "augment",
+    "id": "DA_MakeshiftArmorII",
     "direction": "up",
     "text": {
      "fr": [
@@ -3609,30 +3625,30 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_Augment19_Manager_ManagementTrackPlus",
     "name": {
      "fr": "Management toxique+",
      "en": "Management Track+"
     },
+    "kind": "augment",
+    "id": "DA_Augment19_Manager_ManagementTrackPlus",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "PO à dépenser pour toucher la récompense : 20 (avant : 25).",
+       "fr": "PO à dépenser pour toucher la récompense : 20 (avant : 25).",
        "en": "Gold required for the cashout: 20 (was 25)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_TrueDamage19_PainIntoPassion",
     "name": {
      "fr": "De la douleur à la passion",
      "en": "Pain into Passion"
     },
+    "kind": "augment",
+    "id": "DA_TrueDamage19_PainIntoPassion",
     "direction": "text",
     "extra": [
      {
@@ -3645,12 +3661,12 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_PromisedProtection",
     "name": {
      "fr": "Mana du protecteur",
      "en": "Promised Protection"
     },
+    "kind": "augment",
+    "id": "DA_PromisedProtection",
     "direction": "down",
     "text": {
      "fr": [
@@ -3659,7 +3675,7 @@
        "from": "20",
        "to": "15"
       },
-      "% de mana supplémentaire de toutes les sources et 175 PV max."
+      " % de mana supplémentaire de toutes les sources et 175 PV max."
      ],
      "en": [
       "Gain a Protector's Vow. Protector's Vow grants its holder ",
@@ -3672,12 +3688,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_19_PyramidScheme",
     "name": {
      "fr": "Vente pyramidale",
      "en": "Pyramid Scheme"
     },
+    "kind": "augment",
+    "id": "DA_19_PyramidScheme",
     "direction": "down",
     "text": {
      "fr": [
@@ -3699,12 +3715,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_Augment19_Heartsteel_SmallSquad",
     "name": {
      "fr": "Petite escouade",
      "en": "Small Squad"
     },
+    "kind": "augment",
+    "id": "DA_Augment19_Heartsteel_SmallSquad",
     "direction": "up",
     "text": {
      "fr": [
@@ -3713,7 +3729,7 @@
        "from": "125",
        "to": "140"
       },
-      "%. Vous gagnez un Sett et un Ezreal."
+      " %. Vous gagnez un Sett et un Ezreal."
      ],
      "en": [
       "When you field 3 or fewer Heartsteel champions, increase their bonuses by ",
@@ -3726,12 +3742,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_SubmitToThePit",
     "name": {
      "fr": "C'est l'heure du pogo",
      "en": "Submit to the Pit"
     },
+    "kind": "augment",
+    "id": "DA_SubmitToThePit",
     "direction": "down",
     "text": {
      "fr": [
@@ -3740,7 +3756,7 @@
        "from": "3",
        "to": "2,5"
       },
-      "% de dégâts d'attaque et puissance pour chaque seconde passée dans le pogo."
+      " % de dégâts d'attaque et puissance pour chaque seconde passée dans le pogo."
      ],
      "en": [
       "Your and your opponent’s front 2 rows are The Pit. Allies gain ",
@@ -3753,12 +3769,12 @@
     }
    },
    {
-    "kind": "augment",
-    "id": "DA_18_WeightTheWorth",
     "name": {
      "fr": "Service 3 étoiles",
      "en": "Weight The Worth"
     },
+    "kind": "augment",
+    "id": "DA_18_WeightTheWorth",
     "direction": "text",
     "extra": [
      {
@@ -3771,12 +3787,12 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_PandorasBench",
     "name": {
      "fr": "Banc de Pandore",
      "en": "Pandora's Bench"
     },
+    "kind": "augment",
+    "id": "DA_PandorasBench",
     "direction": "text",
     "extra": [
      {
@@ -3789,324 +3805,324 @@
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_ArcanistCirclet",
     "name": {
      "fr": "Diadème d'Arcaniste",
      "en": "Arcanist Circlet"
     },
+    "kind": "augment",
+    "id": "DA_19_ArcanistCirclet",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Swain et Karthus (avant : Swain).",
+       "fr": "Offre Swain et Karthus (avant : Swain).",
        "en": "Grants Swain and Karthus (was Swain)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_ArcanistCrown",
     "name": {
      "fr": "Couronne d'Arcaniste",
      "en": "Arcanist Crown"
     },
+    "kind": "augment",
+    "id": "DA_19_ArcanistCrown",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Swain et Ziggs (avant : Swain).",
+       "fr": "Offre Swain et Ziggs (avant : Swain).",
        "en": "Grants Swain and Ziggs (was Swain)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_OceanSongCirclet",
     "name": {
      "fr": "Diadème de Fête à la piscine",
      "en": "Beach Pop Circlet"
     },
+    "kind": "augment",
+    "id": "DA_19_OceanSongCirclet",
     "direction": "text",
     "extra": [
      {
       "way": "neutral",
       "text": {
-       "fr": "Offre Renekton (avant : Syndra).",
+       "fr": "Offre Renekton (avant : Syndra).",
        "en": "Grants Renekton (was Syndra)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_OceanSongCrown",
     "name": {
      "fr": "Couronne de Fête à la piscine",
      "en": "Beach Pop Crown"
     },
+    "kind": "augment",
+    "id": "DA_19_OceanSongCrown",
     "direction": "down",
     "extra": [
      {
       "way": "down",
       "text": {
-       "fr": "Offre une Larme de la déesse (avant : un Buff bleu).",
+       "fr": "Offre une Larme de la déesse (avant : un Buff bleu).",
        "en": "Grants a Tear of the Goddess (was a Blue Buff)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_HeartsteelCirclet",
     "name": {
      "fr": "Diadème de HEARTSTEEL",
      "en": "Heartsteel Circlet"
     },
+    "kind": "augment",
+    "id": "DA_19_HeartsteelCirclet",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre K'Santé et Ezreal (avant : K'Santé).",
+       "fr": "Offre K'Santé et Ezreal (avant : K'Santé).",
        "en": "Grants K'Sante and Ezreal (was K'Sante)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_HeartsteelCrown",
     "name": {
      "fr": "Couronne de HEARTSTEEL",
      "en": "Heartsteel Crown"
     },
+    "kind": "augment",
+    "id": "DA_19_HeartsteelCrown",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre K'Santé et Kayn (avant : K'Santé).",
+       "fr": "Offre K'Santé et Kayn (avant : K'Santé).",
        "en": "Grants K'Sante and Kayn (was K'Sante)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_HitmakerCirclet",
     "name": {
      "fr": "Diadème de Hitmaker",
      "en": "Hitmaker Circlet"
     },
+    "kind": "augment",
+    "id": "DA_19_HitmakerCirclet",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Senna et Lucian (avant : Senna).",
+       "fr": "Offre Senna et Lucian (avant : Senna).",
        "en": "Grants Senna and Lucian (was Senna)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_HitmakerCrown",
     "name": {
      "fr": "Couronne de Hitmaker",
      "en": "Hitmaker Crown"
     },
+    "kind": "augment",
+    "id": "DA_19_HitmakerCrown",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Senna et Lucian (avant : Senna).",
+       "fr": "Offre Senna et Lucian (avant : Senna).",
        "en": "Grants Senna and Lucian (was Senna)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_IllBeatsCrown",
     "name": {
      "fr": "Couronne de Illbeats",
      "en": "Illbeats Crown"
     },
+    "kind": "augment",
+    "id": "DA_19_IllBeatsCrown",
     "direction": "down",
     "extra": [
      {
       "way": "down",
       "text": {
-       "fr": "Offre une B.F. Glaive (avant : une Lance de Shojin).",
+       "fr": "Offre une B.F. Glaive (avant : une Lance de Shojin).",
        "en": "Grants a B.F. Sword (was a Spear of Shojin)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_IonicSparkCrown",
     "name": {
      "fr": "Couronne de Ionic Spark",
      "en": "Ionic Spark Crown"
     },
+    "kind": "augment",
+    "id": "DA_19_IonicSparkCrown",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Elise et Annie (avant : Elise).",
+       "fr": "Offre Elise et Annie (avant : Elise).",
        "en": "Grants Elise and Annie (was Elise)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_JazzCirclet",
     "name": {
      "fr": "Diadème de Jazz",
      "en": "Jazz Circlet"
     },
+    "kind": "augment",
+    "id": "DA_19_JazzCirclet",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Bard et Lucian 2★ (avant : Bard).",
+       "fr": "Offre Bard et Lucian 2★ (avant : Bard).",
        "en": "Grants Bard and a 2★ Lucian (was Bard)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_JazzCrown",
     "name": {
      "fr": "Couronne de Jazz",
      "en": "Jazz Crown"
     },
+    "kind": "augment",
+    "id": "DA_19_JazzCrown",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Galio et Lucian (avant : Galio).",
+       "fr": "Offre Galio et Lucian (avant : Galio).",
        "en": "Grants Galio and Lucian (was Galio)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_KDACrown",
     "name": {
      "fr": "Couronne de K/DA",
      "en": "K/DA Crown"
     },
+    "kind": "augment",
+    "id": "DA_19_KDACrown",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Neeko et Gragas (avant : Neeko).",
+       "fr": "Offre Neeko et Gragas (avant : Neeko).",
        "en": "Grants Neeko and Gragas (was Neeko)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_PentakillCirclet",
     "name": {
      "fr": "Diadème de Pentakill",
      "en": "Pentakill Circlet"
     },
+    "kind": "augment",
+    "id": "DA_19_PentakillCirclet",
     "direction": "text",
     "extra": [
      {
       "way": "neutral",
       "text": {
-       "fr": "Offre Karthus (avant : Viego).",
+       "fr": "Offre Karthus (avant : Viego).",
        "en": "Grants Karthus (was Viego)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_RenegadeCrown",
     "name": {
      "fr": "Couronne de Renégat",
      "en": "Renegade Crown"
     },
+    "kind": "augment",
+    "id": "DA_19_RenegadeCrown",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre 2 Qiyana (avant : 1 Qiyana).",
+       "fr": "Offre 2 Qiyana (avant : 1 Qiyana).",
        "en": "Grants 2 Qiyanas (was 1 Qiyana)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_SwiftstrikerCirclet",
     "name": {
      "fr": "Diadème d'Attaquant",
      "en": "Swiftstriker Circlet"
     },
+    "kind": "augment",
+    "id": "DA_19_SwiftstrikerCirclet",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Bard et Yunara 2★ (avant : Bard).",
+       "fr": "Offre Bard et Yunara 2★ (avant : Bard).",
        "en": "Grants Bard and a 2★ Yunara (was Bard)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_SwiftstrikerCrown",
     "name": {
      "fr": "Couronne d'Attaquant",
      "en": "Swiftstriker Crown"
     },
+    "kind": "augment",
+    "id": "DA_19_SwiftstrikerCrown",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Bard et Jax (avant : Bard).",
+       "fr": "Offre Bard et Jax (avant : Bard).",
        "en": "Grants Bard and Jax (was Bard)."
       }
      }
     ]
    },
    {
-    "kind": "augment",
-    "id": "DA_19_TrueDamageCirclet",
     "name": {
      "fr": "Diadème de True Damage",
      "en": "True Damage Circlet"
     },
+    "kind": "augment",
+    "id": "DA_19_TrueDamageCirclet",
     "direction": "up",
     "extra": [
      {
       "way": "up",
       "text": {
-       "fr": "Offre Ekko et Qiyana (avant : Ekko).",
+       "fr": "Offre Ekko et Qiyana (avant : Ekko).",
        "en": "Grants Ekko and Qiyana (was Ekko)."
       }
      }
@@ -4117,6 +4133,7 @@
  "next": {
   "from": "19.2",
   "to": "19.3",
+  "expected": "2027-01-06",
   "changes": [
    {
     "kind": "trait",
@@ -4126,6 +4143,7 @@
      "en": "Heartsteel"
     },
     "direction": "up",
+    "minUnits": 7,
     "hidden": [
      {
       "name": "StanPercentIncrease",
@@ -4144,7 +4162,7 @@
     "direction": "added",
     "full": {
      "fr": [
-      "Votre équipe gagne 40 PV et 3% de vitesse d'attaque par champion déverrouillable unique déployé."
+      "Votre équipe gagne 40 PV et 3 % de vitesse d'attaque par champion déverrouillable unique déployé."
      ],
      "en": [
       "Your team gains 40 Health and 3% Attack Speed per unique unlockable champion fielded."
@@ -4165,7 +4183,7 @@
     "direction": "added",
     "full": {
      "fr": [
-      "Vous obtenez un Blason de Zeke, un objet qui confère 33% de vitesse d'attaque au porteur et aux alliés situés dans les 2 hexagones sur la même rangée."
+      "Vous obtenez un Blason de Zeke, un objet qui confère 33 % de vitesse d'attaque au porteur et aux alliés situés dans les 2 hexagones sur la même rangée."
      ],
      "en": [
       "Gain a Zeke's Herald, an item which grants 33% Attack Speed to the holder and allies within 2 hexes in the same row."
@@ -4207,7 +4225,7 @@
     "direction": "added",
     "full": {
      "fr": [
-      "Vous gagnez un Calice de puissance, un objet qui confère 25% de puissance et 1 de régénération de mana au porteur et aux alliés situés dans un rayon de 2 hexagones sur la même rangée."
+      "Vous gagnez un Calice de puissance, un objet qui confère 25 % de puissance et 1 de régénération de mana au porteur et aux alliés situés dans un rayon de 2 hexagones sur la même rangée."
      ],
      "en": [
       "Gain a Chalice of Power, an item which grants 25% Ability Power and 1 Mana Regen to the holder and allies within 2 hexes in the same row."

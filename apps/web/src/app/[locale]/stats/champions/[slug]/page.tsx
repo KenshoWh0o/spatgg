@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Icon } from '@/components/icons/Icon';
-import { ChangeValues } from '@/components/patch/ChangeList';
+import { ChangeStory } from '@/components/patch/ChangeList';
 import { AverageRows } from '@/components/stage/AverageRows';
 import { Delta } from '@/components/stage/Avg';
 import { Equalizer } from '@/components/stage/Equalizer';
@@ -222,7 +222,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/champi
             </Block>
           ) : null}
           <Block id="patch" title={t('patchTitle', { patch: game.meta.patch })}>
-            {sheet.change ? <ChangeValues change={sheet.change} /> : <p className={styles.quiet}>{t('patchNone')}</p>}
+            {sheet.change ? <ChangeStory change={sheet.change} /> : <p className={styles.quiet}>{t('patchNone')}</p>}
           </Block>
         </div>
       </div>

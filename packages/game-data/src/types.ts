@@ -152,6 +152,8 @@ export type PatchFile = PatchNotes & {
   aim?: Localized;
   system?: PatchSystem[];
   changes?: PatchEntries;
+  /** Patch suivant annoncé par Riot, avec la date prévue. */
+  next?: { patch: string; expected: string };
 };
 
 /** Ce qui change entre deux versions du jeu (fichier data/patches.json). */
@@ -161,6 +163,8 @@ export type PatchDiff = {
   changes: PatchChange[];
   /** Notes officielles ; absentes tant que le patch n'est que sur le serveur de test. */
   notes?: PatchNotes & { aim?: Localized };
+  /** Date prévue par Riot, pour un patch à venir. */
+  expected?: string;
   system?: PatchSystem[];
 };
 export type PatchData = {

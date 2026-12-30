@@ -149,7 +149,14 @@
   background: transparent;
   color: var(--ink-muted);
   font: var(--type-strong);
+  text-decoration: none;
   white-space: nowrap;
+}
+
+a.segment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .segment:hover {
@@ -157,7 +164,8 @@
 }
 
 .segment[aria-selected='true'],
-.segment[aria-pressed='true'] {
+.segment[aria-pressed='true'],
+.segment[aria-current='page'] {
   background: var(--surface-hover);
   color: var(--ink);
 }

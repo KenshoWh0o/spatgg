@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { ChangeValues } from '@/components/patch/ChangeList';
+import { ChangeStory } from '@/components/patch/ChangeList';
 import { Avg, Delta } from '@/components/stage/Avg';
 import { Equalizer } from '@/components/stage/Equalizer';
 import { Figure, Figures } from '@/components/stage/Figure';
@@ -191,7 +191,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/items/
             </Block>
           ) : null}
           <Block id="patch" title={t('patchTitle', { patch: game.meta.patch })}>
-            {sheet.change ? <ChangeValues change={sheet.change} /> : <p className={styles.quiet}>{t('patchNone')}</p>}
+            {sheet.change ? <ChangeStory change={sheet.change} /> : <p className={styles.quiet}>{t('patchNone')}</p>}
           </Block>
         </div>
       </div>

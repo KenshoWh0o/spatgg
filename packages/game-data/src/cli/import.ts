@@ -17,9 +17,10 @@ import { pushToSupabase } from '../supabase';
 import { checkGameData } from '../check';
 import { localizeAssets } from '../assets';
 import { parseCdragon, type CdFile, type ParsedGame } from '../cdragon';
-import { archive, beforePatch, diffGames, withNotes } from '../patch-diff';
+import { archive, beforePatch, diffGames, siteIds, withNotes } from '../patch-diff';
 import { assetFile, championRecordPaths, encounterAssets, encounterCurves, plannerCodeIn } from '../rules';
 import type { PatchData, PatchFile } from '../types';
+import { typesetFrench } from '../typeset';
 
 // Clés locales (jamais envoyées sur GitHub) : .env.local à la racine, s'il existe.
 // Une variable déjà définie dans l'environnement garde sa valeur.
@@ -145,7 +146,7 @@ const built = buildGameData({
 
 // Images copiées dans le site (apps/web/public/game/<version>/), sauf si IMPORT_ASSETS=0.
 const publicDir = new URL('../../../../apps/web/public', import.meta.url).pathname;
-const data = process.env.IMPORT_ASSETS === '0' ? built : await localizeAssets(built, publicDir, cdv.focus);
+const data = typesetFrench(process.env.IMPORT_ASSETS === '0' ? built : await localizeAssets(built, publicDir, cdv.focus));
 
 const report = checkGameData(data);
 for (const line of report.warnings) console.warn(`Attention : ${line}`);
@@ -164,9 +165,10 @@ console.log(
 );
 
 // Ce qui change d'une version à l'autre : la liste vient des notes de Riot, les valeurs des fichiers.
-const raw = diffGames(previous.parsed, current.parsed, cdv.calculated);
+const ids = data.champions.map((c) => c.id);
+const raw = siteIds(diffGames(previous.parsed, current.parsed, cdv.calculated), current.parsed, ids);
 const told = notes.changes;
-const patches: PatchData = {
+const patches: PatchData = typesetFrench({
   generatedAt: data.meta.generatedAt,
   current: {
     from: cdv.previous,
@@ -175,9 +177,16 @@ const patches: PatchData = {
     ...(notes.system ? { system: notes.system } : {}),
     changes: told ? withNotes(diffGames(beforePatch(previous.parsed, current.parsed, told), current.parsed, cdv.calculated), current.parsed, told) : raw,
   },
-  next: next ? { from: cdv.current, to: cdv.next!, changes: diffGames(current.parsed, next.parsed, cdv.calculated) } : null,
+  next: next
+    ? {
+        from: cdv.current,
+        to: cdv.next!,
+        ...(notes.next?.patch === cdv.next ? { expected: notes.next.expected } : {}),
+        changes: siteIds(diffGames(current.parsed, next.parsed, cdv.calculated), next.parsed, ids),
+      }
+    : null,
   past: archive(readJson<PatchData>('../../data/patches.json'), cdv.current),
-};
+});
 fs.writeFileSync(new URL('../../data/patches.json', import.meta.url), JSON.stringify(patches, null, 1) + '\n');
 console.log(
   `Écrit data/patches.json : ${patches.current.changes.length} changements, ${patches.next?.changes.length ?? 0} à venir, ${patches.past!.length} patch(s) archivé(s).`,

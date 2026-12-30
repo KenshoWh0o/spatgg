@@ -8,7 +8,8 @@
     ".": "./src/index.ts",
     "./data.json": "./data/current.json",
     "./patches.json": "./data/patches.json",
-    "./team-code": "./src/team-code.ts"
+    "./team-code": "./src/team-code.ts",
+    "./typeset": "./src/typeset.ts"
   },
   "scripts": {
     "import": "tsx src/cli/import.ts",

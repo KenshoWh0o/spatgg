@@ -1,0 +1,170 @@
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+.tools {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.family {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  scroll-margin-top: calc(var(--sticky-top) + var(--touch-target));
+}
+
+.family h3 {
+  font: var(--type-title-s);
+}
+
+.family h4 {
+  padding-block-start: var(--space-6);
+  font: var(--type-strong);
+}
+
+.quiet {
+  max-width: var(--reading-max);
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+  scroll-margin-top: calc(var(--sticky-top) + var(--touch-target) + var(--space-4));
+}
+
+/* La ligne où une vignette du mur vient d'emmener. */
+.row:target {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(to right, var(--select), transparent);
+  box-shadow: calc(-1 * var(--border-thick)) 0 0 var(--light-cyan);
+}
+
+.element {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.element:hover .name {
+  color: var(--light-cyan);
+}
+
+.name {
+  font: var(--type-strong);
+}
+
+.element > :last-child {
+  margin-inline-start: auto;
+}
+
+.story {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.augment {
+  --rank: var(--trait-silver);
+
+  flex: none;
+  width: var(--trait-size);
+  height: var(--trait-size);
+  background: var(--rank);
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.augment[data-tier='gold'] {
+  --rank: var(--trait-gold);
+}
+
+.augment[data-tier='prismatic'] {
+  --rank: var(--gradient-prism);
+}
+
+.augment[data-empty] {
+  mask: none;
+  clip-path: polygon(50% 18%, 82% 50%, 50% 82%, 18% 50%);
+}
+
+/* La suite de la famille ; ouverte, le bouton s'efface : les lignes s'enchaînent. */
+.fold summary {
+  width: fit-content;
+  margin-block: var(--space-4);
+  list-style: none;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold[open] summary {
+  display: none;
+}
+
+.none {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+}
+
+@media (min-width: 720px) {
+  .tools {
+    grid-template-columns: minmax(0, var(--list-width)) auto;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .rows[data-kind='augment'] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--list-width) * 0.84)), 1fr));
+    gap: 0 var(--space-7);
+  }
+
+  .rows[data-kind='augment'] .row {
+    align-content: start;
+    gap: var(--space-2);
+  }
+}
+
+/* Trois colonnes : qui, quoi et pourquoi, avec quel effet. */
+@media (min-width: 1024px) {
+  .row:not([data-kind='augment']) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 11fr) minmax(0, 7fr);
+    gap: var(--space-6);
+    padding-block: var(--space-5);
+  }
+
+  /* Le sens passe sous le nom, à côté du portrait. */
+  .row:not([data-kind='augment']) .element {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 var(--space-3);
+  }
+
+  .row:not([data-kind='augment']) .element > :first-child {
+    grid-row: span 2;
+  }
+
+  .row:not([data-kind='augment']) .name {
+    align-self: end;
+  }
+
+  .row:not([data-kind='augment']) .element > :last-child {
+    align-self: start;
+    margin-inline-start: 0;
+  }
+}
