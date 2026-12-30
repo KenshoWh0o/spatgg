@@ -5,8 +5,11 @@ import { fakeMatches, FAKE_PLAYERS } from '@spatgg/players/fake';
 import { CARD } from '@/lib/cards/format';
 import { fitSize, litCells } from '@/lib/cards/stage';
 import { compCard } from '@/lib/cards/comp';
+import { layoutWall, patchCard } from '@/lib/cards/patch';
 import { playerCard } from '@/lib/cards/player';
+import { patches } from '@/lib/changes';
 import { comps } from '@/lib/comps';
+import { patchView } from '@/lib/patch-view';
 import { profileView } from '@/lib/players/profile';
 import messages from '../messages/fr.json';
 
@@ -56,5 +59,35 @@ describe('image à partager', () => {
     // Les portraits remplissent le bas de l'image : ce n'est pas un aplat.
     const { channels } = await sharp(image).extract({ left: 56, top: 460, width: 700, height: 90 }).stats();
     expect(channels[0].stdev).toBeGreaterThan(30);
+  }, 30_000);
+
+  it('range le mur d’un patch sans que deux vignettes se touchent, quel que soit leur nombre', () => {
+    const { wall } = patchView(patches.current, 'fr');
+    const box = { x: 56, y: 230, width: 1088, height: 370 };
+    const crowded = wall.map((column) => ({ ...column, up: [...column.up, ...column.up, ...column.up] }));
+    for (const columns of [wall, crowded, wall.slice(0, 1)]) {
+      const { tiles, side, line, label } = layoutWall(columns, box);
+      expect(tiles).toHaveLength(columns.flatMap((c) => [...c.up, ...c.down]).length);
+      for (const { x, y, way } of tiles) {
+        expect(x).toBeGreaterThanOrEqual(box.x - 0.01);
+        expect(x + side).toBeLessThanOrEqual(box.x + box.width + 0.01);
+        // Renforcés au-dessus de la ligne, affaiblis en dessous, jamais hors du cadre.
+        const [top, bottom] = way === 'up' ? [box.y, line] : [line + label, box.y + box.height];
+        expect(y).toBeGreaterThanOrEqual(top - 0.01);
+        expect(y + side).toBeLessThanOrEqual(bottom + 0.01);
+      }
+      for (const [i, a] of tiles.entries())
+        for (const b of tiles.slice(i + 1)) expect(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), `${a.tile.name} ${b.tile.name}`).toBeGreaterThanOrEqual(side);
+    }
+  });
+
+  it('dessine le récapitulatif d’un patch', async () => {
+    const t = createTranslator({ locale: 'fr', messages });
+    const image = await patchCard(patches.current, 'fr', t as unknown as Parameters<typeof patchCard>[2]);
+    if (process.env.CARD_OUT) await sharp(image).toFile(process.env.CARD_OUT.replace('.jpg', '-patch.jpg'));
+    const { width, height, format } = await sharp(image).metadata();
+    expect({ width, height, format }).toEqual({ ...CARD, format: 'jpeg' });
+    const { channels } = await sharp(image).extract({ left: 56, top: 400, width: 1088, height: 200 }).stats();
+    expect(channels[1].stdev).toBeGreaterThan(30);
   }, 30_000);
 });

@@ -126,7 +126,7 @@ export async function PatchPage({ version }: { version: string }) {
 
       {upcoming ? null : (
         <Section id="wall" title={t('wall.title')} text={t('wall.text')}>
-          <PatchExplorer wall={view.wall} aside={view.aside} rows={view.rows} />
+          <PatchExplorer wall={view.wall} aside={view.aside} augments={view.augments} rows={view.rows} />
         </Section>
       )}
 

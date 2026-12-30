@@ -699,7 +699,8 @@
       "up": "buffed last patch",
       "down": "nerfed last patch",
       "changed": "changed last patch",
-      "next": "in testing"
+      "next": "in testing",
+      "off": "disabled this patch"
     }
   },
   "elementPage": {
@@ -914,7 +915,9 @@
       "bothText": "They gain on one side and lose on the other, or work differently.",
       "threeTitle": "Only at 3★",
       "threeText": "At 4 cost and up, fewer than one board in a hundred gets there.",
-      "spot": "Selected change"
+      "spot": "Selected change",
+      "augmentsTitle": "Augments",
+      "augmentsText": "<gain>{up} buffed</gain>, <loss>{down} nerfed</loss>. <link>See the list</link>"
     },
     "ways": {
       "up": "buffed",
@@ -969,7 +972,8 @@
       "comps": "Comps it hits",
       "more": "and {count} more",
       "holders": "Held by",
-      "why": "Riot"
+      "why": "Riot",
+      "effect": "See the measured effect and the comps affected"
     },
     "system": {
       "title": "Game rules and encounters"

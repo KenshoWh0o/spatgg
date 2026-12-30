@@ -95,6 +95,11 @@ export function ChangeStory({ change }: { change: ChangeView }) {
       <ChangeValues change={change} />
       {change.why ? <Reason text={change.why} /> : null}
       {change.on ? <p className={styles.quiet}>{t('pending', { date: patchDay(change.on, locale) })}</p> : null}
+      <p>
+        <Link href={`/patch#${change.anchor}`} prefetch={false}>
+          {t('effect')}
+        </Link>
+      </p>
     </div>
   );
 }

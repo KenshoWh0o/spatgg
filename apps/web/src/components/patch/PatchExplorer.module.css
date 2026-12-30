@@ -199,6 +199,15 @@
   font: var(--type-label);
 }
 
+.asides b {
+  color: var(--gain);
+  font-weight: inherit;
+}
+
+.asides b[data-way='down'] {
+  color: var(--loss);
+}
+
 .asides ul {
   display: flex;
   flex-wrap: wrap;

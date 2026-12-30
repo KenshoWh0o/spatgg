@@ -55,18 +55,17 @@ export type AugmentRow = {
   text: Rich;
   tier: Augment['tier'];
   gives: Gift[];
-  /** Arrivé, renforcé, affaibli ou retouché par le patch en cours ; « next » : prévu pour le suivant. */
-  news: 'new' | 'up' | 'down' | 'changed' | 'next' | null;
+  /** Arrivé, renforcé, affaibli, retouché ou retiré des parties par le patch en cours ; « next » : prévu pour le suivant. */
+  news: 'new' | 'up' | 'down' | 'changed' | 'off' | 'next' | null;
   traits: (TraitView & { href: string })[];
   keys: string;
 };
 
+const NEWS = { added: 'new', removed: 'off', up: 'up', down: 'down', mixed: 'changed', text: 'changed' } as const;
 function newsOf(augment: Augment): AugmentRow['news'] {
   if (augment.upcoming) return 'next';
   const change = changeById.get(augment.id);
-  if (!change || change.direction === 'removed') return null;
-  if (change.direction === 'added') return 'new';
-  return change.direction === 'up' || change.direction === 'down' ? change.direction : 'changed';
+  return change ? NEWS[change.direction] : null;
 }
 
 const byName = new Map<string, AugmentRow[]>();

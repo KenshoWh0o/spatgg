@@ -18,7 +18,7 @@ const INTENT = 90;
  * patch renforce monte, ce qu'il affaiblit descend. Pointer ou toucher une vignette dit à côté ce qui change, pourquoi
  * et avec quel effet. Sans JavaScript, ou à la touche Entrée, elle mène à sa ligne dans la liste complète.
  */
-export function PatchExplorer({ wall, aside, rows }: Pick<PatchView, 'wall' | 'aside' | 'rows'>) {
+export function PatchExplorer({ wall, aside, augments, rows }: Pick<PatchView, 'wall' | 'aside' | 'augments' | 'rows'>) {
   const t = useTranslations('patchPage.wall');
   const tu = useTranslations('ui');
   const [id, setId] = useState(rows[0].id);
@@ -87,6 +87,20 @@ export function PatchExplorer({ wall, aside, rows }: Pick<PatchView, 'wall' | 'a
             </section>
           ) : null,
         )}
+        {augments.up || augments.down ? (
+          <section aria-labelledby="a-part-augments">
+            <h3 id="a-part-augments">{t('augmentsTitle')}</h3>
+            <p>
+              {t.rich('augmentsText', {
+                up: augments.up,
+                down: augments.down,
+                gain: (text) => <b data-way="up">{text}</b>,
+                loss: (text) => <b data-way="down">{text}</b>,
+                link: (text) => <a href="#augment">{text}</a>,
+              })}
+            </p>
+          </section>
+        ) : null}
       </div>
     </div>
   );

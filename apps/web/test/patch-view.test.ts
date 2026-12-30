@@ -78,6 +78,12 @@ describe('page d’un patch', () => {
     }
   });
 
+  it('compte à part les augments, que le mur ne montre pas', () => {
+    const of = (way: string) => patches.current.changes.filter((c) => c.kind === 'augment' && c.direction === way).length;
+    expect(view.augments).toEqual({ up: of('up'), down: of('down') });
+    expect(view.augments.up).toBeGreaterThan(0);
+  });
+
   it('dresse le mur : une colonne par coût, puis les traits et les objets, sans ce qui ne change qu’à 3★', () => {
     expect(view.wall.map((c) => c.key)).toEqual(['1', '2', '3', '4', '5', '7', 'trait', 'item']);
     const names = (key: string, way: 'up' | 'down') => view.wall.find((c) => c.key === key)![way].map((x) => x.name).sort();

@@ -43,6 +43,8 @@ describe('bibliothèque d’augments', () => {
   it('les a tous, avec le rang, les traits liés et ce que le patch a changé', () => {
     expect(rows).toHaveLength(game.augments.length);
     expect(rows.some((r) => r.news === 'new')).toBe(true);
+    // Puissance stellaire est retirée des parties depuis le 19.2 : le dire, plutôt que la laisser attendre.
+    expect(rows.find((r) => r.id === 'DA_KDA19_StarPower')?.news).toBe('off');
     expect(rows.some((r) => r.news === 'up') && rows.some((r) => r.news === 'down')).toBe(true);
     // Un augment du prochain patch n'est pas encore en jeu.
     expect(rows.filter((r) => r.news === 'next').every((r) => r.tier === null)).toBe(true);

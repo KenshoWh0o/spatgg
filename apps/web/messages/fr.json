@@ -699,7 +699,8 @@
       "up": "renforcé au dernier patch",
       "down": "affaibli au dernier patch",
       "changed": "modifié au dernier patch",
-      "next": "en test"
+      "next": "en test",
+      "off": "désactivé pour ce patch"
     }
   },
   "elementPage": {
@@ -914,7 +915,9 @@
       "bothText": "Ils gagnent d'un côté et perdent de l'autre, ou fonctionnent autrement.",
       "threeTitle": "Seulement à 3★",
       "threeText": "À 4 PO et plus, moins d'un plateau sur cent y arrive.",
-      "spot": "Changement choisi"
+      "spot": "Changement choisi",
+      "augmentsTitle": "Augments",
+      "augmentsText": "<gain>{up} renforcés</gain>, <loss>{down} affaiblis</loss>. <link>Voir la liste</link>"
     },
     "ways": {
       "up": "renforcé",
@@ -969,7 +972,8 @@
       "comps": "Compos touchées",
       "more": "et {count} de plus",
       "holders": "Porté par",
-      "why": "Riot"
+      "why": "Riot",
+      "effect": "Voir l'effet mesuré et les compos touchées"
     },
     "system": {
       "title": "Règles du jeu et rencontres"

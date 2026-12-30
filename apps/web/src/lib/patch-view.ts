@@ -177,6 +177,8 @@ export type PatchView = {
   /** Hors du mur : ce qui ne change qu'à 3★, et ce qui gagne d'un côté ce qu'il perd de l'autre. */
   aside: { three: WallTile[]; both: WallTile[] };
   counts: Record<Way, number>;
+  /** Augments renforcés et affaiblis : trop nombreux pour le mur, qui n'en donne que le compte. */
+  augments: { up: number; down: number };
   system: { name: string; why: string | null; extra: ChangeView['extra'] }[];
 };
 
@@ -231,6 +233,8 @@ export function patchView(diff: PatchDiff, locale: string): PatchView {
   const tile = ({ id, ref, anchor, name, icon, unit }: PatchRow): WallTile => ({ id, ref, anchor, name, icon, unit });
   const column = (row: PatchRow) => (row.kind === 'champion' ? String(row.unit!.cost > 5 ? 7 : row.unit!.cost) : row.kind);
   const solid = rows.filter((row) => row.kind !== 'augment');
+  const augments = rows.filter((row) => row.kind === 'augment');
+  const count = (among: PatchRow[], way: Way) => among.filter((row) => row.way === way).length;
   const lit = (key: string, way: Way) => solid.filter((row) => column(row) === key && row.way === way && !row.onlyThreeStars).map(tile);
   return {
     rows,
@@ -239,11 +243,8 @@ export function patchView(diff: PatchDiff, locale: string): PatchView {
       three: solid.filter((row) => row.onlyThreeStars).map(tile),
       both: solid.filter((row) => row.way === 'other' && !row.onlyThreeStars).map(tile),
     },
-    counts: {
-      up: rows.filter((row) => row.way === 'up').length,
-      down: rows.filter((row) => row.way === 'down').length,
-      other: rows.filter((row) => row.way === 'other').length,
-    },
+    counts: { up: count(rows, 'up'), down: count(rows, 'down'), other: count(rows, 'other') },
+    augments: { up: count(augments, 'up'), down: count(augments, 'down') },
     system: (diff.system ?? []).map((s) => ({
       name: s.name[locale === 'en' ? 'en' : 'fr'],
       why: s.why?.[locale === 'en' ? 'en' : 'fr'] ?? null,

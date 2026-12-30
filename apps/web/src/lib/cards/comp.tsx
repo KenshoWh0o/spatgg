@@ -5,7 +5,7 @@ import { compSheet, type SeatView } from '@/lib/comp-sheet';
 import { numbers } from '@/lib/format';
 import { averageTier } from '@/lib/perf';
 import { CARD } from './format';
-import { color, DISPLAY, embed, fitSize, HALO, MARGIN, paintStage, PRISM, printCard, SANS, size, TIER_INK } from './stage';
+import { color, COST_DEFS, DISPLAY, embed, fitSize, HALO, MARGIN, paintStage, PRISM, printCard, SANS, size, TIER_INK, vignette } from './stage';
 
 type T = Awaited<ReturnType<typeof getTranslations<'comp'>>>;
 
@@ -21,13 +21,10 @@ async function board(seats: SeatView[], y: number): Promise<string> {
   const step = Math.min((CARD.width - 2 * MARGIN) / seats.length, 132);
   const side = step * 0.86;
   const line = size('border-thick');
-  const round = size('radius-sm');
   const item = side / 3;
   const drawn = await Promise.all(
     seats.map(async ({ unit, stars, items }, i) => {
       const x = MARGIN + i * step;
-      const inner = side - 2 * line;
-      const cost = unit.cost === 7 ? 'url(#cout7)' : color(`cost-${unit.cost}` as 'cost-1');
       const r = side / 11;
       const row = Array.from({ length: stars }, (_, s) => {
         const cx = x + side / 2 + (s - (stars - 1) / 2) * r * 2.1;
@@ -39,15 +36,10 @@ async function board(seats: SeatView[], y: number): Promise<string> {
           return `<image x="${left}" y="${y + side + line}" width="${item}" height="${item}" href="${await embed(icon)}"/>`;
         }),
       );
-      return `
-        <clipPath id="unite${i}"><rect x="${x + line}" y="${y + line}" width="${inner}" height="${inner}" rx="${round - line}"/></clipPath>
-        <rect x="${x}" y="${y}" width="${side}" height="${side}" rx="${round}" fill="${cost}"/>
-        <image x="${x + line}" y="${y + line}" width="${inner}" height="${inner}" clip-path="url(#unite${i})" href="${await embed(unit.icon)}"/>
-        ${row}${icons.join('')}`;
+      return `${await vignette({ key: String(i), icon: unit.icon, cost: unit.cost, x, y, side })}${row}${icons.join('')}`;
     }),
   );
-  const seven = [5, 4, 3, 2].map((c, k) => `<stop offset="${k / 3}" stop-color="${color(`cost-${c}` as 'cost-1')}"/>`).join('');
-  return `<defs><linearGradient id="cout7" x1="0" y1="0" x2="1" y2="1">${seven}</linearGradient></defs>${drawn.join('')}`;
+  return COST_DEFS + drawn.join('');
 }
 
 export async function compCard(comp: Comp, locale: string, t: T): Promise<Buffer> {

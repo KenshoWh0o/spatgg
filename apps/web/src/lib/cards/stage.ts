@@ -83,20 +83,25 @@ export function wall(places: number[], columns: number, box: { x: number; y: num
 /** Part de la largeur prise par chaque illustration, comme dans StageArt. */
 const SHARES: Record<number, number[]> = { 1: [1], 2: [0.62, 0.38], 3: [0.48, 0.28, 0.24] };
 const clamp = (min: number, value: number, max: number) => Math.min(Math.max(value, min), max);
+/** Les points lumineux finissent un peu plus bas que l'image nette (part de la hauteur). */
+const FADE = 0.08;
 
 /**
  * La scène. `arts` : une à trois illustrations, à droite. `from` : où elles commencent (part de la largeur) ; `floor` :
- * où elles finissent de s'effacer vers le bas (part de la hauteur). `front` : dessin ajouté devant (mur, portraits…).
+ * où elles finissent de s'effacer vers le bas (part de la hauteur). `melt` : longueur du fondu vers la gauche, 1 quand
+ * un texte passe dessus. `front` : dessin ajouté devant (mur, portraits…).
  */
 export async function paintStage({
   arts,
   from = 0.4,
   floor = 0.62,
+  melt = 1,
   front = '',
 }: {
   arts: ArtView[];
   from?: number;
   floor?: number;
+  melt?: number;
   front?: string;
 }): Promise<Buffer> {
   const { width: W, height: H } = CARD;
@@ -104,13 +109,15 @@ export async function paintStage({
   const pitch = size('led-pitch');
   const start = W * from;
   const shares = SHARES[Math.min(arts.length, 3)] ?? [];
+  // Plus bas, l'illustration est effacée : inutile de l'agrandir jusque-là, le visage y perdrait sa place.
+  const reach = H * (floor + FADE);
   const slices = await Promise.all(
     arts.slice(0, 3).map(async ({ art, focus: [fx, fy] }, i) => {
       const left = start + shares.slice(0, i).reduce((a, b) => a + b, 0) * (W - start) - (i ? slant : 0);
       const right = start + shares.slice(0, i + 1).reduce((a, b) => a + b, 0) * (W - start);
-      const side = Math.max(right - left, H);
+      const side = Math.max(right - left, reach);
       const x = left + clamp(right - left - side, (right - left) / 2 - fx * side, 0);
-      const y = clamp(H - side, H * floor * 0.48 - fy * side, 0);
+      const y = clamp(reach - side, H * floor * 0.48 - fy * side, 0);
       const last = i === shares.length - 1;
       return {
         clip: `<clipPath id="tranche${i}"><polygon points="${left + (i ? slant : 0)},0 ${right},0 ${right - (last ? 0 : slant)},${H} ${left},${H}"/></clipPath>`,
@@ -131,8 +138,8 @@ export async function paintStage({
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}">
     <defs>
       ${slices.map((s) => s.clip).join('')}
-      ${veil('nette', from + 0.1, from + 0.34, floor - 0.26, floor)}
-      ${veil('points', from, from + 0.18, floor - 0.14, floor + 0.08)}
+      ${veil('nette', from + 0.1 * melt, from + 0.34 * melt, floor - 0.26, floor)}
+      ${veil('points', from, from + 0.18 * melt, floor - 0.14, floor + FADE)}
       ${beam('gauche', color('light-pink'), 0.12, 0.62)}${beam('droite', color('light-cyan'), 0.9, 0.55)}${beam('milieu', color('tone-4'), 0.5, 0.6)}
       <pattern id="led" width="${pitch}" height="${pitch}" patternUnits="userSpaceOnUse"><circle cx="${pitch / 2}" cy="${pitch / 2}" r="${size('led-dot')}" fill="${ink}"/></pattern>
       <mask id="mur" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#led)"/></mask>
@@ -144,6 +151,25 @@ export async function paintStage({
     ${front}
   </svg>`;
   return sharp(Buffer.from(svg), { unlimited: true }).png({ compressionLevel: 1 }).toBuffer();
+}
+
+const seven = [5, 4, 3, 2].map((c, k) => `<stop offset="${k / 3}" stop-color="${color(`cost-${c}` as TokenName)}"/>`).join('');
+/** À poser une fois dans le dessin : le dégradé des champions à 7 PO. */
+export const COST_DEFS = `<defs><linearGradient id="cout7" x1="0" y1="0" x2="1" y2="1">${seven}</linearGradient></defs>`;
+
+/**
+ * Une vignette carrée : portrait bordé de son coût, ou, sans `cost`, image posée sur une case. `key` : unique dans le
+ * dessin.
+ */
+export async function vignette({ key, icon, cost, x, y, side }: { key: string; icon: string; cost?: number; x: number; y: number; side: number }) {
+  const line = size('border-thick');
+  const round = size('radius-sm');
+  const inner = side - 2 * line;
+  const frame = cost === undefined ? color('surface-hover') : cost === 7 ? 'url(#cout7)' : color(`cost-${cost}` as TokenName);
+  return `
+    <clipPath id="v-${key}"><rect x="${x + line}" y="${y + line}" width="${inner}" height="${inner}" rx="${round - line}"/></clipPath>
+    <rect x="${x}" y="${y}" width="${side}" height="${side}" rx="${round}" fill="${frame}"/>
+    <image x="${x + line}" y="${y + line}" width="${inner}" height="${inner}" clip-path="url(#v-${key})" href="${await embed(icon)}"/>`;
 }
 
 /** Pose les textes (`layer`) et le logo sur la scène. */
