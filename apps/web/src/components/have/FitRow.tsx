@@ -4,6 +4,7 @@ import { ItemIcon } from '@/components/stage/ItemIcon';
 import { Portrait } from '@/components/stage/Portrait';
 import { TierMark } from '@/components/stage/TierMark';
 import { Link } from '@/i18n/navigation';
+import { fullArt } from '@/lib/art';
 import { numbers } from '@/lib/format';
 import { byHolder, type EmblemEffect, type Fit, type HaveComp, type HaveData } from '@/lib/have';
 import { isSure } from '@/lib/trend';
@@ -24,7 +25,7 @@ export function FitRow({ fit, data }: { fit: Fit; data: HaveData }) {
 
   return (
     <li>
-      <Link href={`/meta/${comp.id}`} className={styles.row} prefetch={false}>
+      <Link href={`/meta/${comp.id}`} art={fullArt(comp.art)} className={styles.row} prefetch={false}>
         <span className={styles.art} aria-hidden="true">
           <img src={comp.art} alt="" width={256} height={256} loading="lazy" decoding="async" style={{ objectPosition: comp.at }} />
         </span>

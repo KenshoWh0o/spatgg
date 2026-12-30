@@ -7,3 +7,6 @@ export function focusPosition([fx, fy]: Focus, ratio: number): { x: number; y: n
     visible >= 1 ? 50 : Math.round(Math.min(Math.max((center - visible / 2) / (1 - visible), 0), 1) * 100);
   return { x: along(fx, Math.min(ratio, 1)), y: along(fy, Math.min(1 / ratio, 1)) };
 }
+
+/** De la vignette d'un champion (256 px) à son illustration de tête de page (512 px). */
+export const fullArt = (small: string): string => small.replace('/art-small/', '/art/');

@@ -1,5 +1,6 @@
 import { ViewTransition, type CSSProperties } from 'react';
 import type { Focus } from '@/lib/art';
+import { HeroImage } from './HeroImage';
 import styles from './StageArt.module.css';
 
 export type ArtView = { id: string; art: string; focus: Focus };
@@ -9,16 +10,19 @@ export type ArtView = { id: string; art: string; focus: Focus };
  * lumineux, comme sur le mur de LED de l'affiche du set. Décoratif : le nom est toujours écrit à côté.
  * `morph` : nom de transition, pour que la vignette d'une ligne devienne l'en-tête de la fiche.
  * `dots` : le mur de points seul, sans l'image nette (une scène où personne n'est monté).
+ * `wide` : la scène n'existe que sur grand écran, un téléphone ne la télécharge pas.
  */
 export function StageArt({
   arts,
   morph,
   dots = false,
+  wide = false,
   className,
 }: {
   arts: ArtView[];
   morph?: string;
   dots?: boolean;
+  wide?: boolean;
   className?: string;
 }) {
   const shares = arts.length === 1 ? [1] : arts.length === 2 ? [0.62, 0.38] : [0.48, 0.28, 0.24];
@@ -26,13 +30,11 @@ export function StageArt({
     <>
       {arts.slice(0, 3).map((art, i) => (
         <span key={art.id} className={styles.slice} style={{ flexGrow: shares[i] * 100 }}>
-          <img
+          <HeroImage
             src={art.art}
-            alt=""
-            width={512}
-            height={512}
-            decoding="async"
-            fetchPriority={i === 0 ? 'high' : undefined}
+            size={512}
+            priority={i === 0}
+            wide={wide}
             style={{ '--fx': art.focus[0], '--fy': art.focus[1] } as CSSProperties}
           />
         </span>

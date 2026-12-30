@@ -50,8 +50,8 @@ export function Lineup({ groups }: { groups: { tier: Tier; comps: LineupComp[] }
   return (
     <div className={styles.tour}>
       <div ref={stage} className={styles.stage}>
-        {previous ? <StageArt key={`avant-${previous.id}`} arts={[previous.art]} className={styles.art} /> : null}
-        <StageArt key={current.id} arts={[current.art]} className={`${styles.art} ${styles.lit}`} />
+        {previous ? <StageArt key={`avant-${previous.id}`} arts={[previous.art]} wide className={styles.art} /> : null}
+        <StageArt key={current.id} arts={[current.art]} wide className={`${styles.art} ${styles.lit}`} />
       </div>
 
       <div className={styles.poster}>
@@ -62,6 +62,7 @@ export function Lineup({ groups }: { groups: { tier: Tier; comps: LineupComp[] }
                 <li key={comp.id}>
                   <Link
                     href={`/meta/${comp.id}`}
+                    art={comp.art.art}
                     className={styles.act}
                     data-on={comp.id === current.id || undefined}
                     onPointerEnter={(event) => event.pointerType === 'mouse' && point(comp)}

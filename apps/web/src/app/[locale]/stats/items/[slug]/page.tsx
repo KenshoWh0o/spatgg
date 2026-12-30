@@ -5,6 +5,7 @@ import { ChangeStory } from '@/components/patch/ChangeList';
 import { Avg, Delta } from '@/components/stage/Avg';
 import { Equalizer } from '@/components/stage/Equalizer';
 import { Figure, Figures } from '@/components/stage/Figure';
+import { HeroImage } from '@/components/stage/HeroImage';
 import { ItemIcon } from '@/components/stage/ItemIcon';
 import { Portrait } from '@/components/stage/Portrait';
 import { Rich } from '@/components/stage/Rich';
@@ -57,7 +58,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/items/
       <ElementHero
         back={{ href: '/stats/items', label: t('backItems') }}
         arts={sheet.star && statsVisible ? [sheet.star] : []}
-        picture={<img className={styles.picture} src={sheet.item.icon} alt="" width={96} height={96} />}
+        picture={<HeroImage className={styles.picture} src={sheet.item.icon} size={96} priority />}
         title={sheet.item.name}
         sub={<span>{kinds(item.kind)}</span>}
       >

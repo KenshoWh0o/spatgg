@@ -47,7 +47,7 @@ export function HexBoard({ units, label }: { units: SeatView[]; label: string })
             <li key={`${unit.id}-${i}`} className={styles.seat} style={at(row, col)} data-cost={costOf(unit.cost)}>
               <Link href={unitHref(unit.id)} className={styles.unit} data-tip={`unit:${unit.id}`}>
                 <span className={styles.hex}>
-                  <img src={unit.icon} alt={unit.name} width={128} height={128} decoding="async" />
+                  <img src={unit.icon} alt={unit.name} width={128} height={128} loading="lazy" decoding="async" />
                 </span>
                 <Stars count={stars} className={styles.stars} />
               </Link>
@@ -60,6 +60,7 @@ export function HexBoard({ units, label }: { units: SeatView[]; label: string })
                       alt={item.name}
                       width={64}
                       height={64}
+                      loading="lazy"
                       decoding="async"
                       data-tip={`item:${item.id}`}
                     />

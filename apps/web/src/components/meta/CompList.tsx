@@ -10,6 +10,7 @@ import { TierMark } from '@/components/stage/TierMark';
 import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
 import { Link, useRouter } from '@/i18n/navigation';
+import { fullArt } from '@/lib/art';
 import { writeClipboard } from '@/lib/clipboard';
 import type { CompRows, CompRowView } from '@/lib/comp-rows';
 import type { StyleKey } from '@/lib/comps';
@@ -135,6 +136,7 @@ export function CompList({ rows, units }: CompRows) {
                 <li key={row.id} className={styles.row} data-tier={row.tier}>
                   <Link
                     href={`/meta/${row.id}`}
+                    art={fullArt(row.art)}
                     className={styles.link}
                     data-comp={row.id}
                     aria-current={open === row.id ? 'page' : undefined}
