@@ -23,6 +23,7 @@ export async function SiteHeader() {
           </span>
         </div>
       </div>
+      <span className={styles.rail} aria-hidden="true" />
     </header>
   );
 }

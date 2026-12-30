@@ -3,7 +3,8 @@
 import { useId, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import controls from '@/components/ui/controls.module.css';
-import { getPathname, useRouter } from '@/i18n/navigation';
+import { getPathname } from '@/i18n/navigation';
+import { useGo } from '@/i18n/use-go';
 import type { RiotId } from '@/lib/players/address';
 import styles from './CompareForm.module.css';
 import { PlayerField, usePlayerField } from './PlayerField';
@@ -13,7 +14,7 @@ const slug = ({ name, tag }: RiotId) => `${name}-${tag}`;
 /** Deux champs « Nom#TAG ». Sans JavaScript, le formulaire mène à la même adresse. `main` : l'action de la page. */
 export function CompareForm({ a, b, main = false }: { a: string; b: string; main?: boolean }) {
   const t = useTranslations('compare');
-  const router = useRouter();
+  const { go, marker } = useGo();
   const locale = useLocale();
   const problemId = useId();
   const [problem, setProblem] = useState(false);
@@ -23,7 +24,7 @@ export function CompareForm({ a, b, main = false }: { a: string; b: string; main
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const [one, two] = [first.target(), second.target()];
-    if (one && two) return router.push({ pathname: '/players/compare', query: { a: slug(one), b: slug(two) } });
+    if (one && two) return go({ pathname: '/players/compare', query: { a: slug(one), b: slug(two) } });
     setProblem(true);
     event.currentTarget.querySelectorAll('input')[one ? 1 : 0].focus();
   };
@@ -43,6 +44,7 @@ export function CompareForm({ a, b, main = false }: { a: string; b: string; main
       <p id={problemId} role="alert" className={styles.problem}>
         {problem ? t('problem') : null}
       </p>
+      {marker}
     </form>
   );
 }

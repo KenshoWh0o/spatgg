@@ -29,6 +29,12 @@ export function generateStaticParams() {
   return [...unitBySlug.keys()].map((slug) => ({ slug }));
 }
 
+/**
+ * La page se lit d'un bloc : une coquille vide le temps du chargement n'apprendrait rien, et l'adresse inconnue doit
+ * rester une vraie 404. Le lien la prépare dès qu'on le vise (i18n/Link).
+ */
+export const instant = false;
+
 export async function generateMetadata({ params }: PageProps<'/[locale]/stats/champions/[slug]'>): Promise<Metadata> {
   const champion = unitBySlug.get((await params).slug);
   if (!champion) return {};

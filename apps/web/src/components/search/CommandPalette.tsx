@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon, type IconName } from '@/components/icons/Icon';
-import { useRouter } from '@/i18n/navigation';
+import { useGo } from '@/i18n/use-go';
 import { PlaceTile } from '@/components/stage/PlaceTile';
 import controls from '@/components/ui/controls.module.css';
 import { loadJson } from '@/lib/json-loader';
@@ -29,7 +29,7 @@ type Data = { status: 'idle' | 'loading' | 'error' } | { status: 'ready'; entrie
 export function CommandPalette() {
   const t = useTranslations('search');
   const locale = useLocale();
-  const router = useRouter();
+  const { go: visit, marker } = useGo();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
@@ -103,7 +103,7 @@ export function CommandPalette() {
 
   const go = (entry: Entry) => {
     close();
-    router.push(entry.href);
+    visit(entry.href);
   };
 
   const move = (next: number) => {
@@ -237,6 +237,7 @@ export function CommandPalette() {
           {t('hint')}
         </p>
       </div>
+      {marker}
     </dialog>
   );
 }

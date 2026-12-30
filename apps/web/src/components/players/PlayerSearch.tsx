@@ -5,7 +5,8 @@ import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
 import { PlaceTile } from '@/components/stage/PlaceTile';
 import controls from '@/components/ui/controls.module.css';
-import { Link, useRouter } from '@/i18n/navigation';
+import { Link } from '@/i18n/navigation';
+import { useGo } from '@/i18n/use-go';
 import { playerHref, type RiotId } from '@/lib/players/address';
 import { forgetPlayers, useRecentPlayers } from '@/lib/players/recent';
 import { PlayerField, usePlayerField } from './PlayerField';
@@ -17,21 +18,21 @@ import styles from './PlayerSearch.module.css';
  */
 export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
   const t = useTranslations('playerSearch');
-  const router = useRouter();
+  const { go, marker } = useGo();
   const problemId = useId();
   const [problem, setProblem] = useState(false);
   const field = usePlayerField();
   const recent = useRecentPlayers();
 
-  const go = (player: RiotId) => {
+  const open = (player: RiotId) => {
     field.setOpen(false);
-    router.push(playerHref(player));
+    go(playerHref(player));
   };
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const target = field.target();
-    if (target) return go(target);
+    if (target) return open(target);
     setProblem(true);
     event.currentTarget.querySelector('input')?.focus();
   };
@@ -44,7 +45,7 @@ export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
           label={t('label')}
           problem={problem ? problemId : undefined}
           autoFocus={autoFocus}
-          onPick={go}
+          onPick={open}
         >
           <button type="submit" className={`${controls.button} ${controls.primary} ${styles.submit}`}>
             <Icon name="search" small />
@@ -55,6 +56,7 @@ export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
       <p id={problemId} className={styles.problem} role="alert">
         {problem ? t('problem') : null}
       </p>
+      {marker}
       {recent.length ? (
         <div className={styles.recent}>
           <h3>{t(recent.some((p) => p.followed) ? 'mine' : 'recent')}</h3>

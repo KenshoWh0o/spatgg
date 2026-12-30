@@ -32,6 +32,12 @@ export function generateStaticParams() {
   return comps.map((comp) => ({ compo: comp.id }));
 }
 
+/**
+ * La page se lit d'un bloc : une coquille vide le temps du chargement n'apprendrait rien, et l'adresse inconnue doit
+ * rester une vraie 404. Le lien la prépare dès qu'on le vise (i18n/Link).
+ */
+export const instant = false;
+
 export async function generateMetadata({ params }: PageProps<'/[locale]/meta/[compo]'>): Promise<Metadata> {
   const { compo } = await params;
   const comp = compById.get(compo);

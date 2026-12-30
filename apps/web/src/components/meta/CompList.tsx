@@ -15,6 +15,7 @@ import type { StyleKey } from '@/lib/comps';
 import { useEarlyInput } from '@/lib/early-input';
 import { numbers } from '@/lib/format';
 import { usePins } from '@/lib/pins';
+import { useRemembered } from '@/lib/remember';
 import { normalizeSearch } from '@/lib/search';
 import styles from './CompList.module.css';
 
@@ -36,7 +37,7 @@ export function CompList({ rows, units }: CompRows) {
   const open = useSelectedLayoutSegment();
   const pins = usePins();
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<StyleFilter>('all');
+  const [filter, setFilter] = useRemembered('meta-style', FILTERS, 'all');
   const [notice, setNotice] = useState('');
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);

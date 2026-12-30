@@ -25,6 +25,12 @@ export function generateStaticParams() {
   return [...traitBySlug.keys()].map((slug) => ({ slug }));
 }
 
+/**
+ * La page se lit d'un bloc : une coquille vide le temps du chargement n'apprendrait rien, et l'adresse inconnue doit
+ * rester une vraie 404. Le lien la prépare dès qu'on le vise (i18n/Link).
+ */
+export const instant = false;
+
 export async function generateMetadata({ params }: PageProps<'/[locale]/stats/traits/[slug]'>): Promise<Metadata> {
   const trait = traitBySlug.get((await params).slug);
   if (!trait) return {};
