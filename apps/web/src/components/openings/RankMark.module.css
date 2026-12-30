@@ -1,0 +1,27 @@
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--trait-size);
+  aspect-ratio: 0.88;
+  background: var(--surface-hover);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  color: var(--ink-subtle);
+  font: var(--type-strong);
+}
+
+.mark[data-rank] {
+  color: var(--on-trait);
+}
+
+.mark[data-rank='silver'] {
+  background: var(--trait-silver);
+}
+
+.mark[data-rank='gold'] {
+  background: var(--trait-gold);
+}
+
+.mark[data-rank='prismatic'] {
+  background: var(--gradient-prism);
+}

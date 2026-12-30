@@ -332,7 +332,7 @@
         "text": "How much gold for your 3-star, by level and by what others hold."
       },
       "openings": {
-        "name": "Openings",
+        "name": "Opening",
         "text": "Encounters, augment odds and champions to unlock."
       }
     }
@@ -769,7 +769,8 @@
     "wanted": "The comps that want it most",
     "wantedText": "Copies inside the finished items of a board, on average. On the right, the comp's average place.",
     "perBoard": "{count} per board",
-    "have": "I have {name}: which comps?"
+    "have": "I have {name}: which comps?",
+    "unlockAll": "All champions to unlock"
   },
   "havePage": {
     "title": "What do I have?",
@@ -1231,5 +1232,79 @@
     "noteFree": "The free shop each round, interest and XP earned by waiting are not counted.",
     "underLong": "less than 1%",
     "overLong": "more than 99%"
+  },
+  "openings": {
+    "title": "Opening",
+    "description": "The 25 opening encounters and their odds, the tier of your three augments, and how to unlock each champion.",
+    "lead": "Your encounter, the tier of your three augments, the champions you can unlock.",
+    "sections": {
+      "label": "On this page",
+      "encounters": "Encounters",
+      "augments": "Augments",
+      "unlocks": "To unlock"
+    },
+    "encountersTitle": "Which encounter did you get?",
+    "encountersText": "The game draws one per match, the same for all eight players. If it forces an augment tier, press it: your odds change.",
+    "families": {
+      "augments": "Your augments",
+      "items": "Items",
+      "economy": "Gold, XP, loot",
+      "champions": "Champions",
+      "other": "Others"
+    },
+    "familyChance": "{share} of games",
+    "free": "open",
+    "cheaper": "From level {from} to level {to}: {cheap} XP instead of {normal}.",
+    "next": {
+      "recipes": "Pick components with the recipes",
+      "bestItems": "See what each item brings",
+      "radiant": "Compare radiant items",
+      "have": "Enter what you got, see the comps",
+      "reroll": "See what your rolls are worth",
+      "rerollComps": "See the reroll comps",
+      "fives": "Compare 5-cost champions",
+      "library": "Look up an augment"
+    },
+    "augmentsTitle": "Your three augments",
+    "augmentsText": "The game draws all three tiers at once. Press the one you got, the others adjust.",
+    "forcedBy": "With the {name} encounter.",
+    "reset": "Clear all",
+    "round": "Augment at round {round}",
+    "ranks": {
+      "silver": "Silver",
+      "gold": "Gold",
+      "prismatic": "Prismatic"
+    },
+    "letters": {
+      "silver": "S",
+      "gold": "G",
+      "prismatic": "P"
+    },
+    "rankSaid": "{rank}, {share} chance",
+    "seenSaid": "{rank}, seen",
+    "seen": "Seen",
+    "imposed": "Forced",
+    "ahead": "chance that a prismatic augment is still ahead",
+    "seriesTitle": "Most likely sequences",
+    "seriesRest": "{count, plural, one {See the last one} other {See the # others}}",
+    "libraryTitle": "What you can be offered",
+    "library": {
+      "silver": "{count} silver",
+      "gold": "{count} gold",
+      "prismatic": "{count} prismatic"
+    },
+    "oddsNote": "Odds read from the game files. Riot publishes neither the encounter nor the augments of a game: nobody can measure which ones win.",
+    "assume": "For the augments the encounter does not mention, we assume the draw is unchanged.",
+    "unlocksTitle": "Champions to unlock",
+    "unlocksText": "They only enter your shop once their condition is met. Type what you play to see which ones are within reach.",
+    "unlocksSearch": "Search by trait, champion or comp",
+    "unlocksPlaceholder": "Heartsteel, Xayah, Jinx…",
+    "unlocksFound": "{count, plural, =0 {No champion} one {# champion} other {# champions}}",
+    "unlocksNone": "No champion to unlock matches “{query}”.",
+    "unlockLevel": "From level {level}.",
+    "unlockShare": "On {share} of boards, place",
+    "unlockNever": "Not seen on any board",
+    "unlockComps": "Comps with {name}",
+    "unlocksNote": "The most expensive ones often place high because you unlock them when the game is already going well: their placement does not say they win it."
   }
 }

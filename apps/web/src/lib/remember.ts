@@ -17,6 +17,16 @@ function subscribe(onChange: () => void) {
   };
 }
 
+/** Retient un choix, et prévient les filtres déjà à l'écran. Un lien s'en sert pour ouvrir une page déjà filtrée. */
+export function remember(name: string, value: string) {
+  try {
+    window.localStorage.setItem(keyOf(name), value);
+  } catch {
+    // Stockage refusé : rien à retenir.
+  }
+  window.dispatchEvent(new Event(EVENT));
+}
+
 /** Un texte que l'appareil retient ; null tant qu'il n'y en a pas, et sur la page du serveur. */
 export function useStored(name: string): [string | null, (value: string) => void] {
   const stored = useSyncExternalStore(
@@ -31,18 +41,7 @@ export function useStored(name: string): [string | null, (value: string) => void
     },
     () => null,
   );
-  const set = useCallback(
-    (value: string) => {
-      try {
-        window.localStorage.setItem(keyOf(name), value);
-      } catch {
-        // Rien à retenir.
-      }
-      window.dispatchEvent(new Event(EVENT));
-    },
-    [name],
-  );
-  return [stored, set];
+  return [stored, useCallback((value: string) => remember(name, value), [name])];
 }
 
 /** Comme useState, mais retenu. La page du serveur montre le choix de départ, le navigateur reprend le sien ensuite. */

@@ -19,6 +19,18 @@ function cssFiles(dir: string): string[] {
 /** Blocs de déclarations les plus internes (le contenu d'une règle, même dans un @media). */
 const blocks = (css: string) => [...css.matchAll(/\{([^{}]*)\}/g)].map((m) => m[1]);
 
+describe('les ancres s’arrêtent juste sous l’en-tête', () => {
+  it('la page réserve déjà la hauteur de l’en-tête : aucune section ne la compte une seconde fois', () => {
+    expect(readFileSync(resolve(root, 'styles/global.css'), 'utf8')).toMatch(/scroll-padding-top:\s*var\(--sticky-top\)/);
+    const twice = cssFiles(root).flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/scroll-margin[a-z-]*:[^;]*--(sticky-top|header-height)[^;]*;/g)].map(
+        (m) => `${relative(root, file)} : ${m[0]}`,
+      ),
+    );
+    expect(twice).toEqual([]);
+  });
+});
+
 describe('les éléments collants restent sous l’en-tête collant', () => {
   // L'en-tête lui-même est collé tout en haut (top: 0) : c'est la référence des autres.
   const header = resolve(root, 'components/layout/SiteHeader.module.css');

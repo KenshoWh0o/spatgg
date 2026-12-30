@@ -1,0 +1,143 @@
+.encounters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.encounters h2 {
+  font: var(--type-title-m);
+}
+
+.encounters h2 + p {
+  max-width: var(--reading-max);
+  color: var(--ink-muted);
+}
+
+.families {
+  column-gap: var(--space-6);
+}
+
+.families > section {
+  break-inside: avoid;
+  padding-block: var(--space-4);
+}
+
+.families h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-3) var(--space-1);
+  font: var(--type-title-s);
+}
+
+.families h3 span {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink);
+  text-align: start;
+  text-decoration: none;
+}
+
+.families li + li {
+  border-block-start: var(--border-hairline) solid var(--line-soft);
+}
+
+.row:any-link:hover,
+button.row:hover {
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+button.row[aria-pressed='true'] {
+  border-color: var(--light-cyan);
+  background: var(--select);
+}
+
+.sign {
+  display: grid;
+  place-items: center;
+  width: var(--portrait-md);
+  height: var(--portrait-md);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+  font: var(--type-figure-m);
+}
+
+.sign img {
+  width: var(--item-lg);
+  height: var(--item-lg);
+  border-radius: var(--radius-sm);
+}
+
+.sign[data-cost] {
+  border: var(--border-thick) solid var(--tone);
+  color: var(--ink);
+}
+
+.sign[data-cost='2'] {
+  --tone: var(--cost-2);
+}
+
+.sign[data-cost='3'] {
+  --tone: var(--cost-3);
+}
+
+.sign[data-cost='5'] {
+  --tone: var(--cost-5);
+}
+
+.text {
+  display: grid;
+  gap: var(--border-thick);
+  align-content: center;
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.text strong {
+  color: var(--ink);
+  font: var(--type-strong);
+}
+
+.cue {
+  color: var(--light-cyan);
+}
+
+.side {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  justify-items: end;
+}
+
+.side b {
+  font: var(--type-figure-s);
+}
+
+.side > span {
+  display: flex;
+  gap: var(--border-thick);
+}
+
+/* Deux colonnes seulement quand chaque texte garde une ligne lisible. */
+@container (min-width: 680px) {
+  .families {
+    columns: 2;
+  }
+}

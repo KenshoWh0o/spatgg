@@ -769,7 +769,8 @@
     "wanted": "Les compos qui en demandent le plus",
     "wantedText": "Exemplaires dans les objets finis d'un plateau, en moyenne. À droite, la place moyenne de la compo.",
     "perBoard": "{count} par plateau",
-    "have": "J'ai {name} : quelles compos ?"
+    "have": "J'ai {name} : quelles compos ?",
+    "unlockAll": "Tous les champions à débloquer"
   },
   "havePage": {
     "title": "J'ai quoi ?",
@@ -1231,5 +1232,79 @@
     "noteFree": "La boutique gratuite de chaque tour, les intérêts et l'XP gagnée en attendant ne sont pas comptés.",
     "underLong": "moins de 1 %",
     "overLong": "plus de 99 %"
+  },
+  "openings": {
+    "title": "Début de partie",
+    "description": "Les 25 rencontres d'ouverture et leurs chances, le rang de tes trois augments, et comment débloquer chaque champion.",
+    "lead": "Ta rencontre, le rang de tes trois augments, les champions que tu peux débloquer.",
+    "sections": {
+      "label": "Dans cette page",
+      "encounters": "Rencontres",
+      "augments": "Augments",
+      "unlocks": "À débloquer"
+    },
+    "encountersTitle": "Quelle rencontre as-tu ?",
+    "encountersText": "Le jeu en tire une par partie, la même pour les huit joueurs. Si elle impose un rang d'augment, touche-la : tes chances changent.",
+    "families": {
+      "augments": "Tes augments",
+      "items": "Des objets",
+      "economy": "De l'or, de l'XP, du butin",
+      "champions": "Des champions",
+      "other": "Autres"
+    },
+    "familyChance": "{share} des parties",
+    "free": "libre",
+    "cheaper": "Du niveau {from} au niveau {to} : {cheap} XP au lieu de {normal}.",
+    "next": {
+      "recipes": "Choisir ses composants avec les recettes",
+      "bestItems": "Voir ce qu'apporte chaque objet",
+      "radiant": "Comparer les objets radieux",
+      "have": "Dire ce que tu as reçu, voir les compos",
+      "reroll": "Voir ce que valent tes relances",
+      "rerollComps": "Voir les compos reroll",
+      "fives": "Comparer les champions à 5 PO",
+      "library": "Chercher un augment"
+    },
+    "augmentsTitle": "Tes trois augments",
+    "augmentsText": "Le jeu tire les trois rangs d'un coup. Touche celui que tu as eu, les autres s'ajustent.",
+    "forcedBy": "Avec la rencontre {name}.",
+    "reset": "Tout effacer",
+    "round": "Augment de la manche {round}",
+    "ranks": {
+      "silver": "Argent",
+      "gold": "Or",
+      "prismatic": "Prismatique"
+    },
+    "letters": {
+      "silver": "A",
+      "gold": "O",
+      "prismatic": "P"
+    },
+    "rankSaid": "{rank}, {share} de chances",
+    "seenSaid": "{rank}, vu",
+    "seen": "Vu",
+    "imposed": "Imposé",
+    "ahead": "de chances qu'un augment prismatique soit encore à venir",
+    "seriesTitle": "Les suites les plus probables",
+    "seriesRest": "{count, plural, one {Voir la dernière} other {Voir les # autres}}",
+    "libraryTitle": "Ce qu'on peut te proposer",
+    "library": {
+      "silver": "{count} d'argent",
+      "gold": "{count} d'or",
+      "prismatic": "{count} prismatiques"
+    },
+    "oddsNote": "Chances lues dans les fichiers du jeu. Riot ne publie ni la rencontre ni les augments d'une partie : personne ne peut mesurer lesquels font gagner.",
+    "assume": "Pour les augments que la rencontre ne cite pas, on suppose que le tirage ne change pas.",
+    "unlocksTitle": "Champions à débloquer",
+    "unlocksText": "Ils n'entrent dans ta boutique qu'une fois leur condition remplie. Tape ce que tu joues pour voir ceux à ta portée.",
+    "unlocksSearch": "Chercher par trait, champion ou compo",
+    "unlocksPlaceholder": "HEARTSTEEL, Xayah, Jinx…",
+    "unlocksFound": "{count, plural, =0 {Aucun champion} one {# champion} other {# champions}}",
+    "unlocksNone": "Aucun champion à débloquer ne correspond à « {query} ».",
+    "unlockLevel": "À partir du niveau {level}.",
+    "unlockShare": "Sur {share} des plateaux, place",
+    "unlockNever": "Vu sur aucun plateau",
+    "unlockComps": "Compos avec {name}",
+    "unlocksNote": "Les plus chers finissent souvent haut parce qu'on les débloque quand la partie va déjà bien : leur place ne dit pas qu'ils la font gagner."
   }
 }

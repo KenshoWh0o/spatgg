@@ -13,7 +13,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
-  scroll-margin-top: calc(var(--sticky-top) + var(--touch-target));
+  scroll-margin-top: var(--touch-target);
 }
 
 .family h3 {
@@ -37,7 +37,7 @@
   gap: var(--space-3);
   padding-block: var(--space-4);
   border-block-start: var(--border-hairline) solid var(--line-soft);
-  scroll-margin-top: calc(var(--sticky-top) + var(--touch-target) + var(--space-4));
+  scroll-margin-top: calc(var(--touch-target) + var(--space-4));
 }
 
 /* La ligne où une vignette du mur vient d'emmener. */

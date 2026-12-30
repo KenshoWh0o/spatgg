@@ -80,7 +80,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   min-width: 0;
-  scroll-margin-top: calc(var(--sticky-top) + var(--touch-target));
+  scroll-margin-top: var(--touch-target);
 }
 
 .section > h2,
@@ -101,7 +101,7 @@
 .system {
   display: grid;
   gap: var(--space-4);
-  scroll-margin-top: calc(var(--sticky-top) + var(--touch-target));
+  scroll-margin-top: var(--touch-target);
 }
 
 .system h3 {
@@ -142,7 +142,7 @@
   padding: var(--space-6);
   border-radius: var(--radius-lg);
   background: var(--gradient-stage), var(--surface-panel);
-  scroll-margin-top: calc(var(--sticky-top) + var(--touch-target));
+  scroll-margin-top: var(--touch-target);
 }
 
 .next p {

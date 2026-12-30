@@ -56,7 +56,7 @@ export const damageKind = (role: string | null): 'ad' | 'ap' | null =>
 /** Condition de déblocage en une phrase : « … ou … » quand une seule suffit, « … et … » quand il les faut toutes. */
 export function unlockText(unlock: Unlock, locale: string): string {
   const lang = locale as AppLocale;
-  const parts = unlock.conditions.map((c) => c.description[lang].replace(/\.$/, ''));
+  const parts = unlock.conditions.map((c) => c.description[lang].replace(/\.$/, '').replace('étoile(s)', 'étoiles'));
   const link = unlock.every ? { fr: ' et ', en: ' and ' } : { fr: ', ou ', en: ', or ' };
   return parts.map((part, i) => (i ? part.charAt(0).toLowerCase() + part.slice(1) : part)).join(link[lang]);
 }

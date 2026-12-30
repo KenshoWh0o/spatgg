@@ -1,0 +1,174 @@
+.unlocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.unlocks header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2) var(--space-6);
+}
+
+.unlocks h2 {
+  font: var(--type-title-m);
+}
+
+.unlocks header p {
+  max-width: var(--reading-max);
+  color: var(--ink-muted);
+}
+
+.group {
+  --tone: var(--cost-1);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.group[data-cost='2'] {
+  --tone: var(--cost-2);
+}
+
+.group[data-cost='3'] {
+  --tone: var(--cost-3);
+}
+
+.group[data-cost='4'] {
+  --tone: var(--cost-4);
+}
+
+.group[data-cost='5'] {
+  --tone: var(--cost-5);
+}
+
+.group[data-cost='7'] {
+  --tone: var(--cost-7);
+}
+
+/* Le coût, puis un filet de sa couleur jusqu'au bord. */
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: var(--type-title-s);
+}
+
+.group h3::after {
+  flex: 1;
+  height: var(--border-thick);
+  background: var(--tone);
+  content: '';
+  mask-image: linear-gradient(to right, var(--ink), transparent);
+}
+
+.group > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--list-width) * 0.86)), 1fr));
+  gap: var(--space-2);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-panel);
+}
+
+.face {
+  grid-row: 1 / -1;
+}
+
+.card h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--type-title-s);
+}
+
+.card h4 > a {
+  margin-inline-end: auto;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.card h4 > a:hover {
+  color: var(--light-cyan);
+}
+
+.how strong {
+  color: var(--ink-muted);
+  font: inherit;
+}
+
+/* Un trait ou un champion cité mène à sa page. */
+.how a {
+  color: var(--light-cyan);
+}
+
+.result {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--ink-subtle);
+  font: var(--type-label);
+}
+
+.comps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.comps a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-small);
+  color: var(--ink);
+  font: var(--type-label);
+  text-decoration: none;
+}
+
+.comps a:hover {
+  color: var(--light-cyan);
+}
+
+.nobody,
+.note {
+  color: var(--ink-muted);
+}
+
+.note {
+  max-width: var(--reading-max);
+  font: var(--type-label);
+}
+
+/* Téléphone : la compo la plus fréquente suffit, la fiche du champion a les autres. */
+@media (max-width: 719px) {
+  .comps li + li {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .comps a {
+    min-height: var(--touch-target);
+  }
+}
+
+@media (min-width: 720px) {
+  .unlocks header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--list-width) * 0.86));
+    align-items: end;
+  }
+
+  .unlocks header h2 {
+    grid-column: 1 / -1;
+  }
+}

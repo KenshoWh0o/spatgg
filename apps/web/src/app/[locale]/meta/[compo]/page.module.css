@@ -99,7 +99,7 @@
   display: grid;
   gap: var(--space-4);
   min-width: 0;
-  scroll-margin-top: calc(var(--sticky-top) + var(--touch-target));
+  scroll-margin-top: var(--touch-target);
 }
 
 .section h2 {

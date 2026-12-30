@@ -220,6 +220,12 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/champi
               <p className={styles.text}>
                 {sheet.unlock.text}. {sheet.unlock.level ? t('unlockLevel', { level: sheet.unlock.level }) : null}
               </p>
+              <p>
+                <Link href="/tools/openings#debloquer" className={`${controls.button} ${controls.quiet}`} prefetch={false}>
+                  <Icon name="encounters" small />
+                  {t('unlockAll')}
+                </Link>
+              </p>
             </Block>
           ) : null}
           <Block id="patch" title={t('patchTitle', { patch: game.meta.patch })}>
