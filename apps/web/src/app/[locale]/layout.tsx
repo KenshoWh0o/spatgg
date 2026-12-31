@@ -10,6 +10,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { CommandPalette } from '@/components/search/CommandPalette';
 import { TipLayer } from '@/components/tips/TipLayer';
+import { Said } from '@/components/ui/Said';
 import { routing } from '@/i18n/routing';
 import { INDEXABLE, siteUrl } from '@/lib/site';
 import { fontDisplay, fontSans } from '../fonts';
@@ -58,6 +59,7 @@ export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'
           <SiteFooter />
           <BottomNav />
           <CommandPalette />
+          <Said />
           {/* L'infobulle se ferme quand la page change : elle lit l'adresse, inconnue d'avance sur un profil. */}
           <Suspense fallback={null}>
             <TipLayer />

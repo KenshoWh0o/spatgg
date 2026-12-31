@@ -3,37 +3,46 @@
   display: block;
   container-type: inline-size;
   width: 100%;
-  max-width: calc(var(--hex-size) * 7.5);
 }
 
+/* Hexagones pointe en haut : une rangée descend de 0,866 case, l'écart entre deux cases est le même partout. */
 .board {
   --hex: calc(100cqw / 7.5);
 
   position: relative;
   display: block;
-  height: calc(var(--hex) * (0.87 * 3 + 1.155) + var(--space-3));
+  height: calc(var(--hex) * (0.866 * 3 + 1.1547));
+}
+
+.board > ul {
+  position: absolute;
+  inset: 0;
 }
 
 .cell,
 .seat {
   position: absolute;
-  top: calc(var(--row) * var(--hex) * 0.87);
+  top: calc(var(--row) * var(--hex) * 0.866);
   left: calc(var(--col) * var(--hex));
   width: var(--hex);
-  height: calc(var(--hex) * 1.155);
+  height: calc(var(--hex) * 1.1547);
 }
 
 .cell::before {
   position: absolute;
-  inset: 4%;
-  background: var(--surface-raised);
+  inset: 2.2%;
+  background: var(--surface-panel);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   content: '';
-  opacity: 0.55;
 }
 
 .seat {
   --cost: var(--cost-1);
+  --star-size: calc(var(--hex) * 0.2);
+
+  transition:
+    opacity 150ms,
+    filter 150ms;
 }
 
 .seat[data-cost='2'] {
@@ -56,9 +65,17 @@
   --cost: var(--cost-7);
 }
 
+[data-lit] .seat:not([data-on]) {
+  opacity: 0.2;
+}
+
+[data-lit] .seat[data-on] {
+  filter: brightness(1.18);
+}
+
 .unit {
   position: absolute;
-  inset: 4%;
+  inset: 2.2%;
   display: grid;
   justify-items: center;
 }
@@ -74,34 +91,39 @@
 .hex img {
   width: 100%;
   height: 100%;
-  background: var(--surface-deep);
+  background: var(--surface-panel);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   object-fit: cover;
 }
 
-.unit:hover .hex img {
-  filter: brightness(1.18);
+@media (hover: hover) {
+  .unit:hover .hex img {
+    filter: brightness(1.18);
+  }
 }
 
 .stars {
   position: absolute;
   z-index: 1;
-  top: 6%;
+  top: 5%;
 }
 
+/* Les objets passent devant les étoiles de la case du dessous, jamais devant les leurs. */
 .items {
   position: absolute;
-  z-index: 1;
-  inset: auto 0 4%;
+  z-index: 2;
+  inset: auto 0 11%;
   display: flex;
   justify-content: center;
-  gap: var(--border-hairline);
+  gap: 2%;
+  pointer-events: none;
 }
 
 .items img {
-  width: 28%;
+  width: 28.5%;
   height: auto;
-  border-radius: var(--radius-xs);
-  background: var(--surface-deep);
-  box-shadow: 0 0 0 var(--border-hairline) var(--surface-deep);
+  border-radius: 22%;
+  background: var(--surface-panel);
+  box-shadow: 0 0 0 var(--border-hairline) var(--surface-base);
+  pointer-events: auto;
 }

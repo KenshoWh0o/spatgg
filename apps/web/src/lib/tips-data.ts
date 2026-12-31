@@ -6,9 +6,12 @@ import type { Rich } from '@spatgg/game-data';
 import { stats } from './comps';
 import { game, tr, type AppLocale } from './game';
 import { itemStatText, roleName, unlockText } from './game-text';
+import { itemHref, traitHref, unitHref } from './slugs';
 
+/** `href` : la page de l'élément. */
 export type UnitTip = {
   name: string;
+  href: string;
   cost: number;
   icon: string;
   role: string | null;
@@ -21,6 +24,7 @@ export type UnitTip = {
 };
 export type ItemTip = {
   name: string;
+  href: string;
   icon: string;
   kind: string;
   stats: string[];
@@ -29,6 +33,7 @@ export type ItemTip = {
 };
 export type TraitTip = {
   name: string;
+  href: string;
   icon: string;
   text: Rich | null;
   rows: { count: string; style: number; text: Rich | null }[];
@@ -45,6 +50,7 @@ export function buildTips(locale: AppLocale): Tips {
     const unlock = unlocks.get(c.id);
     units[c.id] = {
       name: tr(c.name, locale),
+      href: unitHref(c.id),
       cost: c.cost,
       icon: c.icon,
       role: roleName(c.role, locale),
@@ -61,6 +67,7 @@ export function buildTips(locale: AppLocale): Tips {
   for (const item of game.items) {
     items[item.id] = {
       name: tr(item.name, locale),
+      href: itemHref(item.id),
       icon: item.icon,
       kind: item.kind,
       stats: item.stats.map((s) => itemStatText(s, locale)),
@@ -73,6 +80,7 @@ export function buildTips(locale: AppLocale): Tips {
   for (const trait of game.traits) {
     traits[trait.id] = {
       name: tr(trait.name, locale),
+      href: traitHref(trait.id),
       icon: trait.icon,
       text: trait.text?.[locale] ?? null,
       rows: trait.tiers.map((tier) => ({

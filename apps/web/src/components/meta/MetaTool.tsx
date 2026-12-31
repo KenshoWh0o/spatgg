@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
@@ -8,12 +8,13 @@ import { openPalette, PAGE_SEARCH_EVENT } from '@/components/search/SearchButton
 import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
 import { PageHead } from '@/components/ui/PageHead';
-import { writeClipboard } from '@/lib/clipboard';
-import { FILTERS, listComps, SORTS, type Sort } from '@/lib/comp-list';
+import { useCopy } from '@/components/ui/use-copy';
+import { FILTERS, leaveTrail, listComps, SORTS, type Sort } from '@/lib/comp-list';
 import type { CompRows, CompRowView } from '@/lib/comp-rows';
 import { useEarlyInput } from '@/lib/early-input';
 import { numbers } from '@/lib/format';
 import { countAll, rankWith, type Have } from '@/lib/have';
+import { isFree, useKeys } from '@/lib/keys';
 import type { MapLayout } from '@/lib/meta-map';
 import { togglePin, usePins } from '@/lib/pins';
 import { useRemembered } from '@/lib/remember';
@@ -26,8 +27,8 @@ import styles from './MetaTool.module.css';
 import { useHand, type Parts } from './use-hand';
 
 const VIEWS = ['table', 'graph'] as const;
-/** Le temps de lire « Code copié » (millisecondes). */
-const SAY = 2600;
+/** Le temps de voir que le code est copié (millisecondes). */
+const DONE = 2600;
 
 /**
  * La page Méta : les compos, triées et filtrées, en tableau ou sur un graphique. Filtre, tri et affichage sont retenus
@@ -45,7 +46,7 @@ export function MetaTool({
   parts,
 }: CompRows & { maps: { wide: MapLayout; phone: MapLayout }; games: number; patch: string; previous: string | null; parts: Parts }) {
   const t = useTranslations('metaPage');
-  const tc = useTranslations('copy');
+  const copyCode = useCopy();
   const n = numbers(useLocale());
   const pins = usePins();
   const [query, setQuery] = useState('');
@@ -55,7 +56,7 @@ export function MetaTool({
   const [sort, setSort] = useRemembered('meta-tri', SORTS, 'avg');
   const [flip, setFlip] = useState(false);
   const [view, setView] = useRemembered('meta-vue', VIEWS, 'table');
-  const [copied, setCopied] = useState<{ id: string; ok: boolean } | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   useEarlyInput(input, query, setQuery);
   const start = useRef<HTMLDivElement>(null);
@@ -82,41 +83,37 @@ export function MetaTool({
   }, [data, have, list]);
   const shown = ranked && byHand ? ranked.sorted : list;
 
-  useEffect(() => {
-    const search = () => {
-      // Le champ doit être à l'écran avant de recevoir le focus, dans le même appui : sinon l'iPhone n'ouvre pas le clavier.
-      flushSync(() => setSearching(true));
-      window.scrollTo({ top: 0 });
-      input.current?.focus({ preventScroll: true });
-    };
+  const search = () => {
+    // Le champ doit être à l'écran avant de recevoir le focus, dans le même appui : sinon l'iPhone n'ouvre pas le clavier.
+    flushSync(() => setSearching(true));
+    window.scrollTo({ top: 0 });
+    input.current?.focus({ preventScroll: true });
+  };
+  useKeys((event) => {
+    if (event.key !== '/' || !isFree(event)) return;
+    event.preventDefault();
+    search();
+  });
+  const onSearch = useEffectEvent(search);
+  useLayoutEffect(() => {
     // La loupe de l'en-tête : au téléphone, elle cherche ici. Sur ordinateur, le champ est déjà là, elle ouvre la palette.
-    const onSearch = (event: Event) => {
+    const listen = (event: Event) => {
       if (isWide()) return;
       event.preventDefault();
-      search();
+      onSearch();
     };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.target instanceof Element && event.target.closest('input, textarea, select, dialog, [contenteditable]')) return;
-      event.preventDefault();
-      search();
-    };
-    window.addEventListener(PAGE_SEARCH_EVENT, onSearch);
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener(PAGE_SEARCH_EVENT, onSearch);
-      window.removeEventListener('keydown', onKey);
-    };
+    window.addEventListener(PAGE_SEARCH_EVENT, listen);
+    return () => window.removeEventListener(PAGE_SEARCH_EVENT, listen);
   }, []);
 
   useEffect(() => {
     if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(null), SAY);
+    const timer = window.setTimeout(() => setCopied(null), DONE);
     return () => window.clearTimeout(timer);
   }, [copied]);
 
   const copy = async (row: CompRowView) => {
-    if (row.code) setCopied({ id: row.id, ok: await writeClipboard(row.code) });
+    if (row.code && (await copyCode(row.code))) setCopied(row.id);
   };
   const sortBy = (key: Sort | 'hand') => {
     setByFigure(key !== 'hand');
@@ -174,10 +171,19 @@ export function MetaTool({
     }
   };
 
+  /** La fiche qu'on ouvre garde cette liste : sa précédente et sa suivante sont celles qu'on voit ici. */
+  const leave = (event: React.MouseEvent) => {
+    if (!(event.target instanceof Element) || !event.target.closest('a[data-comp]')) return;
+    leaveTrail(
+      (graph ? list : shown).map((row) => row.id),
+      t('trail', { filter: typed ? 'search' : filter, sort: byHand ? 'hand' : sort }),
+    );
+  };
+
   const graph = view === 'graph';
   const everything = filter === 'all' && !typed;
   return (
-    <section aria-label={t('listLabel')} onKeyDown={onKeyDown} data-searching={searching || undefined} data-hand={(hand.open && !graph) || undefined} className={styles.tool}>
+    <section aria-label={t('listLabel')} onKeyDown={onKeyDown} onClickCapture={leave} data-searching={searching || undefined} data-hand={(hand.open && !graph) || undefined} className={styles.tool}>
       <Suspense fallback={null}>
         <HandAddress data={hand.data} onRead={hand.read} />
       </Suspense>
@@ -323,15 +329,12 @@ export function MetaTool({
             actionsOf={(row) => ({
               pinned: pins.includes(row.id),
               onPin: () => togglePin(row.id),
-              copied: copied?.id === row.id && copied.ok,
+              copied: copied === row.id,
               onCopy: () => void copy(row),
             })}
           />
         )}
       </div>
-      <p role="status" className={styles.said} data-shown={copied ? true : undefined}>
-        {copied ? tc(copied.ok ? 'done' : 'failed') : ''}
-      </p>
     </section>
   );
 }

@@ -12,7 +12,8 @@ for (const [device, use] of [
   test.describe(device, () => {
     test.use({ viewport: use.viewport, ...('userAgent' in use ? { userAgent: use.userAgent, isMobile: use.isMobile, hasTouch: use.hasTouch, deviceScaleFactor: use.deviceScaleFactor } : {}) });
 
-    for (const path of PATHS) {
+    // Une liste reclassée par des objets a d'abord montré ses icônes habituelles : ce ne sont pas celles d'une autre page.
+    for (const path of PATHS.filter((x) => !x.includes('?'))) {
       // Préparer la page d'en face ne doit pas télécharger ses images : la page d'accueil en chargeait 2,2 Mo pour rien.
       test(`${path} : aucune image téléchargée pour une autre page`, async ({ page }) => {
         await open(page, path);

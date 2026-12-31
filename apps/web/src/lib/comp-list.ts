@@ -58,10 +58,19 @@ export function leaveTrail(ids: readonly string[], label: string) {
   }
 }
 
-/** La liste retenue, si la compo en fait partie. */
-export function readTrail(id: string): Trail | null {
+/** Ce qui est retenu, tel quel : une chaîne se compare d'un rendu à l'autre. */
+export function storedTrail(): string | null {
   try {
-    const kept: unknown = JSON.parse(window.sessionStorage.getItem(TRAIL) ?? 'null');
+    return window.sessionStorage.getItem(TRAIL);
+  } catch {
+    return null;
+  }
+}
+
+/** La liste retenue, si la compo en fait partie. */
+export function readTrail(id: string, stored: string | null = storedTrail()): Trail | null {
+  try {
+    const kept: unknown = JSON.parse(stored ?? 'null');
     if (!kept || typeof kept !== 'object' || !('ids' in kept) || !('label' in kept)) return null;
     const { ids, label } = kept;
     if (!Array.isArray(ids) || !ids.every((x): x is string => typeof x === 'string') || typeof label !== 'string') return null;

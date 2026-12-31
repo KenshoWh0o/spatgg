@@ -1,0 +1,77 @@
+/* Le titre d'un bloc de la fiche, ce qu'il montre, et son choix s'il en a un. */
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: calc(7 * var(--space-1));
+  margin-block-end: var(--space-2-5);
+}
+
+.head h2 {
+  white-space: nowrap;
+}
+
+.head .hint {
+  text-align: end;
+}
+
+.hint {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.copy {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.at {
+  font: var(--type-small);
+}
+
+.copy[data-done],
+.copy[data-done]:hover {
+  background: var(--gain);
+  color: var(--on-accent);
+}
+
+/* Le niveau est écrit à côté du bouton, et le code dans le geste : selon la place, ils ne se lisent plus qu'à l'oreille. */
+@container copie (max-width: 208px) {
+  .at {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+  }
+}
+
+@container copie (max-width: 138px) {
+  .more {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+  }
+}
+
+@container ici (max-width: 520px) {
+  .more,
+  .at {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+  }
+}
+
+@media (min-width: 1000px) {
+  .head {
+    align-items: center;
+    min-height: var(--control-small);
+    margin-block-end: var(--space-2);
+  }
+}

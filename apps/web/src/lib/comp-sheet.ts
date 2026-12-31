@@ -7,26 +7,40 @@ import type { ItemView, UnitView } from '@/components/stage/Portrait';
 import type { ArtView } from '@/components/stage/StageArt';
 import type { TraitView } from '@/components/stage/TraitMark';
 import { changesOf, changeView, type ChangeView } from './changes';
-import { compNames, comps, mainBoard, styleKey, type StyleKey } from './comps';
-import { championById, traitById } from './game';
+import { compNames, comps, compTeamCode, mainBoard, styleCost, styleKey, type StyleKey } from './comps';
+import { championById, itemById, traitById } from './game';
 import { levelPlan, type LevelPlan } from './leveling';
 import { pivots } from './pivots';
 import { BOARD_COLS, computeTraits, type BoardUnit } from './planner';
 import { compBoard, plannerChampion, plannerHref, plannerTrait } from './planner-catalog';
 import { oddsAt, rerollCost, type RerollCost } from './pool';
+import { unitHref } from './slugs';
 import { isSure, trendOf, type Trend } from './trend';
 import { artView, itemView, traitView, unitView } from './views';
 
-export type SeatView = { unit: UnitView; stars: number; items: ItemView[]; row: number; col: number };
+/** `from` : les deux composants qui font l'objet. */
+export type MadeItem = ItemView & { from?: string[] };
+/** `traits` : ce qui allume cette unité, ses traits et ceux que ses emblèmes lui donnent. `href` : sa page. */
+export type SeatView = { unit: UnitView; href: string; stars: number; items: ItemView[]; row: number; col: number; traits: string[] };
 export type ActiveTrait = { trait: TraitView; count: number; style: number };
-/** `planner` : l'adresse qui ouvre ce plateau dans le planificateur. */
-export type BoardView = { level: number; n: number; avg: number; units: SeatView[]; traits: ActiveTrait[]; planner: string };
+/** `planner` : l'adresse qui ouvre ce plateau dans le planificateur. `code` : à coller dans le jeu ; null s'il en manque un morceau. */
+export type BoardView = {
+  level: number;
+  n: number;
+  avg: number;
+  units: SeatView[];
+  traits: ActiveTrait[];
+  planner: string;
+  code: string | null;
+};
 export type CarrierView = {
   unit: UnitView;
+  href: string;
   role: 'carry' | 'tank';
-  builds: { items: ItemView[]; n: number; avg: number; rate: number }[];
+  /** Vide quand aucun trio n'est assez joué : il reste alors `items`, du plus au moins porté. */
+  builds: { items: MadeItem[]; n: number; avg: number; rate: number }[];
   /** `sure` : l'écart dépasse la marge d'erreur à 95 %. */
-  items: { item: ItemView; n: number; avg: number; rate: number; delta: number; sure: boolean }[];
+  items: { item: MadeItem; n: number; avg: number; rate: number; delta: number; sure: boolean }[];
 };
 export type StarShare = { star: number; n: number; avg: number; share: number };
 export type CompSheet = {
@@ -39,7 +53,7 @@ export type CompSheet = {
   carriers: CarrierView[];
   components: { item: ItemView; perBoard: number }[];
   plan: LevelPlan;
-  /** Chance en boutique du coût du carry, à chaque étape de la montée. */
+  /** À chaque étape de la montée, chance qu'une case de la boutique montre le coût que le style dit de chercher. */
   odds: { cost: number; at: Record<number, number> };
   reroll: RerollCost | null;
   misses: { unit: UnitView; stars: StarShare[] }[];
@@ -50,6 +64,11 @@ export type CompSheet = {
   trend: Trend | null;
   changes: ChangeView[];
 };
+
+function madeItem(id: string, locale: string): MadeItem {
+  const from = itemById.get(id)?.recipe;
+  return { ...itemView(id, locale), ...(from && { from }) };
+}
 
 const plannerChampions = new Map([...championById.values()].map((c) => [c.id, plannerChampion(c, 'en')]));
 const plannerTraits = new Map([...traitById.values()].map((t) => [t.id, plannerTrait(t, 'en')]));
@@ -62,6 +81,12 @@ export function activeTraits(units: { id: string; star: number }[], locale: stri
     .map((s) => ({ trait: traitView(s.trait.id, locale), count: s.count, style: s.style }));
 }
 
+/** Le même objet pour le même identifiant : montré dix fois sur la page, un champion ne part qu'une fois au navigateur. */
+function once<T>(view: (id: string) => T): (id: string) => T {
+  const seen = new Map<string, T>();
+  return (id) => seen.get(id) ?? (seen.set(id, view(id)), seen.get(id)!);
+}
+
 /** Part des plateaux pleins où un porteur a l'objet, en dessous de laquelle on ne le montre pas. */
 const HELD = 0.03;
 /** Unités de la compo : présentes dans au moins ce tiers des plateaux. */
@@ -70,6 +95,8 @@ const CORE = 0.3;
 export function compSheet(comp: Comp, locale: string): CompSheet {
   const names = compNames(comp, locale);
   const main = mainBoard(comp);
+  const units = once((id) => unitView(id, locale));
+  const items = once((id) => madeItem(id, locale));
 
   const boards = comp.boards.map((board): BoardView => {
     const placed = compBoard(comp, board);
@@ -81,37 +108,41 @@ export function compSheet(comp: Comp, locale: string): CompSheet {
         u
           ? [
               {
-                unit: unitView(u.id, locale),
+                unit: units(u.id),
+                href: unitHref(u.id),
                 stars: u.stars,
-                items: (u.items ?? []).map((id) => itemView(id, locale)),
+                items: (u.items ?? []).map(items),
                 row: Math.floor(cell / BOARD_COLS),
                 col: cell % BOARD_COLS,
+                traits: [...(championById.get(u.id)?.traits ?? []), ...(u.items ?? []).flatMap((id) => itemById.get(id)?.trait ?? [])],
               },
             ]
           : [],
       ),
       traits: activeTraits(board.units, locale),
       planner: plannerHref(placed),
+      code: compTeamCode({ boards: [board] }),
     };
   });
 
   const carriers = comp.carriers.map(
     (carrier): CarrierView => ({
-      unit: unitView(carrier.id, locale),
+      unit: units(carrier.id),
+      href: unitHref(carrier.id),
       role: carrier.role,
       builds: carrier.builds
         .slice(0, 3)
-        .map((b) => ({ items: b.items.map((id) => itemView(id, locale)), n: b.n, avg: b.avg, rate: b.rate })),
+        .map((b) => ({ items: b.items.map(items), n: b.n, avg: b.avg, rate: b.rate })),
       items: carrier.items
         .filter((i) => i.rate >= HELD)
         .slice(0, 8)
-        .map((i) => ({ item: itemView(i.id, locale), n: i.n, avg: i.avg, rate: i.rate, delta: i.delta, sure: isSure(i.delta, i.n) })),
+        .map((i) => ({ item: items(i.id), n: i.n, avg: i.avg, rate: i.rate, delta: i.delta, sure: isSure(i.delta, i.n) })),
     }),
   );
 
   const plan = levelPlan(comp);
-  const carry = championById.get(comp.carry)!;
-  const cost = Math.min(carry.cost, 5);
+  const style = styleKey(comp);
+  const cost = styleCost(style);
   const reroll =
     comp.style === 'reroll'
       ? rerollCost(comp.carry, plan.reroll, { owned: 5, target: 9, taken: 4 })
@@ -140,7 +171,7 @@ export function compSheet(comp: Comp, locale: string): CompSheet {
 
   return {
     names,
-    style: styleKey(comp),
+    style,
     arts: arts.map(artView),
     boards,
     mainBoard: comp.boards.indexOf(main),
@@ -150,7 +181,7 @@ export function compSheet(comp: Comp, locale: string): CompSheet {
       .filter((c) => c.perBoard >= 0.3)
       .map((c) => ({ item: itemView(c.id, locale), perBoard: c.perBoard })),
     plan,
-    odds: { cost: carry.cost, at: Object.fromEntries(plan.steps.map((s) => [s.level, oddsAt(s.level)[cost - 1] / 100])) },
+    odds: { cost, at: Object.fromEntries(plan.steps.map((s) => [s.level, oddsAt(s.level)[cost - 1] / 100])) },
     reroll,
     misses,
     levels: comp.levels.map((l) => ({ ...l, share: l.n / total })),

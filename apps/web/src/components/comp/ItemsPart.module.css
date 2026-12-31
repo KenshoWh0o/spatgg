@@ -1,0 +1,293 @@
+.head {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+}
+
+.views button {
+  min-height: calc(8.5 * var(--space-1));
+}
+
+/* Le sens des deux chiffres : une ligne à lui au téléphone, à côté du titre quand la place le permet. */
+.head .sense {
+  flex-basis: 100%;
+  order: 3;
+  margin-block-start: var(--space-1);
+  text-align: start;
+}
+
+.columns {
+  display: none;
+}
+
+.solo {
+  margin-block: calc(-1 * var(--space-0-5)) var(--space-3);
+}
+
+.carriers > li {
+  display: grid;
+  grid-template-columns: var(--portrait-md) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3-5);
+  padding-block: var(--space-3-5);
+  border-block-start: var(--border-hairline) solid var(--line);
+}
+
+/* Le portrait à gauche sur deux rangs, le nom et le rôle au-dessus des objets. */
+.who {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  grid-template-columns: subgrid;
+  align-items: start;
+  height: 0;
+  min-height: var(--space-6);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.name b {
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
+}
+
+.name small {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.builds,
+.singles,
+.few {
+  grid-column: 2;
+}
+
+.builds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.builds li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: calc(var(--space-1) + var(--border-hairline)) var(--space-1-5);
+}
+
+.set {
+  display: flex;
+  gap: var(--space-0-5);
+}
+
+.builds .set {
+  grid-column: 1 / -1;
+}
+
+/* Trois trios côte à côte : les objets se serrent plutôt que de déborder. */
+.builds .made {
+  flex: 0 1 var(--item-md);
+  min-width: 0;
+}
+
+.builds .made > span {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.builds strong {
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
+}
+
+.builds li:not(:first-child) strong {
+  color: var(--ink-muted);
+}
+
+.games {
+  display: none;
+}
+
+.few {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5) var(--space-3);
+}
+
+.singles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2-5) var(--space-4);
+}
+
+.singles li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+/* Un composant est éclairé : les objets qu'il fait restent, les autres s'effacent. */
+.made {
+  display: block;
+  border-radius: var(--radius-sm);
+  transition:
+    opacity 150ms,
+    box-shadow 150ms;
+}
+
+.part[data-lit] .made:not([data-on]),
+.part[data-lit] .singles li:not(:has([data-on])) > :last-child {
+  opacity: 0.2;
+}
+
+.part[data-lit] .made[data-on] {
+  box-shadow: 0 0 0 var(--border-thick) var(--accent);
+}
+
+@media (hover: hover) {
+  .who:hover {
+    color: var(--accent);
+  }
+}
+
+@media (min-width: 1000px) {
+  .head {
+    flex-wrap: nowrap;
+  }
+
+  .views button {
+    min-height: var(--control-small);
+  }
+
+  /* L'illustration s'éteint juste derrière : le choix en cours garde un fond plein, son texte se lit partout. */
+  .views button[aria-pressed='true'] {
+    background: linear-gradient(var(--select) 0 0), var(--surface-base);
+  }
+
+  .head .sense {
+    display: none;
+  }
+
+  .solo {
+    margin-block: 0 var(--space-2);
+  }
+
+  .carriers > li {
+    grid-template-columns: calc(33.5 * var(--space-1)) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: calc(var(--space-2) + var(--border-hairline));
+  }
+
+  .who {
+    display: flex;
+    grid-column: 1;
+    align-items: center;
+    gap: var(--space-2-5);
+    height: auto;
+  }
+
+  .name {
+    display: block;
+  }
+
+  .name small {
+    display: block;
+  }
+
+  .builds {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1-5);
+  }
+
+  .builds li {
+    grid-template-columns: auto calc(10 * var(--space-1)) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2-5);
+  }
+
+  .builds .set {
+    grid-column: auto;
+  }
+
+  .builds .made {
+    flex: none;
+    width: var(--item-md);
+  }
+
+  .set {
+    gap: calc(3 * var(--border-hairline));
+  }
+
+  .builds strong {
+    font: var(--type-strong);
+    letter-spacing: normal;
+  }
+
+  .games {
+    display: inline;
+  }
+
+  .singles {
+    gap: var(--space-2) var(--space-3-5);
+  }
+}
+
+/* La place suffit : trois trios de front, le plus joué d'abord, chaque colonne nommée une seule fois. */
+@container fiche (min-width: 1176px) {
+  .head .sense {
+    display: block;
+    flex-basis: auto;
+    order: 0;
+    margin-block-start: 0;
+    margin-inline-end: auto;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin-block: calc(-1 * var(--space-1)) var(--space-1-5);
+    margin-inline-start: calc(36.5 * var(--space-1));
+  }
+
+  .columns span:last-child {
+    grid-column: 2 / -1;
+  }
+
+  .builds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .builds li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 calc(var(--space-2) + var(--border-hairline));
+  }
+
+  .builds .set {
+    grid-row: 1 / 3;
+  }
+
+  .builds strong {
+    align-self: end;
+    line-height: var(--type-small-line);
+  }
+
+  .builds li > :last-child {
+    align-self: start;
+  }
+
+  .games {
+    display: none;
+  }
+}

@@ -1,0 +1,342 @@
+/*
+ * Téléphone : le plateau d'abord, puis le niveau et le code sur la même ligne, à portée de pouce. Ordinateur : le niveau
+ * est à côté du titre, et le code en haut de la page.
+ */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.board > * {
+  grid-column: 1;
+}
+
+.seats {
+  grid-row: 2;
+}
+
+.tools {
+  display: flex;
+  grid-row: 3;
+  gap: var(--space-2-5);
+  margin-block-start: var(--space-4);
+}
+
+.levels {
+  flex: none;
+}
+
+.word,
+.wide {
+  display: none;
+}
+
+.levels button {
+  font: var(--type-strong);
+}
+
+.copy {
+  container: copie / inline-size;
+  flex: 1;
+  min-width: 0;
+}
+
+.copy button {
+  width: 100%;
+  padding-inline: var(--space-1);
+}
+
+/* Un trait : son hexagone à la couleur du palier, combien d'unités, son nom. */
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  margin-block-start: var(--space-4);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-height: var(--space-7);
+  padding: 0 var(--space-3) 0 calc(var(--space-1) + var(--border-hairline));
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: var(--surface-panel);
+  color: var(--ink-muted);
+  font: var(--type-small);
+  white-space: nowrap;
+  transition: background-color 120ms;
+}
+
+.chip b {
+  color: var(--ink);
+  font: var(--type-num);
+}
+
+.chip[aria-pressed='true'],
+.chip[aria-pressed='true'] b {
+  color: var(--accent);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--chosen);
+}
+
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-0-5) var(--space-4);
+  margin-block-start: var(--space-3);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-6);
+  color: var(--link);
+  font: var(--type-label);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.climb {
+  margin-block-start: var(--space-7);
+}
+
+/* La montée au téléphone : un chemin de cases, celle où l'on relance en plein jour, celle qu'on regarde en lavande. */
+.steps {
+  --side: calc(9.5 * var(--space-1));
+
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.steps::before {
+  position: absolute;
+  inset: calc(var(--type-small-line) + var(--space-1) + var(--side) * 0.577) calc(50% / var(--n)) auto;
+  height: var(--border-thick);
+  background: var(--surface-hover);
+  content: '';
+}
+
+.steps li > * {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: calc(var(--space-1) + var(--border-hairline));
+  width: 100%;
+  min-height: calc(22 * var(--space-1));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+.steps b {
+  display: grid;
+  place-items: center;
+  width: var(--side);
+  height: calc(var(--side) * 1.1547);
+  background: var(--surface-hover);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  color: var(--ink);
+  font: var(--type-name);
+}
+
+.steps [data-roll] b {
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.steps [data-now] b {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.steps em {
+  margin-block-start: calc(-1 * var(--space-1));
+  color: var(--ink);
+  font: var(--type-key);
+}
+
+/* Tablette : la colonne du téléphone, un plateau moins large, et ses commandes au milieu. */
+@container fiche (min-width: 568px) {
+  .seats {
+    width: 100%;
+    max-width: calc(140 * var(--space-1));
+    margin-inline: auto;
+  }
+
+  .tools,
+  .traits {
+    justify-content: center;
+  }
+
+  .copy {
+    flex: 0 1 calc(70 * var(--space-1));
+  }
+}
+
+@media (hover: hover) {
+  .chip:not([aria-pressed='true']):hover {
+    background: var(--surface-raised);
+    color: var(--ink);
+  }
+}
+
+@media (min-width: 1000px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .board > * {
+    grid-column: 1 / -1;
+  }
+
+  .board > .tools {
+    grid-column: 2;
+  }
+
+  .tools,
+  .board > :first-child {
+    grid-row: 1;
+  }
+
+  .tools {
+    margin: 0 0 var(--space-2);
+  }
+
+  .levels {
+    align-items: center;
+    gap: var(--space-0-5);
+  }
+
+  .levels button {
+    min-width: calc(8.5 * var(--space-1));
+    padding: 0 var(--space-2);
+    font: var(--type-tab);
+  }
+
+  .word {
+    display: block;
+    margin-inline-end: var(--space-1-5);
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  .word::first-letter {
+    text-transform: lowercase;
+  }
+
+  .copy,
+  .phone {
+    display: none;
+  }
+
+  .wide {
+    display: inline;
+  }
+
+  .seats {
+    max-width: none;
+  }
+
+  .traits {
+    justify-content: start;
+    gap: 0 var(--space-0-5);
+    margin: var(--space-2) 0 0 calc(-1 * var(--space-1-5));
+  }
+
+  .chip {
+    padding: 0 calc(var(--space-1-5) + var(--border-hairline)) 0 var(--space-1-5);
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--ink);
+    font: var(--type-body);
+  }
+
+  .chip[aria-pressed='true'] {
+    background: var(--select);
+  }
+
+  .under {
+    margin-block-start: var(--space-1);
+  }
+
+  .climb {
+    margin-block-start: var(--space-4);
+  }
+
+  /* La montée sur ordinateur : une rangée de cases égales. */
+  .steps {
+    gap: var(--space-1);
+  }
+
+  .steps::before {
+    display: none;
+  }
+
+  .steps li {
+    border-radius: var(--radius-md);
+    background: var(--surface-panel);
+  }
+
+  .steps li > * {
+    gap: 0;
+    min-height: 100%;
+    padding: calc(var(--space-1-5) + var(--border-hairline)) var(--space-0-5);
+  }
+
+  .steps li b,
+  .steps [data-roll] b,
+  .steps [data-now] b {
+    display: block;
+    width: auto;
+    height: auto;
+    background: none;
+    clip-path: none;
+    color: var(--ink-muted);
+    font: var(--type-strong);
+    white-space: nowrap;
+  }
+
+  .steps [data-roll] {
+    background: var(--surface-hover);
+  }
+
+  .steps [data-roll] b {
+    color: var(--ink);
+  }
+
+  .steps [data-now] {
+    background: var(--select);
+  }
+
+  .steps [data-now] b {
+    color: var(--accent);
+  }
+
+  .steps em {
+    margin: 0;
+    font: var(--type-label);
+  }
+
+  .steps li:not([data-now]) > button:hover {
+    background: var(--surface-raised);
+  }
+}

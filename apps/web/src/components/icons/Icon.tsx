@@ -57,6 +57,7 @@ const PATHS = {
   back: <path d="M15 5l-7 7 7 7" />,
   chevron: <path d="M9 5l7 7-7 7" />,
   down: <path d="M5 9l7 7 7-7" />,
+  up: <path d="M5 15l7-7 7 7" />,
   trash: <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />,
   share: <path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6" />,
   download: <path d="M12 4v12M7 11l5 5 5-5M5 20h14" />,

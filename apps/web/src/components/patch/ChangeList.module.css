@@ -1,16 +1,14 @@
 .changes {
-  display: grid;
-  gap: var(--border-thick);
+  margin-block-start: var(--space-2);
 }
 
 .changes > li {
   display: grid;
   grid-template-columns: var(--portrait-sm) minmax(0, 1fr);
   align-items: start;
-  gap: 0 var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--surface-panel);
+  gap: 0 var(--space-2-5);
+  padding-block: var(--space-2-5);
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
 .changes img {
@@ -33,7 +31,7 @@
 }
 
 .name:hover {
-  color: var(--light-cyan);
+  color: var(--accent);
 }
 
 .values {
@@ -166,14 +164,4 @@
 .way[data-way='down']::before {
   background: var(--loss);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-
-@media (min-width: 720px) {
-  .changes > li {
-    grid-template-columns: var(--portrait-sm) 1fr 3fr;
-  }
-
-  .changes img {
-    grid-row: auto;
-  }
 }

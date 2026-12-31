@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
 import { Equalizer } from '@/components/stage/Equalizer';
 import { ItemIcon } from '@/components/stage/ItemIcon';
+import { Moved } from '@/components/stage/Moved';
 import { Portrait } from '@/components/stage/Portrait';
 import { TierMark } from '@/components/stage/TierMark';
 import { Link } from '@/i18n/navigation';
@@ -48,9 +49,10 @@ export function CompRow({
   const use = hand?.use;
   // Un champion choisi se voit déjà dans les unités, les autres s'éteignent : rien de plus à écrire.
   const says = Boolean(use && (use.holders.length || use.effect));
+  const way = row.trend === 'steady' ? null : row.trend;
   const moved =
-    row.before != null && previous
-      ? t(row.trend === 'up' ? 'trendUp' : 'trendDown', { patch: previous, before: n.place(row.before), now: n.place(row.avg) })
+    way && row.before != null && previous
+      ? { way, text: t(way === 'up' ? 'trendUp' : 'trendDown', { patch: previous, before: n.place(row.before), now: n.place(row.avg) }) }
       : null;
 
   return (
@@ -90,11 +92,7 @@ export function CompRow({
           <span key={key} className={styles.fig} data-fig={key} data-role={role(key)}>
             {key === 'avg' ? (
               <>
-                {moved ? (
-                  <span className={styles.moved} data-way={row.trend} data-tip={`text:${moved}`}>
-                    <span className="sr-only">{moved} </span>
-                  </span>
-                ) : null}
+                {moved ? <Moved {...moved} /> : null}
                 <span className={styles.what}>{t('units.place')} </span>
                 {n.place(row.avg)}
               </>

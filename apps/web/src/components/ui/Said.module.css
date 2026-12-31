@@ -1,0 +1,30 @@
+/* Une phrase au-dessus de tout, le temps de la lire. */
+.said {
+  position: fixed;
+  z-index: 65;
+  inset: auto 0 calc(var(--bottom-nav) + var(--space-4));
+  width: fit-content;
+  max-width: min(calc(100% - 2 * var(--gutter)), var(--reading-max));
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-float);
+  box-shadow: var(--shadow-float);
+  color: var(--ink);
+  font: var(--type-body);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 160ms;
+}
+
+.said[data-shown] {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Un code à recopier : il se sélectionne. */
+.said[data-long] {
+  pointer-events: auto;
+}

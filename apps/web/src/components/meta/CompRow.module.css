@@ -111,7 +111,7 @@
   text-wrap: balance;
 }
 
-.link:has(.moved) .name {
+.link:has([data-moved]) .name {
   padding-inline-end: calc(18 * var(--space-1));
 }
 
@@ -195,24 +195,7 @@
   clip-path: none;
 }
 
-/* Une flèche : le patch a déplacé la compo, au-delà de la marge d'erreur. */
-.moved::before {
-  display: inline-block;
-  width: var(--space-2);
-  height: calc(var(--space-1) + var(--space-0-5));
-  margin-inline-end: calc(var(--space-1) + var(--border-hairline));
-  background: var(--gain);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  vertical-align: var(--border-thick);
-  content: '';
-}
-
-.moved[data-way='down']::before {
-  background: var(--loss);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-
-.fig[data-role='small'] .moved {
+.fig[data-role='small'] [data-moved] {
   display: none;
 }
 
@@ -277,7 +260,7 @@
   }
 
   .name,
-  .link:has(.moved) .name {
+  .link:has([data-moved]) .name {
     grid-area: 1 / 2 / 2 / 3;
     align-self: end;
     margin-inline-end: calc(-1 * var(--space-2-5));
@@ -362,7 +345,7 @@
     clip-path: inset(50%);
   }
 
-  .fig[data-role] .moved {
+  .fig[data-role] [data-moved] {
     display: inline;
   }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { game } from '@/lib/game';
+import { hrefOf } from '@/lib/slugs';
 import { buildTips } from '@/lib/tips-data';
 
 const fr = buildTips('fr');
@@ -33,6 +34,13 @@ describe('données des infobulles', () => {
     expect(fr.units.DA_Rakan19.unlock).toBe("Remportez 4 combats consécutifs au niveau 8 ou supérieur, ou perdez 3 combats d'affilée au niveau 8 ou plus");
     expect(fr.units.DA_BaronNashor19.unlock).toMatch(/ et infligez 60000 dégâts/);
     expect(fr.units.DA_Jax19.unlock).toBeNull();
+  });
+
+  it('donne la page de chaque élément', () => {
+    expect(fr.units.DA_Jax19.href).toBe('/stats/champions/jax');
+    for (const [id, unit] of Object.entries(fr.units)) expect(unit.href).toBe(hrefOf(`unit:${id}`));
+    for (const [id, item] of Object.entries(fr.items)) expect(item.href).toBe(hrefOf(`item:${id}`));
+    for (const [id, trait] of Object.entries(fr.traits)) expect(trait.href).toBe(hrefOf(`trait:${id}`));
   });
 
   it('couvre tout le set', () => {

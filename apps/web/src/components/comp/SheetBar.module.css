@@ -1,0 +1,83 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  width: 100%;
+  min-width: 0;
+}
+
+.bar[hidden] {
+  display: none;
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-small);
+  height: var(--control-small);
+  margin-inline: calc(-1 * var(--space-1-5));
+  color: var(--ink);
+}
+
+.tier {
+  --side: var(--tile-sm);
+}
+
+/* Le nom n'est jamais coupé : il passe sur deux lignes. */
+.name {
+  flex: 1;
+  min-width: 0;
+  font: var(--type-num);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Le bouton n'arrive que quand celui de la page est passé dessous. */
+.action {
+  flex: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 160ms,
+    visibility 160ms;
+}
+
+.action button {
+  min-height: calc(9.5 * var(--space-1));
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-in);
+  font: var(--type-key);
+}
+
+:global(#ici[data-action]) .action {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (min-width: 1000px) {
+  .bar {
+    justify-content: flex-end;
+  }
+
+  .back {
+    display: none;
+  }
+
+  .name {
+    flex: 0 1 auto;
+    font: var(--type-name);
+    letter-spacing: var(--type-name-tracking);
+  }
+
+  .action {
+    margin-inline-start: var(--space-1-5);
+  }
+
+  .action button {
+    min-height: var(--control-height);
+    padding-inline: var(--space-3-5);
+    border-radius: var(--radius-md);
+    font: var(--type-strong);
+  }
+}

@@ -63,6 +63,25 @@
   cursor: default;
 }
 
+/* Un rond sombre posé sur une illustration : l'icône se lit quel que soit le dessin derrière. */
+.knob {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-small);
+  height: var(--control-small);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-knob);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.knob[aria-pressed='true'] {
+  color: var(--accent);
+}
+
 /* Un choix parmi quelques mots. Téléphone : un rail, le mot choisi dans sa case. Ordinateur : les mots, sans rail. */
 .segments {
   display: flex;

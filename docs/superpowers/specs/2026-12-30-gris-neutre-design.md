@@ -401,8 +401,9 @@ Montée   2-1 niv. 4 | 3-1 niv. 5 | 3-2 niv. 6 relance | 4-5 niv. 7 | 5-2 niv. 8
   repliés.
 - Téléphone : le code se copie sous le plateau, là où est le pouce, à côté du niveau qu'il copie. Quand ce bouton sort
   de l'écran, le même apparaît dans la barre du haut, avec le tier et le nom ; jamais les deux à la fois.
-- Dessous, en blocs courts : Si ça ne vient pas ; Ce qui la rend meilleure ; Concurrence (seul, à deux,
-  et vers quoi pivoter) ; Places de 1 à 8 ; Au patch 19.2.
+- Dessous, en blocs courts : Si ça ne vient pas ; Ce qui la rend meilleure, puis ce qui la rend moins bonne ;
+  Concurrence (seul, à deux, et vers quoi pivoter) ; Places de 1 à 8 ; Au patch 19.2.
+- Toucher une unité ou un trait du plateau l'explique sans quitter la fiche ; l'infobulle mène à sa page.
 - Ordinateur : ces blocs sont ouverts, sur trois colonnes. Téléphone : repliés, avec leur résumé
   (« Seul dessus 4,02, à deux 5,48 »).
 - « Un seul écran » vaut pour les 42 compos, donc aussi pour celles qui ont le plus de porteurs.
@@ -502,6 +503,9 @@ Patch, Outils. « J'ai quoi ? » n'en est plus une ; Patch prend sa place dans l
 | Ordre « Sert le plus » (J'ai quoi ?) | Un seul ordre, « Avec mes objets » : il compte déjà ce qui sert. Les quatre tris par chiffre restent à côté |
 | « Tes premiers objets, sans fermer de porte », la main vide (J'ai quoi ?) | Stats, Objets ; dès le premier composant, le panneau dit quoi fabriquer |
 | Au téléphone, le style et le second chiffre d'une compo, quand des objets sont en main | La fiche ; sans objet en main, la ligne les montre |
+| Barre de sauts entre les parties de la fiche compo | Un seul écran sur ordinateur ; au téléphone, les blocs repliés avec leur résumé |
+| Marge d'erreur à côté de la place moyenne (fiche) | L'infobulle du chiffre, et « Lire ces chiffres » |
+| Lien direct d'un trait du plateau vers sa page (fiche) | L'infobulle du trait, qui mène à sa page |
 | Mur de la forme (Profil) | Les 20 dernières places, et une courbe fine sur 10 ou 20 parties |
 | Page d'accueil des outils | Les cinq onglets |
 

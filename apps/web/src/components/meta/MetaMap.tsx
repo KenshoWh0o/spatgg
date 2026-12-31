@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Portrait } from '@/components/stage/Portrait';
 import { Link } from '@/i18n/navigation';
@@ -32,7 +32,7 @@ export function MetaMap({ rows, units, items, maps, previous }: CompRows & { map
   const shown = wide ? undefined : rows.find((row) => row.id === picked);
 
   // Toucher ailleurs, ou Échap : la compo montrée s'en va.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!picked) return;
     const outside = (event: PointerEvent) => {
       const target = event.target instanceof Element ? event.target : null;

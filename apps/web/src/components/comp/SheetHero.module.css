@@ -1,0 +1,224 @@
+/*
+ * Téléphone : l'illustration part du haut de l'écran (l'en-tête du site s'efface, voir SiteHeader), remontée pour que le
+ * visage reste dans le premier tiers, puis s'éteint sous le nom.
+ */
+.hero {
+  --high: calc(55 * var(--space-1) + var(--space-0-5));
+}
+
+.art {
+  --l: min(100vw, var(--reading-max));
+  --lift: max(0 * var(--space-1), calc(var(--fy) * var(--l) - 23 * var(--space-1)));
+  --end: calc(var(--lift) + var(--high) - var(--space-3-5));
+  --fade:
+    linear-gradient(
+      var(--ink) calc(var(--end) - 36 * var(--space-1)),
+      color-mix(in srgb, var(--ink) 57%, transparent) calc(var(--end) - 23 * var(--space-1)),
+      color-mix(in srgb, var(--ink) 20%, transparent) calc(var(--end) - 11 * var(--space-1)),
+      transparent var(--end)
+    );
+
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--lift)) calc((100% - 100vw) / 2) auto;
+  width: var(--l);
+  margin-inline: auto;
+  mask: var(--fade);
+  pointer-events: none;
+}
+
+.art picture {
+  display: contents;
+}
+
+.art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.art picture img {
+  display: none;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--high);
+  padding-block-start: var(--space-2);
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline: calc(-1 * var(--space-1));
+}
+
+.before,
+.to {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+  white-space: nowrap;
+}
+
+.idn {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2-5);
+}
+
+.idn h1 {
+  line-height: calc(7.5 * var(--space-1));
+  text-wrap: balance;
+}
+
+.who {
+  min-width: 0;
+}
+
+.sub {
+  color: var(--ink-muted);
+}
+
+/* Plus large que l'illustration : elle n'atteint plus les bords de l'écran, elle s'éteint aussi sur les côtés. */
+@container fiche (min-width: 609px) {
+  .art {
+    mask: linear-gradient(90deg, transparent, var(--ink) 16%, var(--ink) 84%, transparent), var(--fade);
+    mask-composite: intersect;
+  }
+}
+
+@media (min-width: 1000px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2-5) var(--space-6);
+    padding-block-end: var(--space-5);
+  }
+
+  .art {
+    --n: 46%;
+    --back: -19%;
+    --cut: 41%;
+
+    inset: 0 calc((100% - 100vw) / 2) auto auto;
+    display: flex;
+    flex-direction: row-reverse;
+    width: 46vw;
+    max-width: calc(180 * var(--space-1));
+    height: calc(34 * var(--space-1) + var(--space-0-5));
+    margin: 0;
+    mask: linear-gradient(90deg, transparent, var(--ink) 50%), linear-gradient(var(--ink) 48%, transparent);
+    mask-composite: intersect;
+  }
+
+  .art[data-n='2'] {
+    --n: 58%;
+    --back: -22%;
+    --cut: 37%;
+  }
+
+  .art[data-n='1'] {
+    --n: 64%;
+    --back: 0%;
+  }
+
+  /* Le premier visage est devant ; chaque voisin s'efface sous lui avant la fin de leur recouvrement. */
+  .art img,
+  .art picture img {
+    position: relative;
+    display: block;
+    flex: none;
+    width: var(--n);
+    height: 100%;
+    margin-inline-start: var(--back);
+    aspect-ratio: auto;
+    object-position: calc(var(--fx) * 100%) calc(var(--fy) * 70%);
+    mask: linear-gradient(90deg, transparent, var(--ink) var(--cut));
+  }
+
+  .art > img {
+    z-index: 2;
+  }
+
+  .art picture:nth-of-type(1) img {
+    z-index: 1;
+  }
+
+  .top {
+    display: contents;
+  }
+
+  .crumb {
+    grid-column: 1 / -1;
+    gap: calc(4.5 * var(--space-1));
+    min-height: calc(10 * var(--space-1));
+    margin: 0;
+    color: var(--ink-muted);
+    font: var(--type-label);
+  }
+
+  .crumb .back {
+    display: inline-flex;
+    gap: var(--space-1);
+    width: auto;
+    border-radius: 0;
+    background: none;
+    color: var(--ink-muted);
+  }
+
+  .crumb .back:hover {
+    color: var(--accent);
+  }
+
+  .back svg {
+    width: var(--icon-small);
+    height: var(--icon-small);
+  }
+
+  .to {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+  }
+
+  /* Les chiffres et les actions passent sous le nom : à sa droite, ils seraient sur l'illustration. */
+  .idn {
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .idn h1 {
+    line-height: var(--type-title-line);
+  }
+
+  .sub {
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+}
+
+/* La place suffit : nom, chiffres et actions sur une seule ligne. */
+@container fiche (min-width: 1176px) {
+  .hero {
+    grid-template-columns: minmax(calc(72 * var(--space-1)), auto) auto minmax(0, 1fr);
+    gap: var(--space-0-5) calc(11 * var(--space-1));
+  }
+
+  .idn {
+    grid-column: auto;
+  }
+
+  .art {
+    width: calc(50vw - 50 * var(--space-1));
+  }
+}

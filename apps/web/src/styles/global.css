@@ -95,6 +95,11 @@ ol {
   list-style: none;
 }
 
+/* « 1re », « 8es » : l'exposant ne pousse pas la ligne au-dessus. */
+sup {
+  line-height: 0;
+}
+
 a {
   color: var(--link);
   text-underline-offset: var(--space-1);

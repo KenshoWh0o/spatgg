@@ -1,32 +1,35 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { CopyCode } from '@/components/comp/CopyCode';
-import { HexBoard } from '@/components/comp/HexBoard';
+import { BoardPart } from '@/components/comp/BoardPart';
+import { ComponentsPart } from '@/components/comp/ComponentsPart';
+import { ItemsPart } from '@/components/comp/ItemsPart';
+import { LightProvider } from '@/components/comp/Light';
+import { Neighbours, Rank } from '@/components/comp/Neighbours';
 import { PinButton } from '@/components/comp/PinButton';
-import { Icon } from '@/components/icons/Icon';
+import { Sheet, SheetCopy } from '@/components/comp/Sheet';
+import part from '@/components/comp/Sheet.module.css';
+import { SheetBar } from '@/components/comp/SheetBar';
+import { SheetHero } from '@/components/comp/SheetHero';
 import { ChangeList } from '@/components/patch/ChangeList';
 import { AverageRows } from '@/components/stage/AverageRows';
+import { Delta } from '@/components/stage/Avg';
 import { Equalizer } from '@/components/stage/Equalizer';
 import { Figure, Figures } from '@/components/stage/Figure';
 import { ItemIcon } from '@/components/stage/ItemIcon';
+import { Moved } from '@/components/stage/Moved';
 import { Portrait } from '@/components/stage/Portrait';
-import { StageArt } from '@/components/stage/StageArt';
-import { Stars } from '@/components/stage/Stars';
 import { TierMark } from '@/components/stage/TierMark';
-import { TraitMark } from '@/components/stage/TraitMark';
-import { Tabs } from '@/components/ui/Tabs';
-import controls from '@/components/ui/controls.module.css';
-import { JumpNav } from '@/components/ui/JumpNav';
+import { Fold } from '@/components/ui/Fold';
+import { Note } from '@/components/ui/Note';
 import { Link } from '@/i18n/navigation';
 import { CARD } from '@/lib/cards/format';
 import { compSheet } from '@/lib/comp-sheet';
-import { compById, comps, compTeamCode, missingCodes, stats, statsVisible } from '@/lib/comps';
-import { numbers, span } from '@/lib/format';
-import { averageTier } from '@/lib/perf';
+import { compById, compNames, comps, missingCodes, ranking, stats, statsVisible } from '@/lib/comps';
+import { lowerFirst, numbers, span } from '@/lib/format';
 import { rollHref } from '@/lib/reroll-data';
-import { traitHref, unitHref } from '@/lib/slugs';
+import { unitHref } from '@/lib/slugs';
 import styles from './page.module.css';
 
 /** Toutes les fiches sont construites au build ; une adresse inconnue donne une vraie page 404. */
@@ -46,7 +49,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/meta/[co
   if (!comp) return {};
   const locale = await getLocale();
   const t = await getTranslations('comp');
-  const { full } = compSheet(comp, locale).names;
+  const { full } = compNames(comp, locale);
   return {
     title: full,
     description: t('description', { name: full, patch: stats.meta.patch, avg: numbers(locale).place(comp.avg) }),
@@ -54,370 +57,314 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/meta/[co
   };
 }
 
-function Section({ id, title, text, children }: { id: string; title: string; text?: string; children: ReactNode }) {
-  return (
-    <section id={id} className={styles.section} aria-labelledby={`${id}-titre`}>
-      <h2 id={`${id}-titre`}>{title}</h2>
-      {text ? <p className={styles.intro}>{text}</p> : null}
-      {children}
-    </section>
-  );
-}
-
-/** Fiche d'une compo, dans l'ordre des décisions d'une partie. */
+/**
+ * Fiche d'une compo, dans l'ordre des décisions d'une partie. Le plateau, la montée, les objets et les composants
+ * tiennent sur le premier écran d'un ordinateur ; ce qui se lit après la partie est dessous, replié au téléphone.
+ */
 export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]'>) {
   const { compo } = await params;
   const comp = compById.get(compo);
   if (!comp || !statsVisible) notFound();
   const locale = await getLocale();
   const t = await getTranslations('comp');
+  const tm = await getTranslations('metaPage');
   const tu = await getTranslations('ui');
   const ts = await getTranslations('styles');
   const format = await getFormatter();
   const n = numbers(locale);
   const sheet = compSheet(comp, locale);
-  const { names, plan } = sheet;
-  const day = (date: string) => format.dateTime(new Date(date), { day: 'numeric', month: 'long' });
-  const previous = comp.previous;
+  const { names, plan, reroll, trend } = sheet;
+  const { previous } = comp;
+  const { patch } = stats.meta;
+  const before = stats.meta.previous?.patch ?? '';
+  const both = previous && trend ? { before: n.place(previous.avg), after: n.place(comp.avg), from: before, to: patch } : null;
+  const way = trend?.way === 'steady' ? null : trend?.way;
+  const moved = both && way ? { way, text: tm(way === 'up' ? 'trendUp' : 'trendDown', { patch: before, before: both.before, now: both.after }) } : null;
+  const margin = t('read.margin', { avg: n.place(comp.avg), margin: n.place(comp.margin) });
+  const total = comp.places.reduce((sum, count) => sum + count, 0);
+  const goal = reroll?.target === 9 ? 3 : 2;
+  const back = { href: '/meta', before: t('backBefore'), to: t('backTo') };
+  const label = (text: string, tip: string) => <span data-tip={`text:${tip}`}>{text}</span>;
+
+  // Ce que les blocs repliés disent d'eux-mêmes, au téléphone.
+  const [miss] = sheet.misses;
+  const levers = [
+    { title: t('betterTitle'), list: sheet.levers.filter((l) => l.delta < 0) },
+    { title: t('worseTitle'), list: sheet.levers.filter((l) => l.delta > 0).reverse() },
+  ].filter((group) => group.list.length);
+  const crowd = comp.contested.map((c) => t('contested', { players: c.players, avg: n.place(c.avg) }));
 
   return (
-    <article className={styles.sheet}>
-      <header className={styles.hero}>
-        <div className={styles.scene}>
-          <StageArt arts={sheet.arts} morph={`art-${comp.id}`} className={styles.art} />
-          <Link href="/meta" className={styles.back}>
-            <Icon name="back" small />
-            {t('back')}
-          </Link>
-          <div className={styles.heading}>
-            <TierMark tier={comp.tier} size="lg" />
-            <div>
-              <h1 className={styles.name}>
-                {names.lead} <span>{names.trait}</span>
-              </h1>
-              <p className={styles.style}>{t('styleAt', { style: ts(sheet.style), level: plan.rolldown })}</p>
-            </div>
-          </div>
-        </div>
-        <div className={styles.summary}>
+    <article className={styles.sheet} data-sheet="">
+      <Sheet boards={sheet.boards} main={sheet.mainBoard} missing={missingCodes(comp, locale)}>
+        <SheetBar tier={comp.tier} name={names.full} back={back} action={<SheetCopy />} />
+        <SheetHero
+          arts={sheet.arts}
+          back={back}
+          tools={
+            <>
+              <Neighbours id={comp.id} ranking={ranking} names={Object.fromEntries(comps.map((c) => [c.id, compNames(c, locale).full]))} />
+              <span className={styles.phone}>
+                <PinButton id={comp.id} name={names.full} knob />
+              </span>
+            </>
+          }
+          mark={<TierMark tier={comp.tier} size="lg" />}
+          title={
+            <span className={styles.name} data-comp-name="">
+              {names.lead} <span>{names.trait}</span>
+            </span>
+          }
+          sub={
+            <>
+              <span className={styles.wide}>{t('rollAt', { style: ts(sheet.style), level: plan.rolldown })}</span>
+              <span className={styles.phone}>
+                {ts(sheet.style)}, <Rank id={comp.id} ranking={ranking} />
+              </span>
+            </>
+          }
+        >
           <Figures className={styles.figures}>
             <Figure
-              value={n.place(comp.avg)}
-              label={tu('avg')}
-              note={<span title={tu('marginHint')}>{tu('margin', { margin: n.place(comp.margin) })}</span>}
+              value={
+                <>
+                  {moved ? <Moved {...moved} /> : null}
+                  {n.place(comp.avg)}
+                </>
+              }
+              label={label(tm('units.place'), margin)}
             />
-            <Figure value={n.percent(comp.top4)} label={tu('top4')} />
-            <Figure value={n.percent(comp.win)} label={tu('win')} />
-            <Figure value={n.short(comp.perGame)} label={tu('perGame')} />
+            <Figure value={n.percent(comp.top4)} label={label(tu('top4'), tm('hints.top4'))} />
+            <Figure value={n.percent(comp.win)} label={label(tu('win'), tm('hints.win'))} />
+            <Figure value={n.percent(comp.pick)} label={label(t('played'), tm('hints.pick'))} />
           </Figures>
-          <div className={styles.actions}>
-            <CopyCode primary code={compTeamCode(comp)} missing={missingCodes(comp, locale)} />
+          <div className={`${styles.actions} ${styles.wide}`}>
+            <SheetCopy main />
             <PinButton id={comp.id} name={names.full} />
           </div>
-        </div>
-      </header>
+        </SheetHero>
 
-      <JumpNav
-        label={t('sections.label')}
-        className={styles.jump}
-        items={(['board', 'items', 'levels', 'miss', 'better', 'contest', 'patch'] as const).map((id) => ({ id, label: t(`sections.${id}`) }))}
-      />
-
-      <div className={styles.places}>
-        <Equalizer places={comp.places} size="lg" />
-      </div>
-
-      <Section id="board" title={t('boardTitle')}>
-        <Tabs
-          label={t('boardTitle')}
-          initial={sheet.mainBoard}
-          className={styles.boards}
-          items={sheet.boards.map((board) => ({
-            key: String(board.level),
-            label: tu('level', { level: board.level }),
-            panel: (
-              <div className={styles.board}>
-                <HexBoard units={board.units} label={t('boardLabel', { level: board.level })} />
-                <div className={styles.boardSide}>
-                  <p className={styles.quiet}>{t('boardStat', { n: board.n, avg: n.place(board.avg) })}</p>
-                  <ul className={styles.traits} aria-label={t('traits')}>
-                    {board.traits.map((x) => (
-                      <li key={x.trait.id}>
-                        <Link href={traitHref(x.trait.id)} data-tip={`trait:${x.trait.id}`}>
-                          <TraitMark trait={x.trait} style={x.style} count={x.count} tip={false} named={false} />
-                          {x.trait.name}
+        <LightProvider>
+          <div className={styles.cols}>
+            <div className={styles.how}>
+              <BoardPart plan={plan} odds={sheet.odds} />
+              <p className={styles.advice}>
+                {t(`notes.${plan.note}`)}{' '}
+                {reroll ? (
+                  <>
+                    {t('cost', {
+                      owned: reroll.owned,
+                      level: reroll.level,
+                      name: names.lead,
+                      stars: goal,
+                      alone: n.count(reroll.alone),
+                      shared: n.count(reroll.shared),
+                      taken: reroll.taken,
+                    })}{' '}
+                    <Link href={rollHref({ unit: reroll.unit, level: reroll.level, goal, owned: reroll.owned })}>{t('costLink')}</Link>
+                  </>
+                ) : null}
+              </p>
+            </div>
+            <div className={styles.what}>
+              <ItemsPart carriers={sheet.carriers} />
+              <ComponentsPart components={sheet.components} carriers={sheet.carriers} />
+              {sheet.early.length ? (
+                <section aria-labelledby="debut">
+                  <div className={part.head}>
+                    <h2 id="debut">{t('startTitle')}</h2>
+                    <p className={part.hint}>{t('startHint')}</p>
+                  </div>
+                  <ul className={styles.early}>
+                    {sheet.early.map((unit) => (
+                      <li key={unit.id}>
+                        <Link href={unitHref(unit.id)}>
+                          <Portrait unit={unit} named={false} />
+                          {unit.name}
                         </Link>
                       </li>
                     ))}
                   </ul>
-                  <Link href={board.planner} prefetch={false} className={`${controls.button} ${styles.open}`}>
-                    <Icon name="planner" small />
-                    {t('openPlanner')}
-                  </Link>
-                </div>
-              </div>
-            ),
-          }))}
-        />
-        <p className={styles.note}>{t('boardNote')}</p>
-      </Section>
-
-      <Section id="items" title={t('itemsTitle')}>
-        <div className={styles.carriers}>
-          {sheet.carriers.map((carrier) => (
-            <article key={carrier.unit.id} className={styles.carrier}>
-              <h3>
-                <Link href={unitHref(carrier.unit.id)}>
-                  <Portrait unit={carrier.unit} size="lg" named={false} />
-                  <span>
-                    {carrier.unit.name}
-                    <span className={styles.role}>{t(carrier.role)}</span>
-                  </span>
-                </Link>
-              </h3>
-              <ul className={styles.builds}>
-                {carrier.builds.map((build, i) => (
-                  <li key={i} data-first={i === 0 || undefined}>
-                    <span className={styles.build}>
-                      {build.items.map((item, k) => (
-                        <ItemIcon key={k} item={item} size={i === 0 ? 'lg' : 'md'} />
-                      ))}
-                    </span>
-                    <span className={styles.buildStat}>
-                      <strong data-tier={averageTier(build.avg)}>{n.place(build.avg)}</strong>
-                      <span>
-                        {t('buildPlayed')} {n.percent(build.rate)}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              {carrier.items.length ? (
-                <div className={styles.single}>
-                  <h4>{t('single')}</h4>
-                  <ul>
-                    {carrier.items.map((x) => (
-                      <li key={x.item.id} data-way={x.sure ? (x.delta < 0 ? 'up' : 'down') : undefined}>
-                        <ItemIcon item={x.item} />
-                        <span>{n.signed(x.delta)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                </section>
               ) : null}
-            </article>
-          ))}
-        </div>
-        <p className={styles.note}>{t('singleHint')}</p>
-
-        <div className={styles.pair}>
-          <div>
-            <h3 className={styles.sub}>{t('componentsTitle')}</h3>
-            <p className={styles.quiet}>{t('componentsText')}</p>
-            <ol className={styles.components}>
-              {sheet.components.map((x) => (
-                <li key={x.item.id}>
-                  <ItemIcon item={x.item} size="lg" />
-                  <span>{n.short(x.perBoard)}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          {sheet.early.length ? (
-            <div>
-              <h3 className={styles.sub}>{t('startTitle')}</h3>
-              <p className={styles.quiet}>{t('startText')}</p>
-              <ul className={styles.early}>
-                {sheet.early.map((unit) => (
-                  <li key={unit.id}>
-                    <Link href={unitHref(unit.id)}>
-                      <Portrait unit={unit} size="md" named={false} />
-                      {unit.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </div>
-          ) : null}
-        </div>
-      </Section>
+          </div>
+        </LightProvider>
+      </Sheet>
 
-      <Section id="levels" title={t('levelsTitle')} text={t(`notes.${plan.note}`)}>
-        <ol className={styles.track}>
-          {plan.steps.map((step) => (
-            <li key={step.level} data-roll={step.level === plan.rolldown || undefined}>
-              <span className={styles.stage}>{step.stage}</span>
-              <span className={styles.stepLevel}>{tu('level', { level: step.level })}</span>
-              <span className={styles.quiet}>
-                {t('levelOdds', { odds: n.percent(sheet.odds.at[step.level]), cost: sheet.odds.cost })}
-              </span>
-              {step.level === plan.rolldown ? <strong>{t('rollHere')}</strong> : null}
-            </li>
+      <div className={styles.more}>
+        <Fold
+          title={t('missTitle')}
+          summary={
+            miss
+              ? t('missSummary', {
+                  unit: miss.unit.name,
+                  low: miss.stars[0].star,
+                  before: n.place(miss.stars[0].avg),
+                  after: n.place(miss.stars.at(-1)!.avg),
+                })
+              : t('finalTitle')
+          }
+        >
+          {sheet.misses.map((m) => (
+            <Lines key={m.unit.id}>
+              {m.stars.map((s) => (
+                <Line
+                  key={s.star}
+                  icon={<Portrait unit={m.unit} stars={s.star} named={false} />}
+                  name={t('missLine', { unit: m.unit.name, stars: s.star })}
+                  detail={t('missRow', { share: n.percent(s.share) })}
+                  value={n.place(s.avg)}
+                />
+              ))}
+            </Lines>
           ))}
-        </ol>
-        {sheet.reroll ? (
-          <p className={styles.cost}>
-            {t('cost', {
-              owned: sheet.reroll.owned,
-              level: sheet.reroll.level,
-              name: names.lead,
-              stars: sheet.reroll.target === 9 ? 3 : 2,
-              alone: n.count(sheet.reroll.alone),
-              shared: n.count(sheet.reroll.shared),
-              taken: sheet.reroll.taken,
-            })}{' '}
-            <Link
-              href={rollHref({
-                unit: sheet.reroll.unit,
-                level: sheet.reroll.level,
-                goal: sheet.reroll.target === 9 ? 3 : 2,
-                owned: sheet.reroll.owned,
-              })}
-            >
-              {t('costLink')}
-            </Link>
-          </p>
+          <h3 className={styles.sub}>{t('finalTitle')}</h3>
+          <AverageRows rows={sheet.levels.map((l) => ({ key: String(l.level), label: tu('level', { level: l.level }), avg: l.avg, share: l.share }))} />
+        </Fold>
+
+        {levers.length ? (
+          <Fold
+            title={levers[0].title}
+            summary={levers[0].list
+              .slice(0, 2)
+              .map((l) => `${l.unit?.name ?? l.item?.name} ${n.signed(l.delta)}`)
+              .join(', ')}
+          >
+            {levers.map((group, i) => (
+              <Fragment key={group.title}>
+                {i ? <h3 className={styles.sub}>{group.title}</h3> : null}
+                <Lines label={group.title}>
+                  {group.list.map((lever) => (
+                    <Line
+                      key={`${lever.unit?.id} ${lever.item?.id} ${lever.holder?.id}`}
+                      icon={
+                        lever.unit ? <Portrait unit={lever.unit} named={false} /> : <ItemIcon item={lever.item!} size="lg" named={false} />
+                      }
+                      name={lever.unit?.name ?? lever.item?.name}
+                      detail={[lever.holder ? t('leverOn', { name: lever.holder.name }) : null, t('leverRate', { rate: n.percent(lever.rate) })]
+                        .filter(Boolean)
+                        .join(', ')}
+                      value={<Delta value={lever.delta} />}
+                      margin={tu('margin', { margin: n.place(lever.margin) })}
+                    />
+                  ))}
+                </Lines>
+              </Fragment>
+            ))}
+          </Fold>
         ) : null}
-        <p className={styles.note}>{t('levelsNote')}</p>
-      </Section>
 
-      <Section id="miss" title={t('missTitle')}>
-        <div className={styles.pair}>
-          {sheet.misses.length ? (
-            <div>
-              <p className={styles.quiet}>{t('missText')}</p>
-              {sheet.misses.map((miss) => (
-                <div key={miss.unit.id} className={styles.miss}>
-                  <Portrait unit={miss.unit} size="md" />
-                  <ul>
-                    {miss.stars.map((s) => (
-                      <li key={s.star}>
-                        <Stars count={s.star} />
-                        <span className="sr-only">{tu('stars', { count: s.star })}</span>
-                        <strong data-tier={averageTier(s.avg)}>{n.place(s.avg)}</strong>
-                        <span className={styles.quiet}>{t('missShare', { share: n.percent(s.share) })}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        <Fold title={t('contestTitle')} summary={crowd.map((text, i) => (i ? lowerFirst(text) : text)).join(', ')}>
+          <ul className={styles.crowd}>
+            {comp.contested.map((c) => (
+              <li key={c.players}>
+                <strong>{n.place(c.avg)}</strong>
+                <span>{t('contestRow', { players: c.players })}</span>
+                <small>{tu('boards', { count: c.n })}</small>
+              </li>
+            ))}
+          </ul>
+          <h3 className={styles.sub}>{t('pivotTitle')}</h3>
+          {sheet.pivots.length ? (
+            <Lines>
+              {sheet.pivots.map((p) => (
+                <Line
+                  key={p.comp.id}
+                  icon={<Portrait unit={p.unit} named={false} tip={false} />}
+                  name={<Link href={`/meta/${p.comp.id}`}>{p.names.full}</Link>}
+                  detail={p.shared.length ? t('pivotKeep', { units: format.list(p.shared.map((u) => u.name), { type: 'unit' }) }) : null}
+                  mark={<TierMark tier={p.comp.tier} />}
+                  value={n.place(p.comp.avg)}
+                />
               ))}
-            </div>
-          ) : null}
-          <div>
-            <h3 className={styles.sub}>{t('finalTitle')}</h3>
-            <AverageRows
-              rows={sheet.levels.map((l) => ({ key: String(l.level), label: tu('level', { level: l.level }), avg: l.avg, share: l.share }))}
-            />
-            <p className={styles.note}>{t('finalText')}</p>
-          </div>
-        </div>
-      </Section>
+            </Lines>
+          ) : (
+            <p>{t('pivotNone')}</p>
+          )}
+        </Fold>
 
-      {sheet.levers.length ? (
-        <Section id="better" title={t('betterTitle')} text={t('betterText')}>
-          <ul className={styles.levers}>
-            {sheet.levers.map((lever, i) => (
-              <li key={i}>
-                {lever.unit ? <Portrait unit={lever.unit} size="md" named={false} /> : null}
-                {lever.item ? <ItemIcon item={lever.item} size="lg" named={false} /> : null}
-                <span className={styles.leverName}>
-                  {lever.unit?.name ?? lever.item?.name}
-                  {lever.holder ? <span className={styles.quiet}> {t('leverOn', { name: lever.holder.name })}</span> : null}
-                  <span className={styles.quiet}>{t('leverRate', { rate: n.percent(lever.rate) })}</span>
-                </span>
-                <span className={styles.leverDelta} data-way={lever.delta < 0 ? 'up' : 'down'}>
-                  {n.signed(lever.delta)}
-                  <span className={styles.quiet}>{tu('margin', { margin: n.place(lever.margin) })}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ) : null}
+        <Fold
+          title={t('placesTitle')}
+          summary={t.rich('placesSummary', {
+            first: n.percent(comp.places[0] / total),
+            last: n.percent(comp.places[7] / total),
+            sup: (text) => <sup>{text}</sup>,
+          })}
+        >
+          <Equalizer places={comp.places} size="lg" />
+        </Fold>
 
-      <Section id="contest" title={t('contestTitle')}>
-        <ul className={styles.contest}>
-          {comp.contested.map((c) => (
-            <li key={c.players}>
-              <span className={styles.heads} aria-hidden="true">
-                {Array.from({ length: c.players }, (_, i) => (
-                  <Icon key={i} name="players" />
-                ))}
-              </span>
-              <strong data-tier={averageTier(c.avg)}>{n.place(c.avg)}</strong>
-              <span className={styles.quiet}>
-                {c.players === 1 ? t('contestAlone') : t('contestMany', { players: c.players })},{' '}
-                {tu('boards', { count: c.n })}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <h3 className={styles.sub}>{t('pivotTitle')}</h3>
-        {sheet.pivots.length ? (
-          <ul className={styles.pivots}>
-            {sheet.pivots.map((p) => (
-              <li key={p.comp.id}>
-                <Link href={`/meta/${p.comp.id}`} className={styles.pivot}>
-                  <Portrait unit={p.unit} size="lg" named={false} tip={false} />
-                  <span>
-                    <span className={styles.pivotName}>
-                      {p.names.lead} <span>{p.names.trait}</span>
-                    </span>
-                    <span className={styles.quiet}>
-                      {tu('tier', { tier: p.comp.tier })}, {n.place(p.comp.avg)}
-                    </span>
-                  </span>
-                </Link>
-                {p.shared.length ? (
-                  <p className={styles.shared}>
-                    <span className={styles.quiet}>{t('pivotShared')}</span>
-                    {p.shared.map((unit) => (
-                      <Portrait key={unit.id} unit={unit} size="xs" />
-                    ))}
-                  </p>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className={styles.quiet}>{t('pivotNone')}</p>
-        )}
-      </Section>
-
-      <Section id="patch" title={t('patchTitle', { patch: stats.meta.patch })}>
-        {previous && sheet.trend && stats.meta.previous ? (
-          <p className={styles.intro}>
-            {t('patchAvg', {
-              before: n.place(previous.avg),
-              after: n.place(comp.avg),
-              from: stats.meta.previous.patch,
-              to: stats.meta.patch,
-            })}{' '}
-            {sheet.trend.way === 'steady' ? `${t('patchSteady')} ` : ''}
-            {t('patchPick', {
-              before: n.percent(previous.pick),
-              after: n.percent(comp.pick),
-              from: stats.meta.previous.patch,
-              to: stats.meta.patch,
-            })}
+        <Fold title={t('patchTitle', { patch })} summary={both ? t('patchBoth', both) : t('patchNew', { from: before })}>
+          <p>
+            {previous && both ? (
+              <>
+                {t('patchAvg', both)} {way ? '' : `${t('patchSteady')} `}
+                {t('patchPick', { before: n.percent(previous.pick), after: n.percent(comp.pick), from: before, to: patch })}
+              </>
+            ) : (
+              t('patchNew', { from: before })
+            )}
           </p>
-        ) : (
-          <p className={styles.intro}>{t('patchNew', { from: stats.meta.previous?.patch ?? '' })}</p>
-        )}
-        {sheet.changes.length ? (
-          <ChangeList changes={sheet.changes} />
-        ) : (
-          <p className={styles.quiet}>{t('patchNone')}</p>
-        )}
-        <p className={styles.note}>
-          {t('sample', {
-            boards: n.count(comp.n),
-            games: n.count(stats.meta.games),
-            dates: span(format, stats.meta.from, stats.meta.to),
-          })}{' '}
-          {t('patchMid', { date: day(stats.meta.to) })}
+          {sheet.changes.length ? <ChangeList changes={sheet.changes} /> : <p>{t('patchNone')}</p>}
+        </Fold>
+      </div>
+
+      <Note title={t('read.title')}>
+        <p>{t('boardNote')}</p>
+        <p>{margin}</p>
+        <p>{t('read.trios')}</p>
+        <p>{t('read.solo')}</p>
+        <p>{t('read.components')}</p>
+        <p>{t('levelsNote')}</p>
+        <p>
+          {t('read.misses')} {t('finalText')}
         </p>
-      </Section>
+        <p>{t('read.levers')}</p>
+        <p>
+          {t('sample', { boards: n.count(comp.n), games: n.count(stats.meta.games), dates: span(format, stats.meta.from, stats.meta.to) })}{' '}
+          {t('patchMid', { date: format.dateTime(new Date(stats.meta.to), { day: 'numeric', month: 'long' }) })}
+        </p>
+        <p className={styles.wide}>{t('read.keys')}</p>
+      </Note>
     </article>
+  );
+}
+
+const Lines = ({ label, children }: { label?: string; children: ReactNode }) => (
+  <ul aria-label={label} className={styles.lines}>
+    {children}
+  </ul>
+);
+
+/** Une ligne de détail : une image, un nom et sa précision, un chiffre à droite. */
+function Line({
+  icon,
+  name,
+  detail,
+  mark,
+  value,
+  margin,
+}: {
+  icon: ReactNode;
+  name: ReactNode;
+  detail?: ReactNode;
+  mark?: ReactNode;
+  value: ReactNode;
+  margin?: string;
+}) {
+  return (
+    <li>
+      {icon}
+      <span className={styles.about}>
+        {name}
+        {detail ? <small>{detail}</small> : null}
+      </span>
+      {mark}
+      <span className={styles.value}>
+        <strong>{value}</strong>
+        {margin ? <small>{margin}</small> : null}
+      </span>
+    </li>
   );
 }

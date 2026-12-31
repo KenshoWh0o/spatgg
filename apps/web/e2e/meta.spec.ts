@@ -147,25 +147,8 @@ test.describe('au doigt', () => {
   });
 });
 
-test('la fiche : le code d’équipe se copie, le plateau change avec le niveau et s’ouvre dans le planificateur', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await open(page, '/meta/jax-bodyguard');
-  const main = page.getByRole('main');
-  await main.getByRole('button', { name: /^Copier le code/ }).first().click();
-  await expect(main.getByText('Code copié : colle-le dans le planificateur du jeu').first()).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(CODE);
-
-  const tabs = main.getByRole('tablist').first();
-  const chosen = await tabs.getByRole('tab', { selected: true }).innerText();
-  await tabs.getByRole('tab', { selected: false }).first().click();
-  expect(await tabs.getByRole('tab', { selected: true }).innerText()).not.toBe(chosen);
-
-  await main.getByRole('link', { name: 'Ouvrir dans le planificateur' }).first().click();
-  await page.waitForURL('**/tools/planner?b=**');
-  await expect(page.getByRole('main').getByRole('link', { name: /Jax/ }).first()).toBeVisible();
-});
-
 test('chaque compo affichée dit sur combien de parties elle est mesurée', async ({ page }) => {
   await open(page, '/meta/zeri-jazz');
+  await page.getByRole('main').getByText('Lire ces chiffres').click();
   await expect(page.getByText(/Mesuré sur 124 plateaux de 4\s000 parties/)).toBeVisible();
 });

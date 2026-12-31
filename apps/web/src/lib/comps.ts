@@ -19,6 +19,9 @@ export const statsVisible = process.env.SPATGG_STATS !== 'off';
 export const comps: Comp[] = [...stats.comps].sort((a, b) => a.prudent - b.prudent);
 export const compById = new Map<string, Comp>(comps.map((c) => [c.id, c]));
 
+/** Le classement complet, par la place affichée : l'ordre de Méta quand on n'a rien choisi. */
+export const ranking: string[] = [...comps].sort((a, b) => a.avg - b.avg).map((c) => c.id);
+
 export const TIERS: Tier[] = ['S', 'A', 'B', 'C', 'D'];
 
 export function tierGroups(): { tier: Tier; comps: Comp[] }[] {
@@ -52,6 +55,9 @@ export function styleKey(comp: Pick<Comp, 'style' | 'carry'>): StyleKey {
   if (comp.style === 'reroll') return `reroll${Math.min(Math.max(cost, 1), 3) as 1 | 2 | 3}`;
   return cost >= 5 ? 'carry5' : 'carry4';
 }
+
+/** Le coût des unités que ce style cherche en boutique ; au-delà de 5 PO, le jeu tire avec les 5 PO. */
+export const styleCost = (style: StyleKey): number => Number(style.at(-1));
 
 export const isLate = (comp: Pick<Comp, 'style' | 'carry'>) => styleKey(comp) === 'carry5';
 

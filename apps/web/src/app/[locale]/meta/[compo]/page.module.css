@@ -1,562 +1,210 @@
+/*
+ * L'illustration déborde de la fiche sans la quitter : elle passe derrière elle, jamais derrière le fond du site. Les
+ * blocs s'arrangent selon la largeur de la fiche, pas celle de l'écran.
+ */
 .sheet {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-8);
-  min-width: 0;
-  padding-block-end: var(--space-9);
-  /* La fiche partage l'écran avec la liste : ses colonnes suivent sa propre largeur, pas celle de l'écran. */
-  container-type: inline-size;
-}
-
-/* En-tête : le nom est posé sur la scène, les chiffres et les actions dessous, toujours lisibles. */
-.hero {
-  display: grid;
-  gap: var(--space-5);
-}
-
-.scene {
-  --fade-side: 100%;
-  --sharp-side: 80%;
-  --fade-base: 12%;
-
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--space-9);
-  min-height: var(--hero-height-small);
-  margin-inline: calc(-1 * var(--gutter));
-  padding: var(--space-4) var(--gutter) 0;
   isolation: isolate;
+  container: fiche / inline-size;
 }
 
-.art {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
+.wide {
+  display: none;
 }
 
-.back {
-  display: inline-flex;
-  align-items: center;
-  align-self: start;
-  gap: var(--space-1);
-  min-height: var(--touch-target);
-  margin-block-end: auto;
-  padding-inline: var(--space-2) var(--space-4);
-  border-radius: var(--radius-pill);
-  background: var(--surface-veil);
-  color: var(--ink);
-  font: var(--type-label);
-  text-decoration: none;
-}
-
-.heading {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-4);
-}
-
-.name {
-  font: var(--type-title-l);
-  letter-spacing: var(--type-title-l-tracking);
-  text-shadow: var(--shadow-text);
-  text-wrap: balance;
-}
-
-.name span {
-  color: var(--ink-muted);
-}
-
-.style {
-  padding-block-start: var(--space-2);
-  color: var(--ink);
-  font: var(--type-body);
-  text-shadow: var(--shadow-text);
-}
-
-.summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-5) var(--space-6);
+.phone {
+  display: contents;
 }
 
 .figures {
-  flex: 0 1 auto;
+  margin-block-start: var(--space-4);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.places {
-  margin-block-start: calc(-1 * var(--space-3));
-}
-
-.section {
-  display: grid;
-  gap: var(--space-4);
+.how,
+.what {
   min-width: 0;
-  scroll-margin-top: var(--touch-target);
 }
 
-.section h2 {
-  font: var(--type-title-m);
+.what > * {
+  margin-block-start: var(--space-7);
 }
 
-.sub {
-  font: var(--type-title-s);
+.how > :first-child {
+  margin-block-start: calc(5.5 * var(--space-1));
 }
 
-.intro {
-  max-width: var(--reading-max);
-  color: var(--ink);
+.advice {
+  margin-block-start: var(--space-4);
+  color: var(--ink-muted);
 }
 
-.quiet {
-  color: var(--ink-subtle);
+.advice a {
+  color: var(--link);
   font: var(--type-label);
-}
-
-.note {
-  max-width: var(--reading-max);
-  color: var(--ink-subtle);
-  font: var(--type-small);
-}
-
-.sheet strong[data-tier] {
-  font: var(--type-figure-m);
-}
-
-.sheet strong[data-tier='S'] {
-  color: var(--text-s);
-}
-
-.sheet strong[data-tier='A'] {
-  color: var(--text-a);
-}
-
-.sheet strong[data-tier='B'] {
-  color: var(--text-b);
-}
-
-.sheet strong[data-tier='C'] {
-  color: var(--text-c);
-}
-
-.sheet strong[data-tier='D'] {
-  color: var(--text-d);
-}
-
-/* Plateau */
-.boards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-}
-
-.board {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5) var(--space-7);
-}
-
-.boardSide {
-  display: grid;
-  align-content: start;
-  gap: var(--space-4);
-}
-
-.traits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-5);
-}
-
-.open {
-  justify-self: start;
-}
-
-.traits a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--control-small);
-  color: var(--ink);
-  font: var(--type-body);
   text-decoration: none;
 }
 
-.traits a:hover {
-  color: var(--light-cyan);
-}
-
-/* Objets */
-.carriers {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.carrier {
-  display: grid;
-  gap: var(--space-4) var(--space-6);
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--surface-panel);
-}
-
-.carrier h3 a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--ink);
-  font: var(--type-title-s);
-  text-decoration: none;
-}
-
-.carrier h3 a:hover {
-  color: var(--light-cyan);
-}
-
-.role {
-  display: block;
-  color: var(--ink-subtle);
-  font: var(--type-label);
-}
-
-.builds {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
-}
-
-.builds li {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.build {
-  display: flex;
-  gap: var(--space-1);
-}
-
-.buildStat {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  color: var(--ink-subtle);
-  font: var(--type-label);
-}
-
-.single {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: var(--space-2);
-}
-
-.single h4 {
-  color: var(--ink-subtle);
-  font: var(--type-label);
-}
-
-.single ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-}
-
-.single li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--ink-subtle);
-  font: var(--type-figure-s);
-}
-
-.single li[data-way='up'] {
-  color: var(--gain);
-}
-
-.single li[data-way='down'] {
-  color: var(--loss);
-}
-
-.pair {
-  display: grid;
-  gap: var(--space-6) var(--space-8);
-  min-width: 0;
-}
-
-.pair > div {
-  display: grid;
-  align-content: start;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-.components {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-4);
-}
-
-.components li {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-1);
-  font: var(--type-figure-s);
+.advice a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
 .early {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-3) var(--space-3-5);
 }
 
 .early a {
   display: grid;
   justify-items: center;
   gap: var(--space-1);
+  min-width: var(--portrait-md);
   color: var(--ink-muted);
-  font: var(--type-label);
+  font: var(--type-small);
   text-decoration: none;
 }
 
 .early a:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
-/* Montée */
-.track {
+.more {
+  margin-block-start: var(--space-7);
+}
+
+/* Le détail : des lignes, jamais des cartes. */
+.lines li {
   display: grid;
-  gap: var(--border-thick);
-}
-
-.track li {
-  display: grid;
-  grid-template-columns: var(--portrait-lg) auto 1fr;
-  align-items: baseline;
-  gap: 0 var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--surface-panel);
-}
-
-.track li strong {
-  grid-column: 2 / -1;
-  color: var(--ink);
-  font: var(--type-strong);
-}
-
-.stage {
-  font: var(--type-figure-m);
-}
-
-.stepLevel {
-  color: var(--ink);
-  font: var(--type-strong);
-}
-
-.track li[data-roll] {
-  background: var(--surface-hover);
-  box-shadow: inset 0 calc(-1 * var(--border-thick)) 0 var(--prism-2);
-}
-
-.cost {
-  max-width: var(--reading-max);
-}
-
-/* Si ça ne vient pas */
-.miss {
-  display: flex;
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  grid-template-columns: var(--portrait-md) minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-2-5);
+  min-height: calc(11 * var(--space-1));
+  padding-block: var(--space-1-5);
 }
 
-.miss ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
+/* Un objet est un peu plus petit qu'un portrait : il reste centré dans sa colonne. */
+.lines li > :first-child {
+  justify-self: center;
 }
 
-.miss li {
-  display: grid;
-  gap: var(--space-1);
+.lines li + li,
+.lines + .lines {
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
-/* En mieux */
-.levers {
-  display: grid;
-  gap: var(--border-thick);
-}
-
-.levers li {
-  display: flex;
+.about a {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--surface-panel);
-}
-
-.leverName {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-  font: var(--type-strong);
-}
-
-.leverDelta {
-  display: grid;
-  justify-items: end;
-  font: var(--type-figure-m);
-}
-
-.leverDelta[data-way='up'] {
-  color: var(--gain);
-}
-
-.leverDelta[data-way='down'] {
-  color: var(--loss);
-}
-
-/* Concurrence */
-.contest {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-8);
-}
-
-.contest li {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.contest strong[data-tier] {
-  font: var(--type-figure-l);
-}
-
-.heads {
-  display: flex;
-  color: var(--ink-muted);
-}
-
-.pivots {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.pivots > li {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--surface-panel);
-}
-
-.pivot {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+  min-height: var(--space-6);
   color: var(--ink);
   text-decoration: none;
 }
 
-.pivot > span:last-child {
+.about a:hover {
+  color: var(--accent);
+}
+
+.lines small,
+.crowd small {
+  display: block;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.value {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.value strong,
+.crowd strong {
+  font: var(--type-num);
+}
+
+.sub {
+  margin-block: var(--space-4) var(--space-2);
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.crowd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-7);
+}
+
+.crowd li {
   display: grid;
 }
 
-.pivotName {
-  font: var(--type-title-s);
-}
-
-.pivotName span {
-  color: var(--ink-muted);
-}
-
-.pivot:hover .pivotName {
-  color: var(--light-cyan);
-}
-
-.shared {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-@container (min-width: 700px) {
-  .board {
-    grid-template-columns: minmax(0, calc(var(--hex-size) * 7.5)) minmax(0, 1fr);
-  }
-
-  .traits {
-    display: grid;
-  }
-
-  .carrier {
-    grid-template-columns: 1fr 2.6fr;
-    align-items: center;
-  }
-
-  .pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .track {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-  }
-
-  .track li {
-    grid-template-columns: 1fr;
-    align-content: start;
-    gap: var(--space-1);
-    padding: var(--space-3);
-  }
-
-  .track li strong {
-    grid-column: 1;
-  }
-
-  .levers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
-  }
-
-  .pivots {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* Ordinateur : la liste est à gauche, le retour n'a plus d'utilité ; la scène remplit le panneau. */
-@media (max-width: 519px) {
-  .figures {
-    flex: 1 1 100%;
-  }
+.crowd strong {
+  font: var(--type-head);
+  letter-spacing: var(--type-head-tracking);
 }
 
 @media (min-width: 1000px) {
-  .back {
+  .wide {
+    display: contents;
+  }
+
+  .phone {
     display: none;
   }
 
-  .scene {
-    --sharp-side: 56%;
-    --fade-side: 96%;
-
-    min-height: var(--hero-height);
-    margin-inline: calc(-1 * var(--space-8)) calc(50% - 50vw + var(--list-width) / 2 + var(--space-8) / 2);
-    padding-inline: var(--space-8) var(--gutter);
+  .name span {
+    color: var(--ink-muted);
+    font-weight: 500;
   }
 
-  .sheet .jump {
-    margin-inline-end: 0;
+  .figures {
+    margin: 0;
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(10 * var(--space-1));
+    margin-block-start: var(--space-3);
+  }
+
+  .how > :first-child,
+  .what > :first-child {
+    margin-block-start: 0;
+  }
+
+  .what > * {
+    margin-block-start: calc(5.5 * var(--space-1));
+  }
+
+  .advice {
+    margin-block-start: var(--space-2-5);
+  }
+
+  .more {
+    columns: 2;
+    column-gap: calc(12 * var(--space-1));
+  }
+
+  .more > * {
+    break-inside: avoid;
+  }
+}
+
+@container fiche (min-width: 1176px) {
+  .cols {
+    grid-template-columns: minmax(0, calc(125 * var(--space-1))) minmax(0, 1fr);
+    column-gap: calc(14 * var(--space-1));
+  }
+
+  .more {
+    columns: 3;
   }
 }

@@ -1,0 +1,49 @@
+/* Téléphone : une seule pastille sombre, haut et bas, comme la liste. Ordinateur : gauche et droite, et la place. */
+.steps {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--surface-knob);
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  width: var(--control-small);
+  height: var(--control-small);
+  color: var(--ink);
+}
+
+.at,
+.side {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .steps {
+    gap: var(--space-0-5);
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .step {
+    color: var(--ink-muted);
+  }
+
+  .step:hover {
+    color: var(--accent);
+  }
+
+  .at,
+  .side {
+    display: block;
+  }
+
+  .stack {
+    display: none;
+  }
+}

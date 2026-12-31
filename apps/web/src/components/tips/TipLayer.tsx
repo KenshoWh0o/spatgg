@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { usePathname } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { ItemIcon } from '@/components/stage/ItemIcon';
 import { Portrait } from '@/components/stage/Portrait';
 import { Rich } from '@/components/stage/Rich';
@@ -72,7 +72,9 @@ function place(tip: HTMLElement, el: Element): number {
  *   mouvement ouvre : une page ou une liste qui change sous une souris immobile n'ouvre rien.
  * - Clavier : au focus visible.
  * - Tactile : appui de 400 ms sans bouger ; le clic qui suit est annulé et le menu du navigateur bloqué, alors qu'un
- *   appui court suit le lien comme d'habitude. Sur une icône qui n'est ni un lien ni un bouton, un appui court suffit.
+ *   appui court suit le lien comme d'habitude. Sur une icône qui n'est ni un lien ni un bouton, un appui court suffit ;
+ *   sur un lien ou un bouton marqué `data-tip-tap` aussi : le lien ne part pas, il est dans la bulle.
+ * - La bulle mène à la page de l'élément, sauf à la souris sur un lien : le clic y mène déjà, là ou ailleurs.
  * - Fermeture : en quittant l'élément, au défilement (la bulle du clavier, elle, suit l'élément), avec Échap,
  *   en touchant ou en cliquant ailleurs, et en changeant de page.
  * Les données viennent de /api/tips/[locale] ; injoignables, aucune bulle ne s'ouvre et rien ne casse.
@@ -266,9 +268,17 @@ export function TipLayer() {
         e.stopPropagation();
         return;
       }
-      const el = lastPointer === 'touch' && !closing ? triggerOf(e.target) : null;
+      // Un clic du clavier (`detail` à zéro) n'est pas un appui, même sur un écran tactile.
+      const el = lastPointer === 'touch' && e.detail > 0 ? triggerOf(e.target) : null;
+      const again = closing;
       closing = false;
-      if (el && !el.closest(ACTS)) open(el, 'touch');
+      if (!el) return;
+      const taps = el.hasAttribute('data-tip-tap');
+      if (taps && el instanceof HTMLAnchorElement) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (!again && (taps || !el.closest(ACTS))) open(el, 'touch');
     };
     // Appui long sur Android : pas de menu du navigateur sur un élément qui a une bulle. Le clic droit reste normal.
     const onContextMenu = (e: MouseEvent) => {
@@ -346,10 +356,24 @@ export function TipLayer() {
   }, [locale]);
 
   if (!shown) return null;
+  const { el, source, tip, tips } = shown;
   return (
-    <div ref={tipRef} id={TIP_ID} role="tooltip" className={styles.tip} data-kind={shown.tip.kind}>
-      <TipBody tip={shown.tip} tips={shown.tips} />
+    <div ref={tipRef} id={TIP_ID} role="tooltip" className={styles.tip} data-kind={tip.kind}>
+      <TipBody tip={tip} tips={tips} />
+      {source === 'touch' || !el.closest('a') ? <More tip={tip} tips={tips} /> : null}
     </div>
+  );
+}
+
+/** La page de l'élément. */
+function More({ tip, tips }: { tip: TipRef; tips: Tips | null }) {
+  const t = useTranslations('tips.more');
+  if (tip.kind === 'text' || !tips) return null;
+  const { href } = { unit: tips.units, item: tips.items, trait: tips.traits }[tip.kind][tip.id];
+  return (
+    <Link href={href} className={styles.more}>
+      {t(tip.kind)}
+    </Link>
   );
 }
 

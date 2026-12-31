@@ -45,16 +45,15 @@ test('une adresse inconnue répond 404 dès la première visite et propose la su
   await expect(page.getByRole('heading', { level: 1, name: "This page isn't on the bill" })).toBeVisible();
 });
 
-test('un lien de la page mène à sa partie, même après être passé d’une compo à une autre', async ({ page }) => {
-  await open(page, '/meta/jax-bodyguard');
-  await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Méta' }).click();
-  await page.locator('a[data-comp="jhin-classical"]').click();
-  await page.waitForURL('**/meta/jhin-classical');
-  await expect(page.getByRole('heading', { level: 1, name: /Jhin/ })).toBeVisible();
-  await page.getByRole('navigation', { name: 'Parties de la fiche' }).getByRole('link', { name: 'Montée' }).click();
-  const title = page.getByRole('heading', { name: 'Quand monter, quand relancer' }).filter({ visible: true });
+test('un lien de la page mène à sa partie, même après être passé d’un patch à un autre', async ({ page }) => {
+  await open(page, '/patch/19.3');
+  await page.getByRole('main').getByRole('link', { name: /^19\.2/ }).first().click();
+  await page.waitForURL('**/patch/19.2');
+  await expect(page.getByRole('heading', { level: 1, name: /19\.2/ })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Parties de la page' }).getByRole('link', { name: 'Traits' }).click();
+  const title = page.getByRole('heading', { name: 'Traits', exact: true }).filter({ visible: true });
   await expect.poll(async () => Math.round((await title.boundingBox())!.y)).toBeLessThan(260);
-  expect((await title.boundingBox())!.y).toBeGreaterThan(64);
+  expect((await title.boundingBox())!.y).toBeGreaterThan(52);
 });
 
 test('retour en arrière : la liste reprend où on l’avait laissée', async ({ page }) => {

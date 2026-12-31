@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react';
+import { useTranslations } from 'next-intl';
 import { Stars } from '@/components/stage/Stars';
 import { Link } from '@/i18n/navigation';
 import { BOARD_COLS, BOARD_ROWS } from '@/lib/board-layout';
 import type { SeatView } from '@/lib/comp-sheet';
-import { unitHref } from '@/lib/slugs';
 import styles from './HexBoard.module.css';
 
 const CELLS = Array.from({ length: BOARD_ROWS * BOARD_COLS }, (_, i) => ({ row: Math.floor(i / BOARD_COLS), col: i % BOARD_COLS }));
@@ -36,20 +36,33 @@ export const MiniBoard = ({ units }: { units: SeatView[] }) => (
   </span>
 );
 
-/** Plateau de 4 rangées de 7 cases, comme en jeu : la rangée du haut fait face à l'adversaire. */
-export function HexBoard({ units, label }: { units: SeatView[]; label: string }) {
+/**
+ * Plateau de 4 rangées de 7 cases, comme en jeu : la rangée du haut fait face à l'adversaire. Les étoiles en haut de la
+ * case, les objets en bas : une unité garde ses étoiles visibles même derrière un porteur. `lit` : le trait à éclairer.
+ * Au doigt, toucher une unité l'explique ; sa page est dans l'infobulle.
+ */
+export function HexBoard({ units, label, lit = null }: { units: SeatView[]; label: string; lit?: string | null }) {
+  const t = useTranslations('ui');
   return (
-    <div className={styles.frame}>
+    <div className={styles.frame} data-board="" data-tip-keep="">
       <div className={styles.board}>
         <Cells />
-        <ul aria-label={label}>
-          {units.map(({ unit, stars, items, row, col }, i) => (
-            <li key={`${unit.id}-${i}`} className={styles.seat} style={at(row, col)} data-cost={costOf(unit.cost)}>
-              <Link href={unitHref(unit.id)} className={styles.unit} data-tip={`unit:${unit.id}`}>
+        <ul aria-label={label} data-lit={lit ? '' : undefined}>
+          {units.map(({ unit, stars, items, row, col, traits, href }, i) => (
+            <li
+              key={`${unit.id}-${i}`}
+              className={styles.seat}
+              style={at(row, col)}
+              data-seat={unit.id}
+              data-cost={costOf(unit.cost)}
+              data-on={(lit && traits.includes(lit)) || undefined}
+            >
+              <Link href={href} className={styles.unit} data-tip={`unit:${unit.id}`} data-tip-tap="">
                 <span className={styles.hex}>
                   <img src={unit.icon} alt={unit.name} width={128} height={128} loading="lazy" decoding="async" />
                 </span>
                 <Stars count={stars} className={styles.stars} />
+                <span className="sr-only">, {t('stars', { count: stars })}</span>
               </Link>
               {items.length ? (
                 <span className={styles.items}>

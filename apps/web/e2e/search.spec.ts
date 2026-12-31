@@ -46,7 +46,7 @@ test('un joueur connu s’ouvre depuis la recherche', async ({ page }) => {
 test.describe('infobulles', () => {
   test('au survol et au clavier : l’objet, sa recette et son effet', async ({ page }) => {
     await open(page, '/meta/jax-bodyguard');
-    const item = page.locator('#items [data-tip^="item:"], #objets [data-tip^="item:"]').first();
+    const item = page.getByRole('main').getByRole('region', { name: 'Objets' }).locator('[data-tip^="item:"]').first();
     await item.scrollIntoViewIfNeeded();
     await item.hover();
     const tip = page.getByRole('tooltip');

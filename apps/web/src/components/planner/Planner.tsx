@@ -1,6 +1,6 @@
 'use client';
 
-import { startTransition, useEffect, useEffectEvent, useMemo, useOptimistic, useRef, useState } from 'react';
+import { startTransition, useEffectEvent, useLayoutEffect, useMemo, useOptimistic, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { CopyCode } from '@/components/comp/CopyCode';
@@ -9,6 +9,7 @@ import { ShareButtons } from '@/components/players/ShareButtons';
 import { Portrait } from '@/components/stage/Portrait';
 import controls from '@/components/ui/controls.module.css';
 import { numbers } from '@/lib/format';
+import { useKeys } from '@/lib/keys';
 import {
   askedBoard,
   BOARD_COLS,
@@ -165,7 +166,7 @@ export function Planner({ data, text = '', onChange = () => {} }: { data: Planne
     else add(id, over);
   });
 
-  const onKey = useEffectEvent((event: KeyboardEvent) => {
+  useKeys((event) => {
     if (event.target instanceof Element && event.target.closest('input, textarea')) return;
     if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === 'z') {
       event.preventDefault();
@@ -183,15 +184,10 @@ export function Planner({ data, text = '', onChange = () => {} }: { data: Planne
     const wrong = openCode(code);
     if (wrong) say(t(`codeError.${wrong}`));
   });
-  useEffect(() => {
-    const key = (event: KeyboardEvent) => onKey(event);
+  useLayoutEffect(() => {
     const paste = (event: ClipboardEvent) => onPaste(event);
-    document.addEventListener('keydown', key);
     document.addEventListener('paste', paste);
-    return () => {
-      document.removeEventListener('keydown', key);
-      document.removeEventListener('paste', paste);
-    };
+    return () => document.removeEventListener('paste', paste);
   }, []);
 
   return (

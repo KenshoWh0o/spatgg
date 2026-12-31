@@ -30,7 +30,7 @@ test('au téléphone, un appui long ouvre un panneau au-dessus de la barre, un a
   const context = await browser.newContext({ baseURL, viewport: { ...viewport, height: 844 }, userAgent, deviceScaleFactor, isMobile, hasTouch });
   const page = await context.newPage();
   await open(page, FICHE);
-  const unit = page.locator('main li [data-tip^="unit:"]:visible').first();
+  const unit = page.locator('[data-part="items"] [data-tip^="unit:"]:visible').first();
   // Juste au-dessus de la barre : c'est là que le panneau couvrirait ce qu'on touche, si la page ne remontait pas.
   await unit.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().bottom - 700));
   const [x, y] = await center(unit);
@@ -53,7 +53,7 @@ test('au téléphone, un appui long ouvre un panneau au-dessus de la barre, un a
   expect(touched.y).toBeGreaterThanOrEqual(0);
   expect(touched.y + touched.height).toBeLessThanOrEqual(box.y);
 
-  await page.touchscreen.tap(195, 90);
+  await page.getByRole('heading', { name: 'Objets' }).tap();
   await expect(tip).toHaveCount(0);
   await context.close();
 });
@@ -82,4 +82,19 @@ test('une phrase d’aide se lit au survol, sans rien charger', async ({ page })
   await page.locator('main [data-tier="A"][data-tip^="text:"]:visible').first().hover();
   await expect(page.getByRole('tooltip')).toContainText('Tier A');
   expect(asked).toBe(0);
+});
+
+test('l’infobulle mène à la page de l’élément, sauf quand un clic y mène déjà ailleurs', async ({ page }) => {
+  await open(page, FICHE);
+  const tip = page.getByRole('tooltip');
+  await page.getByRole('main').getByRole('region', { name: 'Objets' }).locator('[data-tip^="item:"]').first().hover();
+  await tip.getByRole('link', { name: 'Toutes ses stats' }).click();
+  await page.waitForURL('**/stats/items/*');
+  await expect(tip).toHaveCount(0);
+
+  // Dans une ligne de Méta, l'icône est déjà dans le lien de la compo.
+  await open(page, '/meta');
+  await page.locator('a[data-comp] [data-tip^="item:"]:visible').first().hover();
+  await expect(tip).toBeVisible();
+  await expect(tip.getByRole('link')).toHaveCount(0);
 });

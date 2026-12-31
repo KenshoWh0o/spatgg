@@ -27,7 +27,7 @@
  */
 .start {
   overflow-anchor: none;
-  scroll-margin-top: calc(-1 * var(--space-2-5));
+  scroll-margin-top: calc(-1 * var(--space-3));
 }
 
 .nobody {
@@ -190,30 +190,6 @@
 
 .none button {
   margin-inline-start: calc(-1 * var(--space-3-5));
-}
-
-/* « Code copié » : une phrase au-dessus de tout, le temps de la lire. */
-.said {
-  position: fixed;
-  z-index: 35;
-  inset: auto 0 calc(var(--bottom-nav) + var(--space-4));
-  width: fit-content;
-  max-width: calc(100% - 2 * var(--gutter));
-  margin-inline: auto;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--surface-float);
-  box-shadow: var(--shadow-float);
-  color: var(--ink);
-  font: var(--type-body);
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 160ms;
-}
-
-.said[data-shown] {
-  visibility: visible;
-  opacity: 1;
 }
 
 @media (min-width: 1000px) {

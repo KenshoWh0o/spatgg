@@ -10,6 +10,19 @@ export const onScreen = (page: Page, selector: string) =>
     return { top: Math.round(boxes[0]?.top ?? Infinity), whole: boxes.filter((box) => box.top >= 0 && box.bottom <= floor + 0.5).length };
   }, selector);
 
+/** Où finit chaque partie, en pixels depuis le haut de l'écran ; `Infinity` si elle n'est pas affichée. */
+export const bottoms = (page: Page, selectors: string[]) =>
+  page.evaluate(
+    (all) =>
+      Object.fromEntries(
+        all.map((what) => {
+          const boxes = [...document.querySelectorAll(what)].map((el) => el.getBoundingClientRect()).filter((box) => box.height > 0);
+          return [what, boxes.length ? Math.round(Math.max(...boxes.map((box) => box.bottom))) : Infinity];
+        }),
+      ),
+    selectors,
+  );
+
 /** Les tailles de texte de la page, en pixels, sans les flèches, les exposants ni ce que seuls les lecteurs d'écran lisent. */
 export const textSizes = (page: Page) =>
   page.evaluate(() => {

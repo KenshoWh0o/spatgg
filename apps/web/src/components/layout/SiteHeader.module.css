@@ -51,20 +51,74 @@
   height: var(--logo-height);
 }
 
+/* La place d'une fiche : vide ailleurs. Sa largeur commande la longueur du bouton « Copier ». */
+.here {
+  container: ici / inline-size;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
 .end {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  margin-left: auto;
 }
 
 .locale {
   display: none;
 }
 
+/*
+ * Téléphone, sur une fiche : l'illustration monte jusqu'en haut de l'écran. L'en-tête attend au-dessus, et descend avec le
+ * nom de la fiche quand il a défilé. Une page quittée reste dans le document, cachée par un style : elle ne compte pas.
+ */
+@media (max-width: 999px) {
+  :global(html:has([data-sheet]:not([style*='none']))) .header {
+    position: fixed;
+    inset: 0 0 auto;
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+
+  :global(html:has([data-sheet]:not([style*='none']))) .header:has(.here[data-slide]) {
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 240ms;
+  }
+
+  :global(html:has([data-sheet]:not([style*='none']))) .header:has(.here[data-shown]) {
+    visibility: visible;
+    transform: none;
+  }
+
+  :global(html:has([data-sheet]:not([style*='none']))) :is(.logo, .end) {
+    display: none;
+  }
+
+  /* Le fil de chargement reste visible, tout en haut. */
+  .rail {
+    visibility: visible;
+  }
+}
+
 @media (min-width: 1000px) {
   .header {
     border-bottom: var(--border-hairline) solid var(--line);
+  }
+
+  .here {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 160ms,
+      visibility 160ms;
+  }
+
+  .here[data-shown] {
+    visibility: visible;
+    opacity: 1;
   }
 
   .rail {

@@ -1,0 +1,15 @@
+.moved::before {
+  display: inline-block;
+  width: var(--space-2);
+  height: calc(var(--space-1) + var(--space-0-5));
+  margin-inline-end: calc(var(--space-1) + var(--border-hairline));
+  background: var(--gain);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  vertical-align: var(--border-thick);
+  content: '';
+}
+
+.moved[data-way='down']::before {
+  background: var(--loss);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
