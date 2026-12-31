@@ -9,7 +9,7 @@ import { Link } from '@/i18n/navigation';
 import { useGo } from '@/i18n/use-go';
 import { playerHref, type RiotId } from '@/lib/players/address';
 import { forgetPlayers, useRecentPlayers } from '@/lib/players/recent';
-import { PlayerField, usePlayerField } from './PlayerField';
+import { PlayerField, usePlayerField, type Problem } from './PlayerField';
 import styles from './PlayerSearch.module.css';
 
 /**
@@ -18,9 +18,10 @@ import styles from './PlayerSearch.module.css';
  */
 export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
   const t = useTranslations('playerSearch');
+  const tp = useTranslations('playersPage');
   const { go, marker } = useGo();
-  const problemId = useId();
-  const [problem, setProblem] = useState(false);
+  const id = useId();
+  const [problem, setProblem] = useState<Problem | null>(null);
   const field = usePlayerField();
   const recent = useRecentPlayers();
 
@@ -29,52 +30,46 @@ export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
     go(playerHref(player));
   };
 
-  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const target = field.target();
-    if (target) return open(target);
-    setProblem(true);
-    event.currentTarget.querySelector('input')?.focus();
+    const input = event.currentTarget.querySelector('input');
+    const target = await field.target();
+    if (typeof target === 'object') return open(target);
+    setProblem(target);
+    input?.focus();
   };
 
   return (
     <div className={styles.search}>
-      <form role="search" aria-label={t('title')} onSubmit={submit} onChange={() => setProblem(false)}>
-        <PlayerField
-          field={field}
-          label={t('label')}
-          problem={problem ? problemId : undefined}
-          autoFocus={autoFocus}
-          onPick={open}
-        >
-          <button type="submit" className={`${controls.button} ${controls.primary} ${styles.submit}`}>
-            <Icon name="search" small />
-            <span>{t('submit')}</span>
-          </button>
-        </PlayerField>
+      <form role="search" aria-label={t('title')} className={styles.form} onSubmit={submit} onChange={() => setProblem(null)}>
+        <PlayerField field={field} label={t('label')} problem={problem ? `${id}-problem` : undefined} autoFocus={autoFocus} onPick={open} />
+        <button type="submit" className={`${controls.button} ${controls.primary}`}>
+          <Icon name="search" small />
+          <span className={styles.word}>{t('submit')}</span>
+        </button>
       </form>
-      <p id={problemId} className={styles.problem} role="alert">
-        {problem ? t('problem') : null}
+      <p id={`${id}-problem`} className={styles.problem} role="alert">
+        {problem === 'none' ? t('problem') : problem ? tp('down') : null}
       </p>
       {marker}
       {recent.length ? (
         <div className={styles.recent}>
-          <h3>{t(recent.some((p) => p.followed) ? 'mine' : 'recent')}</h3>
-          <ul>
+          <p id={`${id}-recent`}>{t(recent.some((p) => p.followed) ? 'mine' : 'recent')}</p>
+          <ul aria-labelledby={`${id}-recent`}>
             {recent.map((player) => (
               <li key={`${player.name}#${player.tag}`}>
-                <Link href={playerHref(player)} className={controls.chip} prefetch={false}>
+                <Link href={playerHref(player)} prefetch={false}>
                   {player.followed ? (
                     <span className={styles.pin}>
-                      <Icon name="pin" small />
+                      <Icon name="pin" small solid />
                       <span className="sr-only">{t('followed')} </span>
                     </span>
                   ) : null}
                   <span className={styles.who}>
                     {player.name}
-                    <span className={styles.tag}>#{player.tag}</span>
+                    <span>#{player.tag}</span>
                   </span>
-                  <span className={styles.dots} aria-hidden="true">
+                  <span className={styles.places} aria-hidden="true">
                     {player.places.map((place, i) => (
                       <PlaceTile key={i} place={place} size="sm" />
                     ))}
@@ -84,7 +79,7 @@ export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
             ))}
           </ul>
           {recent.some((p) => !p.followed) ? (
-            <button type="button" className={`${controls.button} ${controls.quiet}`} onClick={forgetPlayers}>
+            <button type="button" className={styles.forget} onClick={forgetPlayers}>
               {t('forget')}
             </button>
           ) : null}

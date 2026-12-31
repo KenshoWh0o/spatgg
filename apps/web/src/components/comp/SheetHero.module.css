@@ -3,7 +3,12 @@
  * visage reste dans le premier tiers, puis s'éteint sous le nom.
  */
 .hero {
-  --high: calc(55 * var(--space-1) + var(--space-0-5));
+  --high: var(--hero-high, calc(55 * var(--space-1) + var(--space-0-5)));
+}
+
+/* Aucun visage à montrer : le nom suit les commandes, sans grand vide. */
+.hero:has(> [data-n='0']) {
+  --high: calc(26 * var(--space-1));
 }
 
 .art {
@@ -76,6 +81,7 @@
 .idn h1 {
   line-height: calc(7.5 * var(--space-1));
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .who {
@@ -195,6 +201,7 @@
     grid-column: 1 / -1;
     align-items: center;
     gap: var(--space-3);
+    min-height: calc(12 * var(--space-1));
   }
 
   .idn h1 {

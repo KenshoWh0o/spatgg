@@ -1,0 +1,61 @@
+/* Téléphone : vingt places tiennent sur la largeur de l'écran ; leur moyenne est dans la bulle et dans « Forme ». */
+.last {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.title,
+.avg {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+  white-space: nowrap;
+}
+
+.places {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: var(--border-thick);
+}
+
+.places span[data-tone] {
+  width: 100%;
+  border-radius: calc(var(--radius-xs) - var(--border-hairline));
+  font-size: var(--type-small-size);
+}
+
+@media (min-width: 1000px) {
+  .last {
+    gap: var(--space-3);
+  }
+
+  .title,
+  .avg {
+    position: static;
+    clip-path: none;
+    flex: none;
+    width: auto;
+    height: auto;
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  .avg {
+    color: var(--ink);
+  }
+
+  .places {
+    display: flex;
+    flex: none;
+    gap: calc(3 * var(--border-hairline));
+  }
+
+  .places span[data-tone] {
+    width: var(--tile-sm);
+    border-radius: var(--radius-xs);
+  }
+}

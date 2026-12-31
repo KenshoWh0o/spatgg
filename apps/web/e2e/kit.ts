@@ -11,7 +11,14 @@ export const PAGES = [
   '/meta/jax-bodyguard',
   '/meta?c=TearOfTheGoddess,BFSword&e=Hitmaker19_Emblem',
   '/players',
-  ...(onFakePlayers ? [PLAYER.path, '/players/compare?a=Papier%20Carbone%23EUW&b=%C3%89lodie%20du%2013%23EUW'] : []),
+  ...(onFakePlayers
+    ? [
+        PLAYER.path,
+        `${PLAYER.path}/EUW1_9000000008`,
+        '/players/euw/Personne%20Ici-EUW',
+        '/players/compare?a=Papier%20Carbone%23EUW&b=%C3%89lodie%20du%2013%23EUW',
+      ]
+    : []),
   '/stats',
   '/stats/items',
   '/stats/traits',
@@ -30,15 +37,18 @@ export const PAGES = [
   '/about',
 ];
 
-/** Tout test échoue si la page écrit une erreur ou parle à un autre hôte que le site. */
-export const test = base.extend<{ quiet: void }>({
+/**
+ * Tout test échoue si la page écrit une erreur ou parle à un autre hôte que le site. `expected` : l'erreur que le test
+ * provoque. Par défaut, celle que le navigateur écrit lui-même quand une adresse inconnue répond 404.
+ */
+export const test = base.extend<{ expected: RegExp; quiet: void }>({
+  expected: [/status of 404/, { option: true }],
   quiet: [
-    async ({ context, baseURL }, use) => {
+    async ({ context, baseURL, expected }, use) => {
       const problems: string[] = [];
       const host = new URL(baseURL!).host;
       context.on('console', (message) => {
-        // Le navigateur écrit lui-même qu'une adresse inconnue répond 404 : c'est voulu.
-        if (message.type() === 'error' && !/status of 404/.test(message.text())) problems.push(message.text());
+        if (message.type() === 'error' && !expected.test(message.text())) problems.push(message.text());
       });
       context.on('weberror', (error) => problems.push(String(error.error())));
       context.on('request', (request) => {

@@ -2,14 +2,18 @@ import { cache, Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { SheetBar } from '@/components/comp/SheetBar';
+import { SheetHero } from '@/components/comp/SheetHero';
 import { Icon } from '@/components/icons/Icon';
 import { MatchDetail } from '@/components/players/MatchDetail';
+import { EmptyStage } from '@/components/stage/EmptyStage';
 import { PlaceTile } from '@/components/stage/PlaceTile';
 import controls from '@/components/ui/controls.module.css';
-import { Link } from '@/i18n/navigation';
 import { parsePlayerSlug, playerHref, REGION } from '@/lib/players/address';
 import { matchView } from '@/lib/players/match';
+import { leadUnits } from '@/lib/players/series';
 import { db } from '@/lib/players/server';
+import { artView } from '@/lib/views';
 import styles from './page.module.css';
 
 type Props = PageProps<'/[locale]/players/[region]/[slug]/[match]'>;
@@ -28,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Une partie, à l'adresse d'un joueur : la même vue que dans son profil, sur sa propre page pour être partagée. */
 export default function Page(props: Props) {
   return (
-    <Suspense fallback={<div className={styles.match} aria-busy="true" />}>
+    <Suspense fallback={<div className={styles.sheet} data-sheet="" aria-busy="true" />}>
       <Match {...props} />
     </Suspense>
   );
@@ -43,17 +47,10 @@ async function Match({ params }: Props) {
   const tu = await getTranslations('ui');
   const format = await getFormatter();
   const answer = await readLobby(match);
-  const back = (
-    <Link href={playerHref(who)} className={styles.back}>
-      <Icon name="back" small />
-      {t('back', { name: who.name })}
-    </Link>
-  );
+  const back = { href: playerHref(who), before: t('backBefore'), to: who.name };
   if (!answer.ok || !answer.data) {
     return (
-      <div className={styles.match}>
-        {back}
-        <h1>{answer.ok ? t('unknownTitle') : tp('baseDown')}</h1>
+      <EmptyStage title={answer.ok ? t('unknownTitle') : tp('baseDown')} back={back}>
         {answer.ok ? null : (
           <>
             <p>{tp('baseDownText')}</p>
@@ -63,27 +60,34 @@ async function Match({ params }: Props) {
             </a>
           </>
         )}
-      </div>
+      </EmptyStage>
     );
   }
-  const view = matchView(answer.data, who, await getLocale());
+  const locale = await getLocale();
+  const view = matchView(answer.data, who, locale);
   const mine = view.lines.find((line) => line.mine);
-  const comp = mine?.comp ? `${mine.comp.lead} ${mine.comp.trait ?? ''}`.trim() : tp('noComp');
+  const comp = mine?.comp;
+  const name = !mine ? t('noPlayer') : comp ? `${comp.lead} ${comp.trait ?? ''}`.trim() : tp('noComp');
+  // Le visage : le carry de la compo, sinon l'unité la mieux équipée du plateau.
+  const [first] = mine ? leadUnits(mine.units, 1) : [];
+  const face = comp?.carry.id ?? mine?.units[first]?.unit.id;
   return (
-    <article className={styles.match}>
-      {back}
-      <header className={styles.head}>
-        {mine ? <PlaceTile place={mine.place} size="lg" label={tu('place', { place: mine.place })} /> : null}
-        <div>
-          <h1>{mine ? t('title', { place: mine.place, comp }) : t('noPlayer')}</h1>
-          <p>
+    <article className={styles.sheet} data-sheet="">
+      <SheetBar name={name} back={back} />
+      <SheetHero
+        arts={face ? [artView(face)] : []}
+        back={back}
+        mark={mine ? <PlaceTile place={mine.place} size="lg" label={tu('place', { place: mine.place })} /> : null}
+        title={name}
+        sub={
+          <p className={styles.when}>
             {t('when', {
               date: format.dateTime(new Date(view.at), { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }),
               minutes: Math.round(view.seconds / 60),
             })}
           </p>
-        </div>
-      </header>
+        }
+      />
       <MatchDetail view={view} level={2} />
     </article>
   );

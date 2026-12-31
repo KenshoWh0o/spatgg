@@ -94,9 +94,15 @@ export const crossedTexts = (page: Page) =>
     return [...crossed];
   });
 
-/** Part de l'écran en couleurs vives : saturation de plus de 45 %, clarté de plus de 35 %. */
-export async function vivid(page: Page): Promise<number> {
-  const { data } = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+/**
+ * Part de l'écran en couleurs vives : saturation de plus de 45 %, clarté de plus de 35 %. `art: false` : sans la grande
+ * illustration, dont la couleur ne dépend que du champion (de 3 à 12 % de l'écran d'un téléphone).
+ */
+export async function vivid(page: Page, { art = true } = {}): Promise<number> {
+  const { data } = await sharp(await page.screenshot({ style: art ? undefined : '[data-stage-art] { visibility: hidden !important }' }))
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
   let count = 0;
   for (let i = 0; i < data.length; i += 3) {
     const most = Math.max(data[i], data[i + 1], data[i + 2]);

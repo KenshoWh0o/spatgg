@@ -1,6 +1,6 @@
 import { devices } from '@playwright/test';
 import { comps } from '@spatgg/stats/stats.json';
-import { expect, open, test } from './kit';
+import { expect, onFakePlayers, open, PLAYER, test } from './kit';
 import { bottoms, cutTexts, onScreen, textSizes, vivid } from './measure';
 
 /**
@@ -9,8 +9,8 @@ import { bottoms, cutTexts, onScreen, textSizes, vivid } from './measure';
  */
 const { defaultBrowserType: _browser, ...phone } = devices['iPhone 13'];
 const SCREENS = [
-  { name: 'ordinateur', use: { viewport: { width: 1440, height: 900 } }, sizes: 4, first: 200, rows: 14, colour: 0.1, board: 220, end: 900 },
-  { name: 'téléphone', use: { ...phone, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, sizes: 6, first: 200, rows: 6, colour: 0.14, board: 370, end: 620 },
+  { name: 'ordinateur', use: { viewport: { width: 1440, height: 900 } }, sizes: 4, first: 200, rows: 14, colour: 0.1, board: 220, end: 900, game: 300, line: 48 },
+  { name: 'téléphone', use: { ...phone, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, sizes: 6, first: 200, rows: 6, colour: 0.14, board: 370, end: 620, game: 400, line: 52 },
 ];
 
 for (const screen of SCREENS) {
@@ -64,6 +64,31 @@ for (const screen of SCREENS) {
       await page.evaluate(() => document.querySelectorAll('details').forEach((el) => (el.open = true)));
       const sizes = await textSizes(page);
       expect(sizes.length, sizes.join(', ')).toBeLessThanOrEqual(screen.sizes);
+    });
+
+    test('profil : la première partie est haut dans l’écran, et une partie tient sur une ligne', async ({ page }) => {
+      test.skip(!onFakePlayers, 'joueur inventé de la base locale');
+      await open(page, PLAYER.path);
+      expect((await onScreen(page, '[data-game]')).top).toBeLessThanOrEqual(screen.game);
+      const heights = await page.locator('[data-game]').evaluateAll((rows) => rows.map((row) => Math.round(row.getBoundingClientRect().height)).sort((a, b) => a - b));
+      expect(heights).toHaveLength(20);
+      // Au téléphone, un nom de compo trop long passe sur deux lignes au lieu d'être raccourci.
+      expect(heights[0]).toBe(screen.line);
+      expect(heights[14], heights.join(', ')).toBe(screen.line);
+      // Le champion du joueur décide de l'image : c'est l'interface qu'on mesure.
+      expect(await vivid(page, { art: false })).toBeLessThanOrEqual(0.08);
+    });
+
+    test('profil : peu de tailles de texte, dans chacune de ses parties', async ({ page }) => {
+      test.skip(!onFakePlayers, 'joueur inventé de la base locale');
+      await open(page, PLAYER.path);
+      const seen = new Set(await textSizes(page));
+      for (const part of await page.getByRole('group', { name: 'Sections du profil' }).getByRole('button').all()) {
+        await part.click();
+        await page.evaluate(() => document.querySelectorAll('details').forEach((el) => (el.open = true)));
+        for (const size of await textSizes(page)) seen.add(size);
+      }
+      expect(seen.size, [...seen].join(', ')).toBeLessThanOrEqual(screen.sizes);
     });
   });
 }

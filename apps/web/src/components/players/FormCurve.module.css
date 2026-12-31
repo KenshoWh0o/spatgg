@@ -1,0 +1,97 @@
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* La phrase change quand on parcourt la courbe : deux lignes au plus, et rien ne bouge en dessous. */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: calc(2 * var(--type-body-line));
+}
+
+.head p {
+  min-width: 0;
+  color: var(--ink-muted);
+}
+
+.spans {
+  flex: none;
+}
+
+.plot {
+  position: relative;
+  height: calc(26 * var(--space-1));
+  margin-block-start: var(--space-2);
+  padding-inline-start: var(--space-5);
+}
+
+.mark {
+  position: absolute;
+  inset-inline: 0;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  line-height: 0;
+}
+
+.mark::after {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--space-5) 0;
+  border-block-start: var(--border-hairline) solid var(--line);
+  content: '';
+}
+
+.area {
+  position: relative;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.area svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+.area polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--border-thick);
+  vector-effect: non-scaling-stroke;
+}
+
+.middle {
+  position: absolute;
+  inset-inline: 0;
+  border-block-start: var(--border-hairline) dashed var(--ink-subtle);
+}
+
+.cross {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: var(--border-hairline) solid var(--line-field);
+}
+
+.point {
+  position: absolute;
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+  border: var(--border-thick) solid var(--surface-base);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  translate: -50% -50%;
+}
+
+.foot {
+  margin-block-start: var(--space-2);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}

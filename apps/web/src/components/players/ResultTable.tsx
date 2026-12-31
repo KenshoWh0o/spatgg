@@ -2,13 +2,9 @@ import type { ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { numbers } from '@/lib/format';
-import { averageTier } from '@/lib/perf';
 import styles from './ResultTable.module.css';
 
 export type ResultRow = { id: string; href: string; picture: ReactNode; name: ReactNode; n: number; avg: number; everyone: number | null };
-
-/** Assez de parties pour teinter une moyenne : en dessous, le chiffre reste neutre. */
-const ENOUGH = 5;
 
 function Rows({ rows }: { rows: ResultRow[] }) {
   const n = numbers(useLocale());
@@ -16,14 +12,12 @@ function Rows({ rows }: { rows: ResultRow[] }) {
     <tr key={row.id}>
       <th scope="row">
         <Link href={row.href} prefetch={false}>
-          {row.picture}
-          <span className={styles.name}>{row.name}</span>
+          <span className={styles.picture}>{row.picture}</span>
+          <span>{row.name}</span>
         </Link>
       </th>
       <td>{n.count(row.n)}</td>
-      <td>
-        <strong data-tier={row.n >= ENOUGH ? averageTier(row.avg) : undefined}>{n.place(row.avg)}</strong>
-      </td>
+      <td className={styles.mine}>{n.place(row.avg)}</td>
       <td className={styles.everyone}>{row.everyone === null ? null : n.place(row.everyone)}</td>
     </tr>
   ));
@@ -48,10 +42,16 @@ export function ResultTable({
   const rest = rows.slice(first, max);
   const head = (
     <tr>
-      <th scope="col">{t(kind)}</th>
+      <th scope="col">
+        <span className="sr-only">{t(kind)}</span>
+      </th>
       <th scope="col">{t('games')}</th>
-      <th scope="col">{t('mine')}</th>
-      <th scope="col">{t('everyone')}</th>
+      <th scope="col" data-tip={`text:${t('mineHint')}`}>
+        {t('mine')}
+      </th>
+      <th scope="col" data-tip={`text:${t('everyoneHint')}`}>
+        {t('everyone')}
+      </th>
     </tr>
   );
   return (

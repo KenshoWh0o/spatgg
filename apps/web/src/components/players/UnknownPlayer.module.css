@@ -1,74 +1,76 @@
 .part {
   display: grid;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-.part h2 {
-  font: var(--type-title-s);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2-5);
+  width: 100%;
+  margin-block-start: var(--space-3);
 }
 
 .ask {
   display: grid;
   justify-items: start;
-  gap: var(--space-4);
-  font: var(--type-lead);
+  gap: var(--space-3);
 }
 
-/* Trois LED qui clignotent pendant la demande. */
-.ask[data-asking] p::before {
-  display: inline-block;
-  width: calc(3 * var(--led-pitch));
-  height: var(--led-pitch);
-  margin-inline-end: var(--space-3);
-  background: radial-gradient(circle at center, var(--light-cyan) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline)));
-  background-size: var(--led-pitch) var(--led-pitch);
-  animation: blink 900ms steps(2) infinite;
-  content: '';
+.ask p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-muted);
+}
+
+.turn {
+  display: grid;
+  flex: none;
+  animation: turn 900ms linear infinite;
 }
 
 .similar li + li {
-  border-block-start: var(--border-hairline) solid var(--line-soft);
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
 .similar li a {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
-  min-height: var(--control-height);
+  min-height: calc(12 * var(--space-1));
+  padding-block: var(--space-1-5);
   color: var(--ink);
   text-decoration: none;
 }
 
 .similar li a:hover {
-  color: var(--light-cyan);
+  color: var(--accent);
 }
 
-.similar li strong {
-  overflow: hidden;
+.who {
   min-width: 0;
-  font: var(--type-strong);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.similar li strong span,
+.who strong {
+  display: block;
+  font: var(--type-strong);
+  overflow-wrap: anywhere;
+}
+
+.who strong span,
 .games {
   color: var(--ink-subtle);
 }
 
 .games {
-  flex: 1;
-  font: var(--type-label);
+  font: var(--type-small);
 }
 
 .places {
   display: flex;
-  gap: var(--border-thick);
+  flex: none;
+  gap: var(--space-0-5);
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0.25;
+@keyframes turn {
+  to {
+    rotate: 360deg;
   }
 }

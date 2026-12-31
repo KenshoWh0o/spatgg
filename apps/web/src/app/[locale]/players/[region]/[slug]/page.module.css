@@ -1,87 +1,48 @@
-.profile {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-8);
-  padding-block-end: var(--space-9);
-}
-
-.hero {
-  display: grid;
-  gap: var(--space-5);
-}
-
-.scene {
-  --fade-side: 100%;
-  --sharp-side: 80%;
-  --fade-base: 12%;
+/*
+ * L'illustration passe derrière la fiche, jamais derrière le fond du site. Les blocs s'arrangent selon la largeur de la
+ * fiche, pas celle de l'écran. Au téléphone, l'image est un peu plus basse que sur une compo : les parties montent.
+ */
+.sheet {
+  --hero-high: calc(50 * var(--space-1));
 
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--space-9);
-  min-height: var(--hero-height-small);
-  /* La scène va jusqu'au bord droit de l'écran, le texte reste dans la page. */
-  margin-inline: calc(-1 * var(--gutter)) calc(50% - 50vw);
-  padding: var(--space-4) calc(50vw - 50%) 0 var(--gutter);
   isolation: isolate;
+  container: fiche / inline-size;
 }
 
-.art {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-}
-
-.back {
-  display: inline-flex;
-  align-items: center;
-  align-self: start;
-  gap: var(--space-1);
-  min-height: var(--touch-target);
-  margin-block-end: auto;
-  padding-inline: var(--space-2) var(--space-4);
-  border-radius: var(--radius-pill);
-  background: var(--surface-veil);
-  color: var(--ink);
-  font: var(--type-label);
-  text-decoration: none;
-}
-
-.heading {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-3);
-  min-width: 0;
+.wide {
+  display: none;
 }
 
 .name {
-  max-width: 100%;
-  font: var(--type-title-xl);
-  letter-spacing: var(--type-title-xl-tracking);
-  text-shadow: var(--shadow-text);
   overflow-wrap: anywhere;
 }
 
 .name span {
-  margin-inline-start: var(--space-3);
+  margin-inline-start: var(--space-1-5);
   color: var(--ink-muted);
-  font: var(--type-title-m);
-  letter-spacing: normal;
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
 }
 
-/* Le rang : une plaque au bord coloré, dans la couleur du rang. */
+/* Le rang porte sa couleur dans une petite case du plateau, jamais dans le texte. */
 .rank {
   --rank: var(--rank-iron);
 
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-3);
-  padding: var(--space-1) var(--space-3);
-  border-inline-start: var(--space-1) solid var(--rank);
-  border-radius: var(--radius-xs);
-  background: var(--surface-veil);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  color: var(--ink);
+  font: var(--type-strong);
+}
+
+.rank::before {
+  flex: none;
+  width: calc(3 * var(--space-1));
+  aspect-ratio: 0.866;
+  background: var(--rank);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  content: '';
 }
 
 .rank[data-rank='bronze'] {
@@ -120,276 +81,303 @@
   --rank: var(--rank-challenger);
 }
 
-.rank strong {
-  font: var(--type-title-s);
+.figures {
+  margin-block-start: var(--space-3);
 }
 
-.rank span {
-  color: var(--ink-muted);
-  font: var(--type-label);
+.recent {
+  margin-block-start: var(--space-2-5);
 }
 
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-2);
+.sheet .recent + [role='group'] {
+  margin-block-start: var(--space-2-5);
 }
 
-.badges li {
+.parts {
+  margin-block-start: var(--space-1);
+}
+
+/* Le mot « Parties » est déjà dans l'onglet ouvert : le titre reste pour les lecteurs d'écran. */
+.head {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+}
+
+.head p {
+  display: none;
+}
+
+.day {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--surface-panel);
-  font: var(--type-strong);
-}
-
-.badges span {
-  color: var(--ink-muted);
-  font: var(--type-label);
-}
-
-.badges i {
-  font-style: normal;
-}
-
-.summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-5) var(--space-6);
-}
-
-.figures {
-  flex: 0 1 auto;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-/* Téléphone : l'action principale sur toute la largeur, le chiffre seul dans les badges (la phrase reste lue à voix haute). */
-@media (max-width: 639px) {
-  .actions,
-  .actions > a,
-  .actions > button {
-    flex: 1 1 auto;
-  }
-
-  .actions > :first-child > button {
-    flex: 1 1 100%;
-  }
-
-  .badges i {
-    position: absolute;
-    overflow: hidden;
-    width: var(--border-hairline);
-    height: var(--border-hairline);
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
-/* Les deux écrans : la répartition des places, puis le mur des parties. */
-.screens {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-7);
-}
-
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-9) var(--space-8);
-}
-
-.side {
-  display: grid;
-  align-content: start;
-  gap: var(--space-9);
-  min-width: 0;
-}
-
-.section {
-  display: grid;
-  align-content: start;
-  gap: var(--space-4);
-  min-width: 0;
-  scroll-margin-top: var(--touch-target);
-}
-
-.section h2 {
-  font: var(--type-title-m);
-}
-
-.quiet {
-  max-width: var(--reading-max);
-  color: var(--ink-subtle);
-  font: var(--type-label);
-}
-
-.note {
-  max-width: var(--reading-max);
+  gap: 0 var(--space-4);
+  padding-block: var(--space-1);
   color: var(--ink-subtle);
   font: var(--type-small);
 }
 
-.tabs {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.tabs > [role='tablist'] {
-  justify-self: start;
-}
-
-.records {
-  display: grid;
-}
-
-.records div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  min-height: var(--touch-target);
-  border-block-start: var(--border-hairline) solid var(--line-soft);
-}
-
-.records div:first-child {
-  border-block-start: 0;
-}
-
-.records dt {
+.day h3 {
   color: var(--ink-muted);
+  font: var(--type-label);
 }
 
-.records a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  color: var(--ink);
-  font: var(--type-figure-m);
-  text-decoration-color: var(--line);
-}
-
-.records a:hover {
-  color: var(--light-cyan);
-}
-
-/* Parties, groupées par séance. */
-.session {
-  display: grid;
-  gap: var(--space-2);
+.day h3::first-letter {
+  text-transform: uppercase;
 }
 
 .session + .session {
   margin-block-start: var(--space-4);
 }
 
-.session header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 var(--space-4);
-}
-
-.session h3 {
-  font: var(--type-title-s);
-}
-
-.session h3::first-letter {
-  text-transform: uppercase;
-}
-
-.session header p {
-  color: var(--ink-muted);
-  font: var(--type-label);
-}
-
-.session ol {
-  display: grid;
-  gap: var(--space-2);
-}
-
 .game {
   min-width: 0;
 }
 
-.game > a,
-.game > span {
-  display: block;
+.comp {
   color: var(--ink);
-  font: var(--type-strong);
+  font: var(--type-num);
   text-decoration: none;
 }
 
-.game > a:hover {
-  color: var(--light-cyan);
-}
-
-.game a span {
-  color: var(--ink-muted);
+.comp:not(.wide) {
+  display: block;
 }
 
 .game p {
   color: var(--ink-subtle);
-  font: var(--type-label);
+  font: var(--type-small);
 }
 
-.more {
-  justify-self: start;
+.next {
+  width: 100%;
+  margin-block-start: var(--space-3);
 }
 
-/* La base ne répond pas. */
+.quiet {
+  color: var(--ink-muted);
+}
+
+.known {
+  margin-block-start: var(--space-3);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.section {
+  min-width: 0;
+  margin-block-start: var(--space-7);
+}
+
+.section > h2 {
+  margin-block-end: var(--space-2-5);
+}
+
+[data-part] > .section:first-child {
+  margin-block-start: var(--space-4);
+}
+
+.badges {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-end: var(--space-4);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.badges strong {
+  color: var(--ink);
+  font: var(--type-strong);
+}
+
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  margin-block-end: var(--space-2-5);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.records > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--row-height);
+}
+
+.records > div + div {
+  border-block-start: var(--border-hairline) solid var(--line);
+}
+
+.records dt {
+  color: var(--ink-muted);
+}
+
+.records dd {
+  margin: 0;
+}
+
+.records a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-6);
+  color: var(--ink);
+  font: var(--type-num);
+  text-decoration: none;
+}
+
+.records a:hover {
+  color: var(--accent);
+}
+
+/* En attendant la base : la place du haut de page, des chiffres et des premières lignes. */
+.shape {
+  margin-block-start: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--surface-panel);
+}
+
+.shape:first-child {
+  height: var(--hero-high);
+  margin: 0;
+  background: none;
+}
+
+.shape:nth-child(2) {
+  height: calc(16 * var(--space-1));
+}
+
+.shape:nth-child(3) {
+  height: 60vh;
+}
+
 @media (min-width: 1000px) {
-  .scene {
-    --fade-side: 74%;
-    --sharp-side: 40%;
-    --fade-base: 0%;
-
-    min-height: var(--hero-height);
-    /* Place des badges, posés sur le bas de la scène. */
-    padding-block-end: calc(var(--space-9) + var(--space-4));
+  .wide {
+    display: revert;
   }
 
-  .badges {
-    position: relative;
-    margin-block: calc(-1 * (var(--space-9) + var(--space-5))) var(--space-3);
-  }
-
-  .badges li {
-    background: var(--surface-veil);
-  }
-
-  .screens {
-    grid-template-columns: calc(var(--list-width) * 0.84) minmax(0, 1fr);
-    gap: var(--space-8);
-  }
-
-  /* Les parties viennent d'abord dans la page ; ici elles prennent la colonne large, à droite. */
-  .columns {
-    grid-template-columns: calc(var(--list-width) * 0.84) minmax(0, 1fr);
-  }
-
-  .columns > :first-child {
-    grid-row: 1;
-    grid-column: 2;
-  }
-
-  .side {
-    grid-row: 1;
-    grid-column: 1;
-  }
-
-  .profile .jump {
+  .sheet .phone {
     display: none;
+  }
+
+  .figures {
+    margin: 0;
+  }
+
+  .recent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1-5);
+  }
+
+  .tags li {
+    display: grid;
+    place-items: center;
+    height: var(--tile-sm);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-xs);
+    background: var(--surface-raised);
+    color: var(--ink-muted);
+    font: var(--type-small);
+    white-space: nowrap;
+  }
+
+  /* Les parties à gauche ; à droite les compos, puis le style ; dessous, sur toute la largeur, le reste. */
+  .parts {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(80 * var(--space-1)));
+    column-gap: calc(10 * var(--space-1));
+    margin-block-start: var(--space-5);
+  }
+
+  .parts > :first-child {
+    grid-row: 1 / span 2;
+    container: parties / inline-size;
+  }
+
+  .parts > :nth-child(n + 4) {
+    grid-column: 1 / -1;
+  }
+
+  .head {
+    position: static;
+    clip-path: none;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    width: auto;
+    height: auto;
+  }
+
+  .head p {
+    display: block;
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  .comp {
+    font: var(--type-name);
+    letter-spacing: var(--type-name-tracking);
+  }
+
+  .comp.wide:hover {
+    color: var(--accent);
+  }
+
+  .next {
+    width: auto;
+  }
+
+  .section {
+    margin-block-start: calc(9 * var(--space-1));
+  }
+
+  .parts > :nth-child(2) > .section:first-child {
+    margin-block-start: 0;
+  }
+
+  .past,
+  .elements {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(10 * var(--space-1));
+  }
+
+  .past > :first-child {
+    grid-column: span 2;
+  }
+
+  .shape:first-child {
+    height: calc(26 * var(--space-1));
+  }
+
+  .shape:nth-child(2) {
+    height: var(--tile-sm);
+    width: 60%;
+  }
+}
+
+@container fiche (min-width: 1176px) {
+  .parts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(105 * var(--space-1)));
+    column-gap: calc(13 * var(--space-1));
   }
 }

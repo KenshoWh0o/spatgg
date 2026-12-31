@@ -1,29 +1,22 @@
+/* Une ligne, jamais une carte : 48 px à la souris, 52 au doigt. Dépliée, elle se pose sur un panneau avec son détail. */
 .row {
+  --high: var(--row-height);
+
   min-width: 0;
-  border-radius: var(--radius-md);
-  background: var(--surface-panel);
+  min-height: var(--high);
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
 .line {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto var(--space-6);
   align-items: center;
-  gap: var(--space-2) var(--space-3);
-  padding: var(--space-3) var(--space-1) var(--space-3) var(--space-3);
-  border-radius: var(--radius-md);
+  column-gap: var(--space-2-5);
+  min-height: calc(var(--high) - var(--border-hairline));
   cursor: pointer;
 }
 
-.line:hover {
-  background: var(--surface-raised);
-}
-
-/* Téléphone : place, compo et bouton sur la première ligne, le plateau en dessous. */
-.line > :nth-child(3) {
-  grid-row: 2;
-  grid-column: 1 / -1;
-}
-
+/* Les traits : seulement là où la ligne leur laisse une colonne. */
 .line > :nth-child(4) {
   display: none;
 }
@@ -31,18 +24,19 @@
 .toggle {
   display: grid;
   place-items: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  border-radius: var(--radius-md);
+  align-self: stretch;
   color: var(--ink-subtle);
 }
 
-.line:hover .toggle {
-  color: var(--light-cyan);
+.toggle svg {
+  transition: rotate 160ms;
 }
 
-.toggle svg {
-  transition: rotate 200ms;
+.row[data-open] {
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--surface-panel);
 }
 
 .row[data-open] .toggle svg {
@@ -51,9 +45,9 @@
 
 .panel {
   display: grid;
-  gap: var(--space-5);
-  padding: var(--space-4) var(--space-3) var(--space-3);
-  border-block-start: var(--border-hairline) solid var(--line);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-2) var(--space-3);
 }
 
 .panel[hidden] {
@@ -64,37 +58,67 @@
   color: var(--ink-muted);
 }
 
+.panel > .when {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.panel > .when {
+  margin-block-end: calc(-1 * var(--space-2));
+}
+
+.when::first-letter {
+  text-transform: uppercase;
+}
+
 .full {
   display: inline-flex;
   align-items: center;
   justify-self: start;
-  min-height: var(--touch-target);
+  min-height: var(--control-small);
+  color: var(--link);
   font: var(--type-strong);
+  text-decoration: none;
 }
 
-@media (min-width: 720px) {
+.full:hover {
+  color: var(--accent-hover);
+}
+
+@media (min-width: 1000px) {
+  .row {
+    --high: calc(12 * var(--space-1));
+  }
+
+  /* Les plateaux partent tous du même endroit : la colonne tient dix unités. */
   .line {
-    grid-template-columns: auto calc(var(--list-width) * 0.44) minmax(0, 1fr) auto;
-    gap: var(--space-2) var(--space-4);
+    grid-template-columns: auto minmax(0, 1fr) calc(76 * var(--space-1)) var(--space-7);
+    column-gap: var(--space-3);
+    margin-inline: calc(-1 * var(--space-2));
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-md);
   }
 
-  .line > :nth-child(3) {
-    grid-row: auto;
-    grid-column: auto;
+  .line:hover {
+    background: var(--surface-panel);
   }
 
-  .panel {
-    padding: var(--space-5) var(--space-4) var(--space-4);
+  .line:hover .toggle {
+    color: var(--accent);
+  }
+
+  .row[data-open] {
+    margin-inline: calc(-1 * var(--space-3));
+    padding-inline: var(--space-3);
   }
 }
 
-@media (min-width: 1400px) {
+@container parties (min-width: 720px) {
   .line {
-    grid-template-columns: auto calc(var(--list-width) * 0.44) minmax(0, 1fr) calc(var(--list-width) * 0.3) auto;
+    grid-template-columns: auto minmax(0, 1fr) calc(85 * var(--space-1)) calc(28 * var(--space-1)) var(--space-6);
   }
 
   .line > :nth-child(4) {
     display: flex;
-    justify-content: flex-end;
   }
 }

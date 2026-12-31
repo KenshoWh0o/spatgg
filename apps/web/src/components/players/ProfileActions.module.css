@@ -1,0 +1,48 @@
+/* Une seule des deux versions existe à la fois : l'appareil choisit. */
+.buttons {
+  display: none;
+}
+
+.knobs {
+  display: flex;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  width: auto;
+  padding-inline: var(--space-3) var(--space-3-5);
+  font: var(--type-key);
+}
+
+.pill[aria-disabled='true'] {
+  cursor: default;
+}
+
+.turn {
+  display: grid;
+}
+
+.turn[data-turning] {
+  animation: turn 900ms linear infinite;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (min-width: 1000px) {
+  .buttons {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .knobs {
+    display: none;
+  }
+}

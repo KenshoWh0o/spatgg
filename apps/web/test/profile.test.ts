@@ -6,7 +6,7 @@ import { matchView } from '@/lib/players/match';
 import { profileView } from '@/lib/players/profile';
 import { rankBands, rankScore } from '@/lib/players/rank';
 import { recordsOf } from '@/lib/players/records';
-import { roundLabel, rollingAverage, sessions } from '@/lib/players/series';
+import { leadUnits, roundLabel, rollingAverage, sessions } from '@/lib/players/series';
 import type { Lobby, PlayerProfile } from '@/lib/players/types';
 
 const matches = fakeMatches(60);
@@ -29,6 +29,23 @@ describe('manche de fin', () => {
     expect(roundLabel(5)).toBe('2-1');
     expect(roundLabel(11)).toBe('2-7');
     expect(roundLabel(37)).toBe('6-5');
+  });
+});
+
+describe('une partie sur une ligne de téléphone', () => {
+  const unit = (cost: number, stars: number, items: number) => ({ unit: { cost }, stars, items: Array(items).fill('objet') });
+  const shown = (board: ReturnType<typeof unit>[]) => [...leadUnits(board)].sort();
+
+  it('garde les trois unités les mieux équipées', () => {
+    expect(shown([unit(1, 2, 0), unit(2, 2, 3), unit(3, 3, 3), unit(4, 2, 1), unit(4, 2, 3), unit(5, 1, 0)])).toEqual([1, 2, 4]);
+  });
+
+  it('à équipement égal, les plus étoilées, puis les plus chères', () => {
+    expect(shown([unit(1, 3, 0), unit(2, 2, 0), unit(3, 1, 0), unit(4, 2, 0), unit(5, 1, 0)])).toEqual([0, 1, 3]);
+  });
+
+  it('montre en entier un plateau de trois unités ou moins', () => {
+    expect(shown([unit(1, 1, 0), unit(1, 1, 0)])).toEqual([0, 1]);
   });
 });
 
@@ -117,12 +134,20 @@ describe('fiche d’un joueur', () => {
 });
 
 describe('séances', () => {
+  const hour = 3_600_000;
+  const game = (at: number, place: number) => ({ at: at * hour, place, seconds: 1800 });
+  const day = (at: number) => `jour ${Math.floor(at / (24 * hour))}`;
+
   it('coupe quand cinq heures passent entre deux parties', () => {
-    const hour = 3_600_000;
-    const game = (at: number, place: number) => ({ at, place, seconds: 1800 });
-    const list = sessions([game(20 * hour, 2), game(19 * hour, 4), game(10 * hour, 8)]);
-    expect(list.map((s) => s.games.length)).toEqual([2, 1]);
+    const list = sessions([game(26, 2), game(23, 4), game(10, 8)], day);
+    // La partie de 23 h finit la soirée commencée la veille : elle reste avec celle de 2 h.
+    expect(list.map((s) => [s.day, s.games.length])).toEqual([['jour 1', 2], ['jour 0', 1]]);
     expect(list[0]).toMatchObject({ avg: 3, top4: 2 });
+  });
+
+  it('ne montre pas deux fois le même jour', () => {
+    const list = sessions([game(44, 1), game(26, 3), game(23, 5), game(9, 7)], day);
+    expect(list.map((s) => [s.day, s.games.length, s.avg])).toEqual([['jour 1', 3, 3], ['jour 0', 1, 7]]);
   });
 });
 

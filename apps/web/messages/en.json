@@ -514,46 +514,38 @@
       "streakWin": "{count} wins in a row",
       "streakTop4": "{count} top 4s in a row",
       "top4Machine": "Top 4 machine",
-      "top4MachineFact": "{share}<more> of games</more>",
+      "top4MachineFact": "{share} of games finished in the top four",
       "allOrNothing": "All or nothing",
-      "allOrNothingFact": "<more>1st or 8th </more>{share}<more> of the time</more>",
+      "allOrNothingFact": "1st or 8th {share} of the time",
       "main": "{unit} main",
-      "mainFact": "{share}<more> of games</more>",
+      "mainFact": "in {share} of games",
       "reroll": "Reroll specialist",
-      "rerollFact": "{share}<more> of games</more>",
+      "rerollFact": "a reroll comp in {share} of games",
       "late": "Goes level 9",
-      "lateFact": "<more>reached </more>{share}<more> of the time</more>",
+      "lateFact": "level 9 reached {share} of the time",
       "chameleon": "Chameleon",
-      "chameleonFact": "<more>almost never the same comp</more>",
+      "chameleonFact": "almost never the same comp",
       "loyal": "Loyal",
-      "loyalFact": "<more>the same comp </more>{share}<more> of the time</more>"
+      "loyalFact": "the same comp {share} of the time",
+      "streakFact": "the most recent games"
     },
     "sections": {
       "label": "Profile sections",
-      "form": "Form",
       "games": "Games",
-      "footprint": "Footprint",
       "comps": "Comps",
-      "elements": "Champions and items",
-      "rank": "Rank",
-      "records": "Records"
+      "style": "Style"
     },
-    "placesTitle": "Placements",
-    "formTitle": "Form",
     "form": {
       "span": "Average over",
       "ten": "10 games",
       "twenty": "20 games",
-      "now": "Average of the last {span} games: {avg}",
+      "now": "{avg} average",
       "soon": "The curve starts at {span} games: {left, plural, one {one more} other {# more}}.",
-      "at": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}, {comp}, {when}",
+      "at": "{avg} average on {when}: {place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}, {comp}",
       "noComp": "off-meta board",
-      "line": "Above the dashes: top 4",
-      "oldest": "Oldest",
-      "latest": "Latest game",
-      "list": "Placements from the oldest game to the latest: {places}."
+      "line": "Higher is better. Dashes: 4.5, the average of all players.",
+      "curve": "Average over {span} games, from the oldest to the latest: from {from} to {to}, {best} at best, {worst} at worst."
     },
-    "footprintTitle": "Playstyle footprint",
     "footprintText": "The last {n} games, compared with {players} Emerald+ players in our sample.",
     "footprintSoon": "Grades start at {min} games, so that luck is not judged. {count, plural, one {One known game} other {# known games}} so far.",
     "footprintNote": "A grade tells the rank among players, from F to S++. Variety and Reroll describe a style, not a level. With few games, a grade stays close to the middle.",
@@ -568,36 +560,29 @@
     "axisFacts": {
       "steady": "{value} top 4",
       "closing": "{value} of top 4s are wins",
-      "late": "level {level} and {count} 5-cost units per game",
+      "late": "level {level} and {count} 5-cost {n, plural, one {unit} other {units}} per game",
       "items": "{value} of the carriers' items fit the comp",
       "variety": "{comps, plural, one {# comp} other {# comps}} in {n} games",
-      "reroll": "{count} 3-star units per game"
+      "reroll": "{count} 3-star {n, plural, one {unit} other {units}} per game"
     },
     "axisNone": "no game that counts yet",
-    "axisShare": "more than {share} of players",
-    "compsTitle": "Comps played",
-    "elementsTitle": "Champions, items and traits",
-    "elements": {
-      "units": "Champions",
-      "items": "Items",
-      "traits": "Traits"
-    },
+    "axisShare": "More than {share} of the Emerald+ players in our sample.",
     "table": {
       "comp": "Comp",
       "units": "Champion",
       "items": "Item",
       "traits": "Trait",
       "games": "Games",
-      "mine": "Avg place",
-      "everyone": "Everyone",
+      "mine": "Place",
+      "everyone": "All",
       "more": "{count, plural, one {Show the next one} other {Show the next #}}",
-      "moreUnits": "{count, plural, one {Show the next one} other {Show the next #}}"
+      "moreUnits": "{count, plural, one {Show the next one} other {Show the next #}}",
+      "everyoneHint": "Average place of every player in our sample.",
+      "mineHint": "Average place with it at the end of the game."
     },
-    "rankTitle": "Rank",
     "rankNone": "Riot only gives the current rank. The curve starts with the first update from Riot and grows with each one.",
     "rankOne": "Only one reading so far: the curve starts with the next one.",
     "rankCurve": "LP curve from {from} to {to}: from {start} to {end}.",
-    "recordsTitle": "Records",
     "records": {
       "top4": "Longest top 4 streak",
       "wins": "Longest win streak",
@@ -606,10 +591,9 @@
       "gold": "{gold} gold",
       "minutes": "{minutes} min"
     },
-    "gamesTitle": "Games",
     "session": "{count, plural, one {# game} other {# games}}, {avg} average",
-    "gameMeta": "{time}, level {level}, out at {round}",
-    "gameWon": "{time}, level {level}, won at {round}",
+    "gameMeta": "lvl {level}, out at {round}",
+    "gameWon": "lvl {level}, won at {round}",
     "noComp": "Off-meta board",
     "openGame": "See the game",
     "closeGame": "Close",
@@ -627,7 +611,30 @@
       "win": "wins",
       "games": "{count, plural, one {game} other {games}}",
       "plays": "Mostly plays {comps}"
-    }
+    },
+    "titles": {
+      "games": "Games",
+      "comps": "Comps",
+      "units": "Champions",
+      "items": "Items",
+      "traits": "Traits",
+      "style": "Playstyle",
+      "form": "Form",
+      "places": "Placements",
+      "rank": "Rank",
+      "records": "Records"
+    },
+    "last": {
+      "title": "{count, plural, one {Last game} other {Last #}}",
+      "list": "Placements in the last {count} games, latest first",
+      "avg": "average {avg}",
+      "tip": "Last {count} placements, the latest on the left. Average: {avg}."
+    },
+    "moreActions": "More",
+    "read": "Reading these numbers",
+    "noGames": "No known ranked game so far.",
+    "noComps": "None of these games looks like a comp in the catalogue.",
+    "backBefore": "Back to"
   },
   "unknownPlayer": {
     "title": "{name}#{tag} is not in our games yet",
@@ -642,8 +649,6 @@
     "badAddress": "The tag is missing: a profile address ends with Name-TAG."
   },
   "match": {
-    "back": "{name}'s profile",
-    "title": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}, {comp}",
     "reviewTitle": "What this game says",
     "reviewNote": "Averages over every game of the patch with the same comp. They place this game, they do not say why it was won or lost.",
     "noReview": "This board looks like no comp in the catalogue: nothing to compare it with.",
@@ -672,26 +677,32 @@
     "loading": "Loading the eight boards…",
     "failed": "The boards are not loading.",
     "noPlayer": "Ranked game",
-    "when": "{date}, {minutes} minutes of play",
+    "when": "{date}, {minutes} min",
     "description": "The eight boards of the game played by {name}#{tag}.",
     "open": "Open in the team planner",
-    "openBoard": "Open the {place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place board in the team planner"
+    "openBoard": "Open the {place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place board in the team planner",
+    "board": "The board",
+    "carrier": "Carrier",
+    "short": "lvl {level}, {round}",
+    "backBefore": "Profile of"
   },
   "playersPage": {
-    "title": "Find a player",
+    "title": "Players",
     "description": "Any ranked player's profile: games, comps, form and playstyle footprint.",
-    "known": "{players} players and {matches} ranked games in EU West, {span}. A name we do not have yet is requested from Riot when you open it.",
+    "known": "{players} players and {matches} ranked games in EU West, {span}",
     "topTitle": "Best averages",
     "topText": "At least {games} games in our sample: this is not the official ladder.",
     "top": {
       "rank": "Rank",
       "player": "Player",
       "games": "Games",
-      "avg": "Avg place",
+      "avg": "Place",
       "top4": "Top 4",
-      "wins": "Wins"
+      "wins": "Wins",
+      "line": "{games, plural, one {# game} other {# games}}, {wins} wins"
     },
-    "down": "The player database is not answering for now. You can type a Name#TAG: the profile will open as soon as it is back."
+    "down": "The player database is not answering for now. You can type a Name#TAG: the profile will open as soon as it is back.",
+    "hint": "A name we do not have yet is requested from Riot."
   },
   "compare": {
     "title": "Compare two players",
@@ -729,12 +740,14 @@
     },
     "better": "ahead",
     "footprints": "Their footprints",
-    "footprintsText": "Solid line: {a}. Dashes: {b}.",
+    "footprintsText": "Solid line: {a}. Dashed line: {b}.",
     "soon": "A footprint needs {min} known games.",
     "together": "Games together",
     "none": "They have not met in the games we know.",
-    "score": "{count, plural, one {One game together} other {# games together}}. {a} ahead {x, plural, one {once} other {# times}}, {b} {y, plural, one {once} other {# times}}.",
-    "more": "{count, plural, one {Show the next game} other {Show the next # games}}"
+    "score": "{count, plural, one {One game together} other {# games together}}: {a} ahead in {x}, {b} in {y}.",
+    "more": "{count, plural, one {Show the next game} other {Show the next # games}}",
+    "average": "average",
+    "short": "Who finishes ahead, and on what"
   },
   "statsPage": {
     "navLabel": "Stats sections",

@@ -5,8 +5,8 @@
  *   MATCHES_DIR=a,b pnpm players:dev       parties téléchargées par `stats:collect`
  *
  * Puis `SUPABASE_URL=http://localhost:3399 SUPABASE_PUBLISHABLE_KEY=cle-locale pnpm dev`.
- * Certains noms jouent un cas : « Cle Expiree », « Debit Atteint », « Riot En Panne », et une recherche qui commence
- * par « base en pause » répond comme un projet Supabase arrêté.
+ * Certains noms jouent un cas : « Cle Expiree », « Debit Atteint », « Riot En Panne », et une recherche ou un profil
+ * dont le nom commence par « base en pause » répond comme un projet Supabase arrêté.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -88,7 +88,7 @@ export async function startDevServer({
       }
       const name = url.pathname.replace('/rest/v1/rpc/', '');
       if (!(name in READ) && !(secret && name in WRITE)) return reply(401, { message: `permission denied for function ${name}` });
-      if (args.q?.toLowerCase().startsWith('base en pause')) return reply(503, { message: 'Project paused' });
+      if ((args.q ?? args.riot_name)?.toLowerCase().startsWith('base en pause')) return reply(503, { message: 'Project paused' });
       return reply(200, await call(name, args));
     } catch (error) {
       return reply(500, { message: String(error) });

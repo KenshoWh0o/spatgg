@@ -1,8 +1,3 @@
-.results {
-  display: grid;
-  min-width: 0;
-}
-
 .results table {
   width: 100%;
   border-collapse: collapse;
@@ -10,96 +5,77 @@
 }
 
 .results th[scope='col'] {
-  width: calc(var(--space-9) + var(--space-3));
-  padding-block-end: var(--space-1);
+  width: calc(14 * var(--space-1));
+  padding: 0 0 var(--space-1);
   color: var(--ink-subtle);
   font: var(--type-small);
   text-align: end;
-  vertical-align: bottom;
 }
 
 .results th[scope='col']:first-child {
   width: auto;
-  text-align: start;
-}
-
-.results td {
-  color: var(--ink-muted);
-  font: var(--type-figure-s);
-  text-align: end;
-}
-
-.results td strong {
-  color: var(--ink);
-  font: var(--type-figure-m);
-}
-
-.results td.everyone {
-  color: var(--ink-subtle);
 }
 
 .results tbody tr {
-  border-block-start: var(--border-hairline) solid var(--line-soft);
+  border-block-start: var(--border-hairline) solid var(--line);
+}
+
+.results td {
+  padding: 0;
+  color: var(--ink-muted);
+  text-align: end;
+}
+
+.results .mine {
+  color: var(--ink);
+  font: var(--type-num);
+}
+
+.results .everyone {
+  color: var(--ink-subtle);
 }
 
 .results tbody th {
+  padding: 0;
   font-weight: inherit;
   text-align: start;
 }
 
-.results tbody a {
+.results a {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: var(--touch-target);
+  gap: var(--space-2-5);
+  min-height: calc(var(--row-height) - var(--border-hairline));
   color: var(--ink);
   font: var(--type-strong);
   text-decoration: none;
 }
 
-.results tbody a:hover {
-  color: var(--light-cyan);
+.results a:hover {
+  color: var(--accent);
 }
 
-.name {
-  overflow: hidden;
-  min-width: 0;
-  text-overflow: ellipsis;
-}
-
-.name span {
-  color: var(--ink-muted);
-}
-
-.results strong[data-tier='S'] {
-  color: var(--text-s);
-}
-
-.results strong[data-tier='A'] {
-  color: var(--text-a);
-}
-
-.results strong[data-tier='B'] {
-  color: var(--text-b);
-}
-
-.results strong[data-tier='C'] {
-  color: var(--text-c);
-}
-
-.results strong[data-tier='D'] {
-  color: var(--text-d);
+/* Portrait, objet ou trait : l'image garde la même place, les noms s'alignent. */
+.picture {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--portrait-sm);
 }
 
 .results summary {
   display: flex;
   align-items: center;
-  min-height: var(--touch-target);
-  border-block-start: var(--border-hairline) solid var(--line-soft);
-  color: var(--light-cyan);
+  min-height: var(--row-height);
+  border-block-start: var(--border-hairline) solid var(--line);
+  color: var(--link);
   font: var(--type-label);
   cursor: pointer;
   list-style: none;
+}
+
+.results summary:hover {
+  color: var(--accent-hover);
 }
 
 .results summary::-webkit-details-marker {

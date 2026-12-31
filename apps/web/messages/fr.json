@@ -514,46 +514,38 @@
       "streakWin": "{count} victoires de suite",
       "streakTop4": "{count} top 4 de suite",
       "top4Machine": "Machine à top 4",
-      "top4MachineFact": "{share}<more> de ses parties</more>",
+      "top4MachineFact": "{share} de ses parties finies dans les quatre premiers",
       "allOrNothing": "Tout ou rien",
-      "allOrNothingFact": "<more>1re ou 8e place </more>{share}<more> du temps</more>",
+      "allOrNothingFact": "1re ou 8e place {share} du temps",
       "main": "Main {unit}",
-      "mainFact": "{share}<more> de ses parties</more>",
+      "mainFact": "sur {share} de ses parties",
       "reroll": "Spécialiste reroll",
-      "rerollFact": "{share}<more> de ses parties</more>",
+      "rerollFact": "une compo reroll dans {share} de ses parties",
       "late": "Vise le niveau 9",
-      "lateFact": "<more>atteint </more>{share}<more> du temps</more>",
+      "lateFact": "niveau 9 atteint {share} du temps",
       "chameleon": "Caméléon",
-      "chameleonFact": "<more>presque jamais la même compo</more>",
+      "chameleonFact": "presque jamais la même compo",
       "loyal": "Fidèle",
-      "loyalFact": "<more>la même compo </more>{share}<more> du temps</more>"
+      "loyalFact": "la même compo {share} du temps",
+      "streakFact": "ses parties les plus récentes"
     },
     "sections": {
       "label": "Sections du profil",
-      "form": "Forme",
       "games": "Parties",
-      "footprint": "Empreinte",
       "comps": "Compos",
-      "elements": "Champions et objets",
-      "rank": "Rang",
-      "records": "Records"
+      "style": "Style"
     },
-    "placesTitle": "Ses places",
-    "formTitle": "Sa forme",
     "form": {
       "span": "Moyenne sur",
       "ten": "10 parties",
       "twenty": "20 parties",
-      "now": "Moyenne de ses {span} dernières parties : {avg}",
+      "now": "{avg} de moyenne",
       "soon": "La courbe arrive à {span} parties : {left, plural, one {encore une} other {encore #}}.",
-      "at": "{place, plural, one {#re} other {#e}} place, {comp}, {when}",
+      "at": "{avg} de moyenne le {when} : {place, plural, one {#re} other {#e}} place, {comp}",
       "noComp": "compo hors catalogue",
-      "line": "Au-dessus du pointillé : top 4",
-      "oldest": "Plus ancienne",
-      "latest": "Dernière partie",
-      "list": "Places de la plus ancienne partie à la dernière : {places}."
+      "line": "Plus haut, c'est mieux. Le pointillé : 4,5, la moyenne de tous les joueurs.",
+      "curve": "Moyenne sur {span} parties, de la plus ancienne à la dernière : de {from} à {to}, au mieux {best}, au pire {worst}."
     },
-    "footprintTitle": "Son empreinte de jeu",
     "footprintText": "Ses {n} dernières parties, comparées à {players} joueurs Émeraude et plus de notre échantillon.",
     "footprintSoon": "Les notes arrivent à {min} parties, pour ne pas juger un coup de chance. {count, plural, one {Une partie connue} other {# parties connues}} pour l'instant.",
     "footprintNote": "Une note dit la place parmi les joueurs, de F à S++. Polyvalence et Reroll décrivent un style, pas un niveau. Avec peu de parties, une note reste proche du milieu.",
@@ -568,36 +560,29 @@
     "axisFacts": {
       "steady": "{value} de top 4",
       "closing": "{value} de ses top 4 sont des victoires",
-      "late": "niveau {level} et {count} unités à 5 PO par partie",
+      "late": "niveau {level} et {count} {n, plural, one {unité} other {unités}} à 5 PO par partie",
       "items": "{value} des objets de ses porteurs sont ceux de la compo",
       "variety": "{comps, plural, one {# compo} other {# compos}} en {n} parties",
-      "reroll": "{count} unités 3 étoiles par partie"
+      "reroll": "{count} {n, plural, one {unité} other {unités}} 3 étoiles par partie"
     },
     "axisNone": "pas encore de partie qui compte",
-    "axisShare": "plus que {share} des joueurs",
-    "compsTitle": "Ses compos",
-    "elementsTitle": "Ses champions, objets et traits",
-    "elements": {
-      "units": "Champions",
-      "items": "Objets",
-      "traits": "Traits"
-    },
+    "axisShare": "Plus que {share} des joueurs Émeraude et plus de notre échantillon.",
     "table": {
       "comp": "Compo",
       "units": "Champion",
       "items": "Objet",
       "traits": "Trait",
       "games": "Parties",
-      "mine": "Place moy.",
-      "everyone": "Tout le monde",
+      "mine": "Place",
+      "everyone": "Tous",
       "more": "{count, plural, one {Voir la suivante} other {Voir les # suivantes}}",
-      "moreUnits": "{count, plural, one {Voir le suivant} other {Voir les # suivants}}"
+      "moreUnits": "{count, plural, one {Voir le suivant} other {Voir les # suivants}}",
+      "everyoneHint": "Place moyenne de tous les joueurs de notre échantillon.",
+      "mineHint": "Sa place moyenne avec, à la fin de la partie."
     },
-    "rankTitle": "Son rang",
     "rankNone": "Riot ne donne que le rang du moment. La courbe commence à la première mise à jour depuis Riot et s'allonge à chaque suivante.",
     "rankOne": "Un seul relevé pour l'instant : la courbe commence au prochain.",
     "rankCurve": "Courbe de LP du {from} au {to} : de {start} à {end}.",
-    "recordsTitle": "Ses records",
     "records": {
       "top4": "Plus longue série de top 4",
       "wins": "Plus longue série de victoires",
@@ -606,10 +591,9 @@
       "gold": "{gold} PO",
       "minutes": "{minutes} min"
     },
-    "gamesTitle": "Ses parties",
     "session": "{count, plural, one {# partie} other {# parties}}, {avg} de moyenne",
-    "gameMeta": "{time}, niveau {level}, éliminé au {round}",
-    "gameWon": "{time}, niveau {level}, gagné au {round}",
+    "gameMeta": "niv. {level}, éliminé au {round}",
+    "gameWon": "niv. {level}, gagné au {round}",
     "noComp": "Compo hors catalogue",
     "openGame": "Voir la partie",
     "closeGame": "Refermer",
@@ -627,7 +611,30 @@
       "win": "victoires",
       "games": "{count, plural, one {partie} other {parties}}",
       "plays": "Joue surtout {comps}"
-    }
+    },
+    "titles": {
+      "games": "Parties",
+      "comps": "Compos",
+      "units": "Champions",
+      "items": "Objets",
+      "traits": "Traits",
+      "style": "Style de jeu",
+      "form": "Forme",
+      "places": "Places",
+      "rank": "Rang",
+      "records": "Records"
+    },
+    "last": {
+      "title": "{count, plural, one {Dernière partie} other {# dernières}}",
+      "list": "Places des {count} dernières parties, de la plus récente à la plus ancienne",
+      "avg": "moyenne {avg}",
+      "tip": "Ses {count} dernières places, la plus récente à gauche. Moyenne : {avg}."
+    },
+    "moreActions": "Plus",
+    "read": "Lire ces chiffres",
+    "noGames": "Aucune partie classée connue pour l'instant.",
+    "noComps": "Aucune de ses parties ne ressemble à une compo du catalogue.",
+    "backBefore": "Retour à la page"
   },
   "unknownPlayer": {
     "title": "{name}#{tag} n'est pas encore dans nos parties",
@@ -642,8 +649,6 @@
     "badAddress": "Il manque le tag : l'adresse d'un profil finit par Nom-TAG."
   },
   "match": {
-    "back": "Profil de {name}",
-    "title": "{place, plural, one {#re} other {#e}} place, {comp}",
     "reviewTitle": "Ce que dit cette partie",
     "reviewNote": "Des moyennes de toutes les parties du patch avec la même compo. Elles situent la partie, elles ne disent pas pourquoi elle a été gagnée ou perdue.",
     "noReview": "Ce plateau ne ressemble à aucune compo du catalogue : rien à lui comparer.",
@@ -672,26 +677,32 @@
     "loading": "Les huit plateaux arrivent…",
     "failed": "Les plateaux n'arrivent pas.",
     "noPlayer": "Partie classée",
-    "when": "{date}, {minutes} minutes de jeu",
+    "when": "{date}, {minutes} min",
     "description": "Les huit plateaux de la partie de {name}#{tag}.",
     "open": "Ouvrir dans le planificateur",
-    "openBoard": "Ouvrir le plateau de la {place, plural, one {#re} other {#e}} place dans le planificateur"
+    "openBoard": "Ouvrir le plateau de la {place, plural, one {#re} other {#e}} place dans le planificateur",
+    "board": "Son plateau",
+    "carrier": "Porteur",
+    "short": "niv. {level}, {round}",
+    "backBefore": "Profil de"
   },
   "playersPage": {
-    "title": "Cherche un joueur",
+    "title": "Joueurs",
     "description": "Le profil de n'importe quel joueur classé : parties, compos, forme et empreinte de jeu.",
-    "known": "{players} joueurs et {matches} parties classées en Europe de l'Ouest, {span}. Un nom qui n'y est pas encore est demandé à Riot quand tu l'ouvres.",
+    "known": "{players} joueurs et {matches} parties classées en Europe de l'Ouest, {span}",
     "topTitle": "Les meilleures moyennes",
     "topText": "Au moins {games} parties dans notre échantillon : ce n'est pas le classement officiel.",
     "top": {
       "rank": "Rang",
       "player": "Joueur",
       "games": "Parties",
-      "avg": "Place moy.",
+      "avg": "Place",
       "top4": "Top 4",
-      "wins": "Victoires"
+      "wins": "Victoires",
+      "line": "{games, plural, one {# partie} other {# parties}}, {wins} de victoires"
     },
-    "down": "La base des joueurs ne répond pas pour l'instant. Tu peux taper un Nom#TAG : son profil s'ouvrira dès qu'elle revient."
+    "down": "La base des joueurs ne répond pas pour l'instant. Tu peux taper un Nom#TAG : son profil s'ouvrira dès qu'elle revient.",
+    "hint": "Un nom qu'on n'a pas encore est demandé à Riot."
   },
   "compare": {
     "title": "Compare deux joueurs",
@@ -733,8 +744,10 @@
     "soon": "Une empreinte demande {min} parties connues.",
     "together": "Leurs parties ensemble",
     "none": "Ils ne se sont pas croisés dans les parties qu'on connaît.",
-    "score": "{count, plural, one {Une partie ensemble} other {# parties ensemble}}. {a} devant {x} fois, {b} {y} fois.",
-    "more": "{count, plural, one {Voir la partie suivante} other {Voir les # suivantes}}"
+    "score": "{count, plural, one {Une partie ensemble} other {# parties ensemble}}, {x} fois {a} devant et {y} fois {b}.",
+    "more": "{count, plural, one {Voir la partie suivante} other {Voir les # suivantes}}",
+    "average": "de moyenne",
+    "short": "Qui finit devant, et sur quoi"
   },
   "statsPage": {
     "navLabel": "Rubriques des statistiques",

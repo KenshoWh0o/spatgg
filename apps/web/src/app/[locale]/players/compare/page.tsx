@@ -1,14 +1,17 @@
-import { Suspense } from 'react';
+import { Suspense, type CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { Icon } from '@/components/icons/Icon';
 import { CompareForm } from '@/components/players/CompareForm';
+import { GradeMark } from '@/components/players/GradeMark';
 import { Hexagon } from '@/components/players/Hexagon';
+import { HeroImage } from '@/components/stage/HeroImage';
+import { Lit } from '@/components/stage/Lit';
 import { PlaceTile } from '@/components/stage/PlaceTile';
-import { StageArt } from '@/components/stage/StageArt';
+import { Note } from '@/components/ui/Note';
+import { PageHead } from '@/components/ui/PageHead';
 import { Link } from '@/i18n/navigation';
 import { numbers } from '@/lib/format';
-import { averageTier, gradeTone } from '@/lib/perf';
 import { parseEither, playerHref, type RiotId } from '@/lib/players/address';
 import { profileView, reference, type AxisView, type ProfileView } from '@/lib/players/profile';
 import { db } from '@/lib/players/server';
@@ -30,13 +33,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ComparePage(props: Props) {
   const t = await getTranslations('compare');
+  const tp = await getTranslations('player');
   return (
     <div className={styles.page}>
       <Link href="/players" className={styles.back}>
         <Icon name="back" small />
-        {(await getTranslations('player'))('back')}
+        {tp('back')}
       </Link>
-      <h1>{t('title')}</h1>
+      <PageHead title={t('title')} className={styles.head} />
       <Suspense fallback={<CompareForm a="" b="" main />}>
         <Compare searchParams={props.searchParams} />
       </Suspense>
@@ -134,31 +138,41 @@ async function Result({ views }: { views: [ProfileView, ProfileView] }) {
         axes,
       })),
   ];
+  const average = rows[0];
+  const level = average.values[0] === average.values[1];
   const games = together.games.map((g) => (
     <li key={g.id}>
       <Link href={`${playerHref(a)}/${g.id}`} prefetch={false}>
-        <PlaceTile place={g.a} size="md" label={`${a.name} : ${tu('place', { place: g.a })}`} />
+        <PlaceTile place={g.a} label={`${a.name} : ${tu('place', { place: g.a })}`} />
         <span>{format.dateTime(new Date(g.at), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</span>
-        <PlaceTile place={g.b} size="md" label={`${b.name} : ${tu('place', { place: g.b })}`} />
+        <PlaceTile place={g.b} label={`${b.name} : ${tu('place', { place: g.b })}`} />
       </Link>
     </li>
   ));
 
   return (
     <article className={styles.result}>
+      {/* Celui qui a la meilleure place moyenne est dans la lumière ; à égalité, les deux. */}
       <div className={styles.duel}>
         {views.map((view, i) => (
-          <section key={view.name + view.tag} className={styles.corner} data-side={i}>
-            {view.faces.length ? <StageArt arts={[artView(view.faces[0])]} className={styles.art} /> : null}
-            <h2>
-              <Link href={playerHref(view)} prefetch={false}>
-                {view.name}
-                <span>#{view.tag}</span>
-              </Link>
-            </h2>
-            <p>
-              <strong data-tier={averageTier(view.summary.avg!)}>{n.place(view.summary.avg!)}</strong> {tu('avg')}
-            </p>
+          <section key={view.name + view.tag} data-side={i} data-ahead={level || ahead(average, i as 0 | 1) || undefined}>
+            <Lit className={styles.art} aria-hidden="true">
+              {view.faces.slice(0, 1).map((id) => {
+                const { art, focus } = artView(id);
+                return <HeroImage key={id} src={art} size={512} priority style={{ '--fx': focus[0], '--fy': focus[1] } as CSSProperties} />;
+              })}
+            </Lit>
+            <div>
+              <h2>
+                <Link href={playerHref(view)} prefetch={false}>
+                  {view.name}
+                  <span>#{view.tag}</span>
+                </Link>
+              </h2>
+              <p>
+                <strong>{average.values[i]}</strong> {t('average')}
+              </p>
+            </div>
           </section>
         ))}
       </div>
@@ -167,8 +181,8 @@ async function Result({ views }: { views: [ProfileView, ProfileView] }) {
         <h2>{t('together')}</h2>
         {together.games.length ? (
           <>
-            <p>{t('score', { count: together.games.length, a: a.name, b: b.name, x: together.a, y: together.b })}</p>
-            <span className={styles.rope} style={{ ['--a' as string]: together.a / together.games.length }} aria-hidden="true" />
+            <p className={styles.quiet}>{t('score', { count: together.games.length, a: a.name, b: b.name, x: together.a, y: together.b })}</p>
+            <span className={styles.rope} style={{ '--a': together.a / together.games.length } as CSSProperties} aria-hidden="true" />
             <ol>{games.slice(0, FIRST)}</ol>
             {games.length > FIRST ? (
               <details>
@@ -182,61 +196,59 @@ async function Result({ views }: { views: [ProfileView, ProfileView] }) {
         )}
       </section>
 
-      <div className={styles.halves}>
-        <section>
-          <h2>{t('figures')}</h2>
-          <p className={styles.quiet}>{t('figuresText')}</p>
-          <table>
-            <thead className="sr-only">
-              <tr>
-                <th scope="col">{a.name}</th>
-                <td />
-                <th scope="col">{b.name}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((line) => {
-                const { key, unit, values, axes } = line;
-                const cell = (i: 0 | 1) => (
-                  <td data-better={ahead(line, i) || undefined}>
-                    <span className={styles.value}>
-                      {axes?.[i].grade ? (
-                        <span className={styles.grade} data-tone={gradeTone(axes[i].grade)}>
-                          {axes[i].grade}
-                        </span>
-                      ) : null}
-                      <b>{values[i]}</b>
-                      {ahead(line, i) ? <span className="sr-only"> ({t('better')})</span> : null}
-                    </span>
-                  </td>
-                );
-                return (
-                  <tr key={key}>
-                    {cell(0)}
-                    <th scope="row">
-                      {t(key)}
-                      {unit ? <span>{unit}</span> : null}
-                    </th>
-                    {cell(1)}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </section>
-        <section>
-          <h2>{t('footprints')}</h2>
-          {graded ? (
-            <>
-              <p className={styles.quiet}>{t('footprintsText', { a: a.name, b: b.name })}</p>
-              <Hexagon shapes={[a.footprint, b.footprint]} />
-              <p className={styles.note}>{tp('footprintNote')}</p>
-            </>
-          ) : (
-            <p className={styles.quiet}>{t('soon', { min: reference.minGames })}</p>
-          )}
-        </section>
-      </div>
+      <section className={styles.figures}>
+        <h2>{t('figures')}</h2>
+        <table>
+          <thead className="sr-only">
+            <tr>
+              <th scope="col">{a.name}</th>
+              <td />
+              <th scope="col">{b.name}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((line) => {
+              const { key, unit, values, axes } = line;
+              const cell = (i: 0 | 1) => (
+                <td data-better={ahead(line, i) || undefined}>
+                  <span className={styles.value}>
+                    {axes?.[i].grade ? <GradeMark grade={axes[i].grade} /> : null}
+                    <b>{values[i]}</b>
+                    {ahead(line, i) ? <span className="sr-only"> ({t('better')})</span> : null}
+                  </span>
+                </td>
+              );
+              return (
+                <tr key={key}>
+                  {cell(0)}
+                  <th scope="row">
+                    {t(key)}
+                    {unit ? <span>{unit}</span> : null}
+                  </th>
+                  {cell(1)}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </section>
+
+      <section className={styles.prints}>
+        <h2>{t('footprints')}</h2>
+        {graded ? (
+          <>
+            <p className={styles.quiet}>{t('footprintsText', { a: a.name, b: b.name })}</p>
+            <Hexagon shapes={[a.footprint, b.footprint]} />
+          </>
+        ) : (
+          <p className={styles.quiet}>{t('soon', { min: reference.minGames })}</p>
+        )}
+      </section>
+
+      <Note title={tp('read')}>
+        <p>{t('figuresText')}</p>
+        {graded ? <p>{tp('footprintNote')}</p> : null}
+      </Note>
     </article>
   );
 }

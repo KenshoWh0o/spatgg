@@ -6,7 +6,7 @@
 .plot {
   position: relative;
   overflow: clip;
-  height: var(--curve-height);
+  height: calc(34 * var(--space-1));
   border-radius: var(--radius-md);
   background: var(--surface-panel);
 }
@@ -75,14 +75,14 @@
   position: absolute;
   display: grid;
   place-items: center;
-  width: var(--tile-sm);
-  height: var(--tile-sm);
+  width: var(--space-6);
+  height: var(--space-6);
   translate: -50% -50%;
 }
 
 .point::before {
-  width: var(--star-size);
-  height: var(--star-size);
+  width: var(--space-2-5);
+  height: var(--space-2-5);
   border: var(--border-thick) solid var(--surface-panel);
   border-radius: var(--radius-pill);
   background: var(--ink);
@@ -96,9 +96,9 @@
   display: none;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
-  background: var(--surface-hover);
+  background: var(--surface-float);
   box-shadow: var(--shadow-float);
-  font: var(--type-label);
+  font: var(--type-small);
   white-space: nowrap;
 }
 
@@ -121,5 +121,5 @@
 
 .curve figcaption {
   color: var(--ink-subtle);
-  font: var(--type-label);
+  font: var(--type-small);
 }

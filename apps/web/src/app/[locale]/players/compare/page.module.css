@@ -1,8 +1,7 @@
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-  padding-block: var(--space-5) var(--space-10);
+  gap: var(--space-2);
 }
 
 .back {
@@ -10,173 +9,133 @@
   align-items: center;
   justify-self: start;
   gap: var(--space-1);
-  min-height: var(--touch-target);
+  min-height: calc(10 * var(--space-1));
   color: var(--ink-muted);
   font: var(--type-label);
   text-decoration: none;
 }
 
 .back:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
-.page h1 {
-  font: var(--type-title-l);
+.page .head {
+  padding-block-start: 0;
 }
 
 .quiet {
-  max-width: var(--reading-max);
-  color: var(--ink-subtle);
-  font: var(--type-label);
-}
-
-.note {
-  max-width: var(--reading-max);
   color: var(--ink-subtle);
   font: var(--type-small);
 }
 
 .lacking {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
 }
 
 .lacking a {
   display: inline-flex;
   align-items: center;
-  min-height: var(--touch-target);
+  min-height: var(--space-7);
+  color: var(--link);
 }
 
 .result {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-9);
-  padding-block-start: var(--space-4);
+  gap: var(--space-7);
+  margin-block-start: var(--space-2);
 }
 
 .result section {
   min-width: 0;
 }
 
-.together h2,
-.halves h2 {
-  font: var(--type-title-m);
-}
-
-/* Les deux joueurs face à face, chacun sous son projecteur. */
+/* Face à face : chaque visage tient son bord, l'image s'éteint avant le nom. */
 .duel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-1);
 }
 
-.corner {
-  --fade-side: 100%;
-  --sharp-side: 90%;
-  --fade-base: 14%;
-  --face-line: 40cqh;
-  --beam: var(--light-pink);
+.duel section {
+  --light: 0.3;
 
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: var(--hero-height-small);
-  padding: var(--space-4) var(--space-4) var(--space-2) 0;
-  border-block-end: var(--space-1) solid var(--beam);
-  isolation: isolate;
+  display: grid;
+  align-content: start;
 }
 
-.corner[data-side='1'] {
-  --beam: var(--light-cyan);
-
-  align-items: flex-end;
-  padding-inline: var(--space-4) 0;
-  text-align: end;
+.duel section[data-ahead] {
+  --light: 1;
 }
 
 .art {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  height: calc(34 * var(--space-1));
+  mask: linear-gradient(var(--ink) 48%, transparent);
 }
 
-.corner[data-side='1'] .art {
-  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+.art img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  filter: brightness(calc(0.35 + 0.65 * var(--light)));
+  object-fit: cover;
+  object-position: calc(var(--fx) * 100%) calc(var(--fy) * 70%);
 }
 
-.corner h2 {
-  font: var(--type-title-l);
-  text-shadow: var(--shadow-text);
+.duel h2 a {
+  color: var(--ink);
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-.corner h2 a {
-  color: var(--ink);
-  text-decoration: none;
+.duel h2 a:hover {
+  color: var(--accent);
 }
 
-.corner h2 a:hover {
-  color: var(--light-cyan);
-}
-
-.corner h2 span {
+.duel h2 span {
   margin-inline-start: var(--space-1);
-  color: var(--ink-muted);
-  font: var(--type-title-s);
-  white-space: nowrap;
+  color: var(--ink-subtle);
+  font: var(--type-strong);
+  letter-spacing: normal;
 }
 
-.corner p {
+.duel p {
+  margin-block-start: var(--space-1);
+  color: var(--ink-subtle);
+}
+
+.duel strong {
   color: var(--ink);
-  font: var(--type-body);
-  text-shadow: var(--shadow-text);
+  font: var(--type-num);
 }
 
-.corner strong {
-  font: var(--type-figure-l);
+.duel section:last-child {
+  text-align: end;
 }
 
-.corner strong[data-tier='S'] {
-  color: var(--text-s);
+.figures h2 {
+  margin-block-end: var(--space-2);
 }
 
-.corner strong[data-tier='A'] {
-  color: var(--text-a);
-}
-
-.corner strong[data-tier='B'] {
-  color: var(--text-b);
-}
-
-.corner strong[data-tier='C'] {
-  color: var(--text-c);
-}
-
-.corner strong[data-tier='D'] {
-  color: var(--text-d);
-}
-
-/* Parties communes : la corde se partage selon qui finit devant. */
-.together {
+.prints {
   display: grid;
-  gap: var(--space-4);
+  align-content: start;
+  row-gap: var(--space-2);
 }
 
+/* La corde se partage selon qui finit devant dans leurs parties communes. */
 .rope {
-  height: calc(4 * var(--led-pitch));
-  background: linear-gradient(to right, var(--light-pink) calc(var(--a) * 100%), var(--light-cyan) 0);
-  mask-image: radial-gradient(circle at center, var(--ink) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline)));
-  mask-size: var(--led-pitch) var(--led-pitch);
-}
-
-.together ol {
-  display: grid;
-  gap: 0 var(--space-8);
+  display: block;
+  height: var(--meter-height);
+  margin-block: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--ink) calc(var(--a) * 100%), var(--tier-b) 0);
 }
 
 .together li {
-  border-block-start: var(--border-hairline) solid var(--line-soft);
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
 .together li a {
@@ -184,25 +143,29 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
-  min-height: calc(var(--control-height) + var(--space-1));
+  min-height: var(--row-height);
   color: var(--ink-muted);
-  font: var(--type-label);
   text-align: center;
   text-decoration: none;
 }
 
 .together li a:hover {
-  color: var(--light-cyan);
+  color: var(--accent);
 }
 
 .together summary {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: var(--touch-target);
-  color: var(--light-cyan);
+  min-height: var(--row-height);
+  border-block-start: var(--border-hairline) solid var(--line);
+  color: var(--link);
   font: var(--type-label);
   cursor: pointer;
   list-style: none;
+}
+
+.together summary:hover {
+  color: var(--accent-hover);
 }
 
 .together summary::-webkit-details-marker {
@@ -213,115 +176,129 @@
   display: none;
 }
 
-/* Tableau des chiffres : la meilleure valeur en blanc plein, l'autre en retrait. */
-.halves {
-  display: grid;
-  gap: var(--space-9) var(--space-8);
-}
-
-.halves section {
-  display: grid;
-  align-content: start;
-  gap: var(--space-3);
-}
-
-.halves table {
+/* Les deux valeurs encadrent le nom de la ligne : la meilleure en blanc et en gras, l'autre en retrait. */
+.figures table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
 }
 
-.halves tbody tr {
-  height: calc(var(--control-height) + var(--space-3));
-  border-block-start: var(--border-hairline) solid var(--line-soft);
+.figures tbody tr {
+  height: calc(12 * var(--space-1));
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
-.halves tbody th {
+.figures td {
+  padding: 0;
+  color: var(--ink-subtle);
+}
+
+.figures tbody th {
   width: 40%;
-  font: var(--type-strong);
+  padding: 0;
+  font: var(--type-body);
+  color: var(--ink-muted);
   text-align: center;
 }
 
-.halves th span {
+.figures th span {
   display: block;
   color: var(--ink-subtle);
   font: var(--type-small);
 }
 
-/* La note reste au bord du tableau, le chiffre vers le milieu : les deux colonnes se répondent. */
 .value {
   display: flex;
   align-items: baseline;
+  justify-content: flex-end;
   gap: var(--space-3);
 }
 
-.halves td:last-child .value {
+.figures td:last-child .value {
   flex-direction: row-reverse;
 }
 
-.halves td b {
-  color: var(--ink-subtle);
-  font: var(--type-figure-l);
-}
-
-.halves td[data-better] b {
-  color: var(--ink);
-}
-
-.grade {
-  min-width: calc(2 * var(--space-5));
-  color: var(--ink-muted);
-  font: var(--type-figure-m);
-}
-
-.halves td:last-child .grade {
+.figures b {
+  min-width: calc(11 * var(--space-1));
+  font-weight: inherit;
   text-align: end;
 }
 
-.grade[data-tone='1'] {
-  background: var(--gradient-prism);
-  background-clip: text;
-  color: transparent;
+.figures td:last-child b {
+  text-align: start;
 }
 
-.grade[data-tone='2'] {
-  color: var(--text-a);
+.figures td[data-better] b {
+  color: var(--ink);
+  font: var(--type-num);
 }
 
-.grade[data-tone='4'] {
-  color: var(--text-b);
+.result > details {
+  margin: 0;
 }
 
-.grade[data-tone='5'] {
-  color: var(--text-c);
-}
-
-.grade[data-tone='6'],
-.grade[data-tone='8'] {
-  color: var(--text-d);
-}
-
-@media (min-width: 860px) {
-  .together ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 1000px) {
+  /* Les visages au bord, les noms à côté : le milieu reste libre. */
+  .duel section {
+    grid-template-columns: minmax(0, calc(75 * var(--space-1))) minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: var(--space-5);
   }
 
-  .halves {
+  .duel section:last-child {
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(75 * var(--space-1)));
+  }
+
+  .duel section:last-child > div:first-child {
+    order: 1;
+  }
+
+  .art {
+    mask: linear-gradient(90deg, var(--ink) 50%, transparent), linear-gradient(var(--ink) 48%, transparent);
+    mask-composite: intersect;
+  }
+
+  .duel section:last-child .art {
+    mask: linear-gradient(270deg, var(--ink) 50%, transparent), linear-gradient(var(--ink) 48%, transparent);
+    mask-composite: intersect;
+  }
+
+  .art img {
+    border-radius: var(--radius-lg) 0 0;
+  }
+
+  .duel section:last-child img {
+    border-radius: 0 var(--radius-lg) 0 0;
+  }
+
+  /* Les chiffres à gauche ; à droite la forme de chacun, puis les parties qu'ils ont jouées ensemble. */
+  .result {
+    grid-template-rows: auto auto 1fr;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 519px) {
-  .value {
-    gap: var(--space-1);
+    column-gap: calc(13 * var(--space-1));
   }
 
-  .grade {
-    min-width: calc(var(--space-4) + var(--space-5));
-    font: var(--type-figure-s);
+  .duel,
+  .result > details {
+    grid-column: 1 / -1;
   }
 
-  .halves td b {
-    font: var(--type-figure-m);
+  .figures {
+    grid-row: 2 / span 2;
+    grid-column: 1;
+  }
+
+  .prints,
+  .together {
+    grid-column: 2;
+  }
+
+  .prints {
+    grid-row: 2;
+  }
+
+  .together {
+    grid-row: 3;
   }
 }

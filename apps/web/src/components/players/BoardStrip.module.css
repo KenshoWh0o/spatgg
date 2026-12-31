@@ -1,17 +1,45 @@
-/* Étoiles au-dessus et objets en dessous dépassent d'un portrait : la ligne leur garde la place. */
 .units {
+  --gap: var(--border-thick);
+
   display: flex;
-  gap: var(--border-thick);
+  gap: var(--gap);
   container-type: inline-size;
-  padding-block: var(--space-1) var(--space-2);
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--count) * (var(--portrait-sm) + var(--gap)) - var(--gap));
 }
 
-.units > span {
-  --side: min(var(--portrait-md), calc((100cqi - (var(--count) - 1) * var(--border-thick)) / var(--count)));
+.units [data-cost] {
+  --side: min(var(--portrait-sm), calc((100cqi - (var(--count) - 1) * var(--gap)) / var(--count)));
+}
+
+.rest {
+  display: contents;
 }
 
 .traits {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-2);
+}
+
+.traits > span {
+  gap: var(--space-1);
+}
+
+@media (max-width: 999px) {
+  .short {
+    --gap: var(--space-1);
+
+    justify-content: flex-end;
+    width: calc(3 * (var(--portrait-sm) + var(--gap)) - var(--gap));
+  }
+
+  .short [data-cost] {
+    --side: var(--portrait-sm);
+  }
+
+  .short .rest {
+    display: none;
+  }
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addRecent, forget, readRecent, toggleIn, type RecentPlayer } from '@/lib/players/recent';
-import { chooseTarget } from '@/lib/players/target';
+import { chooseTarget, fits } from '@/lib/players/target';
 
 const player = (name: string, tag = 'EUW', places: number[] = []): RecentPlayer => ({ name, tag, places });
 
@@ -71,5 +71,14 @@ describe('où mène la touche Entrée', () => {
   it('un nom seul et inconnu ne mène nulle part : il manque le tag', () => {
     expect(chooseTarget('inconnu', [])).toBeNull();
     expect(chooseTarget('   ', found)).toBeNull();
+  });
+});
+
+describe('une proposition répond-elle encore au texte ?', () => {
+  const elodie = { name: 'Élodie du 13', tag: 'EUW' };
+
+  it('comme la base : le début du nom, sans accents, majuscules ni espaces, puis le début du tag', () => {
+    for (const text of ['el', 'ÉLODIE', 'elodie d', 'elodiedu13', 'Élodie du 13#', 'elodie du 13 # eu']) expect(fits(elodie, text), text).toBe(true);
+    for (const text of ['zzz', 'elz', 'odie', 'elodie du 13#NA', 'elodie du 134']) expect(fits(elodie, text), text).toBe(false);
   });
 });

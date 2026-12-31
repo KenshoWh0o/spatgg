@@ -1,136 +1,167 @@
+/* Les blocs s'arrangent selon la largeur qu'on leur donne : dépliés dans un profil, ou seuls sur la page de la partie. */
 .detail {
+  position: relative;
+  container: partie / inline-size;
+}
+
+.cols {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
+}
+
+.review,
+.lobby {
   min-width: 0;
 }
 
-.detail section > :is(h2, h4) {
-  font: var(--type-title-s);
+.board {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-1);
 }
 
-.review {
-  display: grid;
-  gap: var(--space-4);
+.detail :is(h2, h4) {
+  font: var(--type-head);
+  letter-spacing: var(--type-head-tracking);
 }
 
 .facts {
   display: grid;
-  gap: var(--space-3) var(--space-6);
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: var(--space-2);
 }
 
 .facts dt {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: var(--space-6);
   font: var(--type-strong);
 }
 
-.facts dt a {
+.facts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-6);
   color: var(--ink);
+  text-decoration: none;
 }
 
-.facts dt a:hover {
-  color: var(--light-cyan);
+.facts a:hover {
+  color: var(--accent);
 }
 
 .facts dd {
-  color: var(--ink-muted);
-  font: var(--type-label);
+  margin: 0;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  text-wrap: pretty;
 }
 
 .carriers {
-  display: grid;
-  gap: var(--space-5) var(--space-6);
+  width: 100%;
+  margin-block-start: var(--space-4);
+  border-collapse: collapse;
+  color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
-.carriers > li {
+.carriers thead th {
+  padding: 0 0 var(--space-1-5) var(--space-3);
+  font: var(--type-small);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.carriers tbody tr {
+  border-block-start: var(--border-hairline) solid var(--line);
+}
+
+.carriers tbody th {
   display: flex;
-  gap: var(--space-3);
-  min-width: 0;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: var(--space-2) 0;
+  font-weight: inherit;
+  text-align: start;
 }
 
-.carrier {
-  display: grid;
-  align-content: start;
-  gap: var(--space-1);
-  min-width: 0;
+.carriers td {
+  width: 0;
+  padding: 0 0 0 var(--space-3);
 }
 
-.carriers :is(h3, h5) {
+.carriers strong,
+.missing strong {
+  color: var(--ink);
   font: var(--type-strong);
 }
 
-.carriers p,
-.carriers :is(h4, h6) {
-  color: var(--ink-subtle);
-  font: var(--type-label);
+.stars {
+  display: block;
 }
 
-.items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
-  padding-block-start: var(--space-1);
-}
-
-.items ul {
+.carriers ul {
   display: flex;
   gap: var(--space-1);
-  padding-block-start: var(--space-1);
 }
 
-.items li {
+/* L'objet, et dessous s'il va avec la compo : une coche ou un tiret, jamais la couleur seule. */
+.carriers td li {
   display: grid;
   justify-items: center;
-  color: var(--ink-subtle);
 }
 
-.items li[data-fits='true'] {
+.carriers td svg {
+  width: calc(3 * var(--space-1));
+  height: calc(3 * var(--space-1));
+}
+
+.carriers li[data-fits='true'] {
   color: var(--gain);
 }
 
-.items li[data-fits='false'] {
+.carriers li[data-fits='false'] {
   color: var(--loss);
+}
+
+.missing {
+  margin-block-start: var(--space-4);
+}
+
+.missing :is(h3, h5) {
+  color: var(--ink-muted);
+  font: var(--type-label);
 }
 
 .missing ul {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
-  padding-block-start: var(--space-2);
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: var(--space-2);
 }
 
 .missing li {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font: var(--type-label);
-}
-
-.missing li span span {
-  display: block;
   color: var(--ink-subtle);
   font: var(--type-small);
 }
 
 .note {
   max-width: var(--reading-max);
+  margin-block-start: var(--space-3);
   color: var(--ink-subtle);
   font: var(--type-small);
 }
 
-.lobby {
-  display: grid;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
 .lobby ol {
-  display: grid;
-  gap: var(--border-thick);
+  margin-block-start: var(--space-2);
 }
 
-.lobby ol > li {
+.lobby li {
   display: grid;
   grid-template-areas:
     'place who open'
@@ -138,49 +169,43 @@
     'traits traits traits';
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-2) var(--space-3);
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--surface-panel);
+  gap: var(--space-2) var(--space-2-5);
+  padding-block: var(--space-2-5);
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
-.lobby ol > li[data-mine] {
-  background: var(--surface-hover);
+/* Le joueur dont on lit la partie. */
+.lobby li[data-mine] {
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.lobby li[data-mine] + li {
+  border-color: transparent;
 }
 
 .who {
-  display: grid;
   grid-area: who;
   min-width: 0;
 }
 
-.units {
-  grid-area: units;
-  min-width: 0;
-}
-
-.traits {
-  grid-area: traits;
-  min-width: 0;
-}
-
-a.open {
-  grid-area: open;
-}
-
-.who a {
-  justify-self: start;
-  overflow: hidden;
+.who a,
+.who > :first-child {
+  display: inline-flex;
+  align-items: center;
   max-width: 100%;
+  min-height: var(--space-6);
   color: var(--ink);
   font: var(--type-strong);
   text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .who a:hover {
-  color: var(--light-cyan);
+  color: var(--accent);
 }
 
 .who a span {
@@ -188,47 +213,88 @@ a.open {
 }
 
 .comp {
-  color: var(--ink-muted);
-  font: var(--type-label);
+  display: block;
+  color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
-.comp span {
-  display: block;
+.lobby li > :nth-child(3) {
+  grid-area: units;
+}
+
+.lobby li > :nth-child(4) {
+  grid-area: traits;
+}
+
+.open {
+  display: grid;
+  grid-area: open;
+  place-items: center;
+  width: var(--control-small);
+  height: var(--control-small);
   color: var(--ink-subtle);
 }
 
-@media (min-width: 720px) {
+.open:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 1000px) {
+  .board {
+    display: none;
+  }
+}
+
+@container partie (min-width: 560px) {
   .facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .carriers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .lobby li {
+    grid-template-areas: 'place who units open';
+    grid-template-columns: auto minmax(0, 1fr) calc(76 * var(--space-1)) auto;
+    column-gap: var(--space-3);
+    min-height: calc(12 * var(--space-1));
+    padding-block: var(--space-1);
   }
 
-  .lobby ol > li {
-    grid-template-areas:
-      'place who units open'
-      '. . traits traits';
-    grid-template-columns: auto calc(var(--list-width) * 0.4) minmax(0, 1fr) auto;
+  .lobby li > :nth-child(4) {
+    display: none;
+  }
+
+  .who > :first-child {
+    min-height: var(--type-strong-line);
   }
 }
 
-@media (min-width: 1200px) {
-  .carriers {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .lobby ol > li {
+@container partie (min-width: 700px) {
+  .lobby li {
     grid-template-areas: 'place who units traits open';
-    grid-template-columns: auto calc(var(--list-width) * 0.4) minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) calc(85 * var(--space-1)) calc(28 * var(--space-1)) auto;
   }
 
-  .traits {
-    max-width: calc(var(--list-width) * 0.4);
+  .lobby li > :nth-child(4) {
+    display: flex;
   }
 
-  .traits > * {
-    justify-content: flex-end;
+  /* Dans un profil, la ligne tient les six premiers traits ; la page de la partie les montre tous. */
+  .lobby li > :nth-child(4) > :nth-child(n + 7) {
+    display: none;
+  }
+}
+
+/* Sur sa page : la relecture à gauche, les huit plateaux à droite. */
+@container partie (min-width: 1176px) {
+  .cols {
+    grid-template-columns: minmax(0, calc(105 * var(--space-1))) minmax(0, 1fr);
+    column-gap: calc(13 * var(--space-1));
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lobby:first-child {
+    grid-column: 1 / -1;
   }
 }

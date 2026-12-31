@@ -431,6 +431,13 @@ Parties                                                   Compos          Champi
 - Téléphone : trois onglets, **Parties**, **Compos** (compos, champions, objets, traits, l'un sous l'autre) et **Style**
   (notes, places, forme, rang, records).
 - L'hexagone des 6 notes reste, en petit, à côté des notes en lettres.
+- Construit ainsi sur ordinateur (31 décembre) : à droite des parties, Compos, Style de jeu, Forme et Places ; dessous, en
+  pleine largeur, Rang et Records, puis Champions, Objets et Traits. Les parties de la liste occupaient à elles seules la
+  hauteur de ces quatre blocs : tout mettre à droite laissait un grand vide sous elles.
+- Au téléphone, une ligne montre les trois unités les mieux équipées ; un appui ouvre le plateau entier, la relecture et
+  les huit joueurs. L'heure n'est écrite que sur ordinateur.
+- Comparer deux joueurs : celui qui a la meilleure place moyenne est dans la lumière, l'autre dans la pénombre. La page
+  d'une partie, un joueur inconnu et une base en pause ont la même tête que les fiches.
 
 ### Stats : le tableau tout de suite
 
@@ -510,7 +517,8 @@ Patch, Outils. « J'ai quoi ? » n'en est plus une ; Patch prend sa place dans l
 | Barre de sauts entre les parties de la fiche compo | Un seul écran sur ordinateur ; au téléphone, les blocs repliés avec leur résumé |
 | Marge d'erreur à côté de la place moyenne (fiche) | L'infobulle du chiffre, et « Lire ces chiffres » |
 | Lien direct d'un trait du plateau vers sa page (fiche) | L'infobulle du trait, qui mène à sa page |
-| Mur de la forme (Profil) | Les 20 dernières places, et une courbe fine sur 10 ou 20 parties |
+| Mur de la forme (Profil), ses 100 parties et leurs liens | Les 20 dernières places, une courbe fine sur 10 ou 20 parties, et « Voir 20 parties de plus » |
+| Au téléphone, le lien du nom de compo dans une partie de la liste | La partie ouverte |
 | Page d'accueil des outils | Les cinq onglets |
 
 Rien d'autre ne disparaît. Si la construction montre qu'une autre information doit partir, elle s'ajoute à ce tableau
@@ -532,7 +540,7 @@ Chaque ligne devient un test automatique, sur 1440 × 900 et 390 × 844.
 | Premier changement du patch | 2 735 / 4 867 px | 260 / 340 px au plus |
 | Tailles de texte par page, sans les flèches et les exposants | jusqu'à 13 | 4 / 6 au plus |
 | Nom de compo raccourci, de 360 à 1 440 px | non mesuré | aucun |
-| Couleurs vives, premier écran de la fiche compo, du profil, de Stats et du patch | 9 à 21 % | 8 % au plus |
+| Couleurs vives, premier écran de la fiche compo, du profil, de Stats et du patch | 9 à 21 % | 8 % au plus ; profil : sans l'illustration, que décide le champion le plus joué (3 à 12 % d'un écran de téléphone à elle seule) |
 | Couleurs vives, premier écran des listes de compos (Méta, accueil), visages compris | 9 à 21 % | 10 / 14 % au plus |
 | Contraste d'un texte proche d'un visage, mesuré sur les pixels | non mesuré | 4,5:1 au moins |
 | Images de Méta | 833 Ko | pas plus qu'aujourd'hui ; 10 Ko au plus par visage, chargé quand on s'en approche |

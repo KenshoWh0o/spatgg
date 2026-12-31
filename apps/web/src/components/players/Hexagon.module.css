@@ -1,119 +1,76 @@
+/* Les noms se posent autour : la figure garde leur place, au-dessus, en dessous et sur les côtés. */
 .figure {
+  --side: calc(32 * var(--space-1));
+  --name: var(--type-small-line);
+
   position: relative;
-  justify-self: center;
-  width: min(100% - 2 * var(--space-10), var(--footprint-size));
+  width: var(--side);
   aspect-ratio: 1;
-  margin-block: var(--space-8);
+  margin: calc(var(--name) + var(--space-1)) auto;
 }
 
-.grid,
-.shape,
-.light {
+.figure svg {
   position: absolute;
   inset: 0;
+  overflow: visible;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 
-.grid polygon,
-.grid line {
+.ring {
   fill: none;
   stroke: var(--line);
   stroke-width: var(--border-hairline);
   vector-effect: non-scaling-stroke;
 }
 
-.light {
-  background: var(--light, var(--gradient-prism));
-  mask-image: radial-gradient(
-    circle at center,
-    var(--ink) 0 var(--led-dot),
-    transparent calc(var(--led-dot) + var(--border-hairline))
-  );
-  mask-size: var(--led-pitch) var(--led-pitch);
-}
-
-.figure[data-shapes='2'] .light[data-shape='0'] {
-  --light: var(--beam-pink);
-}
-
-.figure[data-shapes='2'] .light[data-shape='1'] {
-  --light: var(--beam-cyan);
-
-  /* Décalé d'une demi-maille : les deux lumières se croisent sans se cacher. */
-  mask-position: calc(var(--led-pitch) / 2) calc(var(--led-pitch) / 2);
-}
-
-.shape polygon {
-  fill: none;
+.shape {
+  fill: color-mix(in srgb, var(--ink) 12%, transparent);
   stroke: var(--ink);
   stroke-linejoin: round;
   stroke-width: var(--border-thick);
   vector-effect: non-scaling-stroke;
 }
 
-.shape polygon[data-shape='1'] {
-  stroke-dasharray: var(--led-pitch) var(--space-1);
+.shape[data-shape='1'] {
+  stroke: var(--ink-subtle);
+  stroke-dasharray: var(--space-1) var(--space-1);
 }
 
 .corner {
   position: absolute;
-  display: grid;
-  justify-items: center;
   color: var(--ink-muted);
-  font: var(--type-label);
+  font: var(--type-small);
   white-space: nowrap;
-  translate: -50% -50%;
-}
-
-.corner b {
-  font: var(--type-figure-m);
 }
 
 .corner[data-corner='0'] {
-  translate: -50% calc(-100% - var(--space-1));
+  inset-block-end: calc(100% + var(--space-1));
+  inset-inline-start: 50%;
+  translate: -50% 0;
 }
 
 .corner[data-corner='3'] {
-  translate: -50% var(--space-1);
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-start: 50%;
+  translate: -50% 0;
 }
 
-.corner[data-corner='1'],
-.corner[data-corner='2'] {
-  justify-items: start;
-  translate: var(--space-2) -50%;
+.corner:is([data-corner='1'], [data-corner='5']) {
+  inset-block-start: 25%;
+  translate: 0 -50%;
 }
 
-.corner[data-corner='4'],
-.corner[data-corner='5'] {
-  justify-items: end;
-  translate: calc(-100% - var(--space-2)) -50%;
+.corner:is([data-corner='2'], [data-corner='4']) {
+  inset-block-start: 75%;
+  translate: 0 -50%;
 }
 
-.corner b {
-  color: var(--ink-muted);
+/* Les pointes de côté sont à 93,3 % de la largeur du carré. */
+.corner:is([data-corner='1'], [data-corner='2']) {
+  inset-inline-start: calc(93.3% + var(--space-2));
 }
 
-.corner[data-tone='1'] b {
-  background: var(--gradient-prism);
-  background-clip: text;
-  color: transparent;
-}
-
-.corner[data-tone='2'] b {
-  color: var(--text-a);
-}
-
-.corner[data-tone='4'] b {
-  color: var(--text-b);
-}
-
-.corner[data-tone='5'] b {
-  color: var(--text-c);
-}
-
-.corner[data-tone='6'] b,
-.corner[data-tone='8'] b {
-  color: var(--text-d);
+.corner:is([data-corner='4'], [data-corner='5']) {
+  inset-inline-end: calc(93.3% + var(--space-2));
 }

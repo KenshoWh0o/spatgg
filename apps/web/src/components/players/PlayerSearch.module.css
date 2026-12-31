@@ -1,82 +1,145 @@
 .search {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
   min-width: 0;
   max-width: var(--reading-max);
 }
 
-.submit {
-  flex: none;
-  min-height: var(--control-height);
-}
-
-.who {
-  overflow: hidden;
-  min-width: 0;
-  color: var(--ink);
-  font: var(--type-strong);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.tag {
-  color: var(--ink-subtle);
-}
-
-.dots {
+.form {
   display: flex;
-  flex: none;
-  gap: var(--border-thick);
+  gap: var(--space-2);
+}
+
+/* Téléphone : la loupe seule, le mot reste pour les lecteurs d'écran. */
+.word {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: var(--border-hairline);
+  height: var(--border-hairline);
 }
 
 .problem {
+  margin-block-start: var(--space-2);
   color: var(--loss);
-  font: var(--type-label);
+  font: var(--type-small);
 }
 
 .problem:empty {
   display: none;
 }
 
+/* Les joueurs de cet appareil. Téléphone : une rangée qu'on fait glisser, le reste de la page ne descend pas. */
 .recent {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-2) var(--space-3);
+  margin-block-start: var(--space-3);
 }
 
-.recent h3 {
+.recent > p {
   color: var(--ink-subtle);
-  font: var(--type-label);
+  font: var(--type-small);
 }
 
 .recent ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  min-width: 0;
+  grid-area: 2 / 1 / auto / -1;
+  gap: var(--space-1-5);
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  scrollbar-width: none;
 }
 
-.recent button {
-  padding-inline: 0;
-}
-
-.pin {
-  display: inline-flex;
-  color: var(--light-cyan);
+.recent li {
+  flex: none;
+  max-width: 100%;
 }
 
 .recent a {
-  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  min-height: var(--control-small);
+  padding-inline: var(--space-3-5) var(--space-2-5);
+  border-radius: var(--radius-chip);
+  background: var(--surface-panel);
+  color: var(--ink);
   text-decoration: none;
 }
 
-@media (max-width: 519px) {
-  .submit span {
-    position: absolute;
-    overflow: hidden;
-    clip-path: inset(50%);
-    width: var(--border-hairline);
+.pin {
+  display: grid;
+  flex: none;
+  color: var(--accent);
+}
+
+.who {
+  min-width: 0;
+  font: var(--type-strong);
+  overflow-wrap: anywhere;
+}
+
+.who span {
+  color: var(--ink-subtle);
+}
+
+.places {
+  display: flex;
+  flex: none;
+  gap: var(--space-0-5);
+}
+
+.forget {
+  min-height: var(--space-7);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: var(--type-label);
+}
+
+.forget:hover {
+  color: var(--accent-hover);
+}
+
+@media (min-width: 1000px) {
+  .word {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+  }
+
+  .recent {
+    margin-block-start: var(--space-4);
+  }
+
+  .recent ul {
+    display: grid;
+    gap: 0;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  .recent li {
+    border-block-start: var(--border-hairline) solid var(--line);
+  }
+
+  .recent a {
+    min-height: var(--row-height);
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .recent a:hover {
+    color: var(--accent);
+  }
+
+  .places {
+    margin-inline-start: auto;
   }
 }

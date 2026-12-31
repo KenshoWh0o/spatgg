@@ -1,54 +1,31 @@
 .empty {
-  --sharp-side: 24%;
-  --fade-side: 74%;
-  --fade-base: 8%;
+  --hero-high: calc(58 * var(--space-1));
 
   position: relative;
-  /* La scène va jusqu'au bord droit de l'écran, le texte reste dans la page. */
-  margin-inline: calc(-1 * var(--gutter)) calc(50% - 50vw);
-  padding-inline: var(--gutter) calc(50vw - 50%);
+  isolation: isolate;
+  container: fiche / inline-size;
+}
+
+/* La lumière est éteinte : il n'y a personne à montrer ici. */
+.empty [data-stage-art] img {
+  filter: brightness(0.5) saturate(0.7);
 }
 
 .text {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--space-8);
+  justify-items: start;
+  gap: var(--space-4);
   max-width: var(--reading-max);
-  padding-block: var(--space-9) var(--space-10);
-}
-
-.text > :is(p, a, button) {
-  justify-self: start;
-}
-
-.text > h1 {
-  font: var(--type-title-l);
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+  margin-block-start: var(--space-3);
 }
 
 .text > p {
   color: var(--ink-muted);
-  font: var(--type-lead);
-}
-
-/* Sur téléphone, le message suffit. */
-.empty .art {
-  display: none;
 }
 
 @media (min-width: 1000px) {
-  .empty {
-    min-height: calc(var(--hero-height) + var(--space-11));
-  }
-
-  .empty .art {
-    position: absolute;
-    display: block;
-    inset-block: 0;
-    inset-inline: 44% 0;
-    opacity: 0.7;
+  .text {
+    margin-block-start: 0;
   }
 }

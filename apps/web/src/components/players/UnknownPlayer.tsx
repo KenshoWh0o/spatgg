@@ -12,9 +12,9 @@ import styles from './UnknownPlayer.module.css';
 export function UnknownPlayer({ id, similar }: { id: RiotId | null; similar: FoundPlayer[] }) {
   const t = useTranslations('unknownPlayer');
   const tu = useTranslations('ui');
+  const tp = useTranslations('player');
   return (
-    <EmptyStage>
-      <h1>{id ? t('title', id) : t('badAddress')}</h1>
+    <EmptyStage title={id ? t('title', id) : t('badAddress')} back={{ href: '/players', before: tp('backBefore'), to: tp('back') }}>
       {id ? <AskRiot {...id} /> : null}
       {similar.length ? (
         <section className={styles.part}>
@@ -23,13 +23,15 @@ export function UnknownPlayer({ id, similar }: { id: RiotId | null; similar: Fou
             {similar.map((player) => (
               <li key={`${player.name}#${player.tag}`}>
                 <Link href={playerHref(player)} prefetch={false}>
-                  <strong>
-                    {player.name}
-                    <span>#{player.tag}</span>
-                  </strong>
-                  <span className={styles.games}>{tu('games', { count: player.games })}</span>
+                  <span className={styles.who}>
+                    <strong>
+                      {player.name}
+                      <span>#{player.tag}</span>
+                    </strong>
+                    <span className={styles.games}>{tu('games', { count: player.games })}</span>
+                  </span>
                   <span className={styles.places} aria-hidden="true">
-                    {player.places.map((place, i) => (
+                    {player.places.slice(0, 5).map((place, i) => (
                       <PlaceTile key={i} place={place} size="sm" />
                     ))}
                   </span>

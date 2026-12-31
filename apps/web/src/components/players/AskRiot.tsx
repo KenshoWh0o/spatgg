@@ -43,9 +43,17 @@ export function AskRiot({ name, tag }: RiotId) {
     return t(result.status);
   };
 
+  const waiting = !result || result.status === 'busy' || (result.status === 'ok' && result.added > 0);
   return (
-    <div className={styles.ask} data-asking={!result || undefined}>
-      <p role="status">{message()}</p>
+    <div className={styles.ask}>
+      <p role="status">
+        {waiting ? (
+          <span className={styles.turn}>
+            <Icon name="refresh" small />
+          </span>
+        ) : null}
+        {message()}
+      </p>
       {result?.status === 'down' ? (
         <button
           type="button"

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
 import controls from '@/components/ui/controls.module.css';
-import { writeClipboard } from '@/lib/clipboard';
+import { sharePage } from '@/lib/share';
 
 /** Durée d'affichage du résultat, en millisecondes. */
 const SHOWN = 2600;
@@ -17,13 +17,9 @@ export function ShareButtons({ title, card, file, label }: { title: string; card
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const share = async () => {
-    const url = window.location.href;
-    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
-      // Menu refermé sans choix : rien à dire.
-      await navigator.share({ title, url }).catch(() => {});
-      return;
-    }
-    setState((await writeClipboard(url)) ? 'linkDone' : 'linkFailed');
+    const how = await sharePage(title);
+    if (how === 'shared') return;
+    setState(how === 'copied' ? 'linkDone' : 'linkFailed');
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setState('idle'), SHOWN);
   };
