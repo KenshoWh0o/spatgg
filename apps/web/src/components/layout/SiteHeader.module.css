@@ -3,25 +3,19 @@
   z-index: 30;
   top: 0;
   height: var(--header-height);
-  border-bottom: var(--border-hairline) solid var(--line-soft);
-  background: var(--surface-nav);
+  background: color-mix(in srgb, var(--surface-base) 94%, transparent);
   backdrop-filter: blur(var(--blur-nav));
 }
 
 /*
- * Rail de LED : il s'allume de gauche à droite quand la page demandée met plus d'un instant à venir (voir i18n/Link).
- * Il ne dit pas où en est le chargement, seulement que le clic est pris en compte.
+ * Fil lavande : il avance quand la page demandée met plus d'un instant à venir (voir i18n/Link). Il ne dit pas où en
+ * est le chargement, seulement que le clic est pris en compte.
  */
 .rail {
   position: absolute;
-  inset: auto 0 calc(-1 * var(--led-pitch));
-  height: var(--led-pitch);
-  background: radial-gradient(
-      circle at center,
-      var(--light-cyan) 0 var(--led-dot),
-      transparent calc(var(--led-dot) + var(--border-hairline))
-    )
-    0 0 / var(--led-pitch) var(--led-pitch);
+  inset: auto 0 calc(-1 * var(--border-thick));
+  height: var(--border-thick);
+  background: var(--accent);
   clip-path: inset(0 100% 0 0);
   pointer-events: none;
 }
@@ -61,7 +55,7 @@
 .end {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-1);
   margin-left: auto;
 }
 
@@ -70,6 +64,16 @@
 }
 
 @media (min-width: 1000px) {
+  .header {
+    border-bottom: var(--border-hairline) solid var(--line);
+    background: var(--surface-base);
+    backdrop-filter: none;
+  }
+
+  .rail {
+    bottom: calc(-1 * var(--border-hairline));
+  }
+
   .locale {
     display: block;
   }

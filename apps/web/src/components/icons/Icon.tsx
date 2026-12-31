@@ -5,23 +5,41 @@ import styles from './Icon.module.css';
  * La taille vient des tokens `icon-ui` et `icon-small`, jamais d'un attribut.
  */
 const PATHS = {
-  meta: <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 8.5v7M8.5 10.5v3M15.5 10.5v3" />,
-  have: <path d="M5 9h14l-1.2 11H6.2zM8.5 9V7.5a3.5 3.5 0 017 0V9M12 12.5v4M10 14.5h4" />,
+  // Les cinq rubriques : des formes fermées, dessinées au trait, et pleines quand la rubrique est ouverte.
+  meta: (
+    <>
+      <path d="M12 2.3l3.8 2.2v4.4L12 11.1 8.2 8.9V4.5z" />
+      <path d="M6.9 11.2l3.8 2.2v4.4L6.9 20l-3.8-2.2v-4.4z" />
+      <path d="M17.1 11.2l3.8 2.2v4.4L17.1 20l-3.8-2.2v-4.4z" />
+    </>
+  ),
+  stats: (
+    <>
+      <rect x="3.5" y="12" width="4" height="8.5" rx="1.6" />
+      <rect x="10" y="3.5" width="4" height="17" rx="1.6" />
+      <rect x="16.5" y="8" width="4" height="12.5" rx="1.6" />
+    </>
+  ),
   players: (
     <>
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+      <circle cx="12" cy="7.6" r="4.2" />
+      <path d="M3.8 20.2c.6-4 3.9-6.2 8.2-6.2s7.6 2.2 8.2 6.2c.1.5-.3.8-.8.8H4.6c-.5 0-.9-.3-.8-.8z" />
     </>
   ),
-  stats: <path d="M5 20V10M12 20V4M19 20v-7" />,
-  patch: <path d="M13 3L5.5 13.5H11L10 21l8-11h-5.8z" />,
+  patch: (
+    <>
+      <path d="M7.5 3.6l4.2 5.2c.4.5 0 1.2-.6 1.2H9.3v9.2c0 .7-.5 1.2-1.2 1.2H6.9c-.7 0-1.2-.5-1.2-1.2V10H3.9c-.6 0-1-.7-.6-1.2z" />
+      <path d="M16.5 20.4l-4.2-5.2c-.4-.5 0-1.2.6-1.2h1.8V4.8c0-.7.5-1.2 1.2-1.2h1.2c.7 0 1.2.5 1.2 1.2V14h1.8c.6 0 1 .7.6 1.2z" />
+    </>
+  ),
   tools: (
     <>
-      <path d="M4 7h7M17 7h3M4 17h3M13 17h7" />
-      <circle cx="14" cy="7" r="2.5" />
-      <circle cx="10" cy="17" r="2.5" />
+      <path d="M13.4 4.2c2.7-.9 5.5-.2 7.3 1.8.3.3.1.8-.3.9l-2.7.5-1.3 1.3 1.2 1.2c.4.4.4 1 0 1.4l-1.5 1.5c-.4.4-1 .4-1.4 0L9.4 7.5c-.4-.4-.4-1 0-1.4l.9-.9c.8-.8 1.9-.9 3.1-1z" />
+      <path d="M11.3 11.6l1.9 1.9-7 7.2c-.6.6-1.5.6-2 .1-.6-.6-.6-1.5 0-2.1z" />
     </>
   ),
+  bag: <path d="M5 9h14l-1.2 11H6.2zM8.5 9V7.5a3.5 3.5 0 017 0V9" />,
+  have: <path d="M5 9h14l-1.2 11H6.2zM8.5 9V7.5a3.5 3.5 0 017 0V9M12 12.5v4M10 14.5h4" />,
   planner: (
     <>
       <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
@@ -81,11 +99,11 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS;
 
-export function Icon({ name, small = false, className }: { name: IconName; small?: boolean; className?: string }) {
+export function Icon({ name, small = false, solid = false, className }: { name: IconName; small?: boolean; solid?: boolean; className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="none"
+      fill={solid ? 'currentColor' : 'none'}
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"

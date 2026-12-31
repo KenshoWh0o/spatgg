@@ -1,15 +1,18 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { isActive, NAV_ITEMS, TAB_ITEMS } from '@/components/layout/nav-items';
+import { activeIndex, isActive, NAV_ITEMS } from '@/components/layout/nav-items';
 
 describe('navigation', () => {
-  it('suit les questions du joueur : je joue quoi, j’ai quoi, comment je joue, puis les soutiens', () => {
-    expect(NAV_ITEMS.map((i) => i.key)).toEqual(['meta', 'have', 'players', 'stats', 'patch', 'tools']);
+  it('a cinq entrées, dans le même ordre en haut sur ordinateur et en bas au téléphone', () => {
+    expect(NAV_ITEMS.map((i) => i.key)).toEqual(['meta', 'stats', 'players', 'patch', 'tools']);
   });
 
-  it('garde cinq onglets au plus sur téléphone ; le patch y est rangé avec les outils', () => {
-    expect(TAB_ITEMS.map((i) => i.key)).toEqual(['meta', 'have', 'players', 'stats', 'tools']);
+  it('sait quelle entrée éclairer, et n’éclaire rien sur l’accueil', () => {
+    expect(activeIndex('/meta/jax-bodyguard')).toBe(0);
+    expect(activeIndex('/patch/19.3')).toBe(3);
+    expect(activeIndex('/')).toBe(-1);
+    expect(activeIndex(null)).toBe(-1);
   });
 
   it('ne mène qu’à des pages qui existent', () => {

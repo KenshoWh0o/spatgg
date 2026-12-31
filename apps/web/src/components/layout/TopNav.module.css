@@ -5,7 +5,7 @@
 @media (min-width: 1000px) {
   .nav {
     display: flex;
-    gap: var(--space-1);
+    gap: var(--space-0-5);
     height: 100%;
   }
 }
@@ -14,26 +14,23 @@
   position: relative;
   display: flex;
   align-items: center;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-2-5);
   color: var(--ink-muted);
-  font: var(--type-strong);
+  font: var(--type-tab);
   text-decoration: none;
 }
 
-.link:hover {
-  color: var(--ink);
-}
-
-/* Page en cours : un trait de lumière sous le nom, collé au bord de l'en-tête. */
+.link:hover,
 .link[aria-current='page'] {
   color: var(--ink);
 }
 
+/* Page ouverte : un trait lavande posé sur le filet de l'en-tête. */
 .link[aria-current='page']::after {
   position: absolute;
-  inset: auto var(--space-3) 0;
+  inset: auto var(--space-2-5) calc(-1 * var(--border-hairline));
   height: var(--border-thick);
-  background: var(--light-cyan);
+  background: var(--accent);
   content: '';
 }
 

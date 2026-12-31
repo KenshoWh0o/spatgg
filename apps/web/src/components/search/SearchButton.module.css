@@ -1,21 +1,17 @@
+/* Au téléphone : une loupe dans un rond. */
 .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-width: var(--touch-target);
-  min-height: var(--touch-target);
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-small);
+  height: var(--control-small);
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
-  background: transparent;
+  border-radius: var(--radius-pill);
+  background: var(--surface-panel);
   color: var(--ink);
 }
 
-.button:hover {
-  background: var(--surface-raised);
-}
-
-/* Sur téléphone il ne reste que la loupe : le mot est encore lu à voix haute. */
+/* Il ne reste que la loupe : le mot est encore lu à voix haute. */
 .label {
   position: absolute;
   overflow: hidden;
@@ -30,10 +26,20 @@
 
 @media (min-width: 1000px) {
   .button {
-    padding-inline: var(--space-3);
-    border: var(--border-hairline) solid var(--line);
-    background: var(--surface-deep);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: auto;
+    height: var(--control-height);
+    padding: 0 var(--space-2-5);
+    border-radius: var(--radius-md);
+    background: none;
     color: var(--ink-muted);
+  }
+
+  .button:hover {
+    background: var(--surface-raised);
+    color: var(--ink);
   }
 
   .label {
@@ -42,11 +48,12 @@
     clip-path: none;
     width: auto;
     height: auto;
-    padding-inline-end: var(--space-5);
-    font: var(--type-label);
+    font: var(--type-tab);
   }
 
   .shortcut {
     display: inline;
+    color: var(--ink-subtle);
+    font: var(--type-label);
   }
 }

@@ -1,48 +1,109 @@
-.nav {
+/* Le fondu sous la capsule : la liste s'assombrit avant de passer dessous, et ne gêne jamais la lecture des mots. */
+.dock {
   position: fixed;
   z-index: 30;
   inset: auto 0 0;
+  padding: var(--space-8) var(--space-3-5) calc(var(--space-3) + env(safe-area-inset-bottom, 0%));
+  background: linear-gradient(transparent, color-mix(in srgb, var(--surface-base) 86%, transparent) 44%, var(--surface-base) 76%);
+  pointer-events: none;
+}
+
+.bar {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  height: var(--bottom-nav);
-  padding: 0 var(--space-1) env(safe-area-inset-bottom, 0%);
-  border-top: var(--border-hairline) solid var(--line-soft);
-  background: var(--surface-nav);
-  backdrop-filter: blur(var(--blur-nav));
+  max-width: calc(8 * var(--bar-height));
+  height: var(--bar-height);
+  margin: 0 auto;
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-float);
+  background: var(--surface-float);
+  box-shadow: var(--shadow-float);
+  pointer-events: auto;
 }
 
 .link {
-  position: relative;
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  justify-items: center;
+  align-content: center;
   gap: var(--space-1);
   min-width: 0;
-  color: var(--ink-muted);
-  font: var(--type-small);
+  color: var(--ink-subtle);
+  font: var(--type-bar);
   text-decoration: none;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.link[aria-current='page'] {
+.icon {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.link[data-lit] {
   color: var(--ink);
 }
 
-.link[aria-current='page'] svg {
-  color: var(--light-cyan);
+.link[data-lit] .icon {
+  color: var(--accent);
 }
 
-.link[aria-current='page']::before {
+/* La lampe : un tube posé sur le bord, et son faisceau. Elle est aussi large qu'une entrée, et glisse avec --i. */
+.lamp {
   position: absolute;
-  inset: 0 var(--space-3) auto;
-  height: var(--border-thick);
-  background: var(--light-cyan);
+  z-index: -1;
+  top: 0;
+  left: var(--space-1-5);
+  width: calc((100% - 2 * var(--space-1-5)) / 5);
+  height: 100%;
+  transform: translateX(calc(var(--i) * 100%));
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 200ms;
+}
+
+.lamp[data-off] {
+  opacity: 0;
+}
+
+.lamp::before,
+.lamp::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
   content: '';
 }
 
+.lamp::before {
+  width: var(--space-6);
+  height: calc(3 * var(--border-hairline));
+  border-radius: 0 0 var(--radius-pill) var(--radius-pill);
+  background: var(--accent);
+  box-shadow: 0 var(--border-hairline) var(--space-2-5) var(--accent);
+}
+
+.lamp::after {
+  top: var(--border-thick);
+  width: calc(var(--bar-height) + var(--space-2));
+  height: calc(var(--bar-height) - var(--space-2));
+  background: linear-gradient(
+    color-mix(in srgb, var(--accent) 34%, transparent),
+    color-mix(in srgb, var(--accent) 4%, transparent) 82%,
+    transparent
+  );
+  clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%);
+}
+
 @media (min-width: 1000px) {
-  .nav {
+  .dock {
     display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .bar {
+    border: var(--border-hairline) solid;
   }
 }

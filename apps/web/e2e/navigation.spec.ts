@@ -1,10 +1,10 @@
 import { devices } from '@playwright/test';
 import { expect, open, test } from './kit';
 
-test('l’en-tête mène aux six rubriques et allume celle où l’on est', async ({ page }) => {
+test('l’en-tête mène aux cinq rubriques et allume celle où l’on est', async ({ page }) => {
   await open(page, '/');
   const nav = page.getByRole('navigation', { name: 'Navigation principale' }).first();
-  for (const [name, path] of [['Méta', '/meta'], ["J'ai quoi ?", '/have'], ['Joueurs', '/players'], ['Stats', '/stats'], ['Patch', '/patch'], ['Outils', '/tools']] as const) {
+  for (const [name, path] of [['Méta', '/meta'], ['Stats', '/stats'], ['Joueurs', '/players'], ['Patch', '/patch'], ['Outils', '/tools']] as const) {
     await nav.getByRole('link', { name, exact: true }).click();
     await page.waitForURL(`**${path}`);
     await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', /page|true/);
@@ -73,19 +73,38 @@ test.describe('téléphone', () => {
   const { defaultBrowserType: _browser, ...phone } = devices['iPhone 13'];
   test.use(phone);
 
-  test('cinq onglets en bas, à portée de pouce ; le patch est avec les outils', async ({ page }) => {
-    await open(page, '/');
+  test('la barre du bas flotte, et sa lampe éclaire la rubrique ouverte', async ({ page }) => {
+    await open(page, '/meta');
     const tabs = page.getByRole('navigation', { name: 'Navigation principale' }).filter({ visible: true });
-    await expect(tabs.getByRole('link')).toHaveText(['Méta', "J'ai quoi ?", 'Joueurs', 'Stats', 'Outils']);
+    await expect(tabs.getByRole('link')).toHaveText(['Méta', 'Stats', 'Joueurs', 'Patch', 'Outils']);
+    const bar = (await tabs.boundingBox())!;
+    const { width, height } = page.viewportSize()!;
+    expect(bar.x).toBeGreaterThanOrEqual(10);
+    expect(bar.x + bar.width).toBeLessThanOrEqual(width - 10);
+    expect(bar.y + bar.height).toBeLessThanOrEqual(height - 8);
     for (const link of await tabs.getByRole('link').all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    await tabs.getByRole('link', { name: 'Outils' }).tap();
-    await page.waitForURL('**/tools');
-    await page.getByRole('main').getByRole('link', { name: /19\.2/ }).first().tap();
+
+    const gap = async () => {
+      const lamp = (await tabs.locator('[data-lamp]').boundingBox())!;
+      const link = (await tabs.locator('a[aria-current="page"]').boundingBox())!;
+      return Math.abs(lamp.x + lamp.width / 2 - link.x - link.width / 2);
+    };
+    expect(await gap()).toBeLessThan(2);
+    await tabs.getByRole('link', { name: 'Patch' }).tap();
     await page.waitForURL('**/patch');
+    await expect.poll(gap).toBeLessThan(2);
+  });
+
+  test('la barre du bas ne cache jamais la fin de la page', async ({ page }) => {
+    await open(page, '/about');
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    const bar = (await page.getByRole('navigation', { name: 'Navigation principale' }).filter({ visible: true }).boundingBox())!;
+    const last = (await page.getByRole('contentinfo').locator('p').last().boundingBox())!;
+    expect(last.y + last.height).toBeLessThan(bar.y);
   });
 
   test('tout ce qui se touche fait au moins 24 px, et 44 px pour les actions de l’en-tête', async ({ page }) => {
-    for (const path of ['/', '/meta', '/meta/jax-bodyguard', '/have', '/stats', '/patch', '/tools', '/tools/items', '/tools/openings']) {
+    for (const path of ['/', '/meta', '/meta/jax-bodyguard', '/stats', '/patch', '/tools', '/tools/items', '/tools/openings']) {
       await open(page, path);
       const small = await page.locator('a[href], button, summary, select, input:not([type=radio]):not([type=checkbox])').evaluateAll((list) =>
         list
