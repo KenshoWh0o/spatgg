@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react';
 /** Image d'un pixel transparent : ce que reçoit un écran où la scène n'est pas montrée. */
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 /** Largeur (px) à partir de laquelle une scène réservée aux grands écrans est montrée. */
-const WIDE = 1024;
+const WIDE = 1000;
 
 /**
  * Grande image de haut de page, demandée en priorité par la page ouverte.

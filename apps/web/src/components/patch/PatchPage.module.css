@@ -170,7 +170,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1000px) {
   /* Le texte a sa place à gauche ; les visages commencent après. */
   .scene .art {
     --sharp-side: 58%;

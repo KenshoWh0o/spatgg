@@ -14,21 +14,16 @@
   /* Haut des éléments collants et des ancres : juste sous l'en-tête collant du site. */
   --sticky-top: calc(var(--header-height) + var(--space-3));
 
-  /* Place prise en bas par la barre de navigation du téléphone. */
-  --bottom-nav: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0%));
+  /* Place prise en bas par la barre flottante du téléphone, marge comprise. */
+  --bottom-nav: calc(var(--bar-height) + var(--space-3) + env(safe-area-inset-bottom, 0%));
 
   color-scheme: dark;
 }
 
-@media (min-width: 640px) {
+/* Une seule coupure : la même que celle des tokens (docs/tokens.json, « breakpoint »). */
+@media (min-width: 1000px) {
   :root {
-    --gutter: var(--space-6);
-  }
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --gutter: var(--space-8);
+    --gutter: var(--space-7);
     --bottom-nav: 0%;
   }
 }
@@ -62,45 +57,14 @@ html:has(dialog[open]) {
 }
 
 body {
-  /*
-   * Contexte d'empilement propre au body : la lumière de scène (z-index négatif) se peint
-   * au-dessus de son fond plein, et sous tout le reste.
-   */
-  position: relative;
-  isolation: isolate;
   margin: 0;
   background: var(--surface-base);
   color: var(--ink);
   font: var(--type-body);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
-  /* L'écran de scène va jusqu'au bord de la fenêtre, barre de défilement comprise : rien ne dépasse. */
+  /* Une illustration peut aller jusqu'au bord de la fenêtre, barre de défilement comprise : rien ne dépasse. */
   overflow-x: clip;
-}
-
-/* Lumière de scène en haut de chaque page, et mur de LED éteint qui s'efface vers le bas. */
-body::before,
-body::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  height: min(100%, 100vh);
-  content: '';
-  pointer-events: none;
-}
-
-body::before {
-  background: var(--gradient-stage);
-}
-
-body::after {
-  background: radial-gradient(
-      circle at center,
-      var(--led-off) 0 var(--led-dot),
-      transparent calc(var(--led-dot) + var(--border-hairline))
-    )
-    0 0 / var(--led-pitch) var(--led-pitch);
-  mask-image: linear-gradient(to bottom, var(--ink), transparent 78%);
 }
 
 h1,
@@ -112,6 +76,16 @@ dl,
 dd,
 figure {
   margin: 0;
+}
+
+h1 {
+  font: var(--type-title);
+  letter-spacing: var(--type-title-tracking);
+}
+
+h2 {
+  font: var(--type-head);
+  letter-spacing: var(--type-head-tracking);
 }
 
 ul,
@@ -148,13 +122,13 @@ button {
 }
 
 :focus-visible {
-  outline: var(--border-thick) solid var(--light-cyan);
+  outline: var(--border-thick) solid var(--accent);
   outline-offset: var(--border-thick);
 }
 
 ::selection {
-  background: var(--light-cyan);
-  color: var(--on-prism);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Texte lu par les lecteurs d'écran mais invisible à l'œil. */

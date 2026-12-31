@@ -28,7 +28,7 @@
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1000px) {
   .button {
     padding-inline: var(--space-3);
     border: var(--border-hairline) solid var(--line);

@@ -39,7 +39,7 @@
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1000px) {
   .empty {
     min-height: calc(var(--hero-height) + var(--space-11));
   }

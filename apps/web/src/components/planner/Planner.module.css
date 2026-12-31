@@ -102,7 +102,7 @@
   }
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 999px) {
   .planner[data-view='pool']:not([data-editing]) .panel,
   .planner[data-view='panel'] > section {
     display: none;
@@ -121,7 +121,7 @@
   }
 }
 
-@media (max-width: 1099px) and (orientation: portrait) {
+@media (max-width: 999px) and (orientation: portrait) {
   .plateau {
     position: sticky;
     z-index: 5;
@@ -149,7 +149,7 @@
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   .planner {
     grid-template-columns: minmax(0, 1fr) var(--list-width);
     align-items: start;
@@ -177,7 +177,7 @@
 }
 
 /* Entre les deux, la scène est trop étroite pour une colonne de traits : ils passent sous le plateau. */
-@media (min-width: 1100px) and (max-width: 1359px) {
+@media (min-width: 1000px) and (max-width: 1359px) {
   .plateau {
     grid-template-areas: 'board' 'traits';
     grid-template-columns: minmax(0, 1fr);

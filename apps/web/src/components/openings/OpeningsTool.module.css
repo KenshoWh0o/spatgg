@@ -39,7 +39,7 @@
 }
 
 /* Grand écran : les augments restent à droite pendant qu'on cherche sa rencontre. */
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   .page .jump {
     display: none;
   }

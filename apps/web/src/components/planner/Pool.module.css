@@ -114,7 +114,7 @@
   filter: drop-shadow(0 0 var(--border-hairline) var(--surface-deep)) drop-shadow(0 0 var(--border-hairline) var(--surface-deep));
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   .pool {
     position: sticky;
     top: var(--sticky-top);

@@ -118,7 +118,7 @@
 }
 
 /* Téléphone : les noms forts sont des lignes avec leur illustration, les autres un texte continu. */
-@media (max-width: 1023px) {
+@media (max-width: 999px) {
   .tier[data-tier='S'] ul,
   .tier[data-tier='A'] ul {
     display: grid;
@@ -174,7 +174,7 @@
 }
 
 /* Ordinateur : l'affiche à gauche, l'écran de scène à droite jusqu'au bord de la fenêtre. */
-@media (min-width: 1024px) {
+@media (min-width: 1000px) {
   .tour {
     grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
     align-items: end;

@@ -160,7 +160,7 @@
   display: none;
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 999px) {
   .toResults[data-shown] {
     display: flex;
     position: sticky;
@@ -188,7 +188,7 @@
 }
 
 /* Ordinateur : l'appareil reste sous les yeux ; seule la banque de touches défile. */
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   .sampler {
     position: sticky;
     top: var(--sticky-top);

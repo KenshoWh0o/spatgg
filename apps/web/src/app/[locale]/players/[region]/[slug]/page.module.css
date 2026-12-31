@@ -349,7 +349,7 @@
 }
 
 /* La base ne répond pas. */
-@media (min-width: 1024px) {
+@media (min-width: 1000px) {
   .scene {
     --fade-side: 74%;
     --sharp-side: 40%;
