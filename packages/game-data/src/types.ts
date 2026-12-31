@@ -79,6 +79,13 @@ export type Champion = {
   artSmall: string;
   /** Place du visage dans l'illustration : centre (x, y) et côté, en part de l'image. */
   focus: [number, number, number];
+  /** Le visage découpé : bande de 400 × 160 (tableau) et hexagone de 192 × 222 (téléphone). */
+  strip: string;
+  hex: string;
+  /** Cadre de l'hexagone dans l'illustration : gauche, haut, largeur, en parts de l'image. */
+  cut: [number, number, number];
+  /** Couleur de lumière du champion, tirée de son illustration (« #RRVVBB »). */
+  glow: string;
   /** Rôle donné par le jeu : « ADCarry », « APTank »… */
   role: string | null;
   /** Portée d'attaque, en hexagones. */

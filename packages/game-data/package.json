@@ -14,6 +14,7 @@
   "scripts": {
     "import": "tsx src/cli/import.ts",
     "infer": "tsx src/cli/infer.ts",
+    "faces": "tsx src/cli/faces.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "reference": "tsx src/cli/reference.ts"

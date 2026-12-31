@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { cutFaces } from './faces';
 import { findCrop, type Gray } from './focus';
 import type { GameData } from './types';
 
@@ -150,5 +151,5 @@ export async function localizeAssets(
     champions.push({ ...c, focus: [round(found.x), round(found.y), round(found.size)] as [number, number, number] });
   }
   const icon = (rel: string) => (missing.has(file(rel)) ? '' : rel);
-  return { ...out, champions, augments: out.augments.map((a) => ({ ...a, icon: icon(a.icon) })) };
+  return cutFaces({ ...out, champions, augments: out.augments.map((a) => ({ ...a, icon: icon(a.icon) })) }, publicDir);
 }

@@ -233,6 +233,11 @@ export function buildGameData(raw: RawInputs): GameData {
       art: file ? fileUrl(file.icons.square) : imageUrl(version, 'tft-champion', fr.image.full),
       artSmall: file ? fileUrl(file.icons.square) : imageUrl(version, 'tft-champion', fr.image.full),
       focus: ov.cdragon.focus[fr.id] ?? [0.5, 0.35, 0.5],
+      // Découpés dans l'illustration une fois copiée (faces.ts).
+      strip: '',
+      hex: '',
+      cut: [0, 0, 1],
+      glow: '#DBDBDB',
       role: file?.role ?? null,
       range: file?.range ?? 1,
       mana: file?.mana ?? [0, 0],
