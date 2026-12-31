@@ -1,12 +1,10 @@
 .open {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  min-width: 0;
+  gap: var(--space-2-5);
+  max-width: 100%;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
   background: none;
   color: var(--ink);
   text-align: start;
@@ -18,24 +16,23 @@
 }
 
 .open strong {
-  overflow: hidden;
-  font: var(--type-title-l);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
 }
 
 .open > :nth-child(2) span {
-  color: var(--ink-muted);
+  color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
 .change {
-  margin-inline-start: auto;
-  color: var(--light-cyan);
-  font: var(--type-strong);
+  margin-inline-start: var(--space-3);
+  color: var(--accent);
+  font: var(--type-label);
 }
 
 .open:hover .change {
-  text-decoration: underline;
+  color: var(--accent-hover);
 }
 
 .dialog {
@@ -60,18 +57,20 @@
   max-height: calc(100dvh - var(--space-6));
   border: var(--border-hairline) solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface-panel);
+  background: var(--surface-float);
   box-shadow: var(--shadow-float);
 }
 
 .search {
   display: flex;
+  align-items: center;
   gap: var(--space-2);
   padding: var(--space-3);
 }
 
 .search label {
   flex: 1;
+  background: var(--surface-raised);
 }
 
 .bank {
@@ -87,12 +86,13 @@
 .bank h3 {
   padding-block-end: var(--space-1);
   color: var(--ink-subtle);
-  font: var(--type-label);
+  font: var(--type-small);
+  letter-spacing: normal;
 }
 
 .bank ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(calc(var(--portrait-lg) + var(--space-2)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(calc(17 * var(--space-1)), 1fr));
   gap: var(--space-1);
 }
 
@@ -100,40 +100,47 @@
   min-width: 0;
 }
 
-.bank button {
+.bank li button {
   display: grid;
   justify-items: center;
   gap: var(--space-1);
   width: 100%;
-  padding: var(--space-2) var(--border-thick) var(--space-1);
+  padding: var(--space-2) var(--space-0-5) var(--space-1);
   border: 0;
   border-radius: var(--radius-sm);
   background: none;
-  color: var(--ink);
+  color: var(--ink-muted);
   font: var(--type-small);
 }
 
-.bank button:hover {
+.bank li button:hover {
   background: var(--surface-hover);
+  color: var(--ink);
 }
 
-.bank button[aria-current] {
-  background: var(--select);
+.bank li button[aria-current] {
+  background: var(--chosen);
+  color: var(--accent);
 }
 
-.bank button > :last-child {
+.bank li button > :last-child {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
 
-/* Téléphone : un portrait plus petit, pour que la réponse et la courbe tiennent dans l'écran. */
-@media (max-width: 719px) {
-  .open > :first-child {
-    --side: var(--portrait-lg);
+@media (max-width: 999px) {
+  /* Tout le bandeau se touche, « Changer » au bord. */
+  .open {
+    display: flex;
+    width: 100%;
+  }
+
+  .change {
+    margin-inline-start: auto;
   }
 }
 
-@media (min-width: 720px) {
+@media (min-width: 1000px) {
   .dialog {
     margin-block-start: 8vh;
   }

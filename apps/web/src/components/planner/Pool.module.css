@@ -1,98 +1,75 @@
-/* Même appareil que « J'ai quoi ? » : une ligne de saisie, puis des touches qui s'allument. */
+/* Téléphone : les portraits posés sur la page. Ordinateur : le panneau où l'on choisit, à droite du plateau. */
 .pool {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
   min-width: 0;
-  padding: var(--space-3);
-  border-radius: var(--radius-lg);
-  background: var(--surface-panel);
 }
 
-.search,
-.only {
-  flex: none;
-}
-
-.only {
-  align-self: start;
-}
-
-/* Ce que veut dire le petit hexagone posé sur un portrait. */
-.legend {
+.top {
   display: flex;
-  flex: none;
   align-items: center;
-  gap: var(--space-2);
-  color: var(--ink-muted);
+  min-height: var(--control-small);
+  color: var(--ink-subtle);
   font: var(--type-small);
 }
 
-.sample {
-  flex: none;
-  width: var(--icon-small);
-  aspect-ratio: 0.88;
-  background: var(--trait-bronze);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+.top b {
+  color: var(--ink);
 }
 
 .bank {
   display: grid;
-  align-content: start;
-  gap: var(--space-3);
-  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+/* Une rangée par coût, son prix en marge : quatre-vingt-quatorze portraits se lisent sans un seul titre. */
+.group {
+  --tile: calc(var(--portrait-md) + var(--space-0-5));
+
+  display: grid;
+  grid-template-columns: calc(9 * var(--space-1)) minmax(0, 1fr);
 }
 
 .group h3 {
-  padding-block-end: var(--space-1);
   color: var(--ink-subtle);
-  font: var(--type-label);
+  font: var(--type-small);
+  line-height: var(--tile);
+  letter-spacing: normal;
 }
 
 .group ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(calc(var(--portrait-md) + var(--space-1)), 1fr));
-  gap: var(--space-1);
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr));
 }
 
 .none {
+  padding-block: var(--space-6);
   color: var(--ink-muted);
 }
 
 .tile {
   position: relative;
   display: grid;
-  justify-items: center;
+  place-items: center;
   width: 100%;
-  min-height: var(--touch-target);
-  padding: var(--border-thick);
+  height: var(--tile);
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  transition:
-    background-color 120ms,
-    transform 80ms;
+  border-radius: var(--radius-md);
+  background: none;
+  transition: opacity 150ms;
 }
 
-.tile img {
-  -webkit-user-drag: none;
+.tile > :first-child {
+  transition: translate 120ms;
 }
 
-.tile:hover {
-  background: var(--surface-hover);
+.tile:active > :first-child {
+  translate: 0 var(--border-thick);
 }
 
-.tile:active {
-  transform: scale(0.95);
-}
-
-/* Déjà posé : la touche s'éteint et porte une coche. */
-.tile[aria-pressed='true'] {
-  background: var(--select);
-}
-
+/* Déjà posé : le portrait s'éteint et porte une coche. */
 .tile[aria-pressed='true'] > :first-child {
-  opacity: 0.45;
+  opacity: 0.35;
 }
 
 .check {
@@ -100,32 +77,55 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--ink);
+  color: var(--accent);
 }
 
-.marks {
-  --trait-size: var(--item-sm);
+/* Celui qu'Entrée poserait. */
+.tile[data-first] > :first-child {
+  border-radius: var(--radius-sm);
+  outline: var(--border-thick) solid var(--accent);
+  outline-offset: var(--border-hairline);
+}
 
+.bank[data-lit] .tile:not([data-on]) {
+  opacity: 0.25;
+}
+
+/* Le trait qu'il ferait monter, au coin de son portrait. */
+.marks {
   position: absolute;
   inset-block-start: 0;
   inset-inline-end: 0;
   display: flex;
-  gap: 0;
-  filter: drop-shadow(0 0 var(--border-hairline) var(--surface-deep)) drop-shadow(0 0 var(--border-hairline) var(--surface-deep));
+  pointer-events: none;
+}
+
+.marks > * {
+  --side: calc(4 * var(--space-1));
+
+  border-radius: var(--radius-xs);
+  background: var(--surface-base);
+}
+
+@media (hover: hover) {
+  .tile:hover > :first-child {
+    translate: 0 calc(-1 * var(--border-thick));
+  }
 }
 
 @media (min-width: 1000px) {
-  .pool {
-    position: sticky;
-    top: var(--sticky-top);
-    max-height: calc(100dvh - var(--sticky-top) - var(--space-4));
+  .group {
+    --tile: calc(var(--portrait-md) + var(--space-1));
   }
 
-  .bank {
-    overflow-y: auto;
-    margin-inline-end: calc(-1 * var(--space-2));
-    padding-inline-end: var(--space-2);
-    scrollbar-color: var(--line) transparent;
-    scrollbar-width: thin;
+  .pool {
+    height: 100%;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--surface-panel);
+  }
+
+  .marks > * {
+    background: var(--surface-panel);
   }
 }

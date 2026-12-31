@@ -30,7 +30,7 @@ export function Link({
   onFocus,
   children,
   ...props
-}: ComponentProps<typeof Base> & { art?: string }) {
+}: Omit<ComponentProps<typeof Base>, 'locale'> & { art?: string }) {
   const [aimed, setAimed] = useState(false);
   const pause = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(pause.current), []);
@@ -41,8 +41,7 @@ export function Link({
   return (
     <Base
       {...props}
-      // Un lien qui change de langue ne se prépare pas : next-intl ne le permet pas.
-      prefetch={aimed && !props.locale ? true : prefetch}
+      prefetch={aimed ? true : prefetch}
       onPointerEnter={(event) => {
         window.clearTimeout(pause.current);
         if (event.pointerType === 'mouse') pause.current = window.setTimeout(aim, PAUSE);

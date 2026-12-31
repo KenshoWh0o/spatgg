@@ -144,6 +144,27 @@ for (const screen of SCREENS) {
       expect(seen.size, [...seen].join(', ')).toBeLessThanOrEqual(screen.sizes);
     });
 
+    // Ce que chaque outil met en haut de l'écran est vérifié dans ses propres tests. Recettes et Planificateur sont faits
+    // d'icônes du jeu : pas d'objectif de couleur.
+    for (const [name, path, calm] of [
+      ['Recettes', '/tools/items', false],
+      ['Reroll', '/tools/reroll', true],
+      ['Rencontres', '/tools/openings', true],
+      ['Déblocages', '/tools/unlocks', true],
+      ['Planificateur', '/tools/planner?b=Jax19.10.2.SpearOfShojin,Nasus19.3.1,Vi19.9.1,Leona19.2.2', false],
+    ] as const) {
+      test(`outil ${name} : peu de tailles de texte${calm ? ', peu de couleurs vives' : ''}`, async ({ page }) => {
+        await open(page, path);
+        if (calm) expect(await vivid(page)).toBeLessThanOrEqual(0.08);
+        if (name === 'Planificateur') await page.locator('[data-cell="10"]').click();
+        await page.evaluate(() => document.querySelectorAll('details').forEach((el) => (el.open = true)));
+        const folds = page.locator('main button[aria-expanded="false"]:visible');
+        for (let i = 0; i < 8 && (await folds.count()); i++) await folds.first().click();
+        const sizes = await textSizes(page);
+        expect(sizes.length, sizes.join(', ')).toBeLessThanOrEqual(screen.sizes);
+      });
+    }
+
     test('profil : la première partie est haut dans l’écran, et une partie tient sur une ligne', async ({ page }) => {
       test.skip(!onFakePlayers, 'joueur inventé de la base locale');
       await open(page, PLAYER.path);

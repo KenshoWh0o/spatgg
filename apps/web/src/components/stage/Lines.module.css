@@ -21,21 +21,26 @@
     border-block-start: var(--border-hairline) solid var(--line);
   }
 
-  .about a {
+  .about :is(a, button) {
     display: inline-flex;
     align-items: center;
     min-height: var(--space-6);
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--ink);
+    font: inherit;
+    text-align: start;
     text-decoration: none;
   }
 
-  .about a::after {
+  .about :is(a, button)::after {
     position: absolute;
     inset: 0;
     content: '';
   }
 
-  .about a:hover {
+  .about :is(a, button):hover {
     color: var(--accent);
   }
 

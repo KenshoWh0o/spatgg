@@ -52,6 +52,7 @@
 }
 
 .section a {
+  padding-block: var(--space-1);
   color: var(--light-cyan);
 }
 

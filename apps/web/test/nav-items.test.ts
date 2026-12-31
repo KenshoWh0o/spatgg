@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { activeIndex, isActive, keepsPlace, NAV_ITEMS } from '@/components/layout/nav-items';
+import { TOOLS } from '@/lib/tools';
 
 describe('navigation', () => {
   it('a cinq entrées, dans le même ordre en haut sur ordinateur et en bas au téléphone', () => {
@@ -19,6 +20,11 @@ describe('navigation', () => {
     for (const { href } of NAV_ITEMS) {
       expect(existsSync(resolve(__dirname, `../src/app/[locale]${href}/page.tsx`)), href).toBe(true);
     }
+  });
+
+  it('ouvre Outils sur le premier outil, et le reste allumé sur les cinq', () => {
+    expect(NAV_ITEMS[4].href).toBe(TOOLS[0].href);
+    for (const { href } of TOOLS) expect(activeIndex(href), href).toBe(4);
   });
 
   it('laisse une liste reprendre sa place quand on y revient depuis une de ses fiches, et seulement elle', () => {

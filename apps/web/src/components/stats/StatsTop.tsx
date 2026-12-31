@@ -43,10 +43,7 @@ export function StatsTop({
         }
         note={about.note}
         short={about.short}
-        search={search}
-        input={input}
-        label={t(label)}
-        placeholder={t(placeholder)}
+        field={{ search, input, label: t(label), placeholder: t(placeholder) }}
       />
       <div className={styles.bar}>
         <StatsTabs current={current} />

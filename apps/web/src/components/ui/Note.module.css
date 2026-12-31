@@ -4,6 +4,12 @@
     border-block: var(--border-hairline) solid var(--line);
   }
 
+  /* Deux notes de suite se partagent leur trait. */
+  .note + .note {
+    margin-block-start: 0;
+    border-block-start: 0;
+  }
+
   .note summary {
     display: flex;
     align-items: center;

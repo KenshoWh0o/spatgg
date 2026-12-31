@@ -35,6 +35,8 @@ export function recipeData(locale: string): RecipeData {
   if (known) return known;
 
   const both = (item: Item) => [item.name.fr, item.name.en];
+  const units: RecipeData['units'] = {};
+  const comps: RecipeData['comps'] = {};
   const nameOf = new Map(components.map((c) => [c.id, [...both(c), shortName(c, locale)]]));
   const thing = (item: Item) => {
     const sheet = itemSheet(item, locale);
@@ -48,14 +50,13 @@ export function recipeData(locale: string): RecipeData {
       keys: '',
       stats: sheet.stats,
       text: sheet.text,
-      comps: [...sheet.comps].sort((a, b) => (b.perBoard ?? b.freq) - (a.perBoard ?? a.freq)).slice(0, COMPS).map((c) => ({
-        id: c.id,
-        lead: c.names.lead,
-        trait: c.names.trait,
-        tier: c.tier,
-        freq: c.freq,
-        ...(c.perBoard !== undefined && { perBoard: c.perBoard }),
-      })),
+      comps: [...sheet.comps]
+        .sort((a, b) => (b.perBoard ?? b.freq) - (a.perBoard ?? a.freq))
+        .slice(0, COMPS)
+        .map(({ id: comp, names, tier, unit, freq, perBoard }) => {
+          comps[comp] ??= { lead: names.lead, trait: names.trait, tier, unit };
+          return { id: comp, freq, ...(perBoard !== undefined && { perBoard }) };
+        }),
       have: item.recipe ? `/meta?${writeHave({ ...EMPTY, components: item.recipe })}` : (haveLink(id, locale)?.href ?? null),
     };
     return { base, sheet };
@@ -76,7 +77,10 @@ export function recipeData(locale: string): RecipeData {
         sure: sheet.row?.sure ?? false,
         n: sheet.row?.n ?? 0,
         pick: (sheet.row?.perGame ?? 0) / BOARDS,
-        holders: sheet.holders.slice(0, HOLDERS).map(({ unit, delta, sure }) => ({ unit, delta, sure })),
+        holders: sheet.holders.slice(0, HOLDERS).map(({ unit, delta, sure }) => {
+          units[unit.id] ??= unit;
+          return { id: unit.id, delta, sure };
+        }),
         // Un emblème se pose pour son trait : le reste de son texte décrit le trait, pas l'objet.
         families: item.kind === 'emblem' ? ['emblem'] : FAMILIES.filter((family) => TESTS[family](item)),
       };
@@ -87,6 +91,8 @@ export function recipeData(locale: string): RecipeData {
     components: components.map((c) => ({ ...thing(c).base, short: shortName(c, locale), keys: searchKeys(nameOf.get(c.id)!) })),
     items,
     first: items.filter((i) => i.recipe).reduce((best, i) => (i.pick > best.pick ? i : best)).id,
+    units,
+    comps,
   };
   cache.set(locale, data);
   return data;

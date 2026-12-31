@@ -3,7 +3,7 @@
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { Link, usePathname } from '@/i18n/navigation';
+import { getPathname, usePathname } from '@/i18n/navigation';
 import { Here } from './Here';
 import styles from './LocaleSwitch.module.css';
 
@@ -11,11 +11,13 @@ function To({ href }: { href: string }) {
   const t = useTranslations('nav');
   const other = useLocale() === 'fr' ? 'en' : 'fr';
   return (
+    // Un vrai chargement de page. Sans lui, le navigateur garde ce qu'il a appris des adresses /en/… et prend ensuite
+    // /meta pour une langue ; et le lien de next-intl mènerait à /fr/…, que le serveur devrait corriger.
     // Le nom lu par les lecteurs d'écran commence par le texte visible (WCAG 2.5.3), puis précise l'action.
-    <Link href={href} locale={other} className={styles.switch} hrefLang={other}>
+    <a href={getPathname({ href, locale: other })} className={styles.switch} hrefLang={other}>
       <span lang={other}>{t('switchTo')}</span>
       <span className="sr-only">, {t('switchToLabel')}</span>
-    </Link>
+    </a>
   );
 }
 

@@ -1,6 +1,5 @@
 /** Ce que l'outil Reroll envoie au navigateur : les champions, leur réserve, les chances en boutique, l'XP. */
-import { artView } from './views';
-import { stats } from './comps';
+import { compById, stats } from './comps';
 import { compLinks } from './element-sheets';
 import { game, tr } from './game';
 import { oddsAt, stockFor } from './pool';
@@ -29,19 +28,17 @@ const cache = new Map<string, RollData>();
 export function rollData(locale: string): RollData {
   const known = cache.get(locale);
   if (known) return known;
+  const comps: RollData['comps'] = {};
   const units = [...game.champions]
     .sort((a, b) => a.cost - b.cost || tr(a.name, locale).localeCompare(tr(b.name, locale), locale))
     .map((champion) => {
       const { id, name, cost, icon } = champion;
-      const { art, focus } = artView(id);
       return {
         id,
         slug: slugify(name.en),
         name: tr(name, locale),
         cost,
         icon,
-        art,
-        focus,
         keys: searchKeys([name.fr, name.en]),
         locked: unlockable.has(id),
         goal: (maxed(id).share >= OFTEN ? 3 : 2) as Goal,
@@ -49,7 +46,10 @@ export function rollData(locale: string): RollData {
         ...stockFor(champion),
         comps: compLinks(byUnit.get(id)?.comps, locale)
           .slice(0, COMPS)
-          .map((c) => ({ id: c.id, lead: c.names.lead, trait: c.names.trait, tier: c.tier, avg: c.avg })),
+          .map(({ id: comp, names, tier, unit }) => {
+            comps[comp] ??= { lead: names.lead, trait: names.trait, tier, unit, avg: compById.get(comp)!.avg };
+            return comp;
+          }),
       };
     });
   const data: RollData = {
@@ -59,6 +59,7 @@ export function rollData(locale: string): RollData {
       .sort((a, b) => b.n - a.n)
       .slice(0, POPULAR)
       .map((u) => u.id),
+    comps,
     odds: game.shop.levels.filter((l) => l.level <= 10).map((l) => oddsAt(l.level).map((share) => share / 100)),
     xp: Object.fromEntries(Object.entries(game.shop.xpToNext).map(([level, xp]) => [Number(level), xp])),
   };

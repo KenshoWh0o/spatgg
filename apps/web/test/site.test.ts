@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { INDEXABLE, robotsFile, siteUrl, sitemapEntries } from '@/lib/site';
 import { stats } from '@/lib/comps';
 import { itemHref, traitHref, unitHref } from '@/lib/slugs';
+import { TOOLS } from '@/lib/tools';
 
 describe('adresse publique du site', () => {
   it('prend SITE_URL quand on la donne, sans barre finale', () => {
@@ -55,10 +56,9 @@ describe('plan du site', () => {
     for (const unit of stats.units) expect(urls).toContain(`https://s.example${unitHref(unit.id)}`);
     for (const item of stats.items) expect(urls).toContain(`https://s.example${itemHref(item.id)}`);
     for (const trait of stats.traits) expect(urls).toContain(`https://s.example${traitHref(trait.id)}`);
-    const pages = ['/players', '/stats', '/stats/items', '/stats/traits', '/stats/augments', '/patch', '/tools', '/about'];
+    const pages = ['/players', '/stats', '/stats/items', '/stats/traits', '/stats/augments', '/patch', ...TOOLS.map((tool) => tool.href), '/about'];
     for (const path of pages) expect(urls).toContain(`https://s.example${path}`);
     expect(urls.some((u) => u.endsWith('/have'))).toBe(false);
-    for (const tool of ['planner', 'items', 'reroll', 'openings']) expect(urls).toContain(`https://s.example/tools/${tool}`);
   });
 
   it('laisse de côté les profils de joueurs et la page interne de la charte', () => {

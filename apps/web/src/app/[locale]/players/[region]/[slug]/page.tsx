@@ -387,7 +387,7 @@ async function Sheet({ view, count }: { view: ProfileView; count: number }) {
         {badges.length ? (
           <ul className={`${styles.tags} ${styles.wide}`} aria-label={t('badges.label')}>
             {badges.map((b) => (
-              <li key={b.key} data-tip={`text:${b.name} : ${b.fact}.`}>
+              <li key={b.key} data-tip={`text:${tu('pair', { name: b.name, value: b.fact })}.`}>
                 {b.name}
               </li>
             ))}

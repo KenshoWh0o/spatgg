@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { stats } from './comps';
 import { itemHref, traitHref, unitHref } from './slugs';
+import { TOOLS } from './tools';
 
 /**
  * Interrupteur unique du lancement public. Tant qu'il vaut false (bêta), chaque page dit « noindex, nofollow »
@@ -48,7 +49,7 @@ export function robotsFile(indexable: boolean, base: string): MetadataRoute.Robo
 }
 
 /** Pages sans chiffres de parties : pas de date de mise à jour. */
-const UNDATED = ['/players', '/patch', '/tools', '/tools/planner', '/tools/items', '/tools/reroll', '/tools/openings', '/about'];
+const UNDATED = ['/players', '/patch', ...TOOLS.map((tool) => tool.href), '/about'];
 
 /**
  * Pages du plan du site. Celles qui montrent des chiffres de parties portent la date du dernier calcul des stats.

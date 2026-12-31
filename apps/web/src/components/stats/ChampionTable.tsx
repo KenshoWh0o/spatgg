@@ -6,29 +6,25 @@ import { usePageSearch } from '@/components/search/use-page-search';
 import { Delta } from '@/components/stage/Avg';
 import { Portrait } from '@/components/stage/Portrait';
 import { Stars } from '@/components/stage/Stars';
-import controls from '@/components/ui/controls.module.css';
+import { CostChips, COSTS, costs } from '@/components/ui/CostChips';
 import { numbers } from '@/lib/format';
 import { useRemembered } from '@/lib/remember';
 import { findRows, normalizeSearch } from '@/lib/search';
 import { THIN, type Part, type UnitRow } from '@/lib/stat-rows';
 import { Mean, RowLink, type Column } from './DataTable';
-import styles from './Filters.module.css';
 import { StatsList } from './StatsList';
 import { StatsTop, type StatsAbout } from './StatsTop';
 import { useColumns } from './use-columns';
 
-const COSTS = ['all', '1', '2', '3', '4', '5', '7'] as const;
-
 /** Les champions, comparés à ceux du même coût : un champion cher finit toujours mieux. */
 export function ChampionTable({ rows, about, previous }: { rows: UnitRow[]; about: StatsAbout; previous: string | null }) {
   const t = useTranslations('statsPage');
-  const tu = useTranslations('ui');
   const n = numbers(useLocale());
   const [cost, setCost] = useRemembered('stats-cost', COSTS, 'all');
   const input = useRef<HTMLInputElement>(null);
   const search = usePageSearch(input);
   const query = normalizeSearch(useDeferredValue(search.query));
-  const found = useMemo(() => findRows(rows, query, (row) => cost === 'all' || row.cost === Number(cost)), [rows, cost, query]);
+  const found = useMemo(() => findRows(rows, query, (row) => costs(cost, row.cost)), [rows, cost, query]);
 
   const { named, under, avg, top4, win, places } = useColumns<UnitRow>(previous);
   /** Une partie de ses plateaux : leur place moyenne, et combien ils sont. */
@@ -50,23 +46,7 @@ export function ChampionTable({ rows, about, previous }: { rows: UnitRow[]; abou
   return (
     <section>
       <StatsTop current="champions" about={about} search={search} input={input}>
-        <fieldset className={`${controls.chips} ${styles.costs}`}>
-          <legend className="sr-only">{t('costLabel')}</legend>
-          {COSTS.map((key) => (
-            <label key={key} className={controls.chip}>
-              <input type="radio" name="cost" value={key} checked={cost === key} onChange={() => setCost(key)} />
-              {key === 'all' ? (
-                tu('all')
-              ) : (
-                <>
-                  <span className={styles.cost} data-cost={key} aria-hidden="true" />
-                  {key}
-                  <span className="sr-only"> {t('gold')}</span>
-                </>
-              )}
-            </label>
-          ))}
-        </fieldset>
+        <CostChips value={cost} onChange={setCost} />
       </StatsTop>
       <StatsList
         name="stats-units"

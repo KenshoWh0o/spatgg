@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { game } from '@/lib/game';
-import { unlockText } from '@/lib/game-text';
 import {
   fitSeen,
   forcedSeries,
@@ -13,7 +12,7 @@ import {
   type AugmentTier,
   type Seen,
 } from '@/lib/openings';
-import { mentions, openingsData } from '@/lib/openings-data';
+import { openingsData } from '@/lib/openings-data';
 
 const data = openingsData('fr');
 const series = forcedSeries(data.series, null);
@@ -127,50 +126,5 @@ describe('rencontres', () => {
     expect(game.encounters.find((e) => e.id === 'DA_19_CheaperLevels')!.text.fr).toMatch(/2\sXP de moins/);
     // Du niveau 3 au niveau 8 : 6 + 10 + 20 + 36 + 60.
     expect(data.cheaper).toEqual({ from: 3, to: 8, normal: 132, cheap: 122 });
-  });
-});
-
-describe('champions à débloquer', () => {
-  it('les 32, par coût, du plus au moins joué', () => {
-    const all = data.unlocks.flatMap((group) => group.units);
-    expect(all).toHaveLength(32);
-    expect(data.unlocks.map((group) => group.cost)).toEqual([1, 2, 3, 4, 5, 7]);
-    for (const { units } of data.unlocks) expect(units.map((u) => u.pick)).toEqual(units.map((u) => u.pick).sort((a, b) => b - a));
-  });
-
-  it('chacun dit comment l’avoir et où il sert', () => {
-    const alune = data.unlocks.flatMap((g) => g.units).find((u) => u.name === 'Alune')!;
-    expect(alune.level).toBe(7);
-    expect(alune.parts.map((part) => part.text).join('')).toBe('Ayez 4 champions uniques HEARTSTEEL ou Prodige');
-    expect(alune.comps).toContainEqual({ id: 'malzahar-prodigy', lead: 'Malzahar', trait: 'Prodige', tier: 'A' });
-    // On la trouve en cherchant ce qu'on joue.
-    for (const word of ['heartsteel', 'prodige', 'alune', 'malzahar']) expect(alune.keys, word).toContain(word);
-  });
-
-  it('écrit « étoiles », pas « étoile(s) »', () => {
-    for (const unlock of game.unlocks) expect(unlockText(unlock, 'fr')).not.toContain('(s)');
-  });
-});
-
-describe('noms cités dans un texte du jeu', () => {
-  const cited = (text: string, locale = 'fr') => mentions(text, locale).filter((p) => p.tip).map((p) => [p.text, p.tip]);
-  it('reconnaît traits et champions, au pluriel aussi', () => {
-    expect(cited('Ayez 4 champions uniques HEARTSTEEL ou Prodige')).toEqual([
-      ['HEARTSTEEL', 'trait:DA_Heartsteel19'],
-      ['Prodige', 'trait:DA_Prodigy19'],
-    ]);
-    expect(cited('3 champions K/DA ou Renégats uniques').map(([text]) => text)).toEqual(['K/DA', 'Renégats']);
-    expect(cited('Alune ou Yone 2 étoiles').map(([text]) => text)).toEqual(['Alune', 'Yone']);
-    expect(cited('Une Cotte de mailles équipée sur un Lanceur de compétences ou un Tireur').map(([text]) => text)).toEqual(['Tireur']);
-  });
-  it('ne coupe pas un mot : « Orage » ne cite pas « Ora »', () => {
-    expect(cited('Annie-Lou et Xayahs')).toEqual([]);
-  });
-  it('rend le texte entier', () => {
-    for (const unlock of game.unlocks)
-      for (const locale of ['fr', 'en']) {
-        const text = unlockText(unlock, locale);
-        expect(mentions(text, locale).map((p) => p.text).join('')).toBe(text);
-      }
   });
 });

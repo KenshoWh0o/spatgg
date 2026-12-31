@@ -1,8 +1,11 @@
 /** Du catalogue du jeu à ce qu'on affiche : le strict nécessaire, dans la langue de la page. */
 import type { ItemView, UnitView } from '@/components/stage/Portrait';
-import type { ArtView } from '@/components/stage/StageArt';
 import type { TraitView } from '@/components/stage/TraitMark';
+import type { Focus } from './art';
 import { championById, itemById, traitById, tr } from './game';
+
+/** Une grande illustration, et l'endroit du visage. */
+export type ArtView = { id: string; art: string; focus: Focus };
 
 export function unitView(id: string, locale: string): UnitView {
   const c = championById.get(id);

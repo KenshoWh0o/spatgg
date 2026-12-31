@@ -8,7 +8,8 @@ const MOVED = {
   '/profile': '/players',
   '/stats/champions': '/stats',
   '/stats/emblems': '/stats/items',
-  '/stats/unlocks': '/tools/openings#debloquer',
+  '/stats/unlocks': '/tools/unlocks',
+  '/tools': '/tools/items',
   '/tools/encounters': '/tools/openings',
 };
 

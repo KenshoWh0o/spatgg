@@ -262,8 +262,9 @@
     display: none;
   }
 
+  /* Le nom et sa compo tiennent dans la ligne ; le doigt garde 24 px. */
   .who > :first-child {
-    min-height: var(--type-strong-line);
+    margin-block: calc(-1 * var(--space-0-5));
   }
 }
 

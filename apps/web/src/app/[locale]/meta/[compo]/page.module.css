@@ -39,6 +39,7 @@
 }
 
 .advice a {
+  padding-block: var(--space-1);
   color: var(--link);
   font: var(--type-label);
   text-decoration: none;

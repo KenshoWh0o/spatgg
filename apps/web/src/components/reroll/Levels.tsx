@@ -13,7 +13,7 @@ export function Levels({ cost, odds, level, onLevel }: { cost: number; odds: num
   const column = Math.min(cost, 5) - 1;
   const best = Math.max(...LEVELS.map((l) => odds[l - 1][column]));
   return (
-    <fieldset className={styles.levels} data-cost={Math.min(cost, 5)}>
+    <fieldset className={styles.levels}>
       <legend>{t('level')}</legend>
       <p className={styles.hint}>{t('levelHint', { cost })}</p>
       <div className={styles.bank}>

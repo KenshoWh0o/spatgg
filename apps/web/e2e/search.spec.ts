@@ -1,7 +1,7 @@
 import { expect, onFakePlayers, open, test } from './kit';
 
 test('Ctrl+K ouvre la recherche partout : trois lettres, Entrée, la fiche', async ({ page }) => {
-  await open(page, '/tools');
+  await open(page, '/tools/items');
   await page.keyboard.press('Control+k');
   const field = page.getByRole('dialog', { name: 'Recherche' }).getByRole('combobox');
   await expect(field).toBeFocused();

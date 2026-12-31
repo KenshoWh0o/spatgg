@@ -1,60 +1,14 @@
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  padding-block: var(--space-3) var(--space-9);
+  gap: var(--space-5);
+  margin-block-start: var(--space-3);
 }
 
-.head h1 {
-  font: var(--type-title-xl);
-  letter-spacing: var(--type-title-xl-tracking);
-}
-
-.head p {
-  color: var(--ink-muted);
-}
-
-.game {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-  padding-block-end: var(--space-6);
-}
-
-.page [id] {
-  scroll-margin-top: var(--touch-target);
-}
-
-@media (min-width: 720px) {
-  .page {
-    padding-block-start: var(--space-5);
-  }
-
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 var(--space-4);
-  }
-}
-
-/* Grand écran : les augments restent à droite pendant qu'on cherche sa rencontre. */
 @media (min-width: 1000px) {
-  .page .jump {
-    display: none;
-  }
-
-  .page [id] {
-    scroll-margin-top: 0;
-  }
-
-  .game {
-    grid-template-columns: minmax(0, 1fr) calc(var(--list-width) * 0.84);
+  .page {
+    grid-template-columns: minmax(0, 1fr) minmax(calc(90 * var(--space-1)), 30%);
     align-items: start;
-  }
-
-  .game > :last-child {
-    position: sticky;
-    top: var(--sticky-top);
+    gap: var(--space-8);
   }
 }

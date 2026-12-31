@@ -1,50 +1,47 @@
 'use client';
 
-import { useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
+import { useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { useTranslations } from 'next-intl';
 import hex from '@/components/comp/HexBoard.module.css';
+import { Cells, costOf, seatAt } from '@/components/comp/HexBoard';
 import { Stars } from '@/components/stage/Stars';
-import { BOARD_COLS, BOARD_ROWS, type Board, type PlannerIndex, type Stars as StarCount } from '@/lib/planner';
+import { BOARD_COLS, BOARD_ROWS, unitTraits, type Board, type BoardUnit, type PlannerIndex, type Stars as StarCount } from '@/lib/planner';
+import { seatOf, type Plan } from './use-plan';
 import styles from './PlanBoard.module.css';
 
-const at = (cell: number) => {
-  const row = Math.floor(cell / BOARD_COLS);
-  return { '--row': row, '--col': (cell % BOARD_COLS) + (row % 2) / 2 } as CSSProperties;
-};
+/** Le trait compte-t-il cette unité ? Par ses traits, sa forme, ou un emblème qu'elle porte. */
+const has = (unit: BoardUnit, trait: string, index: PlannerIndex) =>
+  unitTraits(unit, index.units.get(unit.id)!).includes(trait) || (unit.items ?? []).some((item) => index.emblems.get(item) === trait);
 
 /**
  * Le plateau qu'on remplit : 28 cases qui sont des boutons, un seul arrêt au clavier. La rangée du haut fait face à
- * l'adversaire, comme sur les fiches de compo.
+ * l'adversaire, comme sur la fiche d'une compo. `lit` : le trait à éclairer.
  */
 export function PlanBoard({
-  board,
-  index,
-  selected,
+  plan,
+  lit,
+  held,
   dragging,
   over,
-  held,
   cells,
-  onPick,
   onGrab,
-  onRemove,
-  onStars,
 }: {
-  board: Board;
-  index: PlannerIndex;
-  selected: number | null;
+  plan: Plan;
+  lit: string | null;
   /** On tient un champion : la case qu'il survole, et celle d'où il part. */
   dragging: boolean;
   over: number | null;
   held: number | null;
   /** Les 28 boutons, pour rendre le focus au plateau. */
   cells: RefObject<(HTMLButtonElement | null)[]>;
-  onPick: (cell: number) => void;
   onGrab: (cell: number, event: PointerEvent) => void;
-  onRemove: (cell: number) => void;
-  onStars: (cell: number, stars: StarCount) => void;
 }) {
   const t = useTranslations('planner');
+  const { board, index, selected } = plan;
   const [stop, setStop] = useState(3);
+  // Ce qui vient d'arriver se pose ; ce qui était déjà là ne bouge pas.
+  const [seen, setSeen] = useState<{ now: Board; before: Board }>({ now: board, before: board });
+  if (seen.now !== board) setSeen({ now: board, before: seen.now });
 
   const onKeyDown = (event: KeyboardEvent) => {
     const row = Math.floor(stop / BOARD_COLS);
@@ -65,25 +62,27 @@ export function PlanBoard({
       cells.current[next]?.focus();
     } else if ((event.key === 'Delete' || event.key === 'Backspace') && board[stop]) {
       event.preventDefault();
-      onRemove(stop);
+      plan.removeAt(stop);
     } else if (['1', '2', '3'].includes(event.key) && board[stop]) {
-      onStars(stop, Number(event.key) as StarCount);
+      plan.setStars(stop, Number(event.key) as StarCount);
     }
   };
 
   return (
-    <div className={`${hex.frame} ${styles.frame}`}>
+    <div className={hex.frame} data-board="">
       <div
         className={`${hex.board} ${styles.board}`}
         role="group"
         aria-label={t('boardLabel')}
         aria-describedby="plateau-aide"
         data-dragging={dragging || undefined}
+        data-lit={lit ? '' : undefined}
         onKeyDown={onKeyDown}
       >
+        <Cells />
         {board.map((unit, cell) => {
           const champion = unit && index.units.get(unit.id);
-          const place = { row: Math.floor(cell / BOARD_COLS) + 1, col: (cell % BOARD_COLS) + 1 };
+          const items = unit?.items ?? [];
           return (
             <button
               key={cell}
@@ -94,42 +93,50 @@ export function PlanBoard({
               data-cell={cell}
               data-over={over === cell || undefined}
               data-held={held === cell || undefined}
+              data-on={(lit && unit && has(unit, lit, index)) || undefined}
+              data-new={(unit && unit.id !== seen.before[cell]?.id) || undefined}
               className={`${hex.seat} ${styles.cell}`}
-              style={at(cell)}
-              data-cost={champion ? (champion.cost > 5 ? 7 : champion.cost) : undefined}
+              style={seatAt(Math.floor(cell / BOARD_COLS), cell % BOARD_COLS)}
+              data-cost={champion ? costOf(champion.cost) : undefined}
               aria-pressed={unit ? selected === cell : undefined}
               aria-label={
                 unit && champion
-                  ? t('unitCell', {
-                      name: champion.name,
-                      stars: unit.stars,
-                      items: (unit.items ?? []).length,
-                      list: (unit.items ?? []).map((id) => index.items.get(id)?.name).join(', '),
-                      ...place,
-                    })
-                  : t('emptyCell', place)
+                  ? t('unitCell', { name: champion.name, stars: unit.stars, items: items.length, list: items.map((id) => index.items.get(id)?.name).join(', '), ...seatOf(cell) })
+                  : t('emptyCell', seatOf(cell))
               }
               tabIndex={stop === cell ? 0 : -1}
               onFocus={() => setStop(cell)}
-              onClick={() => onPick(cell)}
+              onClick={() => plan.pick(cell)}
               onPointerDown={unit ? (event) => onGrab(cell, event) : undefined}
+              onDragStart={(event) => event.preventDefault()}
             >
               {unit && champion ? (
                 <>
-                  <span className={`${hex.hex} ${styles.hit}`}>
-                    <img src={champion.icon} alt="" width={128} height={128} draggable={false} decoding="async" />
+                  {/* Pendant qu'on déplace un champion, ceux qu'il survole ne s'expliquent pas. */}
+                  <span className={hex.unit} data-tip={dragging ? undefined : `unit:${unit.id}`}>
+                    <span className={`${hex.hex} ${styles.face}`}>
+                      <img src={champion.icon} alt="" width={128} height={128} decoding="async" />
+                    </span>
+                    <Stars count={unit.stars} className={hex.stars} />
                   </span>
-                  <Stars count={unit.stars} className={hex.stars} />
-                  {unit.items?.length ? (
-                    <span className={hex.items}>
-                      {unit.items.map((id, i) => (
-                        <img key={`${id}-${i}`} src={index.items.get(id)?.icon} alt="" width={64} height={64} draggable={false} decoding="async" />
+                  {items.length ? (
+                    <span className={`${hex.items} ${styles.items}`}>
+                      {items.map((id, i) => (
+                        <img
+                          key={`${id}-${i}`}
+                          src={index.items.get(id)?.icon}
+                          alt=""
+                          width={64}
+                          height={64}
+                          decoding="async"
+                          data-tip={dragging ? undefined : `item:${id}`}
+                        />
                       ))}
                     </span>
                   ) : null}
                 </>
               ) : (
-                <span className={`${styles.hit} ${styles.empty}`} />
+                <span className={styles.free} />
               )}
             </button>
           );

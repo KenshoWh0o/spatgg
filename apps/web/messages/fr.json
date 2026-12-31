@@ -31,15 +31,11 @@
     "stars": "{count, plural, one {# étoile} other {# étoiles}}",
     "cost": "{cost} PO",
     "avg": "place moyenne",
-    "avgShort": "place moy.",
     "top4": "top 4",
     "win": "victoires",
-    "winRate": "1re place",
-    "perGame": "joueurs par partie",
     "boards": "{count, plural, one {# plateau} other {# plateaux}}",
     "games": "{count, plural, one {# partie} other {# parties}}",
     "margin": "± {margin}",
-    "marginHint": "marge d'erreur à 95 %",
     "level": "Niveau {level}",
     "place": "{place, plural, one {#re} other {#e}} place",
     "placesLabel": "Places : {list}",
@@ -49,13 +45,13 @@
     "tierHint": "Tier {tier} : place moyenne jusqu'à {limit}.",
     "tierLast": "Tier D : place moyenne au-delà de {limit}.",
     "close": "Fermer",
-    "more": "Voir plus",
     "all": "Tout",
-    "back": "Retour",
-    "smallSample": "peu de parties",
     "beyond": "Rien avec ce filtre : voici ce qui correspond ailleurs.",
     "searchClose": "Fermer la recherche",
-    "sortBy": "Trier par"
+    "sortBy": "Trier par",
+    "costLabel": "Coût du champion",
+    "gold": "PO",
+    "pair": "{name} : {value}"
   },
   "styles": {
     "reroll1": "Reroll à 1 PO",
@@ -66,11 +62,11 @@
     "reroll": "Reroll"
   },
   "copy": {
-    "label": "Copier le code d'équipe",
     "short": "Copier le code",
     "done": "Code copié : colle-le dans le planificateur du jeu",
     "missing": "Code indisponible : {count, plural, one {{names} n'a pas encore de code connu dans le jeu.} other {{names} n'ont pas encore de code connu dans le jeu.}}",
-    "refused": "Ton navigateur refuse la copie. Le code à recopier : {code}"
+    "refused": "Ton navigateur refuse la copie. Le code à recopier : {code}",
+    "copied": "Code copié"
   },
   "metaPage": {
     "title": "Méta",
@@ -289,12 +285,8 @@
         "sub": "Tes chances selon ton niveau et ton or"
       },
       "openings": {
-        "label": "Début de partie",
-        "sub": "Rencontres, augments et champions à débloquer"
-      },
-      "tools": {
-        "label": "Outils",
-        "sub": "Planificateur, recettes, reroll, début de partie"
+        "label": "Rencontres",
+        "sub": "Ce que chacune change, et tes trois augments"
       },
       "about": {
         "label": "Données et vie privée",
@@ -303,6 +295,10 @@
       "hand": {
         "label": "Mes objets",
         "sub": "J'ai quoi ? Les compos qui vont avec tes objets et emblèmes"
+      },
+      "unlocks": {
+        "label": "Déblocages",
+        "sub": "Les champions à débloquer, et comment"
       }
     }
   },
@@ -441,28 +437,6 @@
   "home": {
     "title": "spatgg, la méta et les profils de Teamfight Tactics",
     "toolsTitle": "Pendant la partie",
-    "tools": {
-      "planner": {
-        "name": "Planificateur",
-        "text": "Ton plateau, ses traits, son code."
-      },
-      "items": {
-        "name": "Recettes",
-        "text": "Deux composants, un objet."
-      },
-      "reroll": {
-        "name": "Reroll",
-        "text": "L'or qu'il faut pour ton 3 étoiles."
-      },
-      "openings": {
-        "name": "Rencontres",
-        "text": "Ce qu'elles changent, et tes trois augments."
-      },
-      "unlocks": {
-        "name": "Déblocages",
-        "text": "{count} champions, et comment les avoir."
-      }
-    },
     "best": "Les {count} meilleures compos",
     "all": "Les {count} compos",
     "movesTitle": "Ce que le patch {patch} a déplacé",
@@ -771,7 +745,6 @@
     "champion": "Champion",
     "item": "Objet",
     "vsCostText": "Un champion cher finit toujours mieux : on ne l'achète que quand la partie va bien. « À coût égal » donne donc l'écart avec la moyenne des champions du même coût ; en négatif, il finit mieux qu'eux. En gris, l'écart tient dans la marge d'erreur.",
-    "costLabel": "Coût du champion",
     "filterUnits": "Filtrer les champions par nom ou par trait",
     "unitsPlaceholder": "Jax, Jazz…",
     "none": "Rien ne correspond. Essaie un autre mot ou retire un filtre.",
@@ -886,7 +859,6 @@
     "partsText": "Étoiles et « 3 objets » : la place moyenne des plateaux où il finit ainsi, puis leur part.",
     "movedText": "Une flèche à côté de la place : elle a bougé depuis le {patch}, au-delà de la marge d'erreur.",
     "thinText": "En gris, une moyenne sur moins de {count} plateaux : à prendre avec prudence.",
-    "gold": "PO",
     "augmentsWhy": "Pourquoi il n'y a pas de place moyenne ici",
     "stepsLegend": "place moyenne, puis part des plateaux"
   },
@@ -1085,7 +1057,7 @@
     "unitCell": "{name}, {stars, plural, one {# étoile} other {# étoiles}}{items, plural, =0 {} other {, {list}}}, rangée {row}, case {col}",
     "emptyCell": "Case vide, rangée {row}, case {col}",
     "level": "Niveau {level}",
-    "gold": "{gold} PO de champions",
+    "gold": "{gold} PO<long> de champions</long>",
     "undo": "Annuler",
     "clear": "Vider",
     "tooHigh": "Cette équipe prend {size} places. Le niveau maximum est {top} : au-delà, il faut une Couronne, une Cape ou un Bouclier du Tacticien.",
@@ -1141,7 +1113,6 @@
       "opened": "Compo posée",
       "code": "Équipe du code posée"
     },
-    "hint": "Appuie sur un champion pour le poser, ou glisse-le sur une case.",
     "viewsLabel": "Sous le plateau",
     "views": {
       "pool": "Champions",
@@ -1149,12 +1120,16 @@
       "start": "Partir d'une compo"
     },
     "share": "{share} de ses plateaux",
-    "legend": "Sur un portrait : le trait qu'il ferait monter d'un palier"
+    "legend": "Au coin : le trait qu'il ferait monter d'un palier",
+    "empty": "Plateau vide",
+    "undoHint": "Annuler (Ctrl+Z)",
+    "more": "Plus d'actions",
+    "enter": "Entrée pose <b>{name}</b>",
+    "again": "Un appui pose un champion, un second le retire"
   },
   "recipes": {
     "title": "Recettes",
     "description": "Toutes les recettes d'objets et d'emblèmes du set : ce que donnent deux composants, sur qui poser l'objet et dans quelles compos il sert.",
-    "lead": "Touche un composant pour voir tout ce qu'il permet, ou un croisement pour voir sur qui poser l'objet.",
     "searchLabel": "Chercher un objet, un composant ou un trait",
     "placeholder": "Shojin, bf larme…",
     "familiesLabel": "Ce que l'objet doit faire",
@@ -1203,34 +1178,35 @@
     "panelLabel": "Détail de l'objet",
     "showing": "{name} : détail affiché.",
     "found": "{count, plural, one {# objet} other {# objets}}",
-    "none": "Aucun objet ne correspond. Essaie un autre mot ou retire un filtre.",
-    "first": "L'objet le plus joué du patch.",
+    "none": "Aucun objet ne correspond",
+    "first": "C'est l'objet le plus joué du patch : sur {share} des plateaux finaux.",
     "noRecipe": "Aucune recette : il ne se fabrique pas.",
     "noRecipeShort": "sans recette",
     "with": "avec",
     "gives": "Donne le trait {trait}",
     "noText": "Son effet n'est pas écrit dans les fichiers du jeu.",
-    "best": "Objet, du meilleur effet au moins bon",
-    "effect": "Effet",
-    "effectLong": "Effet sur la place",
+    "best": "Ce qu'on en fait",
+    "effect": "effet",
     "unknown": "trop peu vu",
-    "pick": "Sur les plateaux finaux",
     "holders": "À qui il réussit le mieux",
     "playedIn": "Où on le voit le plus",
-    "wantedBy": "Les compos qui en demandent le plus",
-    "perBoard": "{count} par plateau",
-    "haveBoth": "J'ai ses deux composants",
+    "wantedBy": "Qui en demande le plus",
+    "perBoard": "par plateau",
+    "haveBoth": "J'ai ses composants",
     "haveOne": "J'ai ce composant",
     "haveItem": "J'ai cet emblème",
-    "more": "Tous ses chiffres",
+    "more": "Ses stats",
     "effectNote": "L'effet compare la place d'un champion avec l'objet à sa place habituelle, à nombre d'objets égal : −0,30 veut dire 0,30 place de mieux. En gris, l'écart tient dans la marge d'erreur.",
     "makes": "Dix objets à fabriquer",
-    "see": "Voir la liste"
+    "foundText": "Éclairés dans la table, du meilleur effet au moins bon.",
+    "noneText": "Essaie un autre mot ou retire un filtre.",
+    "ofBoards": "des plateaux",
+    "noteTitle": "Lire ces chiffres",
+    "holdersNote": "« À qui il réussit le mieux » : l'effet mesuré chez chaque champion, avec les mêmes précautions. « Où on le voit le plus » : la part des plateaux de la compo où au moins un champion porte l'objet."
   },
   "reroll": {
     "title": "Reroll",
     "description": "Combien d'or pour trouver un champion, le passer 2 ou 3 étoiles, et vaut-il mieux relancer ou monter de niveau d'abord ?",
-    "lead": "Avec ton or, trouves-tu tes exemplaires ? Et vaut-il mieux monter d'abord ?",
     "popular": "Souvent finis en 3 étoiles",
     "change": "Changer",
     "pickTitle": "Choisir un champion",
@@ -1267,12 +1243,12 @@
     "over": "> 99 %",
     "answerLabel": "Réponse",
     "verdict": {
-      "now": "Relance maintenant",
-      "up": "Monte au niveau {level} d'abord",
-      "same": "Relancer ou monter, c'est pareil",
-      "short": "Pas encore assez d'or",
-      "poor": "Pas assez d'or",
-      "pool": "Il n'en reste pas assez",
+      "now": "{chance} avec {gold} PO : relance maintenant",
+      "up": "{chance} avec {gold} PO : monte au niveau {level} d'abord",
+      "same": "{chance} avec {gold} PO : relancer ou monter, c'est pareil",
+      "short": "{chance} avec {gold} PO : pas encore assez d'or",
+      "poor": "{gold} PO : pas assez d'or",
+      "pool": "Il n'en reste pas assez dans la réserve",
       "level": "Aucun {cost} PO au niveau {level}"
     },
     "why": {
@@ -1314,20 +1290,13 @@
     "noteDraws": "Chaque copie que tu trouves est achetée et sort de la réserve ; tu t'arrêtes dès que l'objectif est atteint.",
     "noteFree": "La boutique gratuite de chaque tour, les intérêts et l'XP gagnée en attendant ne sont pas comptés.",
     "underLong": "moins de 1 %",
-    "overLong": "plus de 99 %"
+    "overLong": "plus de 99 %",
+    "rare": "<1 %",
+    "share": "{share} %"
   },
   "openings": {
-    "title": "Début de partie",
-    "description": "Les 25 rencontres d'ouverture et leurs chances, le rang de tes trois augments, et comment débloquer chaque champion.",
-    "lead": "Ta rencontre, le rang de tes trois augments, les champions que tu peux débloquer.",
-    "sections": {
-      "label": "Dans cette page",
-      "encounters": "Rencontres",
-      "augments": "Augments",
-      "unlocks": "À débloquer"
-    },
-    "encountersTitle": "Quelle rencontre as-tu ?",
-    "encountersText": "Le jeu en tire une par partie, la même pour les huit joueurs. Si elle impose un rang d'augment, touche-la : tes chances changent.",
+    "title": "Rencontres",
+    "description": "Les 25 rencontres d'ouverture, leurs chances, ce qu'elles changent, et le rang de tes trois augments.",
     "families": {
       "augments": "Tes augments",
       "items": "Des objets",
@@ -1366,43 +1335,16 @@
     "rankSaid": "{rank}, {share} de chances",
     "seenSaid": "{rank}, vu",
     "seen": "Vu",
-    "imposed": "Imposé",
     "ahead": "de chances qu'un augment prismatique soit encore à venir",
     "seriesTitle": "Les suites les plus probables",
     "seriesRest": "{count, plural, one {Voir la dernière} other {Voir les # autres}}",
-    "libraryTitle": "Ce qu'on peut te proposer",
-    "library": {
-      "silver": "{count} d'argent",
-      "gold": "{count} d'or",
-      "prismatic": "{count} prismatiques"
-    },
     "oddsNote": "Chances lues dans les fichiers du jeu. Riot ne publie ni la rencontre ni les augments d'une partie : nous ne pouvons pas mesurer lesquels font gagner.",
     "assume": "Pour les augments que la rencontre ne cite pas, on suppose que le tirage ne change pas.",
-    "unlocksTitle": "Champions à débloquer",
-    "unlocksText": "Ils n'entrent dans ta boutique qu'une fois leur condition remplie. Tape ce que tu joues pour voir ceux à ta portée.",
-    "unlocksSearch": "Chercher par trait, champion ou compo",
-    "unlocksPlaceholder": "HEARTSTEEL, Xayah, Jinx…",
-    "unlocksFound": "{count, plural, =0 {Aucun champion} one {# champion} other {# champions}}",
-    "unlocksNone": "Aucun champion à débloquer ne correspond à « {query} ».",
-    "unlockLevel": "À partir du niveau {level}.",
-    "unlockShare": "Sur {share} des plateaux, place",
-    "unlockNever": "Vu sur aucun plateau",
-    "unlockComps": "Compos avec {name}",
-    "unlocksNote": "Les plus chers finissent souvent haut parce qu'on les débloque quand la partie va déjà bien : leur place ne dit pas qu'ils la font gagner."
-  },
-  "toolsPage": {
-    "title": "Outils",
-    "description": "Quatre outils à garder ouverts pendant la partie : planificateur de plateau, table des recettes, calcul de reroll, début de partie.",
-    "lead": "À garder ouverts pendant la partie. Touche ce que tu as, l'outil s'ouvre dessus.",
-    "planner": "Pars d'une compo du moment",
-    "items": "Touche un composant pour voir ce qu'il fabrique",
-    "reroll": "Chances du 3 étoiles avec {gold} PO et {owned} exemplaires en main",
-    "openings": "Rang de tes trois augments",
-    "encounters": "<b>{count}</b> rencontres",
-    "unlocks": "<b>{count}</b> champions à débloquer",
-    "patchName": "Patch {patch}",
-    "patchText": "{count, plural, one {# changement} other {# changements}}, et ce qu'ils ont bougé.",
-    "patch": "Ceux qui montent"
+    "pickHint": "Touche la tienne : tes chances changent.",
+    "ranksLabel": "Les augments de chaque rang",
+    "rankCount": "{count} augments",
+    "noteTitle": "Lire ces chiffres",
+    "familySummary": "{share}<names> : {list}</names>"
   },
   "aboutPage": {
     "title": "Données et vie privée",
@@ -1485,5 +1427,71 @@
     "servicesTitle": "Qui fait marcher le site",
     "servicesHosts": "Vercel héberge les pages, Supabase la base des joueurs, en Irlande. Comme tout hébergeur, ils voient passer les requêtes, adresse IP comprise.",
     "servicesFonts": "Quand un nom de joueur contient des caractères que nos polices n'ont pas, notre serveur demande leur dessin à Google Fonts pour l'image à partager. Google reçoit ces caractères, rien sur toi."
+  },
+  "tools": {
+    "title": "Outils",
+    "navLabel": "Les outils",
+    "items": {
+      "name": "Recettes",
+      "text": "Deux composants, un objet.",
+      "note": "Touche une case, ou un composant pour éclairer tout ce qu'il permet.",
+      "short": "Touche un composant ou une case"
+    },
+    "reroll": {
+      "name": "Reroll",
+      "text": "L'or qu'il faut pour ton 3 étoiles.",
+      "note": "Tes chances de finir ton champion, selon ton niveau et ton or.",
+      "short": "Ton or suffit-il ?"
+    },
+    "openings": {
+      "name": "Rencontres",
+      "text": "Ce qu'elles changent, et tes trois augments.",
+      "note": "Une par partie, la même pour les huit joueurs.",
+      "short": "Une par partie, la même pour tous"
+    },
+    "unlocks": {
+      "name": "Déblocages",
+      "text": "{count} champions, et comment les avoir.",
+      "note": "{count} champions n'entrent dans ta boutique qu'une fois leur condition remplie.",
+      "short": "{count} champions, chacun sa condition"
+    },
+    "planner": {
+      "name": "Planificateur",
+      "text": "Ton plateau, ses traits, son code.",
+      "note": "Glisse ou touche un champion pour le poser, puis copie le code dans le jeu.",
+      "short": "Ton plateau, ses traits, son code"
+    }
+  },
+  "unlocks": {
+    "title": "Champions à débloquer",
+    "description": "Comment débloquer chaque champion du set, dès quel niveau, la place où il finit et les compos qui le jouent.",
+    "search": "Chercher par trait, champion ou compo",
+    "placeholder": "HEARTSTEEL, Xayah, Jinx…",
+    "found": "{count, plural, =0 {Aucun champion} one {# champion} other {# champions}}",
+    "none": "Aucun champion à débloquer ne correspond à « {query} ».",
+    "head": {
+      "champion": "Champion",
+      "how": "Pour le débloquer",
+      "pick": "Présence",
+      "place": "Place",
+      "comps": "Joué dans"
+    },
+    "pickHint": "La part des plateaux finaux où il est.",
+    "placeHint": "La place moyenne de ces plateaux.",
+    "level": "dès le niveau {level}",
+    "pickSaid": "Sur {share} des plateaux",
+    "placeSaid": "Place moyenne",
+    "never": "Vu sur aucun plateau",
+    "compsSaid": "Compos avec {name}",
+    "once": {
+      "title": "Une fois débloqué",
+      "slot": "Il apparaît dans la case la plus à droite de ta boutique, à la relance suivante.",
+      "pool": "Il a autant d'exemplaires que les autres champions de son coût, et 9 au-dessus de 5 PO, dans une réserve commune à toute la partie.",
+      "ignored": "Si tu n'en as aucun sur ton plateau ni sur ton banc, il se montre de moins en moins, jusqu'à 20 % de sa fréquence normale. L'acheter la rétablit.",
+      "contested": "À 4 et 5 PO, si peu de joueurs l'ont débloqué, il se fait plus rare dès que tu en as 3. Quand quatre joueurs l'ont débloqué, sa fréquence redevient normale.",
+      "source": "Règles publiées par Riot avec le patch 19.1."
+    },
+    "noteTitle": "Lire ces chiffres",
+    "note": "Les plus chers finissent souvent haut parce qu'on les débloque quand la partie va déjà bien : leur place ne dit pas qu'ils la font gagner."
   }
 }

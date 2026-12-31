@@ -40,6 +40,26 @@ describe('table des recettes', () => {
   });
 });
 
+describe('sur qui et où', () => {
+  const things = [...data.components, ...data.items];
+
+  it('nomme chaque compo et chaque champion cités, une seule fois dans les données', () => {
+    for (const thing of things) for (const { id } of thing.comps) expect(data.comps[id]?.lead, id).toBeTruthy();
+    for (const item of data.items) for (const { id } of item.holders) expect(data.units[id]?.href, id).toBeTruthy();
+    expect(new Set(things.flatMap((thing) => thing.comps.map((comp) => comp.id)))).toEqual(new Set(Object.keys(data.comps)));
+  });
+
+  it('un composant dit combien chaque compo en demande, un objet sur quelle part de ses plateaux il est', () => {
+    for (const { name, comps } of data.components) {
+      expect(comps.length, name).toBeGreaterThan(0);
+      // Une compo qui n'en demande jamais n'a rien à faire ici : la Poêle à frire en montrait deux à zéro.
+      for (const { id, perBoard } of comps) expect(perBoard, `${name}, ${id}`).toBeGreaterThan(0);
+    }
+    const shojin = data.items.find((i) => i.id === 'DA_SpearOfShojin')!;
+    expect(shojin.comps.every((comp) => comp.perBoard === undefined && comp.freq > 0 && comp.freq <= 1)).toBe(true);
+  });
+});
+
 describe('à quoi sert un objet', () => {
   /** Relu objet par objet dans les textes du jeu (patch 19.2). */
   const READ: Record<Exclude<Family, 'emblem'>, string[]> = {

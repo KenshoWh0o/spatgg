@@ -1,11 +1,9 @@
 /**
- * « Début de partie », sans interface et sans données du jeu : le rang des trois augments. Le jeu tire une série
+ * « Rencontres », sans interface et sans données du jeu : le rang des trois augments. Le jeu tire une série
  * entière (Or, Argent, Or…), donc le premier augment renseigne déjà sur les suivants.
  */
 import type { IconName } from '@/components/icons/Icon';
 import type { UnitView } from '@/components/stage/Portrait';
-import type { TraitView } from '@/components/stage/TraitMark';
-import type { Tier } from '@spatgg/stats';
 
 export type AugmentTier = 'silver' | 'gold' | 'prismatic';
 /** Du plus rare au plus courant : c'est aussi l'ordre d'affichage, de haut en bas. */
@@ -33,25 +31,11 @@ export type Encounter = {
   forced: Seen | null;
   next: NextStep | null;
 };
-export type TextPart = { text: string; tip?: string; href?: string };
-export type Unlockable = UnitView & {
-  href: string;
-  traits: TraitView[];
-  parts: TextPart[];
-  /** Niveau minimum pour le débloquer, 0 s'il n'y en a pas. */
-  level: number;
-  /** Part des plateaux finaux où il est, et leur place moyenne. */
-  pick: number;
-  avg: number | null;
-  comps: { id: string; lead: string; trait: string | null; tier: Tier }[];
-  keys: string;
-};
 export type OpeningsData = {
   families: { key: FamilyKey; chance: number; encounters: Encounter[] }[];
   series: Series[];
   counts: Record<AugmentTier, number>;
   cheaper: { from: number; to: number; normal: number; cheap: number };
-  unlocks: { cost: number; units: Unlockable[] }[];
 };
 
 /** Les séries une fois la rencontre appliquée : elle remplace les rangs qu'elle cite, le reste du tirage ne bouge pas. */

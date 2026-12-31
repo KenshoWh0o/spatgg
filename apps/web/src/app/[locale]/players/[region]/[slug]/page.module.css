@@ -228,6 +228,7 @@
 .records a {
   display: inline-flex;
   align-items: center;
+  min-width: var(--space-6);
   min-height: var(--space-6);
   color: var(--ink);
   font: var(--type-num);
@@ -336,6 +337,10 @@
   .comp {
     font: var(--type-name);
     letter-spacing: var(--type-name-tracking);
+  }
+
+  .comp.wide {
+    padding-block: var(--space-1);
   }
 
   .comp.wide:hover {

@@ -4,7 +4,7 @@ import { expect, open, test } from './kit';
 test('l’en-tête mène aux cinq rubriques et allume celle où l’on est', async ({ page }) => {
   await open(page, '/');
   const nav = page.getByRole('navigation', { name: 'Navigation principale' }).first();
-  for (const [name, path] of [['Méta', '/meta'], ['Stats', '/stats'], ['Joueurs', '/players'], ['Patch', '/patch'], ['Outils', '/tools']] as const) {
+  for (const [name, path] of [['Méta', '/meta'], ['Stats', '/stats'], ['Joueurs', '/players'], ['Patch', '/patch'], ['Outils', '/tools/items']] as const) {
     await nav.getByRole('link', { name, exact: true }).click();
     await page.waitForURL(`**${path}`);
     await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', /page|true/);
@@ -24,12 +24,27 @@ test('changer de langue garde la page et ce qu’on y a réglé', async ({ page 
   await page.getByRole('banner').getByRole('link', { name: /English/ }).click();
   await page.waitForURL('**/en/tools/reroll?unit=draven&level=6');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await page.getByRole('banner').getByRole('link', { name: /Français/ }).click();
+  const french = page.getByRole('banner').getByRole('link', { name: /Français/ });
+  await expect(french).toHaveAttribute('href', '/tools/reroll?unit=draven&level=6');
+  await french.click();
   await page.waitForURL((url) => url.pathname === '/tools/reroll' && url.search === '?unit=draven&level=6');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+});
+
+test('arrivé par une page anglaise, on passe au français sans que /meta soit pris pour une langue', async ({ page }) => {
+  await open(page, '/en/tools/openings');
+  const lost: string[] = [];
+  page.on('response', (answer) => answer.status() >= 400 && lost.push(answer.url()));
+  await page.getByRole('banner').getByRole('link', { name: /Français/ }).click();
+  await page.waitForURL((url) => url.pathname === '/tools/openings');
+  // Les pages voisines se préparent dès qu'on arrive.
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(800);
+  expect(lost).toEqual([]);
 });
 
 test('les anciennes adresses mènent à leur remplaçante, en français et en anglais', async ({ page }) => {
-  for (const [from, to] of [['/have', '/meta'], ['/emblems', '/meta'], ['/profile', '/players'], ['/tools/encounters', '/tools/openings'], ['/stats/unlocks', '/tools/openings'], ['/en/emblems', '/en/meta']] as const) {
+  for (const [from, to] of [['/have', '/meta'], ['/emblems', '/meta'], ['/profile', '/players'], ['/tools/encounters', '/tools/openings'], ['/en/emblems', '/en/meta']] as const) {
     await open(page, from);
     expect(new URL(page.url()).pathname, from).toBe(to);
   }
@@ -105,7 +120,7 @@ test.describe('téléphone', () => {
   });
 
   test('tout ce qui se touche fait au moins 24 px, et 44 px pour les actions de l’en-tête', async ({ page }) => {
-    for (const path of ['/', '/meta', '/meta/jax-bodyguard', '/stats', '/patch', '/tools', '/tools/items', '/tools/openings']) {
+    for (const path of ['/', '/meta', '/meta/jax-bodyguard', '/stats', '/patch', '/tools/items', '/tools/reroll', '/tools/openings', '/tools/unlocks', '/tools/planner']) {
       await open(page, path);
       const small = await page.locator('a[href], button, summary, select, input:not([type=radio]):not([type=checkbox])').evaluateAll((list) =>
         list

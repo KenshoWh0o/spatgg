@@ -3,12 +3,15 @@
 import { startTransition, useMemo, useOptimistic, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Icon } from '@/components/icons/Icon';
-import { Delta } from '@/components/stage/Avg';
+import { usePageSearch } from '@/components/search/use-page-search';
+import filters from '@/components/stats/Filters.module.css';
+import { ToolTop } from '@/components/tools/ToolTop';
 import controls from '@/components/ui/controls.module.css';
-import { useEarlyInput } from '@/lib/early-input';
-import { FAMILIES, findRecipes, isRecipeItem, readPick, recipeIndex, writePick, type Family, type RecipeData, type RecipeItem } from '@/lib/recipes';
-import { FoundPanel, ThingPanel } from './RecipePanel';
+import { Note } from '@/components/ui/Note';
+import { useKeys } from '@/lib/keys';
+import { FAMILIES, findRecipes, isRecipeItem, madeWith, readPick, recipeIndex, writePick, type Family, type RecipeData, type RecipeItem } from '@/lib/recipes';
+import { isWide } from '@/lib/screen';
+import { FoundBody, FoundHead, ThingBody, ThingHead } from './RecipePanel';
 import { RecipeTable, type Spot } from './RecipeTable';
 import styles from './RecipeTool.module.css';
 
@@ -17,37 +20,50 @@ export function RecipeToolFromUrl({ data }: { data: RecipeData }) {
   const params = useSearchParams();
   const index = useMemo(() => recipeIndex(data), [data]);
   const [picked, show] = useOptimistic(useMemo(() => readPick(params, index), [params, index]));
-  const pick = (id: string) =>
+  const pick = (id: string | null) =>
     startTransition(() => {
       show(id);
-      window.history.replaceState(null, '', `?${writePick(id)}`);
+      window.history.replaceState(null, '', id ? `?${writePick(id)}` : window.location.pathname);
     });
   return <RecipeTool data={data} picked={picked} onPick={pick} />;
 }
 
-/** Recettes : que donnent ces deux composants, et sur qui le poser ? */
-export function RecipeTool({ data, picked = null, onPick = () => {} }: { data: RecipeData; picked?: string | null; onPick?: (id: string) => void }) {
+/** Recettes : que donnent ces deux composants, et sur qui le poser ? `picked` : ce qu'on a choisi, rien au départ. */
+export function RecipeTool({
+  data,
+  picked = null,
+  onPick = () => {},
+}: {
+  data: RecipeData;
+  picked?: string | null;
+  onPick?: (id: string | null) => void;
+}) {
   const t = useTranslations('recipes');
+  const tt = useTranslations('tools.items');
   const index = useMemo(() => recipeIndex(data), [data]);
-  const [query, setQuery] = useState('');
-  const [family, setFamily] = useState<Family | null>(null);
-  /** On vient de chercher : le panneau montre ce qu'on a trouvé, jusqu'à ce qu'on choisisse dedans. */
-  const [searching, setSearching] = useState(false);
-  const [spot, setSpot] = useState<Spot | null>(null);
   const input = useRef<HTMLInputElement>(null);
-  const search = (text: string) => {
-    setQuery(text);
-    setSearching(true);
-  };
-  useEarlyInput(input, query, search);
+  const search = usePageSearch(input);
+  const [family, setFamily] = useState<Family | null>(null);
+  /** Ce qu'on cherchait au moment de choisir : le détail garde ce choix tant qu'on ne cherche rien d'autre. */
+  const [settled, setSettled] = useState<string | null>(null);
+  const [spot, setSpot] = useState<Spot | null>(null);
 
-  const lit = useMemo(() => findRecipes(query, family, data), [query, family, data]);
-  const found = lit ? data.items.filter((i) => lit.has(i.id)).sort((a, b) => (a.delta ?? Infinity) - (b.delta ?? Infinity)) : [];
-  const named = lit && !family ? data.components.filter((c) => lit.has(c.id)) : [];
+  const asked = `${family ?? ''}/${search.query}`;
+  const matches = useMemo(() => findRecipes(search.query, family, data), [search.query, family, data]);
+  const found = matches ? data.items.filter((i) => matches.has(i.id)).sort((a, b) => (a.delta ?? Infinity) - (b.delta ?? Infinity)) : [];
+  const named = matches && !family ? data.components.filter((c) => matches.has(c.id)) : [];
   // Une recherche qui ne laisse qu'une réponse l'ouvre directement ; le nom d'un composant ouvre le composant.
   const only = named.length === 1 ? named[0].id : found.length === 1 ? found[0].id : null;
-  const shown = lit && searching ? only : (picked ?? data.first);
+  const searching = matches !== null && settled !== asked;
+  const shown = searching ? only : (picked ?? data.first);
   const thing = shown ? index.things.get(shown)! : null;
+  const isPart = (id: string | null) => id !== null && !isRecipeItem(index.things.get(id)!);
+
+  // Ce qui reste éclairé : ce qu'on cherche ; sinon tout ce que fait le composant choisi, donc sa ligne et sa colonne.
+  const lit = useMemo(
+    () => matches ?? (picked && data.components.some((c) => c.id === picked) ? new Set([picked, ...madeWith(picked, data).map(({ item }) => item.id)]) : null),
+    [matches, picked, data],
+  );
 
   const place = (id: string): Spot | null => {
     const at = (part: string) => data.components.findIndex((c) => c.id === part);
@@ -55,11 +71,20 @@ export function RecipeTool({ data, picked = null, onPick = () => {} }: { data: R
     if (!isRecipeItem(known)) return { row: at(id), col: -1 };
     return known.recipe ? { row: at(known.recipe[0]), col: at(known.recipe[1]) } : null;
   };
+  const release = () => {
+    setSettled(null);
+    onPick(null);
+  };
   const choose = (id: string, from: Spot | null = place(id)) => {
+    // Un second appui sur le composant éclairé rend la lumière.
+    if (id === picked && isPart(id)) return release();
     setSpot(from);
-    setSearching(false);
+    setSettled(asked);
     onPick(id);
   };
+  useKeys((event) => {
+    if (event.key === 'Escape' && !event.defaultPrevented && picked) release();
+  });
   /** La case gardée n'est bonne que si elle mène encore à ce qu'on montre : l'adresse a pu changer entre-temps. */
   const spotOf = (id: string): Spot | null => {
     const own = place(id);
@@ -67,105 +92,89 @@ export function RecipeTool({ data, picked = null, onPick = () => {} }: { data: R
     return same ? spot : own;
   };
   const alone = data.items.filter((i): i is RecipeItem => !i.recipe);
+  const topic = search.query ? null : family;
 
   return (
-    <div className={styles.tool}>
-      <header className={styles.head}>
-        <h1>{t('title')}</h1>
-        <p>{t('lead')}</p>
-        <form
-          role="search"
-          className={styles.search}
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (query && (only ?? found[0]?.id)) choose(only ?? found[0].id);
-          }}
-        >
-          <label className={controls.field}>
-            <Icon name="search" small />
-            <span className="sr-only">{t('searchLabel')}</span>
-            <input
-              ref={input}
-              type="search"
-              value={query}
-              onChange={(event) => search(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Escape') setQuery('');
-              }}
-              placeholder={t('placeholder')}
-              autoComplete="off"
-              spellCheck={false}
-              enterKeyHint="search"
-            />
-          </label>
-        </form>
-      </header>
-
-      <div className={styles.families} role="group" aria-label={t('familiesLabel')}>
-        {FAMILIES.map((key) => (
-          <button
-            key={key}
-            type="button"
-            className={controls.chip}
-            aria-pressed={family === key}
-            onClick={() => {
-              setFamily(family === key ? null : key);
-              setSearching(true);
-            }}
-          >
-            {t(`families.${key}.name`)}
-          </button>
-        ))}
-      </div>
-
-      {/* Téléphone : l'écran au-dessus des touches dit ce qu'on vient de toucher ; le détail est sous la table. */}
-      <a href="#detail" className={styles.screen}>
-        {thing ? <img src={thing.icon} alt="" width={96} height={96} /> : null}
-        <span>
-          <strong>{thing ? thing.name : family && !query ? t(`families.${family}.name`) : t('found', { count: found.length })}</strong>
-          <span>
-            {thing
-              ? isRecipeItem(thing)
-                ? (thing.recipe?.map((id) => data.components.find((c) => c.id === id)!.short).join(' + ') ?? t('noRecipeShort'))
-                : t('makes')
-              : family && !query
-                ? t('found', { count: found.length })
-                : t('see')}
+    <>
+      <ToolTop
+        current="items"
+        note={tt('note')}
+        short={tt('short')}
+        field={{
+          search,
+          input,
+          label: t('searchLabel'),
+          placeholder: t('placeholder'),
+          onEnter: () => {
+            const first = only ?? found[0]?.id;
+            if (!search.query || !first) return;
+            if (searching) choose(first);
+            if (!isWide()) input.current?.blur();
+          },
+        }}
+      />
+      <div className={`${filters.slide} ${styles.filters}`}>
+        <div className={`${controls.chips} ${styles.families}`} role="group" aria-labelledby="familles">
+          <span id="familles" className={styles.label}>
+            {t('familiesLabel')}
           </span>
-        </span>
-        {thing && isRecipeItem(thing) && thing.delta !== null ? <Delta value={thing.delta} sure={thing.sure} /> : null}
-        <Icon name="down" />
-      </a>
-
-      <div className={styles.table}>
-        <RecipeTable data={data} index={index} picked={shown} spot={shown ? spotOf(shown) : null} lit={lit} onPick={choose} />
-      </div>
-
-      <section id="detail" className={styles.panel} aria-label={t('panelLabel')}>
-        {thing ? (
-          <ThingPanel thing={thing} data={data} index={index} first={!picked && shown === data.first} onPick={(id) => choose(id)} />
-        ) : (
-          <FoundPanel items={found} index={index} family={query ? null : family} onPick={(id) => choose(id)} />
-        )}
-        <p className={styles.note}>{t('effectNote')}</p>
-      </section>
-
-      <div className={styles.alone}>
-        <h2>{t('aloneTitle')}</h2>
-        <ul>
-          {alone.map((item) => (
-            <li key={item.id}>
-              <button type="button" aria-pressed={shown === item.id} data-lit={lit ? lit.has(item.id) : undefined} onClick={() => choose(item.id)}>
-                <img src={item.icon} alt="" width={96} height={96} loading="lazy" decoding="async" />
-                {item.trait?.name ?? item.name}
-              </button>
-            </li>
+          {FAMILIES.map((key) => (
+            <button key={key} type="button" className={controls.chip} aria-pressed={family === key} onClick={() => setFamily(family === key ? null : key)}>
+              {t(`families.${key}.name`)}
+            </button>
           ))}
-        </ul>
+        </div>
       </div>
+
+      <div className={styles.page}>
+        <div className={styles.keys}>
+          <div className={styles.table}>
+            <RecipeTable data={data} index={index} picked={shown} spot={shown ? spotOf(shown) : null} lit={lit} onPick={choose} />
+          </div>
+          <section className={styles.alone} aria-labelledby="sans-recette" data-part="sans-recette">
+            <h2 id="sans-recette">{t('aloneTitle')}</h2>
+            <ul>
+              {alone.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    aria-pressed={shown === item.id}
+                    data-lit={lit ? lit.has(item.id) : undefined}
+                    data-tip={`item:${item.id}`}
+                    onClick={() => choose(item.id)}
+                  >
+                    <img src={item.icon} alt="" width={96} height={96} loading="lazy" decoding="async" />
+                    {item.trait?.name ?? item.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        {/* Téléphone : le haut du détail passe au-dessus de la table, on lit ce qu'on vient de toucher sans défiler. */}
+        <section className={styles.detail} aria-label={t('panelLabel')}>
+          {thing ? (
+            <>
+              <ThingHead thing={thing} index={index} onPick={(id) => choose(id)} />
+              <ThingBody thing={thing} data={data} index={index} first={!picked && shown === data.first} onPick={(id) => choose(id)} />
+            </>
+          ) : (
+            <>
+              <FoundHead count={found.length} family={topic} />
+              <FoundBody items={found} index={index} data={data} family={topic} onPick={(id) => choose(id)} />
+            </>
+          )}
+        </section>
+      </div>
+
+      <Note title={t('noteTitle')}>
+        <p>{t('effectNote')}</p>
+        <p>{t('holdersNote')}</p>
+      </Note>
       <p role="status" className="sr-only">
-        {lit && searching ? t('found', { count: found.length }) : thing ? t('showing', { name: thing.name }) : ''}
+        {searching ? t('found', { count: found.length }) : thing ? t('showing', { name: thing.name }) : ''}
       </p>
-    </div>
+    </>
   );
 }

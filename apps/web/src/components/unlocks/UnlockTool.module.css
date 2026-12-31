@@ -1,0 +1,203 @@
+.list {
+  margin-block-start: var(--space-2);
+}
+
+.heads {
+  display: none;
+}
+
+/* Téléphone : le nom et sa place, la condition et sa présence, les compos. */
+.row {
+  display: grid;
+  grid-template-columns: var(--portrait-md) minmax(0, 1fr) auto;
+  gap: var(--space-0-5) var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.row + .row {
+  border-block-start: var(--border-hairline) solid var(--line);
+}
+
+.face {
+  grid-row: 1 / 4;
+  align-self: start;
+}
+
+.name {
+  grid-area: 1 / 2;
+}
+
+.name h2 {
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
+}
+
+.name a {
+  display: inline-block;
+  min-width: var(--space-6);
+  margin-block: calc(-1 * var(--space-1));
+  padding-block: var(--space-1);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.name a:hover {
+  color: var(--accent);
+}
+
+.name p {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.how {
+  grid-area: 2 / 2;
+  color: var(--ink-muted);
+}
+
+/* Le nom porte la condition : en gras, on le repère aussi sans voir sa couleur. Le doigt a un peu plus haut que le mot. */
+.how a {
+  padding-block: var(--space-1);
+  font-weight: var(--type-strong-weight);
+  text-decoration: none;
+}
+
+.how i {
+  font-style: normal;
+}
+
+.place {
+  grid-area: 1 / 3;
+  text-align: end;
+}
+
+.pick {
+  grid-area: 2 / 3;
+  color: var(--ink-subtle);
+  font: var(--type-label);
+  text-align: end;
+}
+
+.comps {
+  display: flex;
+  grid-area: 3 / 2 / 4 / 4;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-1-5);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.comps ul {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.comps a {
+  display: block;
+  position: relative;
+}
+
+/* Le trait de la compo, au coin de son porteur : trois compos de Jinx se distinguent d'un regard. */
+.badge {
+  position: absolute;
+  inset-block-end: calc(-1 * var(--space-1));
+  inset-inline-end: calc(-1 * var(--space-1));
+  display: flex;
+}
+
+span.badge > * {
+  --side: calc(var(--star-size) + var(--space-1-5));
+  --fill: var(--surface-base);
+  --sign: var(--ink);
+}
+
+.none {
+  padding-block: var(--space-6);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 999px) {
+  .name p {
+    display: none;
+  }
+}
+
+@media (min-width: 1000px) {
+  .list {
+    --columns: var(--portrait-md) calc(56 * var(--space-1)) minmax(0, 1fr) calc(16 * var(--space-1)) calc(12 * var(--space-1)) calc(30 * var(--space-1));
+
+    margin-block-start: 0;
+  }
+
+  .heads,
+  .row {
+    display: grid;
+    grid-template-columns: var(--columns);
+    grid-template-rows: auto;
+    align-items: center;
+    gap: 0 var(--space-4);
+  }
+
+  .heads {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 2;
+    height: var(--row-height);
+    border-block-end: var(--border-hairline) solid var(--line);
+    background: var(--surface-base);
+    color: var(--ink-subtle);
+    font: var(--type-label);
+  }
+
+  .heads > :first-child {
+    grid-column: 1 / 3;
+  }
+
+  .heads > :nth-child(3),
+  .heads > :nth-child(4) {
+    text-align: end;
+  }
+
+  .row {
+    padding-block: var(--space-1-5);
+  }
+
+  .face {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+
+  .how {
+    grid-area: 1 / 3;
+  }
+
+  /* Le niveau passe sous la condition : la virgule n'a plus rien à séparer. */
+  .how span {
+    display: block;
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  .how i {
+    display: none;
+  }
+
+  .pick {
+    grid-area: 1 / 4;
+    color: var(--ink-muted);
+  }
+
+  .place {
+    grid-area: 1 / 5;
+  }
+
+  .comps {
+    grid-area: 1 / 6;
+    margin-block-start: 0;
+  }
+
+  .comps > span {
+    display: none;
+  }
+}

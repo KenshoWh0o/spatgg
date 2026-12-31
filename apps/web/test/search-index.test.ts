@@ -3,6 +3,7 @@ import { comps } from '@/lib/comps';
 import { game } from '@/lib/game';
 import { searchEntries } from '@/lib/search';
 import { buildSearchIndex } from '@/lib/search-index';
+import { TOOLS } from '@/lib/tools';
 
 const fr = buildSearchIndex('fr');
 const en = buildSearchIndex('en');
@@ -58,13 +59,15 @@ describe('les pages dans la recherche', () => {
 
   it('toutes les pages du site qui ont une adresse fixe, sauf l’accueil et les catégories de Stats', () => {
     expect(pages.map((page) => page.href).sort()).toEqual(
-      ['/about', '/meta', '/meta?c=', '/patch', '/players', '/stats', '/tools', '/tools/items', '/tools/openings', '/tools/planner', '/tools/reroll'].sort(),
+      ['/about', '/meta', '/meta?c=', '/patch', '/players', '/stats', ...TOOLS.map((tool) => tool.href)].sort(),
     );
   });
 
   it('se trouvent par leur nom', () => {
     expect(found('vie privée')).toContain('/about');
-    expect(found('outils')).toContain('/tools');
+    expect(found('déblocages')).toContain('/tools/unlocks');
+    // « Outils » n'est pas une page : le mot mène aux cinq.
+    expect(found('outils').sort()).toEqual(TOOLS.map((tool) => tool.href).sort());
     // « Mes objets » n'est pas une page : l'entrée ouvre son panneau dans Méta.
     expect(found('mes objets')).toContain('/meta?c=');
   });

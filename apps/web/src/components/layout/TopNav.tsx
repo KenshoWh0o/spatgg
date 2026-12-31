@@ -19,7 +19,7 @@ export function TopNav() {
               href={item.href}
               scroll={keepsPlace(pathname, item.href) ? false : undefined}
               className={styles.link}
-              aria-current={isActive(pathname, item.href) ? 'page' : undefined}
+              aria-current={isActive(pathname, item.root ?? item.href) ? 'page' : undefined}
             >
               {t(item.key)}
             </Link>

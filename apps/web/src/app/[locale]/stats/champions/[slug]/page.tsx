@@ -16,9 +16,9 @@ import { TraitMark } from '@/components/stage/TraitMark';
 import { EffectTable } from '@/components/stats/EffectTable';
 import { CompLines, Part, PatchFold, PlacesFold } from '@/components/stats/ElementSheet';
 import styles from '@/components/stats/ElementSheet.module.css';
-import filters from '@/components/stats/Filters.module.css';
 import { previousPatch, StatsNote } from '@/components/stats/StatsPage';
 import controls from '@/components/ui/controls.module.css';
+import { CostDot } from '@/components/ui/CostChips';
 import { Fold } from '@/components/ui/Fold';
 import { Link } from '@/i18n/navigation';
 import { statsVisible } from '@/lib/comps';
@@ -90,7 +90,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/champi
         sub={
           <div className={styles.facts}>
             <span>
-              <i className={filters.cost} data-cost={champion.cost} aria-hidden="true" />
+              <CostDot cost={champion.cost} />
               {tu('cost', { cost: champion.cost })}
             </span>
             {traits.map((trait) => (
@@ -246,7 +246,7 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/champi
                 {unlock.text}. {unlock.level ? t('unlockLevel', { level: unlock.level }) : null}
               </p>
               <p className={styles.quiet}>{t('unlockText')}</p>
-              <Link href="/tools/openings#debloquer" className={`${controls.button} ${styles.go}`} prefetch={false}>
+              <Link href="/tools/unlocks" className={`${controls.button} ${styles.go}`} prefetch={false}>
                 {t('unlockAll')}
               </Link>
             </Fold>

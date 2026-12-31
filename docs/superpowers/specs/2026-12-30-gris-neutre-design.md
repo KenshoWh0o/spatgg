@@ -495,11 +495,27 @@ noms clairs : Rencontres (avec les chances des trois augments) et Déblocages.
 - Adresses : `/tools/items`, `/tools/reroll`, `/tools/openings` (Rencontres), `/tools/unlocks` (Déblocages, nouvelle),
   `/tools/planner`. `/tools` renvoie aux recettes. Toutes les anciennes adresses continuent de marcher, y compris
   `/tools/openings#debloquer`.
+- Le même cadre partout : le nom « Outils », une ligne qui dit comment se servir de l'outil ouvert, les cinq onglets
+  toujours au même endroit (au téléphone, une icône au-dessus du mot), les commandes de l'outil sur leur ligne, et le
+  champ de recherche des autres pages dans Recettes, Déblocages et Planificateur.
 - Les fonctions ne changent pas : tableau 11 × 11 des recettes, emblèmes sans recette, calcul de reroll et sa courbe,
   25 rencontres, 32 champions à débloquer, plateau à glisser-déposer et code d'équipe.
 - La lumière y répond aussi : un composant éclaire sa ligne et sa colonne dans les recettes, un trait éclaire ses unités
-  dans le planificateur.
-- Reroll : la réponse en haut (« 19 % avec 50 PO, relance maintenant »), les réglages à côté.
+  dans le planificateur ; gardé, il ne laisse dans la liste que ses champions.
+- **Recettes** : la table entière au premier écran, sur les deux appareils. Le détail de l'objet est à côté, ou dessous au
+  téléphone, où son nom et sa recette restent au-dessus de la table. Un composant ne cite que les compos qui le demandent.
+- **Reroll** : la réponse en haut, en une phrase (« 19 % avec 50 PO : relance maintenant »), et elle suit l'écran du
+  téléphone pendant qu'on règle. Le curseur de l'or est l'axe de la courbe. Les exemplaires qui manquent s'éclairent selon
+  la chance de les trouver. Les réglages sont à côté. « Où on joue » donne la place de la compo, la même que dans Méta.
+- **Rencontres** : quatre familles, et ce que chaque rencontre change pour les trois augments, à côté, dans le tableau
+  des rangs. Au téléphone, les familles sont repliées et citent leurs rencontres.
+- **Déblocages** : une seule liste, par coût puis par présence, avec la condition, la place et les compos ; les règles des
+  champions débloqués (notes officielles du 19.1) sont dans un repli.
+- **Planificateur** : ordinateur, tout sur un écran de 1440 × 900 : les traits à gauche du plateau, comme dans le jeu, la
+  compo la plus proche et un champion de plus dessous, les 94 champions à droite, une rangée par coût. Plateau vide, la
+  colonne des traits propose huit compos de départ. Téléphone : le plateau et ses traits restent en haut pendant qu'on
+  descend dans les champions, rien ne bouge sous le doigt quand on en pose un, et l'équipement est un panneau qui flotte
+  au-dessus de la barre sans jamais cacher le plateau. On tape un nom, Entrée le pose ; C copie le code.
 
 ### Le reste
 

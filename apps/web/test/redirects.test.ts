@@ -14,7 +14,8 @@ describe('anciennes adresses', () => {
     expect(to('/profile')).toBe('/players');
     expect(to('/stats/champions')).toBe('/stats');
     expect(to('/stats/emblems')).toBe('/stats/items');
-    expect(to('/stats/unlocks')).toBe('/tools/openings#debloquer');
+    expect(to('/stats/unlocks')).toBe('/tools/unlocks');
+    expect(to('/tools')).toBe('/tools/items');
     expect(to('/tools/encounters')).toBe('/tools/openings');
   });
 

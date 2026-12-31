@@ -1,137 +1,52 @@
 /*
- * Téléphone : le champion, la réponse (collée sous l'en-tête), la courbe et l'or, les réglages, puis la comparaison.
- * Ordinateur : la console à gauche, la réponse à droite, et la référence dessous.
+ * Téléphone : le champion, la réponse, sa courbe, les réglages, puis le détail. Une colonne « flex » : la réponse y
+ * reste collée sous l'en-tête pendant qu'on règle, ce qu'une grille ne permet pas.
  */
 .tool {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3) var(--space-6);
-  padding-block: var(--space-3) var(--space-9);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
 }
 
-.head h1 {
-  font: var(--type-title-xl);
-  letter-spacing: var(--type-title-xl-tracking);
-}
-
-.head p {
-  display: none;
-  color: var(--ink-muted);
-}
-
-.console,
+.main,
 .answer {
   display: contents;
 }
 
-.unit {
-  order: 1;
+.main > *,
+.settings {
   min-width: 0;
 }
 
-.screen {
-  order: 2;
-}
-
-.desk {
-  order: 3;
+.compare,
+.settings {
+  order: 1;
 }
 
 .settings {
-  order: 4;
+  order: 0;
 }
 
-.compare {
-  order: 5;
-}
-
-.odds {
-  order: 6;
-}
-
-.more {
-  order: 7;
-}
-
-.tool > :last-child {
-  order: 8;
+.answer p {
+  margin-block-start: calc(-1 * var(--space-2));
+  color: var(--ink-muted);
 }
 
 .popular {
   display: none;
 }
 
-.settings,
-.desk,
-.compare {
+/* Les réglages : le seul panneau de la page, parce que c'est là qu'on touche. */
+.settings {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--space-5);
-  min-width: 0;
-  padding: var(--space-4);
+  margin-block-start: var(--space-3);
+  padding: var(--space-4) var(--space-3);
   border-radius: var(--radius-lg);
   background: var(--surface-panel);
-}
-
-.desk,
-.compare {
-  gap: var(--space-3);
-}
-
-/* L'écran de la réponse : le champion en points lumineux, sa chance en grand. */
-.screen {
-  position: sticky;
-  top: var(--sticky-top);
-  z-index: 2;
-  overflow: hidden;
-  min-width: 0;
-  border-radius: var(--radius-lg);
-  background: var(--surface-deep);
-  box-shadow: 0 var(--space-3) var(--space-5) var(--surface-base);
-}
-
-.screen .art {
-  --sharp-side: 24%;
-  --fade-side: 82%;
-
-  position: absolute;
-  inset-block: 0;
-  inset-inline-end: 0;
-  width: 52%;
-  opacity: 0.62;
-}
-
-.screen > :last-child {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-}
-
-.chance {
-  min-width: calc(var(--space-10) + var(--space-3));
-  background:
-    radial-gradient(circle at center, var(--ink) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline)))
-      0 0 / var(--led-pitch) var(--led-pitch),
-    var(--ink-muted);
-  background-clip: text;
-  color: transparent;
-  font: var(--type-figure-xl);
-  white-space: nowrap;
-}
-
-.screen h2 {
-  font: var(--type-title-s);
-  text-shadow: var(--shadow-text);
-}
-
-.screen h2 + p {
-  color: var(--ink);
-  font: var(--type-label);
-  text-shadow: var(--shadow-text);
 }
 
 .goal {
@@ -148,7 +63,11 @@
 .goal legend {
   float: inline-start;
   padding: 0;
-  font: var(--type-strong);
+  font: var(--type-label);
+}
+
+.goal > div {
+  padding: 0;
 }
 
 .segment {
@@ -166,24 +85,20 @@
   cursor: pointer;
 }
 
-.segment > span {
-  display: grid;
-  place-items: center;
-}
-
 .segment input:checked + span {
-  background: var(--surface-hover);
-  color: var(--ink);
+  background: var(--chosen);
+  color: var(--accent);
 }
 
 .segment input:focus-visible + span {
-  outline: var(--border-thick) solid var(--light-cyan);
+  outline: var(--border-thick) solid var(--accent);
+  outline-offset: calc(-1 * var(--border-thick));
 }
 
-/* La glissière de l'or suit l'axe de la courbe, juste dessous. */
-.gold input {
-  margin-inline: calc(-0.5 * var(--space-6));
-  width: calc(100% + var(--space-6));
+.sliders {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
 }
 
 .plans {
@@ -193,219 +108,177 @@
 
 .plans th,
 .plans td {
-  padding: var(--space-2) var(--space-1);
+  padding: var(--space-1-5) 0 var(--space-1-5) var(--space-2);
+  color: var(--ink-muted);
   font: var(--type-label);
   text-align: end;
-  vertical-align: middle;
 }
 
 .plans thead th {
   color: var(--ink-subtle);
   font: var(--type-small);
-  vertical-align: bottom;
 }
 
 .plans tbody tr {
-  border-block-start: var(--border-hairline) solid var(--line-soft);
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
 .plans tbody th {
-  padding-inline-start: var(--space-3);
-  border-inline-start: var(--space-1) solid var(--tone);
+  padding-inline-start: 0;
+  color: var(--ink);
   font: var(--type-strong);
   text-align: start;
 }
 
-.plans tbody th span {
-  display: block;
-  color: var(--ink-muted);
+/* Le même trait que sur la courbe. */
+.plans i {
+  display: inline-block;
+  width: var(--space-3);
+  margin-inline-end: var(--space-2);
+  border-block-start: var(--border-thick) solid var(--accent);
+  vertical-align: middle;
+}
+
+.plans i[data-line='1'] {
+  border-color: var(--tier-a);
+}
+
+.plans i[data-line='2'] {
+  border-color: var(--ink-subtle);
+  border-block-start-style: dashed;
+}
+
+.plans small {
+  margin-inline-start: var(--space-2);
+  color: var(--ink-subtle);
   font: var(--type-small);
+  white-space: nowrap;
 }
 
-.plans [data-line='0'] {
-  --tone: var(--tone-2);
+.plans tbody td:first-of-type {
+  font: var(--type-num);
 }
 
-.plans [data-line='1'] {
-  --tone: var(--tone-4);
-}
-
-.plans [data-line='2'] {
-  --tone: var(--tone-5);
-}
-
-.plans b {
-  color: var(--ink-muted);
-  font: var(--type-figure-m);
-}
-
-.plans [data-best] b {
+.plans [data-best] td:first-of-type {
   color: var(--ink);
 }
 
 .facts {
-  color: var(--ink-muted);
-  font: var(--type-label);
+  padding-block-start: var(--space-2);
+  color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
 .facts:empty {
   display: none;
 }
 
-.odds,
 .more {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--space-3);
-  min-width: 0;
-  padding-block-start: var(--space-5);
+  gap: var(--space-7);
+  margin-block-start: var(--space-7);
 }
 
-.odds h2,
-.more h2 {
-  font: var(--type-title-m);
-}
-
-.odds > p,
-.more > p {
-  color: var(--ink-muted);
-}
-
-.more > a {
-  justify-self: start;
-}
-
-.more li a {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: var(--touch-target);
-  color: var(--ink);
-  font: var(--type-strong);
-  text-decoration: none;
-}
-
-.more li a:hover {
-  color: var(--light-cyan);
-}
-
-.more li a > :nth-child(2) {
-  flex: 1;
+.more section {
   min-width: 0;
 }
 
-.more li a > :nth-child(2) span {
-  color: var(--ink-muted);
+.more section > p {
+  padding-block: var(--space-0-5) var(--space-3);
+  color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
-@media (min-width: 720px) {
-  .tool {
-    padding-block-start: var(--space-5);
+.more section > a {
+  margin-block-start: var(--space-3);
+}
+
+/* Tenu droit seulement : couché, l'écran est trop bas pour garder deux bandes en haut. */
+@media (max-width: 999px) and (orientation: portrait) {
+  .answer h2 {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 2;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--space-2) var(--gutter);
+    background: var(--surface-base);
+  }
+}
+
+@media (max-width: 999px) {
+  .wide {
+    display: none;
   }
 
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 var(--space-4);
-  }
-
-  .head p {
+  .plans small {
     display: block;
-  }
-
-  .popular {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-1) var(--space-3);
-    padding-block-start: var(--space-3);
-    color: var(--ink-subtle);
-    font: var(--type-label);
-  }
-
-  .popular ul {
-    display: flex;
-  }
-
-  .popular button {
-    padding: var(--space-1);
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: none;
-  }
-
-  .popular button:hover {
-    background: var(--surface-hover);
-  }
-
-  .settings,
-  .desk,
-  .compare {
-    padding: var(--space-5);
-  }
-
-  .screen .art {
-    width: 38%;
-    opacity: 1;
-  }
-
-  .screen > :last-child {
-    padding: var(--space-5);
-  }
-
-  .chance {
-    min-width: calc(var(--space-11) + var(--space-9));
-    font: var(--type-mark-l);
-  }
-
-  .screen h2 {
-    font: var(--type-title-m);
-  }
-
-  .screen h2 + p {
-    max-width: calc(var(--list-width) * 0.86);
-    font: var(--type-body);
+    margin-inline: var(--space-5) 0;
   }
 }
 
 @media (min-width: 1000px) {
+  .brief {
+    display: none;
+  }
+
+  .popular {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2-5);
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  .popular ul {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .popular button {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .popular button:not(:hover, :focus-visible) {
+    opacity: 0.7;
+  }
+
   .tool {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    row-gap: var(--space-4);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(calc(90 * var(--space-1)), 34%);
+    align-items: start;
+    gap: var(--space-8);
   }
 
-  .head {
-    grid-column: 1 / -1;
-  }
-
-  .console,
-  .answer {
+  .main {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-content: start;
     gap: var(--space-4);
-    min-width: 0;
   }
 
-  .screen {
-    position: relative;
-    top: auto;
-    box-shadow: none;
+  .answer {
+    display: block;
   }
 
-  .answer .more {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    padding: var(--space-3) var(--space-5) 0;
+  .answer h2 {
+    font: var(--type-title);
+    letter-spacing: var(--type-title-tracking);
   }
 
-  .answer .more ul {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-6);
-    grid-row: 2;
+  .answer p {
+    margin-block-start: var(--space-0-5);
+  }
+
+  .settings {
+    margin-block-start: 0;
+    padding: var(--space-4);
+  }
+
+  .more {
+    grid-template-columns: minmax(0, 1fr) minmax(calc(90 * var(--space-1)), 34%);
+    gap: var(--space-8);
   }
 }

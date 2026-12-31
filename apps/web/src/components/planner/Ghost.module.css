@@ -8,7 +8,7 @@
 .ghost > * {
   translate: -50% -50%;
   rotate: -4deg;
-  filter: drop-shadow(0 0 var(--space-3) var(--surface-deep));
+  filter: drop-shadow(0 0 var(--space-3) var(--surface-base));
 }
 
 /* Au doigt : au-dessus de lui, pour voir la case visée. */

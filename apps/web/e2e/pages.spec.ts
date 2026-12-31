@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { devices, type Page } from '@playwright/test';
 import { cascade } from './cascade';
 import { expect, onFakePlayers, open, PAGES, PLAYER, test } from './kit';
-import { crossedTexts } from './measure';
+import { crossedTexts, smallTargets } from './measure';
 
 /** Largeurs promises par le cahier des charges (360 à 1440 px), plus un grand écran. */
 const WIDTHS = [360, 768, 1100, 1440, 1920];
@@ -34,6 +34,15 @@ for (const path of PAGES) {
     await expect(page.locator('h1')).toHaveCount(1);
     // Aucun mot français oublié dans les parties écrites par le site.
     await expect(page.locator('main')).not.toContainText(/\b(place moyenne|parties classées|Objets|Champions les plus|Voir plus|Fermer)\b/);
+    // L'anglais n'a pas d'espace avant les deux-points, et ses mots n'ont pas la même longueur.
+    const french = () => page.locator('main').evaluate((main) => (main as HTMLElement).innerText.match(/.{0,20}[ \u00a0]:[ \u00a0].{0,20}/)?.[0] ?? null);
+    for (const width of [360, 1000]) {
+      await page.setViewportSize({ width, height: 900 });
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(extra, `${width} px`).toBeLessThanOrEqual(0);
+      expect(await crossedTexts(page), `textes l'un sur l'autre, ${width} px`).toEqual([]);
+      expect(await french(), `${width} px`).toBeNull();
+    }
   });
 }
 
@@ -67,6 +76,7 @@ for (const [name, size] of [['ordinateur', {}], ['téléphone', devices['iPhone 
         await open(page, path);
         const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
         expect(violations.map((v) => `${v.id} (${v.nodes.length}) : ${v.nodes.slice(0, 3).map((n) => `${n.target} ${n.failureSummary?.split('\n')[1]?.trim()}`).join(' | ')}`)).toEqual([]);
+        expect(await smallTargets(page), 'cibles de moins de 24 px').toEqual([]);
       });
     }
   });

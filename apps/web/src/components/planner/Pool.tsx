@@ -1,105 +1,73 @@
 'use client';
 
-import { useMemo, useRef, useState, type PointerEvent } from 'react';
+import type { PointerEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
 import { Portrait } from '@/components/stage/Portrait';
 import { TraitMark } from '@/components/stage/TraitMark';
+import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
-import { useEarlyInput } from '@/lib/early-input';
-import type { Gain, PlannerData, PlannerIndex, PoolChampion } from '@/lib/planner';
-import { hasWords, searchKeys, wordsOf } from '@/lib/search';
+import type { Gain, PlannerIndex, PlannerTrait, PoolChampion } from '@/lib/planner';
 import styles from './Pool.module.css';
 
 /**
- * Les 94 champions, par coût. Appuyer en pose un, appuyer encore le retire ; à la souris, on peut aussi le glisser.
- * Un petit hexagone marque ceux qui feraient monter un trait d'un palier : c'est le choix du prochain champion.
+ * Les 94 champions, une rangée par coût. Appuyer en pose un, appuyer encore le retire ; à la souris, on peut aussi le
+ * glisser. Le signe d'un trait au coin d'un portrait : ce champion le ferait monter d'un palier.
  */
 export function Pool({
-  data,
-  index,
+  found,
+  beyond,
+  first,
   placed,
   gains,
-  trait,
-  onTrait,
+  index,
+  lit,
+  only,
+  onAll,
   onPress,
   onGrab,
 }: {
-  data: PlannerData;
-  index: PlannerIndex;
+  found: PoolChampion[];
+  /** Rien dans le trait gardé : ce qu'on tape se trouve ailleurs. */
+  beyond: boolean;
+  /** Celui que la touche Entrée poserait. */
+  first: PoolChampion | undefined;
   placed: ReadonlySet<string>;
   gains: ReadonlyMap<string, Gain[]>;
-  trait: string | null;
-  onTrait: (id: string | null) => void;
+  index: PlannerIndex;
+  /** Le trait éclairé, et celui qu'on a gardé. */
+  lit: string | null;
+  only: PlannerTrait | null;
+  onAll: () => void;
   onPress: (id: string) => void;
   onGrab: (id: string, event: PointerEvent) => void;
 }) {
   const t = useTranslations('planner');
   const tu = useTranslations('ui');
-  const [query, setQuery] = useState('');
-  const input = useRef<HTMLInputElement>(null);
-  useEarlyInput(input, query, setQuery);
-
-  const keys = useMemo(
-    () => new Map(data.champions.map((c) => [c.id, searchKeys([c.name, ...[...c.traits, ...c.forms].flatMap((id) => [index.traits.get(id)?.name ?? '', index.traits.get(id)?.alias ?? ''])])])),
-    [data, index],
-  );
-  const words = wordsOf(query);
-  const found = data.champions.filter((c) => (!trait || c.traits.includes(trait) || c.forms.includes(trait)) && hasWords(keys.get(c.id)!, words));
   const costs = [...new Set(found.map((c) => c.cost))];
-  const only = trait ? index.traits.get(trait) : undefined;
-
   return (
     <section className={styles.pool} aria-labelledby="champions">
       <h2 id="champions" className="sr-only">
         {t('poolTitle')}
       </h2>
-      <form
-        role="search"
-        className={styles.search}
-        onSubmit={(event) => {
-          event.preventDefault();
-          // Entrée pose le premier champion trouvé : on tape un nom, on valide, on continue.
-          const first = words.length ? found.find((c) => !placed.has(c.id)) : undefined;
-          if (!first) return;
-          onPress(first.id);
-          setQuery('');
-        }}
-      >
-        <label className={controls.field}>
-          <Icon name="plus" small />
-          <span className="sr-only">{t('searchLabel')}</span>
-          <input
-            ref={input}
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') setQuery('');
-            }}
-            placeholder={t('placeholder')}
-            autoComplete="off"
-            spellCheck={false}
-            enterKeyHint="done"
-          />
-        </label>
-      </form>
-      {only ? (
-        <button type="button" className={`${controls.chip} ${styles.only}`} aria-pressed="true" onClick={() => onTrait(null)}>
-          <TraitMark trait={only} style={0} tip={false} named={false} />
-          {t('onlyTrait', { name: only.name })}
-          <Icon name="close" small />
-        </button>
-      ) : null}
-      {gains.size ? (
-        <p className={styles.legend}>
-          <span className={styles.sample} aria-hidden="true" />
-          {t('legend')}
-        </p>
-      ) : null}
-      <div className={styles.bank}>
-        {found.length ? (
-          costs.map((cost) => (
+      {/* Toujours une ligne, toujours de la même hauteur : la liste ne bouge pas quand elle change. */}
+      <div className={styles.top}>
+        {first ? (
+          <p>{t.rich('enter', { name: first.name, b: (text) => <b>{text}</b> })}</p>
+        ) : only ? (
+          <button type="button" className={controls.chip} aria-pressed="true" onClick={onAll}>
+            <TraitMark trait={only} style={0} tip={false} named={false} />
+            {t('onlyTrait', { name: only.name })}
+            <Icon name="close" small />
+          </button>
+        ) : (
+          <p>{t(gains.size ? 'legend' : 'again')}</p>
+        )}
+      </div>
+      {beyond ? <Beyond /> : null}
+      {found.length ? (
+        <div className={styles.bank} data-lit={lit ? '' : undefined}>
+          {costs.map((cost) => (
             <div key={cost} role="group" aria-labelledby={`cout-${cost}`} className={styles.group}>
               <h3 id={`cout-${cost}`}>{tu('cost', { cost })}</h3>
               <ul>
@@ -110,6 +78,8 @@ export function Pool({
                       <Tile
                         champion={c}
                         placed={placed.has(c.id)}
+                        first={c.id === first?.id}
+                        lit={lit !== null && (c.traits.includes(lit) || c.forms.includes(lit))}
                         gains={gains.get(c.id) ?? []}
                         index={index}
                         onPress={() => onPress(c.id)}
@@ -119,11 +89,11 @@ export function Pool({
                   ))}
               </ul>
             </div>
-          ))
-        ) : (
-          <p className={styles.none}>{t('noMatch')}</p>
-        )}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <p className={styles.none}>{t('noMatch')}</p>
+      )}
     </section>
   );
 }
@@ -131,6 +101,8 @@ export function Pool({
 function Tile({
   champion,
   placed,
+  first,
+  lit,
   gains,
   index,
   onPress,
@@ -138,6 +110,8 @@ function Tile({
 }: {
   champion: PoolChampion;
   placed: boolean;
+  first: boolean;
+  lit: boolean;
   gains: Gain[];
   index: PlannerIndex;
   onPress: () => void;
@@ -150,6 +124,9 @@ function Tile({
     <button
       type="button"
       className={styles.tile}
+      data-tile={champion.id}
+      data-first={first || undefined}
+      data-on={lit || undefined}
       aria-pressed={placed}
       aria-label={named ? t('tileGain', { name: champion.name, gains: named }) : champion.name}
       onClick={onPress}

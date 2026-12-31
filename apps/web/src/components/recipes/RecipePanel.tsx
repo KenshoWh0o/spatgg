@@ -5,10 +5,11 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
 import { Delta } from '@/components/stage/Avg';
 import { ItemIcon } from '@/components/stage/ItemIcon';
+import { Line, Lines } from '@/components/stage/Lines';
 import { Portrait } from '@/components/stage/Portrait';
 import { Rich } from '@/components/stage/Rich';
-import { TierMark } from '@/components/stage/TierMark';
 import { TraitMark } from '@/components/stage/TraitMark';
+import { ToolComps } from '@/components/tools/ToolComps';
 import controls from '@/components/ui/controls.module.css';
 import { Link } from '@/i18n/navigation';
 import { numbers } from '@/lib/format';
@@ -16,129 +17,138 @@ import { isRecipeItem, madeWith, type Family, type RecipeData, type RecipeIndex,
 import styles from './RecipePanel.module.css';
 
 type Pick = (id: string) => void;
+/** Porteurs montrés sur la ligne d'un objet. */
+const FACES = 3;
 
-/** Un objet dans une liste : ce qu'il faut pour le faire, ce qu'il change, et les deux porteurs à qui il réussit. */
-function Row({ item, index, partner, onPick }: { item: RecipeItem; index: RecipeIndex; partner?: string; onPick: Pick }) {
+/** Un bloc du détail : son titre, et ce que mesurent les chiffres de droite. */
+const Block = ({ part, title, hint, children }: { part?: string; title: string; hint?: string; children: ReactNode }) => (
+  <section className={styles.block} data-part={part}>
+    <div className={styles.blockHead}>
+      <h3>{title}</h3>
+      {hint ? <p>{hint}</p> : null}
+    </div>
+    {children}
+  </section>
+);
+
+/** Des objets, du meilleur effet au moins bon : ce qu'il faut pour les faire, et les porteurs à qui ils réussissent. */
+function Rows({ rows, data, index, onPick }: { rows: { item: RecipeItem; partner?: string }[]; data: RecipeData; index: RecipeIndex; onPick: Pick }) {
   const t = useTranslations('recipes');
-  const parts = (partner ? [partner] : (item.recipe ?? [])).map((id) => index.things.get(id)!);
   return (
-    <li>
-      <button type="button" className={styles.item} onClick={() => onPick(item.id)}>
-        <ItemIcon item={item} size="lg" named={false} />
-        <span className={styles.what}>
-          <span>{item.name}</span>
-          <span className={styles.parts}>
-            {parts.length ? null : t('noRecipeShort')}
-            {partner ? t('with') : null}
-            {parts.map((part, i) => (
-              <ItemIcon key={i} item={part} size="sm" named={false} tip={false} />
-            ))}
-            {parts.map((part) => (part as RecipeThing).short ?? part.name).join(' + ')}
-          </span>
-        </span>
-        <span className={styles.faces}>
-          {item.holders.slice(0, 3).map(({ unit }) => (
-            <Portrait key={unit.id} unit={unit} size="sm" />
-          ))}
-        </span>
-        <span className={styles.effect}>{item.delta === null ? null : <Delta value={item.delta} sure={item.sure} />}</span>
-      </button>
-    </li>
+    <Block title={t('best')} hint={t('effect')}>
+      <Lines className={styles.rows}>
+        {rows.map(({ item, partner }) => {
+          const parts = (partner ? [partner] : (item.recipe ?? [])).map((id) => index.things.get(id) as RecipeThing);
+          return (
+            <Line
+              key={item.id}
+              icon={<ItemIcon item={item} size="lg" named={false} />}
+              name={
+                <button type="button" onClick={() => onPick(item.id)}>
+                  {item.name}
+                </button>
+              }
+              detail={
+                parts.length ? (
+                  <span className={styles.parts}>
+                    {partner ? t('with') : null}
+                    {parts.map((part, i) => (
+                      <ItemIcon key={i} item={part} size="sm" named={false} tip={false} />
+                    ))}
+                    {parts.map((part) => part.short).join(' + ')}
+                  </span>
+                ) : (
+                  t('noRecipeShort')
+                )
+              }
+              mark={
+                <span className={styles.faces}>
+                  {item.holders.slice(0, FACES).map(({ id }) => (
+                    <Portrait key={id} unit={data.units[id]} size="sm" />
+                  ))}
+                </span>
+              }
+              value={item.delta === null ? '' : <Delta value={item.delta} sure={item.sure} />}
+            />
+          );
+        })}
+      </Lines>
+    </Block>
   );
 }
 
-function Rows({ children }: { children: ReactNode }) {
+/** Le haut du détail pendant une recherche : la famille, ou combien d'objets répondent. */
+export function FoundHead({ count, family }: { count: number; family: Family | null }) {
   const t = useTranslations('recipes');
   return (
-    <div className={styles.list}>
-      <p className={styles.head}>
-        <span>{t('best')}</span>
-        <span>{t('effect')}</span>
-      </p>
-      <ul>{children}</ul>
+    <header className={styles.head} data-found="">
+      <h2>{family ? t(`families.${family}.name`) : count ? t('found', { count }) : t('none')}</h2>
+      <p className={styles.recipe}>{family ? t('found', { count }) : count ? t('foundText') : t('noneText')}</p>
+    </header>
+  );
+}
+
+export function FoundBody({ items, family, data, index, onPick }: { items: RecipeItem[]; family: Family | null; data: RecipeData; index: RecipeIndex; onPick: Pick }) {
+  const t = useTranslations('recipes');
+  return (
+    <div className={styles.body}>
+      {family ? <p className={styles.text}>{t(`families.${family}.text`)}</p> : null}
+      {items.length ? <Rows rows={items.map((item) => ({ item }))} data={data} index={index} onPick={onPick} /> : null}
     </div>
   );
 }
 
-/** Une liste : ce que la recherche ou la famille a trouvé. */
-export function FoundPanel({
-  items,
-  index,
-  family,
-  onPick,
-}: {
-  items: RecipeItem[];
-  index: RecipeIndex;
-  family: Family | null;
-  onPick: Pick;
-}) {
+/** Ce qu'on regarde : son nom, ce qu'il faut pour le faire, et son effet. */
+export function ThingHead({ thing, index, onPick }: { thing: RecipeThing | RecipeItem; index: RecipeIndex; onPick: Pick }) {
   const t = useTranslations('recipes');
-  if (!items.length) return <p className={styles.none}>{t('none')}</p>;
+  const item = isRecipeItem(thing) ? thing : null;
   return (
-    <>
-      <header className={styles.title}>
-        <h2>{family ? t(`families.${family}.name`) : t('found', { count: items.length })}</h2>
-        {family ? <p>{t(`families.${family}.text`)}</p> : null}
-      </header>
-      <Rows>
-        {items.map((item) => (
-          <Row key={item.id} item={item} index={index} onPick={onPick} />
-        ))}
-      </Rows>
-    </>
-  );
-}
-
-function Stats({ thing }: { thing: RecipeThing }) {
-  const t = useTranslations('recipes');
-  return (
-    <>
-      {thing.stats.length ? (
-        <ul className={styles.stats}>
-          {thing.stats.map((stat) => (
-            <li key={stat}>{stat}</li>
-          ))}
-        </ul>
-      ) : null}
-      {thing.text ? (
-        <p className={styles.text}>
-          <Rich text={thing.text} />
+    <header className={styles.head}>
+      <img src={thing.icon} alt="" width={96} height={96} />
+      <h2>{thing.name}</h2>
+      <p className={styles.recipe}>
+        {item?.recipe
+          ? item.recipe.map((id, i) => {
+              const part = index.things.get(id) as RecipeThing;
+              return (
+                <span key={i}>
+                  {i ? <span aria-hidden="true">+</span> : null}
+                  <button type="button" onClick={() => onPick(id)}>
+                    <ItemIcon item={part} size="sm" named={false} tip={false} />
+                    <span className={styles.wide}>{part.name}</span>
+                    <span className={styles.brief}>{part.short}</span>
+                  </button>
+                </span>
+              );
+            })
+          : item
+            ? t('noRecipe')
+            : thing.stats.length
+              ? thing.stats.join(', ')
+              : t('makes')}
+      </p>
+      {item ? (
+        <p className={styles.effect} data-tip={`text:${t('effectNote')}`}>
+          <span>{t('effect')}</span>
+          {item.delta === null ? t('unknown') : <Delta value={item.delta} sure={item.sure} />}
         </p>
-      ) : thing.stats.length ? null : (
-        <p className={styles.quiet}>{t('noText')}</p>
-      )}
-    </>
+      ) : null}
+    </header>
   );
 }
 
-function Comps({ thing, title }: { thing: RecipeThing; title: string }) {
-  const t = useTranslations('recipes');
+function Comps({ thing, data, title, hint }: { thing: RecipeThing; data: RecipeData; title: string; hint: string }) {
   const n = numbers(useLocale());
   if (!thing.comps.length) return null;
   return (
-    <section className={styles.block}>
-      <h3>{title}</h3>
-      <ul className={styles.comps}>
-        {thing.comps.map((comp) => (
-          <li key={comp.id}>
-            <Link href={`/meta/${comp.id}`}>
-              <TierMark tier={comp.tier} />
-              <span>
-                {comp.lead} <span>{comp.trait}</span>
-              </span>
-              <span className={styles.share}>
-                {comp.perBoard === undefined ? n.percent(comp.freq) : t('perBoard', { count: n.short(comp.perBoard) })}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Block part="compos" title={title} hint={hint}>
+      <ToolComps rows={thing.comps.map(({ id, freq, perBoard }) => ({ id, value: perBoard === undefined ? n.percent(freq) : n.short(perBoard) }))} comps={data.comps} />
+    </Block>
   );
 }
 
-/** Le composant ou l'objet choisi : ce qu'il fait, sur qui le poser, où il sert, et ce qu'on en fait ensuite. */
-export function ThingPanel({
+/** Le reste du détail : ce que fait l'objet, sur qui le poser, où il sert ; pour un composant, tout ce qu'il permet. */
+export function ThingBody({
   thing,
   data,
   index,
@@ -156,93 +166,73 @@ export function ThingPanel({
   const n = numbers(useLocale());
   const item = isRecipeItem(thing) ? thing : null;
   return (
-    <>
-      <header className={styles.title} data-thing="">
-        <img src={thing.icon} alt="" width={96} height={96} />
-        <div>
-          <h2>{thing.name}</h2>
-          {item?.recipe ? (
-            <p className={styles.recipe}>
-              {item.recipe.map((id, i) => {
-                const part = index.things.get(id)!;
-                return (
-                  <span key={`${id}-${i}`}>
-                    {i ? <span aria-hidden="true">+</span> : null}
-                    <button type="button" onClick={() => onPick(id)}>
-                      <ItemIcon item={part} size="md" named={false} tip={false} />
-                      {part.name}
-                    </button>
-                  </span>
-                );
-              })}
-            </p>
-          ) : item ? (
-            <p>{t('noRecipe')}</p>
-          ) : null}
-          {first ? <p>{t('first')}</p> : null}
-        </div>
-      </header>
-
-      {item?.trait ? (
-        <Link href={item.trait.href} className={styles.trait}>
-          <TraitMark trait={item.trait} style={0} tip={false} named={false} />
-          {t('gives', { trait: item.trait.name })}
-        </Link>
-      ) : null}
-      <Stats thing={thing} />
-
+    <div className={styles.body}>
       {item ? (
-        <>
-          <dl className={styles.facts}>
-            <div>
-              <dt>{t('effectLong')}</dt>
-              <dd>{item.delta === null ? t('unknown') : <Delta value={item.delta} sure={item.sure} />}</dd>
-            </div>
-            <div>
-              <dt>{t('pick')}</dt>
-              <dd>{n.percent(item.pick)}</dd>
-            </div>
-          </dl>
-          {item.holders.length ? (
-            <section className={styles.block}>
-              <h3>{t('holders')}</h3>
-              <ul className={styles.holders}>
-                {item.holders.map(({ unit, delta, sure }) => (
-                  <li key={unit.id}>
-                    <Link href={unit.href}>
-                      <Portrait unit={unit} size="md" named={false} />
-                      <span>{unit.name}</span>
-                      <Delta value={delta} sure={sure} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
+        <div className={styles.what}>
+          {item.stats.length ? (
+            <ul className={styles.stats}>
+              {item.stats.map((stat) => (
+                <li key={stat}>{stat}</li>
+              ))}
+            </ul>
           ) : null}
-          <Comps thing={item} title={t('playedIn')} />
-        </>
-      ) : (
-        <>
-          <Rows>
-            {madeWith(thing.id, data).map(({ item: made, partner }) => (
-              <Row key={made.id} item={made} index={index} partner={partner} onPick={onPick} />
-            ))}
-          </Rows>
-          <Comps thing={thing} title={t('wantedBy')} />
-        </>
-      )}
+          {item.text ? (
+            <p className={styles.text}>
+              <Rich text={item.text} />
+            </p>
+          ) : item.stats.length ? null : (
+            <p className={styles.quiet}>{t('noText')}</p>
+          )}
+          {item.trait ? (
+            <Link href={item.trait.href} className={styles.trait} prefetch={false}>
+              <TraitMark trait={item.trait} style={0} tip={false} named={false} />
+              {t('gives', { trait: item.trait.name })}
+            </Link>
+          ) : null}
+          {first ? <p className={styles.quiet}>{t('first', { share: n.percent(item.pick) })}</p> : null}
+        </div>
+      ) : null}
 
       <p className={styles.actions}>
         {thing.have ? (
-          <Link href={thing.have} className={controls.button}>
+          <Link href={thing.have} className={`${controls.button} ${controls.primary}`} prefetch={false}>
             <Icon name="bag" small />
             {t(item ? (item.recipe ? 'haveBoth' : 'haveItem') : 'haveOne')}
           </Link>
         ) : null}
-        <Link href={thing.href} className={`${controls.button} ${controls.quiet}`}>
+        <Link href={thing.href} className={controls.button} prefetch={false}>
           {t('more')}
         </Link>
       </p>
-    </>
+
+      {item ? (
+        <div className={styles.cols}>
+          {item.holders.length ? (
+            <Block part="porteurs" title={t('holders')} hint={t('effect')}>
+              <Lines>
+                {item.holders.map(({ id, delta, sure }) => (
+                  <Line
+                    key={id}
+                    icon={<Portrait unit={data.units[id]} named={false} />}
+                    name={
+                      <Link href={data.units[id].href} prefetch={false}>
+                        {data.units[id].name}
+                      </Link>
+                    }
+                    value={<Delta value={delta} sure={sure} />}
+                  />
+                ))}
+              </Lines>
+            </Block>
+          ) : null}
+          <Comps thing={item} data={data} title={t('playedIn')} hint={t('ofBoards')} />
+        </div>
+      ) : (
+        <>
+          <Rows rows={madeWith(thing.id, data)} data={data} index={index} onPick={onPick} />
+          <Comps thing={thing} data={data} title={t('wantedBy')} hint={t('perBoard')} />
+        </>
+      )}
+    </div>
   );
 }

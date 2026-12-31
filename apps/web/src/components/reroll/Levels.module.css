@@ -9,7 +9,7 @@
 
 .levels legend {
   padding: 0;
-  font: var(--type-strong);
+  font: var(--type-label);
 }
 
 .hint {
@@ -17,48 +17,28 @@
   font: var(--type-small);
 }
 
-.levels[data-cost='1'] {
-  --tone: var(--cost-1);
-}
-
-.levels[data-cost='2'] {
-  --tone: var(--cost-2);
-}
-
-.levels[data-cost='3'] {
-  --tone: var(--cost-3);
-}
-
-.levels[data-cost='4'] {
-  --tone: var(--cost-4);
-}
-
-.levels[data-cost='5'] {
-  --tone: var(--cost-5);
-}
-
 .bank {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: var(--border-thick);
+  gap: var(--space-0-5);
+  margin-block-start: var(--space-1);
 }
 
 .strip {
   position: relative;
   display: grid;
-  grid-template-rows: auto var(--eq-md-height) auto;
+  grid-template-rows: auto var(--space-7) auto;
   align-items: end;
   justify-items: center;
   gap: var(--space-1);
-  padding: var(--space-1) var(--border-thick);
-  border: var(--border-hairline) solid transparent;
-  border-radius: var(--radius-sm);
+  padding: var(--space-1-5) 0 var(--space-1);
+  border-radius: var(--radius-in);
   color: var(--ink-muted);
   text-align: center;
 }
 
 .strip:hover {
-  background: var(--surface-hover);
+  background: var(--surface-raised);
 }
 
 .strip input {
@@ -71,38 +51,40 @@
   cursor: pointer;
 }
 
-/* Barre en diodes empilées, de la couleur du coût. */
 .strip i {
-  width: 62%;
+  width: var(--space-3-5);
   height: max(var(--border-thick), calc(100% * var(--h)));
-  border-radius: var(--border-thick) var(--border-thick) 0 0;
-  background: repeating-linear-gradient(to top, var(--tone) 0 var(--space-1), transparent var(--space-1) calc(var(--space-1) + var(--border-thick)));
-  opacity: 0.55;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  background: var(--tier-b);
 }
 
 .strip[data-none] i {
-  background: var(--surface-hover);
+  background: var(--tier-c);
 }
 
 .share {
+  color: var(--ink-subtle);
   font: var(--type-small);
 }
 
 .strip b {
-  font: var(--type-figure-m);
+  font: var(--type-num);
 }
 
 .strip:has(input:checked) {
-  border-color: var(--light-cyan);
-  background: var(--select);
+  background: var(--chosen);
+  color: var(--accent);
+}
+
+.strip:has(input:checked) .share {
   color: var(--ink);
 }
 
 .strip:has(input:checked) i {
-  opacity: 1;
+  background: var(--accent);
 }
 
 .strip:has(input:focus-visible) {
-  outline: var(--border-thick) solid var(--light-cyan);
-  outline-offset: var(--border-thick);
+  outline: var(--border-thick) solid var(--accent);
+  outline-offset: calc(-1 * var(--border-thick));
 }

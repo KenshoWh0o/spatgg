@@ -4,7 +4,6 @@
  */
 import type { Comp, Lever } from '@spatgg/stats';
 import type { ItemView, UnitView } from '@/components/stage/Portrait';
-import type { ArtView } from '@/components/stage/StageArt';
 import type { TraitView } from '@/components/stage/TraitMark';
 import { changesOf, changeView, type ChangeView } from './changes';
 import { compNames, comps, compTeamCode, mainBoard, styleCost, styleKey, type StyleKey } from './comps';
@@ -16,7 +15,7 @@ import { compBoard, plannerChampion, plannerHref, plannerTrait } from './planner
 import { oddsAt, rerollCost, type RerollCost } from './pool';
 import { unitHref } from './slugs';
 import { isSure, trendOf, type Trend } from './trend';
-import { artView, itemView, traitView, unitView } from './views';
+import { artView, itemView, traitView, unitView, type ArtView } from './views';
 
 /** `from` : les deux composants qui font l'objet. */
 export type MadeItem = ItemView & { from?: string[] };

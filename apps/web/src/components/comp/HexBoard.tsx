@@ -7,34 +7,19 @@ import type { SeatView } from '@/lib/comp-sheet';
 import styles from './HexBoard.module.css';
 
 const CELLS = Array.from({ length: BOARD_ROWS * BOARD_COLS }, (_, i) => ({ row: Math.floor(i / BOARD_COLS), col: i % BOARD_COLS }));
-const at = (row: number, col: number) => ({ '--row': row, '--col': col + (row % 2) / 2 }) as CSSProperties;
+/** Où se pose une case : une rangée sur deux est décalée d'une demi-case. */
+export const seatAt = (row: number, col: number) => ({ '--row': row, '--col': col + (row % 2) / 2 }) as CSSProperties;
 
-const Cells = () => (
+/** Les 28 cases vides, sous les unités. */
+export const Cells = () => (
   <span aria-hidden="true">
     {CELLS.map(({ row, col }) => (
-      <span key={`${row}-${col}`} className={styles.cell} style={at(row, col)} />
+      <span key={`${row}-${col}`} className={styles.cell} style={seatAt(row, col)} />
     ))}
   </span>
 );
-const costOf = (cost: number) => (cost > 5 ? 7 : cost);
-
-/** Le même plateau en vignette, pour un lien qui dit ailleurs ce qu'il ouvre : des visages, rien à lire. */
-export const MiniBoard = ({ units }: { units: SeatView[] }) => (
-  <span className={styles.frame} aria-hidden="true">
-    <span className={styles.board}>
-      <Cells />
-      {units.map(({ unit, row, col }) => (
-        <span key={`${row}-${col}`} className={styles.seat} style={at(row, col)} data-cost={costOf(unit.cost)}>
-          <span className={styles.unit}>
-            <span className={styles.hex}>
-              <img src={unit.icon} alt="" width={128} height={128} loading="lazy" decoding="async" />
-            </span>
-          </span>
-        </span>
-      ))}
-    </span>
-  </span>
-);
+/** La couleur de coût d'une unité : au-delà de 5 PO, le jeu n'en a qu'une. */
+export const costOf = (cost: number) => (cost > 5 ? 7 : cost);
 
 /** Une unité garde son nom d'un plateau à l'autre, même en double : c'est la même case qui glisse. */
 const named = (units: SeatView[]) => units.map((seat, i) => ({ ...seat, key: `${seat.unit.id}-${units.slice(0, i).filter((x) => x.unit.id === seat.unit.id).length}` }));
@@ -57,7 +42,7 @@ export function HexBoard({ units, before, label, lit = null }: { units: SeatView
             <li
               key={key}
               className={styles.seat}
-              style={at(row, col)}
+              style={seatAt(row, col)}
               data-seat={unit.id}
               data-cost={costOf(unit.cost)}
               data-on={(lit && traits.includes(lit)) || undefined}

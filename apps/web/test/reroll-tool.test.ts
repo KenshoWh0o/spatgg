@@ -198,13 +198,17 @@ describe('données de l’outil', () => {
 describe('où on le joue', () => {
   it('les compos du champion, de la plus à la moins jouée, avec leur nom et leur place', () => {
     const [first, ...rest] = unitOf('jax', data)!.comps;
-    expect(first).toMatchObject({ id: 'jax-bodyguard', lead: 'Jax', trait: 'Garde du corps', tier: 'S' });
-    expect(first.avg).toBeGreaterThan(4);
+    expect(first).toBe('jax-bodyguard');
+    expect(data.comps[first]).toMatchObject({ lead: 'Jax', trait: 'Garde du corps', tier: 'S' });
     expect(rest.length).toBeLessThanOrEqual(3);
   });
 
+  it('la place écrite à côté du nom est celle de Méta, pas celle des seuls plateaux où il est', () => {
+    for (const { id, avg } of comps) if (data.comps[id]) expect(data.comps[id].avg, id).toBe(avg);
+  });
+
   it('l’anglais a ses propres noms', () => {
-    expect(unitOf('jax', rollData('en'))!.comps[0]).toMatchObject({ lead: 'Jax', trait: 'Bodyguard' });
+    expect(rollData('en').comps['jax-bodyguard']).toMatchObject({ lead: 'Jax', trait: 'Bodyguard' });
   });
 });
 

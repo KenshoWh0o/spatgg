@@ -1,0 +1,108 @@
+@layer pieces {
+  .slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .head label {
+    font: var(--type-label);
+  }
+
+  .head output {
+    font: var(--type-num);
+    white-space: nowrap;
+  }
+
+  .hint {
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  /*
+   * Une zone de 44 px pour le doigt ; pour l'œil, un trait fin, sa part remplie et un rond. `--inset` : ce que le trait
+   * laisse à chaque bout, pour une glissière qui dépasse de sa colonne (la courbe du reroll).
+   */
+  .range {
+    --thumb: var(--space-5);
+    --gap: var(--inset, calc(0 * var(--space-1)));
+    --rail: linear-gradient(var(--line-field) 0 0) center / calc(100% - 2 * var(--gap)) var(--border-thick) no-repeat;
+
+    width: 100%;
+    height: calc(9 * var(--space-1));
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .range:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+
+  .range::-webkit-slider-runnable-track {
+    height: var(--meter-height);
+    border-radius: var(--radius-pill);
+    background:
+      linear-gradient(var(--accent) 0 0) var(--gap) center / calc(var(--at) * (100% - var(--thumb)) + var(--thumb) / 2 - var(--gap)) 100% no-repeat,
+      var(--rail);
+  }
+
+  .range::-moz-range-track {
+    height: var(--meter-height);
+    background: var(--rail);
+  }
+
+  .range::-moz-range-progress {
+    height: var(--meter-height);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+  }
+
+  .range::-webkit-slider-thumb {
+    width: var(--thumb);
+    height: var(--thumb);
+    margin-block-start: calc((var(--meter-height) - var(--thumb)) / 2);
+    border: 0;
+    border-radius: var(--radius-pill);
+    appearance: none;
+    background: var(--accent);
+    box-shadow: 0 0 0 var(--border-thick) var(--surface-base);
+  }
+
+  .range::-moz-range-thumb {
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    box-shadow: 0 0 0 var(--border-thick) var(--surface-base);
+  }
+
+  .range:focus-visible {
+    outline: 0;
+  }
+
+  .range:focus-visible::-webkit-slider-thumb {
+    outline: var(--border-thick) solid var(--ink);
+    outline-offset: var(--border-thick);
+  }
+
+  .range:focus-visible::-moz-range-thumb {
+    outline: var(--border-thick) solid var(--ink);
+    outline-offset: var(--border-thick);
+  }
+
+  @media (max-width: 999px) {
+    .range {
+      height: var(--touch-target);
+    }
+  }
+}

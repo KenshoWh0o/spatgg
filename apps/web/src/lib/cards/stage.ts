@@ -8,7 +8,7 @@ import type { ReactElement } from 'react';
 import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
 import tokens from '@spatgg/tokens/tokens.json';
-import type { ArtView } from '@/components/stage/StageArt';
+import type { ArtView } from '../views';
 import { CARD } from './format';
 
 /** Marge du texte. La carte se regarde souvent à la moitié de sa taille : ses textes valent deux fois ceux du site. */
@@ -80,7 +80,7 @@ export function wall(places: number[], columns: number, box: { x: number; y: num
   return `<defs>${prism}</defs>${cells}`;
 }
 
-/** Part de la largeur prise par chaque illustration, comme dans StageArt. */
+/** Part de la largeur prise par chaque illustration. */
 const SHARES: Record<number, number[]> = { 1: [1], 2: [0.62, 0.38], 3: [0.48, 0.28, 0.24] };
 const clamp = (min: number, value: number, max: number) => Math.min(Math.max(value, min), max);
 /** Les points lumineux finissent un peu plus bas que l'image nette (part de la hauteur). */

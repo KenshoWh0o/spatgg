@@ -1,86 +1,25 @@
-/* Téléphone : titre et recherche, familles, écran, table. Tout tient au-dessus de la barre du bas. */
-.tool {
+.filters {
+  margin-block-start: var(--space-2);
+}
+
+.families {
+  flex-wrap: nowrap;
+}
+
+.label {
+  display: none;
+}
+
+/* Téléphone : le nom de ce qu'on vient de toucher, la table, puis le détail. */
+.page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2) var(--space-7);
-  padding-block: var(--space-3) var(--space-9);
+  margin-block-start: var(--space-3);
 }
 
-.head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0 var(--space-4);
-}
-
-.head h1 {
-  font: var(--type-title-xl);
-  letter-spacing: var(--type-title-xl-tracking);
-}
-
-.head p {
-  display: none;
-  color: var(--ink-muted);
-}
-
-/* Une seule ligne qui glisse, pour que la table reste à l'écran. */
-.families {
-  display: flex;
-  gap: var(--space-2);
-  overflow-x: auto;
-  margin-inline: calc(-1 * var(--gutter));
-  padding-inline: var(--gutter);
-  scrollbar-width: none;
-}
-
-.families > * {
-  flex: none;
-}
-
-.screen {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-width: 0;
-  min-height: calc(var(--item-lg) + var(--space-4));
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background:
-    radial-gradient(circle at center, var(--led-off) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline)))
-      0 0 / var(--led-pitch) var(--led-pitch),
-    var(--surface-deep);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.screen img {
-  flex: none;
-  width: var(--item-lg);
-  height: auto;
-  border-radius: var(--radius-xs);
-}
-
-.screen > span:first-of-type {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-}
-
-.screen strong {
-  overflow: hidden;
-  font: var(--type-figure-s);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.screen strong + span {
-  color: var(--ink-muted);
-  font: var(--type-label);
-}
-
-.screen svg {
-  flex: none;
-  color: var(--light-cyan);
+/* Le haut du détail se range avant la table, le reste après : la section elle-même n'a pas de boîte. */
+.detail {
+  display: contents;
 }
 
 /* Conteneur mesuré : les noms des composants ne s'écrivent que si les cases sont assez larges (RecipeTable). */
@@ -89,25 +28,20 @@
   min-width: 0;
 }
 
-.note {
-  color: var(--ink-subtle);
-  font: var(--type-small);
-}
-
 .alone {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2);
+  margin-block-start: var(--space-3);
 }
 
 .alone h2 {
-  font: var(--type-strong);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  letter-spacing: normal;
 }
 
 .alone ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(calc(30 * var(--space-1)), 1fr));
-  gap: var(--space-1) var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
 }
 
 .alone button {
@@ -115,111 +49,74 @@
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  min-height: var(--touch-target);
+  min-height: var(--control-small);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
   background: none;
   color: var(--ink-muted);
   font: var(--type-label);
   text-align: start;
+  white-space: nowrap;
 }
 
 .alone button:hover,
 .alone button[aria-pressed='true'] {
-  color: var(--light-cyan);
+  color: var(--accent);
 }
 
-.alone button[data-lit='false'] {
+.alone button[data-lit='false']:not(:hover, :focus-visible) {
   opacity: 0.35;
 }
 
 .alone img {
+  flex: none;
   width: var(--item-md);
   height: auto;
-  border-radius: var(--radius-xs);
-  background: var(--surface-deep);
-}
-
-.panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--space-4);
-  min-width: 0;
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   background: var(--surface-panel);
 }
 
-@media (min-width: 720px) {
-  .tool {
-    row-gap: var(--space-4);
-    padding-block-start: var(--space-5);
-  }
-
-  .head p {
-    display: block;
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
+@media (min-width: 1000px) {
   .families {
     flex-wrap: wrap;
-    margin-inline: 0;
-    padding-inline: 0;
+    align-items: center;
   }
 
-  .panel {
-    padding: var(--space-6);
-  }
-}
-
-@media (min-width: 1000px) {
-  .tool {
-    grid-template-areas:
-      'head head'
-      'families families'
-      'table panel'
-      'alone panel';
-    grid-template-rows: auto auto auto 1fr;
-    grid-template-columns: minmax(0, auto) minmax(var(--list-width), 1fr);
+  .label {
+    display: inline;
+    margin-inline-end: var(--space-1);
+    color: var(--ink-subtle);
+    font: var(--type-small);
   }
 
-  .head {
-    grid-area: head;
-    grid-template-columns: auto minmax(0, 1fr) calc(var(--list-width) * 0.6);
-    align-items: end;
+  /* La table entière tient dans la hauteur de l'écran, et y reste pendant qu'on descend dans une longue liste. */
+  .page {
+    grid-template-columns: minmax(0, min(52%, clamp(calc(120 * var(--space-1)), calc(100dvh - 55 * var(--space-1)), calc(154 * var(--space-1))))) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-8);
+    margin-block-start: var(--space-4);
   }
 
-  .head p {
-    grid-column: auto;
-    grid-row: auto;
-    padding-block-end: var(--space-2);
-  }
-
-  .families {
-    grid-area: families;
-  }
-
-  .screen {
-    display: none;
-  }
-
-  /* La table entière tient dans la hauteur de l'écran : on voit toutes les recettes sans défiler. */
-  .table {
-    grid-area: table;
-    width: min(calc(var(--row-height) * 12), max(calc(var(--row-height) * 8), calc(100dvh - var(--header-height) - var(--space-11) - var(--space-10))));
-  }
-
-  .alone {
-    grid-area: alone;
-  }
-
-  .panel {
-    grid-area: panel;
-    align-self: start;
+  .keys {
     position: sticky;
     top: var(--sticky-top);
+  }
+
+  .alone ul {
+    gap: 0 var(--space-5);
+  }
+
+  .alone button {
+    gap: var(--space-1-5);
+  }
+
+  .alone img {
+    width: var(--item-sm);
+  }
+
+  .detail {
+    display: block;
+    container: detail / inline-size;
+    min-width: 0;
   }
 }

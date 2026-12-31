@@ -146,10 +146,7 @@ export function PatchTool({
         title={title}
         beside={versions}
         note={date}
-        search={search}
-        input={input}
-        label={t('list.search')}
-        placeholder={t('list.placeholder')}
+        field={{ search, input, label: t('list.search'), placeholder: t('list.placeholder') }}
       >
         {share ? <Share {...share} /> : null}
       </SearchHead>

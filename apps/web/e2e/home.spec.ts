@@ -81,7 +81,7 @@ test('les cinq outils sont à un geste', async ({ page }) => {
     '/tools/items',
     '/tools/reroll',
     '/tools/openings',
-    '/tools/openings#debloquer',
+    '/tools/unlocks',
     '/tools/planner',
   ]);
 });

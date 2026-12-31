@@ -1,0 +1,71 @@
+.wide {
+  display: none;
+}
+
+/* Téléphone : toujours la même ligne, à la même hauteur, qu'il y ait ou non un plateau. */
+.phone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+}
+
+.size {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.size strong {
+  display: block;
+  color: var(--ink);
+  font: var(--type-strong);
+}
+
+.size [data-over] {
+  color: var(--loss);
+}
+
+.copy {
+  white-space: nowrap;
+}
+
+/* « 98 PO » suffit sous « Niveau 8 » : la suite ne se lit qu'à l'oreille, et la ligne garde sa hauteur. */
+.phone .long {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+}
+
+.copy[data-done],
+.copy[data-done]:hover {
+  background: var(--gain);
+  color: var(--on-accent);
+}
+
+@media (min-width: 1000px) {
+  .phone {
+    display: none;
+  }
+
+  .wide {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .size {
+    flex: none;
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-inline-end: var(--space-2);
+  }
+
+  .copy {
+    min-height: var(--control-small);
+  }
+}

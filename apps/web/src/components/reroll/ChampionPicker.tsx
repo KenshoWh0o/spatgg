@@ -33,7 +33,7 @@ export function ChampionPicker({ data, unit, onPick }: { data: RollData; unit: R
   return (
     <>
       <button type="button" className={styles.open} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-        <Portrait unit={unit} size="xl" named={false} tip={false} />
+        <Portrait unit={unit} size="lg" named={false} tip={false} />
         <span>
           <strong>{unit.name}</strong>
           <span>{tu('cost', { cost: unit.cost })}</span>

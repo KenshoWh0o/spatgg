@@ -48,6 +48,21 @@ export const cutTexts = (page: Page, selector: string) =>
   );
 
 /**
+ * Ce qui se touche et fait moins de 24 px de haut ou de large, même au milieu d'une phrase. Un lien étendu à toute sa
+ * ligne (par son `::after`) compte pour elle.
+ */
+export const smallTargets = (page: Page) =>
+  page.evaluate(() => {
+    const small = [...document.querySelectorAll<HTMLElement>('a, button, input, select, summary')]
+      .filter((el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !el.closest('nextjs-portal'))
+      .filter((el) => getComputedStyle(el, '::after').position !== 'absolute')
+      .map((el) => ({ el, box: el.getBoundingClientRect() }))
+      .filter(({ box }) => box.width > 2 && Math.min(box.width, box.height) < 23.5)
+      .map(({ el, box }) => `${(el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 30)} ${Math.round(box.width)} × ${Math.round(box.height)}`);
+    return [...new Set(small)];
+  });
+
+/**
  * Les textes posés l'un sur l'autre : deux lignes d'écriture dont les boîtes se croisent sur plus de 2 px de large et de
  * plus du quart de leur hauteur. Ce qui flotte (barre, en-tête collant, bulle) n'est comparé qu'avec lui-même.
  */

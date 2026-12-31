@@ -11,6 +11,7 @@ import { numbers } from './format';
 import { game, itemById, otherNames, traitById, tr, type AppLocale, type Localized } from './game';
 import { normalizeSearch, type SearchEntry } from './search';
 import { itemHref, traitHref, unitHref } from './slugs';
+import { TOOLS } from './tools';
 
 const MESSAGES = { fr, en };
 
@@ -21,11 +22,7 @@ const PAGES: { href: string; icon: IconName; key: keyof typeof fr.search.pages }
   { href: '/players', icon: 'players', key: 'players' },
   { href: '/patch', icon: 'patch', key: 'patch' },
   { href: '/stats', icon: 'stats', key: 'stats' },
-  { href: '/tools', icon: 'tools', key: 'tools' },
-  { href: '/tools/planner', icon: 'planner', key: 'planner' },
-  { href: '/tools/items', icon: 'items', key: 'items' },
-  { href: '/tools/reroll', icon: 'reroll', key: 'reroll' },
-  { href: '/tools/openings', icon: 'encounters', key: 'openings' },
+  ...TOOLS,
   { href: '/about', icon: 'info', key: 'about' },
 ];
 
@@ -119,7 +116,8 @@ export function buildSearchIndex(locale: AppLocale): SearchEntry[] {
     sub: t(`pages.${page.key}.sub`),
     href: page.href,
     icon: page.icon,
-    keys: '',
+    // « Outils » n'est pas une page : le mot mène aux cinq.
+    keys: page.href.startsWith('/tools/') ? keys(MESSAGES[locale].nav.tools) : '',
   }));
 
   return [...compEntries, ...champions, ...traits, ...items, ...augments, ...pages];

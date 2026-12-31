@@ -27,6 +27,7 @@ const MOVED = 3;
 export default async function Home() {
   const t = await getTranslations('home');
   const tm = await getTranslations('metaPage');
+  const tt = await getTranslations('tools');
   const locale = await getLocale();
   const n = numbers(locale);
   const { meta } = stats;
@@ -88,8 +89,8 @@ export default async function Home() {
               <li key={key}>
                 <Link href={href} className={styles.tool}>
                   <Icon name={icon} />
-                  <b>{t(`tools.${key}.name`)}</b>
-                  <span>{t(`tools.${key}.text`, { count: game.unlocks.length })}</span>
+                  <b>{tt(`${key}.name`)}</b>
+                  <span>{tt(`${key}.text`, { count: game.unlocks.length })}</span>
                 </Link>
               </li>
             ))}

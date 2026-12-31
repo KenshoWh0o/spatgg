@@ -26,29 +26,25 @@
   height: 100%;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-in);
   background: none;
 }
 
 .cell img {
   width: 84%;
   height: 84%;
-  border-radius: var(--radius-xs);
-  background: var(--surface-deep);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
   transition:
     opacity 160ms,
     transform 120ms;
-}
-
-.cell:hover img {
-  transform: scale(1.08);
 }
 
 .cell:active img {
   transform: scale(0.94);
 }
 
-/* En-têtes : les composants, sur un fond plein, avec le nom que disent les joueurs quand la place le permet. */
+/* Les composants, sur le bord : pas de fond, et le nom que disent les joueurs quand la place le permet. */
 .cell[data-head] img {
   width: 76%;
   height: 76%;
@@ -59,10 +55,11 @@
   display: none;
 }
 
-/* Les faisceaux partent des deux composants et se croisent sur l'objet. */
+/* Les deux bandes partent des composants et se croisent sur l'objet. */
 .beam {
   position: absolute;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-in);
+  background: var(--surface-raised);
   opacity: 0;
   pointer-events: none;
   transition:
@@ -80,44 +77,32 @@
   inset: calc((var(--row) + 1) * 100% / 11) auto auto 0;
   width: calc(var(--wide) * 100% / 11);
   height: calc(100% / 11);
-  background: linear-gradient(to right, color-mix(in srgb, var(--light-cyan) 62%, transparent), color-mix(in srgb, var(--light-cyan) 16%, transparent));
 }
 
 .beam[data-way='col'] {
   inset: 0 auto auto calc((var(--col) + 1) * 100% / 11);
   width: calc(100% / 11);
   height: calc(var(--tall) * 100% / 11);
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--light-cyan) 62%, transparent), color-mix(in srgb, var(--light-cyan) 16%, transparent));
 }
 
-.cell[data-picked] img {
-  outline: var(--border-thick) solid var(--light-cyan);
+.cell[data-picked]:not([data-head]) img {
+  outline: var(--border-thick) solid var(--accent);
   outline-offset: var(--border-hairline);
-  box-shadow: 0 0 var(--space-4) color-mix(in srgb, var(--light-cyan) 70%, transparent);
 }
 
-/* On cherche : ce qui répond reste allumé, le reste s'éteint. */
-.cell[data-lit='false'] img {
-  opacity: 0.16;
+.cell[data-picked] .short {
+  color: var(--accent);
 }
 
-.cell[data-lit='false']:hover img,
-.cell[data-lit='false']:focus-visible img {
-  opacity: 0.7;
+/* La lumière : ce qui répond reste allumé, le reste s'éteint. */
+.cell[data-lit='false']:not(:hover, :focus-visible) img {
+  opacity: 0.18;
 }
 
-.cell[data-head][data-lit='false'] img {
-  opacity: 0.5;
-}
-
-.cell[data-lit='true']:not([data-head]) img {
-  box-shadow: 0 0 var(--space-4) color-mix(in srgb, var(--light-cyan) 55%, transparent);
-}
-
-@container (min-width: 600px) {
+@container (min-width: 540px) {
   .cell[data-head] {
     align-content: center;
-    gap: var(--space-1);
+    gap: var(--space-0-5);
   }
 
   .cell[data-head] img {
@@ -127,9 +112,15 @@
 
   .short {
     display: block;
-    color: var(--ink);
+    color: var(--ink-muted);
     font: var(--type-small);
     line-height: 1;
+  }
+}
+
+@media (hover: hover) {
+  .cell:hover .short {
+    color: var(--ink);
   }
 }
 

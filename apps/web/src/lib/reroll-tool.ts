@@ -2,9 +2,8 @@
  * L'outil Reroll, sans interface et sans données du jeu : la question posée (quel champion, quel niveau, combien
  * d'or…), l'adresse qui la garde, et la réponse — relancer maintenant, ou monter de niveau d'abord.
  */
-import type { Tier } from '@spatgg/stats';
-import type { Focus } from './art';
 import { chanceWithGold, computeReroll, goldFor, REROLL_COST, shopsFor, type RerollResult } from './reroll';
+import type { CompBrief } from './tools';
 
 export type Goal = 1 | 2 | 3;
 export const GOALS = [1, 2, 3] as const satisfies readonly Goal[];
@@ -30,8 +29,6 @@ export type RollUnit = {
   name: string;
   cost: number;
   icon: string;
-  art: string;
-  focus: Focus;
   /** Noms, français et anglais, pour la recherche. */
   keys: string;
   /** À débloquer avant de le voir en boutique. */
@@ -43,14 +40,16 @@ export type RollUnit = {
   /** Ce qu'il partage dans la réserve : exemplaires de chaque champion, et champions de son coût. */
   copies: number;
   champions: number;
-  /** Les compos où on le voit le plus. */
-  comps: { id: string; lead: string; trait: string | null; tier: Tier; avg: number }[];
+  /** Les compos où on le voit le plus, et la place de leurs plateaux où il est. */
+  comps: string[];
 };
 
 export type RollData = {
   units: RollUnit[];
   /** Ceux que les joueurs finissent le plus souvent en 3 étoiles. */
   popular: string[];
+  /** `avg` : la place de la compo, la même que dans Méta. */
+  comps: Record<string, CompBrief & { avg: number }>;
   /** Chances (0 à 1) par niveau, puis par coût : odds[6][2] = un 3 PO au niveau 7. */
   odds: number[][];
   /** XP du niveau n au suivant : xp[7] = du 7 au 8. */

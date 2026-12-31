@@ -31,15 +31,11 @@
     "stars": "{count, plural, one {# star} other {# stars}}",
     "cost": "{cost} gold",
     "avg": "average place",
-    "avgShort": "avg place",
     "top4": "top 4",
     "win": "wins",
-    "winRate": "1st place",
-    "perGame": "players per game",
     "boards": "{count, plural, one {# board} other {# boards}}",
     "games": "{count, plural, one {# game} other {# games}}",
     "margin": "± {margin}",
-    "marginHint": "95% margin of error",
     "level": "Level {level}",
     "place": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place",
     "placesLabel": "Places: {list}",
@@ -49,13 +45,13 @@
     "tierHint": "Tier {tier}: average place up to {limit}.",
     "tierLast": "Tier D: average place beyond {limit}.",
     "close": "Close",
-    "more": "Show more",
     "all": "All",
-    "back": "Back",
-    "smallSample": "few games",
     "beyond": "Nothing under this filter: here is what matches elsewhere.",
     "searchClose": "Close search",
-    "sortBy": "Sort by"
+    "sortBy": "Sort by",
+    "costLabel": "Champion cost",
+    "gold": "gold",
+    "pair": "{name}: {value}"
   },
   "styles": {
     "reroll1": "1-cost reroll",
@@ -66,11 +62,11 @@
     "reroll": "Reroll"
   },
   "copy": {
-    "label": "Copy team code",
     "short": "Copy code",
     "done": "Code copied: paste it in the in-game team planner",
     "missing": "Code unavailable: {count, plural, one {{names} has no known in-game code yet.} other {{names} have no known in-game code yet.}}",
-    "refused": "Your browser refuses to copy. The code to copy by hand: {code}"
+    "refused": "Your browser refuses to copy. The code to copy by hand: {code}",
+    "copied": "Code copied"
   },
   "metaPage": {
     "title": "Meta",
@@ -289,12 +285,8 @@
         "sub": "Your odds for your level and gold"
       },
       "openings": {
-        "label": "Opening",
-        "sub": "Encounters, augments and champions to unlock"
-      },
-      "tools": {
-        "label": "Tools",
-        "sub": "Planner, recipes, reroll, opening"
+        "label": "Encounters",
+        "sub": "What each one changes, and your three augments"
       },
       "about": {
         "label": "Data and privacy",
@@ -303,6 +295,10 @@
       "hand": {
         "label": "My items",
         "sub": "What do I have? The comps that go with your items and emblems"
+      },
+      "unlocks": {
+        "label": "Unlocks",
+        "sub": "The champions to unlock, and how"
       }
     }
   },
@@ -441,28 +437,6 @@
   "home": {
     "title": "spatgg, Teamfight Tactics meta and player profiles",
     "toolsTitle": "During the game",
-    "tools": {
-      "planner": {
-        "name": "Planner",
-        "text": "Your board, its traits, its code."
-      },
-      "items": {
-        "name": "Recipes",
-        "text": "Two components, one item."
-      },
-      "reroll": {
-        "name": "Reroll",
-        "text": "The gold your 3-star needs."
-      },
-      "openings": {
-        "name": "Encounters",
-        "text": "What they change, and your three augments."
-      },
-      "unlocks": {
-        "name": "Unlocks",
-        "text": "{count} champions, and how to get them."
-      }
-    },
     "best": "The {count} best comps",
     "all": "All {count} comps",
     "movesTitle": "What patch {patch} moved",
@@ -771,7 +745,6 @@
     "champion": "Champion",
     "item": "Item",
     "vsCostText": "Expensive champions always finish higher: you only buy them when the game goes well. “Same cost” is the gap with the average champion of that cost; negative means a better finish. A grey gap is within the margin of error.",
-    "costLabel": "Champion cost",
     "filterUnits": "Filter champions by name or trait",
     "unitsPlaceholder": "Jax, Jazz…",
     "none": "Nothing matches. Try another word or remove a filter.",
@@ -886,7 +859,6 @@
     "partsText": "Stars and “3 items”: the average place of the boards where it ends that way, then their share.",
     "movedText": "An arrow next to the place: it moved since {patch}, beyond the margin of error.",
     "thinText": "In grey, an average over fewer than {count} boards: handle with care.",
-    "gold": "gold",
     "augmentsWhy": "Why there is no average place here",
     "stepsLegend": "average place, then share of boards"
   },
@@ -1085,7 +1057,7 @@
     "unitCell": "{name}, {stars, plural, one {# star} other {# stars}}{items, plural, =0 {} other {, {list}}}, row {row}, hex {col}",
     "emptyCell": "Empty hex, row {row}, hex {col}",
     "level": "Level {level}",
-    "gold": "{gold} gold of champions",
+    "gold": "{gold} gold<long> of champions</long>",
     "undo": "Undo",
     "clear": "Clear",
     "tooHigh": "This team takes {size} slots. The highest level is {top}: beyond that you need a Tactician's Crown, Cape or Shield.",
@@ -1141,7 +1113,6 @@
       "opened": "Comp placed",
       "code": "Team from the code placed"
     },
-    "hint": "Press a champion to place it, or drag it onto a hex.",
     "viewsLabel": "Below the board",
     "views": {
       "pool": "Champions",
@@ -1149,12 +1120,16 @@
       "start": "Start from a comp"
     },
     "share": "{share} of its boards",
-    "legend": "On a portrait: the trait it would bring to its next tier"
+    "legend": "In the corner: the trait it would bring up a tier",
+    "empty": "Empty board",
+    "undoHint": "Undo (Ctrl+Z)",
+    "more": "More actions",
+    "enter": "Enter places <b>{name}</b>",
+    "again": "Press a champion to place it, press again to take it off"
   },
   "recipes": {
     "title": "Recipes",
     "description": "Every item and emblem recipe of the set: what two components make, who to put it on and which comps want it.",
-    "lead": "Press a component to see everything it makes, or a crossing to see who the item suits.",
     "searchLabel": "Search an item, a component or a trait",
     "placeholder": "Shojin, bf tear…",
     "familiesLabel": "What the item should do",
@@ -1203,34 +1178,35 @@
     "panelLabel": "Item details",
     "showing": "{name}: details shown.",
     "found": "{count, plural, one {# item} other {# items}}",
-    "none": "No item matches. Try another word or remove a filter.",
-    "first": "The most played item of the patch.",
+    "none": "No item matches",
+    "first": "It is the most played item of the patch: on {share} of final boards.",
     "noRecipe": "No recipe: it cannot be crafted.",
     "noRecipeShort": "no recipe",
     "with": "with",
     "gives": "Grants the {trait} trait",
     "noText": "Its effect isn't written in the game files.",
-    "best": "Item, best effect first",
-    "effect": "Effect",
-    "effectLong": "Effect on placement",
+    "best": "What it makes",
+    "effect": "effect",
     "unknown": "too few boards",
-    "pick": "On final boards",
-    "holders": "Who it suits best",
-    "playedIn": "Where it shows up most",
-    "wantedBy": "The comps that need the most",
-    "perBoard": "{count} per board",
-    "haveBoth": "I have both components",
+    "holders": "Who does best with it",
+    "playedIn": "Where it is seen the most",
+    "wantedBy": "Who wants it the most",
+    "perBoard": "per board",
+    "haveBoth": "I have its components",
     "haveOne": "I have this component",
     "haveItem": "I have this emblem",
-    "more": "All its numbers",
+    "more": "Its stats",
     "effectNote": "The effect compares a champion's placement with the item to their usual one, with as many items: −0.30 means 0.30 places better. In gray, the gap is within the margin of error.",
     "makes": "Ten items to make",
-    "see": "See the list"
+    "foundText": "Lit up in the table, best effect first.",
+    "noneText": "Try another word or remove a filter.",
+    "ofBoards": "of boards",
+    "noteTitle": "Reading these numbers",
+    "holdersNote": "“Who does best with it”: the effect measured on each champion, with the same caution. “Where it is seen the most”: the share of the comp's boards where at least one champion holds the item."
   },
   "reroll": {
     "title": "Reroll",
     "description": "How much gold to find a champion, get it to 2 or 3 stars, and whether to roll now or level up first.",
-    "lead": "With your gold, do you find your copies? And should you level up first?",
     "popular": "Often finished at 3 stars",
     "change": "Change",
     "pickTitle": "Choose a champion",
@@ -1267,12 +1243,12 @@
     "over": "> 99%",
     "answerLabel": "Answer",
     "verdict": {
-      "now": "Roll now",
-      "up": "Level up to {level} first",
-      "same": "Rolling or leveling, same odds",
-      "short": "Not enough gold yet",
-      "poor": "Not enough gold",
-      "pool": "Not enough copies left",
+      "now": "{chance} with {gold} gold: roll now",
+      "up": "{chance} with {gold} gold: level to {level} first",
+      "same": "{chance} with {gold} gold: roll or level, same odds",
+      "short": "{chance} with {gold} gold: not enough yet",
+      "poor": "{gold} gold: not enough",
+      "pool": "Not enough copies left in the pool",
       "level": "No {cost}-costs at level {level}"
     },
     "why": {
@@ -1314,20 +1290,13 @@
     "noteDraws": "Every copy you find is bought and leaves the pool; you stop as soon as the goal is reached.",
     "noteFree": "The free shop each round, interest and XP earned by waiting are not counted.",
     "underLong": "less than 1%",
-    "overLong": "more than 99%"
+    "overLong": "more than 99%",
+    "rare": "<1%",
+    "share": "{share}%"
   },
   "openings": {
-    "title": "Opening",
-    "description": "The 25 opening encounters and their odds, the tier of your three augments, and how to unlock each champion.",
-    "lead": "Your encounter, the tier of your three augments, the champions you can unlock.",
-    "sections": {
-      "label": "On this page",
-      "encounters": "Encounters",
-      "augments": "Augments",
-      "unlocks": "To unlock"
-    },
-    "encountersTitle": "Which encounter did you get?",
-    "encountersText": "The game draws one per match, the same for all eight players. If it forces an augment tier, press it: your odds change.",
+    "title": "Encounters",
+    "description": "The 25 opening encounters, their odds, what they change, and the tier of your three augments.",
     "families": {
       "augments": "Your augments",
       "items": "Items",
@@ -1366,43 +1335,16 @@
     "rankSaid": "{rank}, {share} chance",
     "seenSaid": "{rank}, seen",
     "seen": "Seen",
-    "imposed": "Forced",
     "ahead": "chance that a prismatic augment is still ahead",
     "seriesTitle": "Most likely sequences",
     "seriesRest": "{count, plural, one {See the last one} other {See the # others}}",
-    "libraryTitle": "What you can be offered",
-    "library": {
-      "silver": "{count} silver",
-      "gold": "{count} gold",
-      "prismatic": "{count} prismatic"
-    },
     "oddsNote": "Odds read from the game files. Riot publishes neither the encounter nor the augments of a game: we cannot measure which ones win.",
     "assume": "For the augments the encounter does not mention, we assume the draw is unchanged.",
-    "unlocksTitle": "Champions to unlock",
-    "unlocksText": "They only enter your shop once their condition is met. Type what you play to see which ones are within reach.",
-    "unlocksSearch": "Search by trait, champion or comp",
-    "unlocksPlaceholder": "Heartsteel, Xayah, Jinx…",
-    "unlocksFound": "{count, plural, =0 {No champion} one {# champion} other {# champions}}",
-    "unlocksNone": "No champion to unlock matches “{query}”.",
-    "unlockLevel": "From level {level}.",
-    "unlockShare": "On {share} of boards, place",
-    "unlockNever": "Not seen on any board",
-    "unlockComps": "Comps with {name}",
-    "unlocksNote": "The most expensive ones often place high because you unlock them when the game is already going well: their placement does not say they win it."
-  },
-  "toolsPage": {
-    "title": "Tools",
-    "description": "Four tools to keep open during a game: board planner, recipe table, reroll odds, opening.",
-    "lead": "Keep them open during your game. Press what you have, the tool opens on it.",
-    "planner": "Start from a current comp",
-    "items": "Press a component to see what it makes",
-    "reroll": "3-star odds with {gold} gold and {owned} copies in hand",
-    "openings": "Tier of your three augments",
-    "encounters": "<b>{count}</b> encounters",
-    "unlocks": "<b>{count}</b> champions to unlock",
-    "patchName": "Patch {patch}",
-    "patchText": "{count, plural, one {# change} other {# changes}}, and what they moved.",
-    "patch": "On the rise"
+    "pickHint": "Press yours: your odds change.",
+    "ranksLabel": "The augments of each tier",
+    "rankCount": "{count} augments",
+    "noteTitle": "Reading these numbers",
+    "familySummary": "{share}<names>: {list}</names>"
   },
   "aboutPage": {
     "title": "Data and privacy",
@@ -1485,5 +1427,71 @@
     "servicesTitle": "Who runs the site",
     "servicesHosts": "Vercel hosts the pages, Supabase the player database, in Ireland. Like any host, they see requests go through, IP address included.",
     "servicesFonts": "When a player name contains characters our fonts lack, our server asks Google Fonts for their shapes to draw the share image. Google receives those characters, nothing about you."
+  },
+  "tools": {
+    "title": "Tools",
+    "navLabel": "The tools",
+    "items": {
+      "name": "Recipes",
+      "text": "Two components, one item.",
+      "note": "Press a cell, or a component to light up everything it makes.",
+      "short": "Tap a component or a cell"
+    },
+    "reroll": {
+      "name": "Reroll",
+      "text": "The gold your 3-star needs.",
+      "note": "Your odds of finishing your champion, for your level and gold.",
+      "short": "Is your gold enough?"
+    },
+    "openings": {
+      "name": "Encounters",
+      "text": "What they change, and your three augments.",
+      "note": "One per game, the same for all eight players.",
+      "short": "One per game, the same for all"
+    },
+    "unlocks": {
+      "name": "Unlocks",
+      "text": "{count} champions, and how to get them.",
+      "note": "{count} champions only enter your shop once their condition is met.",
+      "short": "{count} champions, each its condition"
+    },
+    "planner": {
+      "name": "Planner",
+      "text": "Your board, its traits, its code.",
+      "note": "Drag or press a champion to place it, then copy the code into the game.",
+      "short": "Your board, its traits, its code"
+    }
+  },
+  "unlocks": {
+    "title": "Champions to unlock",
+    "description": "How to unlock each champion of the set, from which level, where it places and the comps that play it.",
+    "search": "Search by trait, champion or comp",
+    "placeholder": "Heartsteel, Xayah, Jinx…",
+    "found": "{count, plural, =0 {No champion} one {# champion} other {# champions}}",
+    "none": "No champion to unlock matches “{query}”.",
+    "head": {
+      "champion": "Champion",
+      "how": "To unlock it",
+      "pick": "Presence",
+      "place": "Place",
+      "comps": "Played in"
+    },
+    "pickHint": "The share of final boards it is on.",
+    "placeHint": "The average place of those boards.",
+    "level": "from level {level}",
+    "pickSaid": "On {share} of boards",
+    "placeSaid": "Average place",
+    "never": "Not seen on any board",
+    "compsSaid": "Comps with {name}",
+    "once": {
+      "title": "Once it is unlocked",
+      "slot": "It shows up in the rightmost slot of your shop, on your next roll.",
+      "pool": "It has as many copies as the other champions of its cost, and 9 above 5 gold, in one pool for the whole game.",
+      "ignored": "If you have none on your board or bench, it shows up less and less, down to 20% of its normal rate. Buying it restores that rate.",
+      "contested": "At 4 and 5 gold, if few players have unlocked it, it gets rarer once you hold 3. When four players have it unlocked, its rate is back to normal.",
+      "source": "Rules published by Riot with patch 19.1."
+    },
+    "noteTitle": "Reading these numbers",
+    "note": "The most expensive ones often place high because you unlock them when the game is already going well: their placement does not say they win it."
   }
 }

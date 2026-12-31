@@ -28,12 +28,12 @@ export const PAGES = [
   '/stats/traits/jazz',
   '/patch',
   '/patch/19.3',
-  '/tools',
   '/tools/planner',
   '/tools/planner?b=Jax19.10.2.SpearOfShojin,Nasus19.3.1,Vi19.9.1,Leona19.2.2',
   '/tools/items',
   '/tools/reroll',
   '/tools/openings',
+  '/tools/unlocks',
   '/about',
 ];
 

@@ -2,7 +2,6 @@
 import type { InComp, Tier } from '@spatgg/stats';
 import type { LocalizedRich, Rich } from '@spatgg/game-data';
 import type { ItemView, UnitView } from '@/components/stage/Portrait';
-import type { ArtView } from '@/components/stage/StageArt';
 import type { TraitView } from '@/components/stage/TraitMark';
 import { augmentRows, type AugmentRow } from './augments';
 import { changeView, type ChangeView } from './changes';
@@ -13,7 +12,7 @@ import { itemHref, traitHref, unitHref } from './slugs';
 import type { ItemRow, TraitStep, UnitRow } from './stat-rows';
 import { itemRows, traitSteps, unitRows } from './stat-tables';
 import { isSure } from './trend';
-import { artView, itemView, traitView, unitView } from './views';
+import { artView, itemView, traitView, unitView, type ArtView } from './views';
 
 export type Linked<T> = T & { href: string };
 export type CompLink = {
@@ -52,6 +51,7 @@ export function compLinks(list: InComp[] | undefined, locale: string): CompLink[
 function compsWanting(component: string, locale: string): CompLink[] {
   return comps
     .map((comp) => ({ comp, perBoard: comp.components.find((c) => c.id === component)?.perBoard ?? 0 }))
+    .filter(({ perBoard }) => perBoard > 0)
     .sort((a, b) => b.perBoard - a.perBoard)
     .slice(0, 8)
     .map(({ comp, perBoard }) => ({

@@ -1,185 +1,158 @@
 /*
- * Écran étroit : le plateau et ses traits restent collés sous l'en-tête, on fait défiler les champions dessous, et le
- * champion choisi s'ouvre en feuille au bas de l'écran. Ordinateur : la scène à gauche, les champions à droite.
+ * Téléphone : une colonne. Le plateau et ses traits restent collés sous l'en-tête pendant qu'on descend dans les
+ * champions ; les commandes sont juste dessous. Ordinateur : la scène à gauche, les champions à droite.
  */
 .planner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  padding-block: var(--space-4) var(--space-9);
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
 }
 
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-  min-height: var(--touch-target);
-}
-
-.head h1 {
-  font: var(--type-title-l);
-}
-
-.actions {
-  display: flex;
-  gap: var(--space-2);
-}
-
+.side,
 .stage {
   display: contents;
 }
 
-.bar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--control-height);
+.board,
+.traits,
+.pool {
+  min-width: 0;
 }
 
-.level {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-2);
-  color: var(--ink-muted);
-  font: var(--type-label);
-}
-
-.level strong {
-  color: var(--ink);
-  font: var(--type-title-m);
-}
-
-.level [data-over] {
-  color: var(--loss);
-}
-
-.hint {
-  flex: 1;
-  color: var(--ink-muted);
+.board {
+  width: 100%;
+  max-width: calc(140 * var(--space-1));
+  margin-inline: auto;
 }
 
 .plateau {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
-  min-width: 0;
 }
 
-.board,
-.traits {
-  min-width: 0;
-}
-
-.views {
-  justify-self: start;
-}
-
-.panel {
-  display: grid;
-  align-content: start;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-.note {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-}
-
-@media (max-width: 719px) {
-  .wide,
-  .actions button > span {
-    position: absolute;
-    overflow: hidden;
-    width: var(--border-hairline);
-    height: var(--border-hairline);
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
+.notes {
+  color: var(--loss);
+  font: var(--type-label);
 }
 
 @media (max-width: 999px) {
-  .planner[data-view='pool']:not([data-editing]) .panel,
-  .planner[data-view='panel'] > section {
+  .planner[data-view='pool'] :is(.under, .comps),
+  .planner[data-view='panel'] > .pool,
+  .resume {
     display: none;
   }
 
-  .planner[data-editing] .panel {
-    position: fixed;
-    z-index: 15;
-    inset: auto 0 var(--bottom-nav);
-    overflow-y: auto;
-    max-height: 52dvh;
-    padding: var(--space-4) var(--gutter);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    background: var(--surface-raised);
-    box-shadow: var(--shadow-float);
+  .views button {
+    flex: 1;
+  }
+
+  .under {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
   }
 }
 
+/* Tenu droit seulement : couché, l'écran est trop bas pour garder le plateau en haut. */
 @media (max-width: 999px) and (orientation: portrait) {
   .plateau {
     position: sticky;
     z-index: 5;
-    top: var(--sticky-top);
+    top: var(--header-height);
     margin-inline: calc(-1 * var(--gutter));
-    padding: var(--space-2) var(--gutter);
+    padding: var(--space-2) var(--gutter) var(--space-1);
     background: var(--surface-base);
-    box-shadow: 0 calc(-1 * var(--space-3)) 0 var(--surface-base);
   }
 }
 
-@media (min-width: 720px) {
-  .plateau {
-    grid-template-areas: 'traits board';
-    grid-template-columns: calc(var(--space-11) * 1.7) minmax(0, 1fr);
-    gap: var(--space-4) var(--space-5);
-  }
-
+@media (max-width: 999px) and (orientation: landscape) {
   .board {
-    grid-area: board;
-  }
-
-  .traits {
-    grid-area: traits;
+    max-width: calc((100dvh - var(--header-height) - var(--bottom-nav) - var(--space-2)) * 2);
   }
 }
 
 @media (min-width: 1000px) {
   .planner {
-    grid-template-columns: minmax(0, 1fr) var(--list-width);
-    align-items: start;
-    gap: var(--space-4) var(--space-7);
+    grid-template-columns: minmax(0, 1fr) minmax(calc(80 * var(--space-1)), 32%);
+    gap: var(--space-7);
+    margin-block-start: var(--space-3);
   }
 
-  .head {
-    grid-column: 1 / -1;
+  /* La scène reste à l'écran pendant qu'on descend dans les champions, sur un écran bas. */
+  .side {
+    position: sticky;
+    top: var(--sticky-top);
+    display: block;
+    align-self: start;
+    min-width: 0;
+  }
+
+  .side {
+    container: scene / inline-size;
   }
 
   .stage {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    min-width: 0;
+  }
+
+  .plateau {
+    display: contents;
   }
 
   .views {
     display: none;
   }
 
-  .panel {
-    padding-block-start: var(--space-3);
+  .traits,
+  .notes,
+  .under,
+  .editor,
+  .comps {
+    margin-block-start: var(--space-4);
+  }
+
+  /* Plateau vide : la colonne des traits propose de quoi partir. */
+  .planner[data-empty] .traits,
+  .planner[data-editing] .under {
+    display: none;
+  }
+
+  .under {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-5);
   }
 }
 
-/* Entre les deux, la scène est trop étroite pour une colonne de traits : ils passent sous le plateau. */
-@media (min-width: 1000px) and (max-width: 1359px) {
-  .plateau {
-    grid-template-areas: 'board' 'traits';
-    grid-template-columns: minmax(0, 1fr);
+/* Assez large : les traits à gauche du plateau, comme dans le jeu ; ce qui suit garde la largeur du plateau. */
+@container scene (min-width: 640px) {
+  .stage {
+    grid-template-columns: calc(54 * var(--space-1)) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-5);
+  }
+
+  .stage .traits,
+  .stage .comps {
+    grid-area: 1 / 1 / 4 / 2;
+    margin-block-start: 0;
+  }
+
+  .stage .board {
+    grid-area: 1 / 2;
+    max-width: none;
+  }
+
+  .stage .notes {
+    grid-area: 2 / 2;
+  }
+
+  .stage .under,
+  .stage .editor {
+    grid-area: 3 / 2;
   }
 }

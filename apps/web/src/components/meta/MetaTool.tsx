@@ -124,10 +124,7 @@ export function MetaTool({
         title={t('title')}
         note={t('note', { patch, games: n.count(games) })}
         short={t('patch', { patch })}
-        search={search}
-        input={input}
-        label={t('searchLabel')}
-        placeholder={t('searchPlaceholder')}
+        field={{ search, input, label: t('searchLabel'), placeholder: t('searchPlaceholder') }}
       />
 
       <div className={styles.bar}>

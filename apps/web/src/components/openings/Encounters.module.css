@@ -1,51 +1,27 @@
 .encounters {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--space-2);
   min-width: 0;
-  container-type: inline-size;
+  container: rencontres / inline-size;
 }
 
-.encounters h2 {
-  font: var(--type-title-m);
-}
-
-.encounters h2 + p {
-  max-width: var(--reading-max);
+.hint {
+  padding-block-end: var(--space-2);
   color: var(--ink-muted);
 }
 
-.families {
-  column-gap: var(--space-6);
+/* Ouverte, une famille ne répète plus au-dessus les noms qu'elle montre en dessous. */
+.families section[data-open] .names {
+  display: none;
 }
 
-.families > section {
-  break-inside: avoid;
-  padding-block: var(--space-4);
-}
-
-.families h3 {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: 0 var(--space-3) var(--space-1);
-  font: var(--type-title-s);
-}
-
-.families h3 span {
-  color: var(--ink-subtle);
-  font: var(--type-small);
-}
-
+/* Le fond d'une ligne déborde un peu du texte, qui reste aligné sur le titre. */
 .row {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-hairline) solid transparent;
+  grid-template-columns: var(--portrait-md) minmax(0, 1fr) auto;
+  gap: 0 var(--space-3);
+  width: calc(100% + 2 * var(--space-2));
+  margin-inline: calc(-1 * var(--space-2));
+  padding: var(--space-2-5) var(--space-2);
+  border: 0;
   border-radius: var(--radius-md);
   background: none;
   color: var(--ink);
@@ -53,36 +29,72 @@
   text-decoration: none;
 }
 
+.row > :first-child {
+  grid-row: 1 / 3;
+}
+
+.row strong {
+  align-self: center;
+  font: var(--type-strong);
+}
+
 .families li + li {
-  border-block-start: var(--border-hairline) solid var(--line-soft);
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
 .row:any-link:hover,
 button.row:hover {
-  background: var(--surface-raised);
+  background: var(--surface-panel);
   color: var(--ink);
 }
 
 button.row[aria-pressed='true'] {
-  border-color: var(--light-cyan);
   background: var(--select);
+}
+
+button.row[aria-pressed='true'] strong {
+  color: var(--accent);
+}
+
+.odds {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--space-0-5);
+}
+
+.odds b {
+  min-width: calc(11 * var(--space-1));
+  font: var(--type-num);
+  text-align: end;
+}
+
+.text {
+  grid-column: 2 / -1;
+  color: var(--ink-muted);
+  font: var(--type-small);
+}
+
+.cue {
+  color: var(--accent);
 }
 
 .sign {
   display: grid;
   place-items: center;
+  align-self: start;
   width: var(--portrait-md);
   height: var(--portrait-md);
   border-radius: var(--radius-sm);
   background: var(--surface-raised);
   color: var(--ink-muted);
-  font: var(--type-figure-m);
+  font: var(--type-name);
 }
 
 .sign img {
-  width: var(--item-lg);
-  height: var(--item-lg);
-  border-radius: var(--radius-sm);
+  width: var(--item-md);
+  height: var(--item-md);
+  border-radius: var(--radius-xs);
 }
 
 .sign[data-cost] {
@@ -102,42 +114,20 @@ button.row[aria-pressed='true'] {
   --tone: var(--cost-5);
 }
 
-.text {
-  display: grid;
-  gap: var(--border-thick);
-  align-content: center;
-  color: var(--ink-muted);
-  font: var(--type-label);
-}
+@media (min-width: 1000px) {
+  .families > section {
+    border-block-start: 0;
+  }
 
-.text strong {
-  color: var(--ink);
-  font: var(--type-strong);
-}
+  /* Deux colonnes seulement quand chaque texte garde une ligne lisible. */
+  @container rencontres (min-width: 680px) {
+    .families {
+      column-gap: var(--space-7);
+      columns: 2;
+    }
 
-.cue {
-  color: var(--light-cyan);
-}
-
-.side {
-  display: grid;
-  gap: var(--space-1);
-  align-content: start;
-  justify-items: end;
-}
-
-.side b {
-  font: var(--type-figure-s);
-}
-
-.side > span {
-  display: flex;
-  gap: var(--border-thick);
-}
-
-/* Deux colonnes seulement quand chaque texte garde une ligne lisible. */
-@container (min-width: 680px) {
-  .families {
-    columns: 2;
+    .families > section {
+      break-inside: avoid;
+    }
   }
 }

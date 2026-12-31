@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
 import { ItemIcon } from '@/components/stage/ItemIcon';
@@ -8,7 +8,8 @@ import { Portrait } from '@/components/stage/Portrait';
 import { Stars } from '@/components/stage/Stars';
 import controls from '@/components/ui/controls.module.css';
 import { Link } from '@/i18n/navigation';
-import { canHold, MAX_ITEMS, unitTraits, type BoardUnit, type PlannerIndex, type PoolChampion, type Stars as StarCount } from '@/lib/planner';
+import { canHold, MAX_ITEMS, unitTraits, type BoardUnit, type PlannerIndex, type Stars as StarCount } from '@/lib/planner';
+import { isCalm, isWide } from '@/lib/screen';
 import { hasWords, searchKeys, wordsOf } from '@/lib/search';
 import styles from './UnitEditor.module.css';
 
@@ -16,17 +17,18 @@ const BANKS = ['gear', 'emblems', 'all'] as const;
 type Bank = (typeof BANKS)[number];
 const STARS: StarCount[] = [1, 2, 3];
 
-/** Le champion choisi : ses étoiles, sa forme, ses objets. Ce qu'il porte d'habitude vient d'abord. */
+/**
+ * Le champion choisi : ses étoiles, sa forme, ses objets. Ce qu'il porte d'habitude vient d'abord. Ordinateur : sous le
+ * plateau. Téléphone : un panneau au-dessus de la barre du bas ; il ne cache jamais le plateau.
+ */
 export function UnitEditor({
   unit,
-  champion,
   index,
   onChange,
   onRemove,
   onClose,
 }: {
   unit: BoardUnit;
-  champion: PoolChampion;
   index: PlannerIndex;
   onChange: (unit: BoardUnit) => void;
   onRemove: () => void;
@@ -34,8 +36,12 @@ export function UnitEditor({
 }) {
   const t = useTranslations('planner');
   const tu = useTranslations('ui');
+  const champion = index.units.get(unit.id)!;
   const [bank, setBank] = useState<Bank>('gear');
   const [query, setQuery] = useState('');
+  /** Téléphone : le clavier prend le bas de l'écran, le panneau monte en haut tant qu'on tape. */
+  const [typing, setTyping] = useState(false);
+  const panel = useRef<HTMLElement>(null);
   const held = unit.items ?? [];
   const view = (id: string) => ({ id, name: index.items.get(id)?.name ?? id, icon: index.items.get(id)?.icon ?? '' });
   const setItems = (items: string[]) => onChange({ ...unit, items: items.length ? items : undefined });
@@ -50,46 +56,49 @@ export function UnitEditor({
     all: words.length ? [...keys].filter(([, key]) => hasWords(key, words)).map(([id]) => id) : [...index.items].filter(([, i]) => i.kind === 'standard').map(([id]) => id),
   };
 
+  // Au téléphone, la page monte de ce qu'il faut pour que le plateau entier reste au-dessus du panneau.
+  useLayoutEffect(() => {
+    if (isWide()) return;
+    const board = document.querySelector('[data-board]')?.getBoundingClientRect();
+    const covered = Math.ceil((board?.bottom ?? 0) - panel.current!.getBoundingClientRect().top);
+    if (covered > 0) window.scrollBy({ top: covered, behavior: isCalm() ? 'auto' : 'smooth' });
+  }, [bank]);
+
   return (
-    <section className={styles.editor} aria-labelledby="choisi">
+    <section ref={panel} className={styles.editor} aria-labelledby="choisi" data-tip-fixed="" data-typing={typing || undefined}>
       <header>
-        <Portrait unit={champion} size="lg" named={false} />
+        <Portrait unit={champion} named={false} tip={false} />
         <div className={styles.who}>
           <h2 id="choisi">
-            <Link href={champion.href}>{champion.name}</Link>
+            <Link href={champion.href} data-tip={`unit:${unit.id}`}>
+              {champion.name}
+            </Link>
           </h2>
-          <p>{traits.join(', ')}</p>
+          <p>{[tu('cost', { cost: champion.cost }), ...traits].join(', ')}</p>
         </div>
-        <button type="button" className={controls.button} onClick={onRemove}>
+        <button type="button" className={`${controls.button} ${controls.square}`} data-tip={`text:${t('remove')}`} onClick={onRemove}>
           <Icon name="trash" small />
-          <span className={styles.wide}>{t('remove')}</span>
+          <span className="sr-only">{t('remove')}</span>
         </button>
-        <button type="button" className={`${controls.button} ${controls.quiet} ${controls.square}`} onClick={onClose} aria-label={tu('close')}>
-          <Icon name="close" />
+        <button type="button" className={`${controls.button} ${controls.square}`} onClick={onClose}>
+          <Icon name="close" small />
+          <span className="sr-only">{tu('close')}</span>
         </button>
       </header>
 
-      <div className={styles.line}>
-        <fieldset className={controls.segments}>
-          <legend className="sr-only">{t('starsLabel')}</legend>
+      <div className={styles.wears}>
+        <div className={controls.segments} role="group" aria-label={t('starsLabel')}>
           {STARS.map((stars) => (
-            <button
-              key={stars}
-              type="button"
-              className={controls.segment}
-              aria-pressed={unit.stars === stars}
-              aria-label={tu('stars', { count: stars })}
-              onClick={() => onChange({ ...unit, stars })}
-            >
+            <button key={stars} type="button" className={controls.segment} aria-pressed={unit.stars === stars} aria-label={tu('stars', { count: stars })} onClick={() => onChange({ ...unit, stars })}>
               <Stars count={stars} />
             </button>
           ))}
-        </fieldset>
+        </div>
         <ul className={styles.slots} aria-label={t('slotsLabel')}>
           {Array.from({ length: MAX_ITEMS }, (_, i) =>
             held[i] ? (
               <li key={i}>
-                <button type="button" className={styles.item} onClick={() => setItems(held.filter((_, k) => k !== i))}>
+                <button type="button" onClick={() => setItems(held.filter((_, k) => k !== i))}>
                   <ItemIcon item={view(held[i])} size="lg" named={false} />
                   <span className="sr-only">{t('takeOff', { name: view(held[i]).name })}</span>
                   <span className={styles.cross}>
@@ -102,23 +111,21 @@ export function UnitEditor({
             ),
           )}
         </ul>
+        {champion.trio.length === MAX_ITEMS && !wearsTrio ? (
+          <button type="button" className={`${controls.button} ${controls.quiet} ${styles.trio}`} onClick={() => setItems(champion.trio)}>
+            {t('wearTrio')}
+          </button>
+        ) : null}
       </div>
 
       {champion.forms.length ? (
-        <fieldset className={controls.chips}>
-          <legend>{t('formLabel')}</legend>
+        <div className={controls.chips} role="group" aria-label={t('formLabel')}>
           {champion.forms.map((form) => (
-            <button
-              key={form}
-              type="button"
-              className={controls.chip}
-              aria-pressed={(unit.form ?? champion.forms[0]) === form}
-              onClick={() => onChange({ ...unit, form })}
-            >
+            <button key={form} type="button" className={controls.chip} aria-pressed={(unit.form ?? champion.forms[0]) === form} onClick={() => onChange({ ...unit, form })}>
               {index.traits.get(form)?.name}
             </button>
           ))}
-        </fieldset>
+        </div>
       ) : null}
 
       <div className={styles.shelf}>
@@ -129,39 +136,32 @@ export function UnitEditor({
             </button>
           ))}
         </div>
-        {bank === 'gear' && champion.trio.length === MAX_ITEMS && !wearsTrio ? (
-          <button type="button" className={`${controls.button} ${controls.quiet}`} onClick={() => setItems(champion.trio)}>
-            {t('wearTrio')}
-          </button>
-        ) : null}
         {bank === 'all' ? (
-          <label className={`${controls.field} ${styles.find}`}>
+          <label className={controls.field}>
             <Icon name="search" small />
             <span className="sr-only">{t('itemSearch')}</span>
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
+              onFocus={() => setTyping(true)}
+              onBlur={() => setTyping(false)}
               placeholder={t('itemPlaceholder')}
               autoComplete="off"
               spellCheck={false}
+              enterKeyHint="search"
             />
           </label>
         ) : null}
       </div>
       {offered[bank].length ? (
-        <ul className={styles.items}>
+        // Le champ garde le clavier ouvert quand on touche un objet : le panneau ne bouge pas sous le doigt.
+        <ul className={styles.items} onMouseDown={(event) => (typing ? event.preventDefault() : undefined)}>
           {offered[bank].map((id) => {
             const can = canHold(unit, id, { champions: index.units, emblems: index.emblems });
             return (
               <li key={id}>
-                <button
-                  type="button"
-                  className={styles.item}
-                  aria-label={view(id).name}
-                  aria-disabled={can ? undefined : true}
-                  onClick={() => (can ? setItems([...held, id]) : undefined)}
-                >
+                <button type="button" aria-label={view(id).name} aria-disabled={can ? undefined : true} onClick={() => (can ? setItems([...held, id]) : undefined)}>
                   <ItemIcon item={view(id)} size="lg" named={false} />
                 </button>
               </li>
@@ -169,9 +169,9 @@ export function UnitEditor({
           })}
         </ul>
       ) : (
-        <p className={styles.none}>{bank === 'gear' ? t('noGear') : t('noItem')}</p>
+        <p className={styles.quiet}>{bank === 'gear' ? t('noGear') : t('noItem')}</p>
       )}
-      {held.length >= MAX_ITEMS ? <p className={styles.none}>{t('full')}</p> : null}
+      {held.length >= MAX_ITEMS ? <p className={styles.quiet}>{t('full')}</p> : null}
     </section>
   );
 }

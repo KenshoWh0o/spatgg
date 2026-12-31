@@ -3,10 +3,10 @@
  * de lib/recipes-data.ts.
  */
 import type { Item, Rich } from '@spatgg/game-data';
-import type { Tier } from '@spatgg/stats';
 import type { ItemView, UnitView } from '@/components/stage/Portrait';
 import type { TraitView } from '@/components/stage/TraitMark';
 import { hasWords, wordsOf } from './search';
+import type { CompBrief } from './tools';
 
 /** Ce qu'une équipe cherche dans un objet, au-delà des statistiques. Tiré des mots-clés du jeu (recipes-data.ts). */
 export const FAMILIES = ['antiheal', 'sunder', 'shred', 'precision', 'mana', 'vamp', 'steady', 'team', 'emblem'] as const;
@@ -22,7 +22,7 @@ export type RecipeThing = ItemView & {
   stats: string[];
   text: Rich | null;
   /** Compos où on le voit le plus, avec la part de leurs plateaux ; pour un composant, le nombre par plateau. */
-  comps: { id: string; lead: string; trait: string | null; tier: Tier; freq: number; perBoard?: number }[];
+  comps: { id: string; freq: number; perBoard?: number }[];
   /** « J'ai quoi ? » ouvert avec ce qu'il faut pour le fabriquer. */
   have: string | null;
 };
@@ -35,7 +35,7 @@ export type RecipeItem = RecipeThing & {
   /** Plateaux où on l'a vu, et leur part. */
   n: number;
   pick: number;
-  holders: { unit: UnitView & { href: string }; delta: number; sure: boolean }[];
+  holders: { id: string; delta: number; sure: boolean }[];
   families: Family[];
 };
 export type RecipeData = {
@@ -45,6 +45,9 @@ export type RecipeData = {
   items: RecipeItem[];
   /** L'objet montré à l'ouverture : le plus joué du patch. */
   first: string;
+  /** Les champions et les compos cités par les objets, une fois chacun. */
+  units: Record<string, UnitView & { href: string }>;
+  comps: Record<string, CompBrief>;
 };
 export type RecipeIndex = {
   things: ReadonlyMap<string, RecipeThing | RecipeItem>;

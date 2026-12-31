@@ -143,9 +143,9 @@ async function Result({ views }: { views: [ProfileView, ProfileView] }) {
   const games = together.games.map((g) => (
     <li key={g.id}>
       <Link href={`${playerHref(a)}/${g.id}`} prefetch={false}>
-        <PlaceTile place={g.a} label={`${a.name} : ${tu('place', { place: g.a })}`} />
+        <PlaceTile place={g.a} label={tu('pair', { name: a.name, value: tu('place', { place: g.a }) })} />
         <span>{format.dateTime(new Date(g.at), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</span>
-        <PlaceTile place={g.b} label={`${b.name} : ${tu('place', { place: g.b })}`} />
+        <PlaceTile place={g.b} label={tu('pair', { name: b.name, value: tu('place', { place: g.b }) })} />
       </Link>
     </li>
   ));

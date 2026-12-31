@@ -9,7 +9,7 @@ import styles from './RecipeTable.module.css';
 export type Spot = { row: number; col: number };
 const LINES = 10;
 
-/** Les deux faisceaux qui se croisent sur la case : longueur de chacun, en cases, en-tête compris. */
+/** Les deux bandes qui se croisent sur la case : longueur de chacune, en cases, en-tête compris. */
 const beams = ({ row, col }: Spot): CSSProperties => {
   const alone = row < 0 || col < 0;
   const at = Math.max(row, col);
@@ -28,7 +28,6 @@ const Cell = memo(function Cell({
   short,
   row,
   col,
-  tip,
   lit,
   picked,
   stop,
@@ -37,8 +36,7 @@ const Cell = memo(function Cell({
   icon: string;
   label: string;
   short?: string;
-  tip: boolean;
-  /** undefined : on ne cherche rien. */
+  /** undefined : rien n'est éclairé en particulier. */
   lit: boolean | undefined;
   picked: boolean;
   stop: boolean;
@@ -52,7 +50,7 @@ const Cell = memo(function Cell({
       data-head={row < 0 || col < 0 || undefined}
       data-lit={lit}
       data-picked={picked || undefined}
-      data-tip={tip ? `item:${id}` : undefined}
+      data-tip={`item:${id}`}
       tabIndex={stop ? 0 : -1}
       aria-label={label}
     >
@@ -63,8 +61,8 @@ const Cell = memo(function Cell({
 });
 
 /**
- * La table des recettes, comme la grille de brassage d'une console : dix composants en ligne, les mêmes en colonne,
- * et l'objet à chaque croisement. Un seul arrêt au clavier, puis les flèches.
+ * La table des recettes : dix composants en ligne, les mêmes en colonne, et l'objet à chaque croisement. Deux bandes vont
+ * des deux composants à la case qu'on vise. Un seul arrêt au clavier, puis les flèches.
  */
 export function RecipeTable({
   data,
@@ -93,7 +91,7 @@ export function RecipeTable({
     const [row, col] = button.dataset.spot!.split(':').map(Number);
     return { button, spot: { row, col } };
   };
-  /** Les faisceaux suivent la souris sans redessiner les cent cases. */
+  /** Les bandes suivent la souris sans redessiner les cent cases. */
   const aim = (to: Spot | null) => {
     if (!table.current) return;
     for (const [name, value] of Object.entries(beams(to ?? { row: 0, col: 0 }))) table.current.style.setProperty(name, String(value));
@@ -136,8 +134,8 @@ export function RecipeTable({
         short={head ? thing.short : undefined}
         row={row}
         col={col}
-        tip={!head}
-        lit={lit ? lit.has(thing.id) : undefined}
+        // Les composants restent toujours lisibles : ce sont eux qui disent ce qu'il manque.
+        lit={lit?.has(thing.id) ? true : lit && !head ? false : undefined}
         picked={thing.id === picked && (head || !spot || (spot.row === row && spot.col === col) || lit !== null)}
         stop={stop.row === row && stop.col === col}
       />

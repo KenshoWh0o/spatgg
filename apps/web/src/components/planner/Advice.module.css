@@ -1,103 +1,57 @@
-.advice {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
+.comp {
+  letter-spacing: var(--type-name-tracking);
 }
 
-.near,
-.next {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--space-3);
-}
-
-.advice h2 {
-  font: var(--type-title-s);
+a.comp {
+  font: var(--type-name);
 }
 
 .quiet {
+  margin-block-start: var(--space-1);
   color: var(--ink-muted);
-}
-
-.comp {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: var(--row-height);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--surface-panel);
-  color: var(--ink);
-  text-decoration: none;
-  transition: background-color 120ms;
-}
-
-.comp:hover {
-  background: var(--surface-raised);
-  color: var(--ink);
-}
-
-.name {
-  flex: 1;
-  min-width: 0;
-  font: var(--type-title-s);
-}
-
-.name span {
-  color: var(--ink-muted);
-}
-
-.figure {
-  display: grid;
-  justify-items: end;
-}
-
-.figure > :last-child {
-  color: var(--ink-subtle);
-  font: var(--type-small);
 }
 
 .next ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--space-11) * 1.9)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(42 * var(--space-1))), 1fr));
   gap: var(--space-1) var(--space-3);
+  margin-block-start: var(--space-2);
 }
 
-.gain {
+.next button {
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
+  align-items: start;
+  gap: var(--space-2-5);
   width: 100%;
-  min-height: var(--row-height);
-  padding: var(--space-1);
+  min-height: calc(11 * var(--space-1));
+  padding: var(--space-1) 0;
   border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
+  background: none;
   color: var(--ink);
   text-align: start;
-  transition: background-color 120ms;
 }
 
-.gain:hover {
-  background: var(--surface-hover);
-}
-
-.who {
+.next button > :last-child {
   min-width: 0;
+}
+
+.next b {
+  display: block;
   font: var(--type-strong);
 }
 
-.gains {
-  --trait-size: var(--icon-small);
-
-  display: grid;
-  color: var(--ink-muted);
-  font: var(--type-small);
+.next button:hover b {
+  color: var(--accent);
 }
 
-.gains > span {
+.next small {
   display: flex;
   align-items: center;
   gap: var(--space-1);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.next small > span {
+  --side: calc(3.5 * var(--space-1));
 }

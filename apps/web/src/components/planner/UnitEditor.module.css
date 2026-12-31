@@ -1,45 +1,65 @@
+/* Téléphone : un panneau qui flotte au-dessus de la barre du bas, comme « Mes objets ». */
 .editor {
+  position: fixed;
+  z-index: 31;
+  inset: auto var(--space-3-5) calc(var(--bottom-nav) + var(--space-2));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
+  gap: var(--space-2-5);
+  overflow-y: auto;
+  max-width: calc(120 * var(--space-1));
+  max-height: calc(100dvh - var(--header-height) - var(--bottom-nav) - var(--space-4));
+  margin-inline: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-float);
+  background: var(--surface-float);
+  box-shadow: var(--shadow-float);
+}
+
+.editor[data-typing] {
+  inset-block: calc(var(--header-height) + var(--space-2)) auto;
 }
 
 .editor > header {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .who {
   flex: 1;
   min-width: 0;
+  padding-inline-start: var(--space-0-5);
 }
 
 .who h2 {
-  font: var(--type-title-m);
+  font: var(--type-name);
 }
 
-.who h2 a {
+.who a {
+  display: inline-block;
+  min-width: var(--space-6);
+  margin-block: calc(-1 * var(--space-1));
+  padding-block: var(--space-1);
   color: var(--ink);
-  text-decoration-color: var(--line);
+  text-decoration: none;
 }
 
-.who p {
-  color: var(--ink-muted);
-  font: var(--type-label);
+.who a:hover {
+  color: var(--accent);
 }
 
-.line,
-.shelf {
+.who p,
+.quiet {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.wears {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-4);
-}
-
-.line fieldset {
-  margin: 0;
-  border: 0;
+  gap: var(--space-2) var(--space-3);
 }
 
 .slots {
@@ -47,81 +67,115 @@
   gap: var(--space-1);
 }
 
-.slot {
-  width: calc(var(--item-lg) + 2 * var(--border-thick));
-  height: calc(var(--item-lg) + 2 * var(--border-thick));
-  border: var(--border-hairline) dashed var(--line);
-  border-radius: var(--radius-sm);
+.slots button,
+.items button {
+  position: relative;
+  display: block;
+  padding: var(--space-0-5);
+  border: 0;
+  border-radius: calc(var(--radius-sm) + var(--space-0-5));
+  background: none;
 }
 
+/* Une place libre : la même taille que l'objet qu'elle attend. */
+.slot {
+  width: var(--item-lg);
+  height: var(--item-lg);
+  margin: var(--space-0-5);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 var(--border-hairline) var(--line-field);
+}
+
+.cross {
+  position: absolute;
+  inset: calc(-1 * var(--border-thick)) calc(-1 * var(--border-thick)) auto auto;
+  display: grid;
+  place-items: center;
+  width: var(--icon-small);
+  height: var(--icon-small);
+  border-radius: var(--radius-pill);
+  background: var(--surface-float);
+  color: var(--ink-muted);
+}
+
+.cross svg {
+  width: calc(3 * var(--space-1));
+  height: calc(3 * var(--space-1));
+}
+
+.slots button:hover .cross {
+  color: var(--accent);
+}
+
+.wears .trio {
+  min-height: var(--control-small);
+  padding-inline: var(--space-2);
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.shelf label {
+  background: var(--surface-raised);
+}
+
+/* Deux rangées et demie : on voit qu'il y en a d'autres dessous. */
 .items {
   display: flex;
   flex-wrap: wrap;
   overflow-y: auto;
-  gap: var(--space-1);
-  max-height: calc(var(--item-lg) * 4.6);
-  scrollbar-color: var(--line) transparent;
+  max-height: calc((var(--item-lg) + 2 * var(--space-0-5)) * 2.5);
   scrollbar-width: thin;
+  scrollbar-color: var(--line-field) transparent;
 }
 
-.item {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding: var(--border-thick);
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-}
-
-.item:hover {
-  background: var(--surface-hover);
-}
-
-.item[aria-disabled] {
-  cursor: default;
+.items [aria-disabled] {
   opacity: 0.35;
+  cursor: default;
 }
 
-.item[aria-disabled]:hover {
-  background: transparent;
+@media (hover: hover) {
+  .items button:not([aria-disabled]):hover {
+    background: var(--surface-hover);
+  }
 }
 
-/* Objet équipé : appuyer le retire, la croix le dit au survol et au clavier. */
-.cross {
-  position: absolute;
-  inset: var(--border-thick);
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-xs);
-  background: var(--surface-veil);
-  color: var(--ink);
-  opacity: 0;
-  transition: opacity 120ms;
+@media (max-width: 999px) {
+  .wears .trio {
+    flex: 1 0 100%;
+    background: var(--select);
+  }
 }
 
-.item:hover .cross,
-.item:focus-visible .cross {
-  opacity: 1;
-}
+@media (min-width: 1000px) {
+  .editor {
+    position: static;
+    max-width: none;
+    max-height: none;
+    border-radius: var(--radius-lg);
+    background: var(--surface-panel);
+    box-shadow: none;
+  }
 
-.find {
-  flex: 1;
-  min-width: calc(var(--space-11) * 1.5);
-}
+  .cross {
+    background: var(--surface-panel);
+  }
 
-.none {
-  color: var(--ink-muted);
-  font: var(--type-label);
-}
+  .shelf {
+    grid-template-columns: auto minmax(0, calc(56 * var(--space-1)));
+    align-items: center;
+    justify-content: space-between;
+  }
 
-@media (max-width: 719px) {
-  .wide {
-    position: absolute;
-    overflow: hidden;
-    width: var(--border-hairline);
-    height: var(--border-hairline);
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .shelf label {
+    min-height: var(--control-small);
+    background: none;
+  }
+
+  .items {
+    max-height: none;
   }
 }

@@ -85,6 +85,7 @@
 }
 
 .duel h2 a {
+  padding-block: var(--space-1);
   color: var(--ink);
   text-decoration: none;
   overflow-wrap: anywhere;

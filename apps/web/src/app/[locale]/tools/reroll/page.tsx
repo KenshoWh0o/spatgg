@@ -2,10 +2,10 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { RerollTool, RerollToolFromUrl } from '@/components/reroll/RerollTool';
+import { Note } from '@/components/ui/Note';
 import { game, tr } from '@/lib/game';
 import { championsInPool } from '@/lib/pool';
 import { rollData } from '@/lib/reroll-data';
-import styles from './page.module.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('reroll');
@@ -20,14 +20,11 @@ export default async function Page() {
   const costs = [1, 2, 3, 4, 5];
   const stock = { copies: costs.map((c) => game.shop.copiesPerChampion[c]), champions: costs.map((c) => championsInPool[c]) };
   const notes = (
-    <section className={styles.notes} aria-labelledby="hypotheses">
-      <h2 id="hypotheses">{t('notesTitle')}</h2>
-      <ul>
-        {[t('noteDraws'), t('noteFree'), ...game.shop.notes.map((note) => tr(note, locale))].map((note) => (
-          <li key={note}>{note}</li>
-        ))}
-      </ul>
-    </section>
+    <Note title={t('notesTitle')}>
+      {[t('noteDraws'), t('noteFree'), ...game.shop.notes.map((note) => tr(note, locale))].map((note) => (
+        <p key={note}>{note}</p>
+      ))}
+    </Note>
   );
   return (
     <Suspense

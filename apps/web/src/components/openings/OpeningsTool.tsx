@@ -1,12 +1,13 @@
 'use client';
 
-import { startTransition, useMemo, useOptimistic, type ReactNode } from 'react';
+import { startTransition, useEffect, useMemo, useOptimistic, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { JumpNav } from '@/components/ui/JumpNav';
+import { ToolTop } from '@/components/tools/ToolTop';
+import { useRouter } from '@/i18n/navigation';
 import { encounterOf, fitSeen, forcedSeries, NOTHING, readOpening, writeOpening, type Opening, type OpeningsData } from '@/lib/openings';
+import { Augments } from './Augments';
 import { Encounters } from './Encounters';
-import { Reels } from './Reels';
 import styles from './OpeningsTool.module.css';
 
 type Props = { data: OpeningsData; children: ReactNode };
@@ -15,6 +16,11 @@ type Props = { data: OpeningsData; children: ReactNode };
 export function OpeningsToolFromUrl(props: Props) {
   const { data } = props;
   const params = useSearchParams();
+  const router = useRouter();
+  // Les champions à débloquer étaient dans cette page : une ancre n'arrive pas au serveur, le navigateur la suit.
+  useEffect(() => {
+    if (window.location.hash === '#debloquer') router.replace('/tools/unlocks');
+  }, [router]);
   const [opening, show] = useOptimistic(useMemo(() => readOpening(params, data), [params, data]));
   const change = (next: Opening) =>
     startTransition(() => {
@@ -25,35 +31,23 @@ export function OpeningsToolFromUrl(props: Props) {
   return <OpeningsTool {...props} opening={opening} onOpening={change} />;
 }
 
-/** Début de partie : la rencontre, le rang des trois augments, les champions à débloquer. */
+/** Rencontres : celle qu'on a, ce qu'elle change, et le rang des trois augments. */
 export function OpeningsTool({
   data,
   children,
   opening = { encounter: null, seen: NOTHING },
   onOpening = () => {},
 }: Props & { opening?: Opening; onOpening?: (opening: Opening) => void }) {
-  const t = useTranslations('openings');
+  const t = useTranslations('tools.openings');
   const { encounter, seen } = opening;
   const set = (next: Opening) =>
     onOpening({ ...next, seen: fitSeen(forcedSeries(data.series, encounterOf(next.encounter, data)?.forced ?? null), next.seen) });
   return (
-    <div className={styles.page}>
-      <header className={styles.head}>
-        <h1>{t('title')}</h1>
-        <p>{t('lead')}</p>
-      </header>
-      <JumpNav
-        className={styles.jump}
-        label={t('sections.label')}
-        items={[
-          { id: 'rencontres', label: t('sections.encounters') },
-          { id: 'augments', label: t('sections.augments') },
-          { id: 'debloquer', label: t('sections.unlocks') },
-        ]}
-      />
-      <div className={styles.game}>
+    <section>
+      <ToolTop current="openings" note={t('note')} short={t('short')} />
+      <div className={styles.page}>
         <Encounters data={data} chosen={encounter} onChoose={(id) => set({ encounter: id, seen })} />
-        <Reels
+        <Augments
           data={data}
           encounter={encounterOf(encounter, data)}
           seen={seen}
@@ -62,6 +56,6 @@ export function OpeningsTool({
         />
       </div>
       {children}
-    </div>
+    </section>
   );
 }
