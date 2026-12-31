@@ -10,6 +10,6 @@ type Router = ReturnType<typeof navigation.useRouter>;
 export function useGo() {
   const router = navigation.useRouter();
   const [pending, start] = useTransition();
-  const go = (href: Parameters<Router['push']>[0]) => start(() => router.push(href));
+  const go = (...to: Parameters<Router['push']>) => start(() => router.push(...to));
   return { go, marker: pending ? <NavPending /> : null };
 }

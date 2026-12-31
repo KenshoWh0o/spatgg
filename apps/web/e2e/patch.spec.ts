@@ -23,6 +23,8 @@ test('un lien vers un changement l’ouvre, même replié ou caché par un filtr
   await open(page, '/patch#champion-vladimir');
   await expect(page.locator('#champion-vladimir')).toBeInViewport();
   await page.locator('#changes').getByRole('searchbox').fill('zzzz');
+  // La liste se filtre un instant après la frappe.
+  await expect(page.locator('#trait')).toHaveCount(0);
   await page.evaluate(() => (window.location.hash = '#trait'));
   await expect(page.locator('#trait')).toBeInViewport();
   await expect(page.locator('#changes').getByRole('searchbox')).toHaveValue('');

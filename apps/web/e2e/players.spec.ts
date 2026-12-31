@@ -14,6 +14,7 @@ test('depuis l’accueil : quelques lettres, la liste, le profil', async ({ page
   await page.keyboard.press('Enter');
   await page.waitForURL('**/players/euw/**');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Élodie du 13');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('spatgg:players'))).toContain('Élodie du 13');
   // Revenu à l'accueil, le joueur vu est à un geste.
   await open(page, '/');
   await expect(page.getByRole('main').getByRole('link', { name: /Élodie du 13/ })).toBeVisible();

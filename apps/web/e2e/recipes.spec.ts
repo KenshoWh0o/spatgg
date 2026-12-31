@@ -32,7 +32,7 @@ test('une famille allume ses objets', async ({ page }) => {
   await page.getByRole('button', { name: 'Anti-soin' }).click();
   expect(await page.locator('[data-lit=true]').count()).toBeGreaterThanOrEqual(5);
   await page.getByRole('button', { name: 'Anti-soin' }).click();
-  await expect(page.locator('[data-lit]')).toHaveCount(0);
+  await expect(page.locator('main [data-lit]')).toHaveCount(0);
 });
 
 test('au téléphone, la table entière tient dans l’écran et chaque case se touche', async ({ browser, baseURL }) => {

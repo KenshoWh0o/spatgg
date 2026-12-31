@@ -19,3 +19,6 @@ export function isActive(pathname: string | null, href: string) {
 
 /** Place de l'entrée ouverte, −1 si la page n'est dans aucune (accueil, à propos). */
 export const activeIndex = (pathname: string | null) => NAV_ITEMS.findIndex((item) => isActive(pathname, item.href));
+
+/** D'une fiche de compo à la liste : elle reprend elle-même la place où on l'a laissée (voir lib/come-back.ts). */
+export const keepsPlace = (pathname: string | null, href: string) => href === '/meta' && !!pathname?.startsWith('/meta/');

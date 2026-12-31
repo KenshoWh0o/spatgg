@@ -77,6 +77,7 @@ export function CompTable({
               {at === idle ? <li className={styles.idle}>{t('hand.rest', { count: hand!.rest })}</li> : null}
               <CompRow
                 row={row}
+                at={at}
                 units={units}
                 items={items}
                 sort={sort}

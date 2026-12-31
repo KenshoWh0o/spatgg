@@ -47,6 +47,53 @@ export const cutTexts = (page: Page, selector: string) =>
     selector,
   );
 
+/**
+ * Les textes posés l'un sur l'autre : deux lignes d'écriture dont les boîtes se croisent sur plus de 2 px de large et de
+ * plus du quart de leur hauteur. Ce qui flotte (barre, en-tête collant, bulle) n'est comparé qu'avec lui-même.
+ */
+export const crossedTexts = (page: Page) =>
+  page.evaluate(() => {
+    type Line = { node: Node; text: string; layer: Element | null; left: number; right: number; top: number; bottom: number };
+    const lines: Line[] = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    while (walker.nextNode()) {
+      const text = walker.currentNode.textContent!.trim();
+      const el = walker.currentNode.parentElement!;
+      if (!text || el.closest('.sr-only, script, style, option, sup, nextjs-portal')) continue;
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      let layer: Element | null = null;
+      const clips: DOMRect[] = [];
+      for (let up: Element | null = el; up; up = up.parentElement) {
+        const { position, overflowX, overflowY } = getComputedStyle(up);
+        if (!layer && (position === 'fixed' || position === 'sticky')) layer = up;
+        if (up !== document.body && up !== document.documentElement && (overflowX !== 'visible' || overflowY !== 'visible')) clips.push(up.getBoundingClientRect());
+      }
+      range.selectNodeContents(walker.currentNode);
+      for (const box of range.getClientRects()) {
+        const line = { node: walker.currentNode, text: text.slice(0, 40), layer, left: box.left, right: box.right, top: box.top, bottom: box.bottom };
+        for (const clip of clips) {
+          line.left = Math.max(line.left, clip.left);
+          line.right = Math.min(line.right, clip.right);
+          line.top = Math.max(line.top, clip.top);
+          line.bottom = Math.min(line.bottom, clip.bottom);
+        }
+        if (line.right - line.left > 2 && line.bottom - line.top > 4) lines.push(line);
+      }
+    }
+    lines.sort((a, b) => a.top - b.top);
+    const crossed = new Set<string>();
+    lines.forEach((a, i) => {
+      for (let j = i + 1; j < lines.length && lines[j].top < a.bottom; j++) {
+        const b = lines[j];
+        const wide = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const high = Math.min(a.bottom, b.bottom) - b.top;
+        if (a.node !== b.node && a.layer === b.layer && wide > 2 && high > 0.25 * Math.min(a.bottom - a.top, b.bottom - b.top)) crossed.add(`${a.text} × ${b.text}`);
+      }
+    });
+    return [...crossed];
+  });
+
 /** Part de l'écran en couleurs vives : saturation de plus de 45 %, clarté de plus de 35 %. */
 export async function vivid(page: Page): Promise<number> {
   const { data } = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true });

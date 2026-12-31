@@ -5,7 +5,7 @@ import { comps, compNames, compTeamCode, mainBoard, styleKey, type StyleKey } fr
 import { championById, tr } from './game';
 import { normalizeSearch } from './search';
 import { trendOf, type Trend } from './trend';
-import { itemView, unitView } from './views';
+import { artView, itemView, unitView } from './views';
 
 export type CompRowView = {
   id: string;
@@ -19,11 +19,12 @@ export type CompRowView = {
   /** Part des joueurs qui finissent sur cette compo. */
   pick: number;
   places: number[];
-  /** Le carry : son identifiant, son coût, et ses deux visages (bande sur ordinateur, hexagone au téléphone). */
+  /** Le carry : son identifiant, son coût, ses deux visages (bande sur ordinateur, hexagone au téléphone) et son illustration. */
   carry: string;
   cost: number;
   strip: string;
   hex: string;
+  art: string;
   /** Plateau de référence : identifiant et étoiles. */
   units: [id: string, star: number][];
   /** Les objets du carry : le trio le plus joué, sinon les trois objets les plus portés. */
@@ -77,6 +78,7 @@ export function compRows(locale: string): CompRows {
       cost: carry.cost,
       strip: carry.strip,
       hex: carry.hex,
+      art: artView(comp.carry).art,
       units: board.map((u) => [u.id, u.star]),
       items: worn,
       code: compTeamCode(comp),

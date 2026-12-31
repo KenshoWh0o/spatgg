@@ -80,6 +80,38 @@
   --cost: var(--cost-7);
 }
 
+/* La première liste de la visite s'allume, la meilleure d'abord (voir lib/first-light.ts). --seen : ce qu'un écran montre. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-first-light]) .face {
+    animation: light-up 620ms ease-out backwards;
+    animation-delay: calc(min(var(--at, 0), var(--seen, 9)) * 38ms + 80ms);
+  }
+
+  /* De retour d'une fiche, la ligne quittée s'éclaire un instant. */
+  .link[data-back] {
+    animation: come-back 1400ms ease-out;
+  }
+}
+
+@keyframes light-up {
+  0% {
+    opacity: 0;
+    filter: brightness(1);
+  }
+
+  35% {
+    opacity: 1;
+    filter: brightness(1.7);
+  }
+}
+
+@keyframes come-back {
+  0%,
+  40% {
+    background: var(--select);
+  }
+}
+
 /* La lettre tient au bas du visage, même quand la ligne est plus haute que lui. */
 .tier {
   position: relative;
@@ -223,6 +255,8 @@
 
   /* Le visage est une bande qui s'éteint avant le nom. */
   .face {
+    --seen: 15;
+
     position: absolute;
     inset: var(--border-hairline) auto 0 calc(-1 * var(--space-2-5));
     z-index: -1;

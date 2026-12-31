@@ -27,7 +27,7 @@
 
 .comps ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--space-11) * 2.4)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(62 * var(--space-1))), 1fr));
   gap: var(--space-1);
 }
 
@@ -88,6 +88,11 @@
 
 .error:empty {
   display: none;
+}
+
+/* Le chiffre garde sa place à droite du nom. */
+.comp > :last-child {
+  flex: none;
 }
 
 /* Téléphone : les compos défilent sur une ligne, les champions restent en vue juste dessous. */

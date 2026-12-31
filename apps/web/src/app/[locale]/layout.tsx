@@ -12,6 +12,7 @@ import { CommandPalette } from '@/components/search/CommandPalette';
 import { TipLayer } from '@/components/tips/TipLayer';
 import { Said } from '@/components/ui/Said';
 import { routing } from '@/i18n/routing';
+import { armFirstLight } from '@/lib/first-light';
 import { INDEXABLE, siteUrl } from '@/lib/site';
 import { fontDisplay, fontSans } from '../fonts';
 import '@/styles/global.css';
@@ -46,8 +47,10 @@ export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations('nav');
   return (
-    <html lang={locale} className={`${fontDisplay.variable} ${fontSans.variable}`}>
+    // Le script qui suit pose un attribut sur cette balise avant que React ne la lise.
+    <html lang={locale} className={`${fontDisplay.variable} ${fontSans.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: armFirstLight }} />
         <NextIntlClientProvider>
           <a href="#contenu" className={styles.skip}>
             {t('skipToContent')}

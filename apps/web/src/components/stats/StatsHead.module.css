@@ -9,10 +9,7 @@
   font: var(--type-label);
 }
 
-/*
- * Les quatre rubriques au format affiche, sur un mur de LED : le mot qu'on lit est allumé, les autres attendent en
- * points lumineux et s'allument au survol.
- */
+/* Les quatre rubriques sur une ligne : celle qu'on lit est en pleine lumière, les autres en gris. */
 .words {
   display: flex;
   flex-wrap: wrap;
@@ -46,21 +43,5 @@
   .words a {
     font: var(--type-title-xl);
     letter-spacing: var(--type-title-xl-tracking);
-  }
-
-  .words a:not([aria-current], :hover) {
-    background:
-      radial-gradient(circle at center, var(--ink-subtle) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline)))
-        0 0 / var(--led-pitch) var(--led-pitch),
-      var(--line);
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-@media (forced-colors: active) {
-  .words a:not([aria-current], :hover) {
-    background: none;
-    color: LinkText;
   }
 }

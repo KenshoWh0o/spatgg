@@ -1,0 +1,22 @@
+/* Sans l'attribut, l'animation part (ou repart) toute seule. Mouvements réduits : la lumière est déjà posée. */
+@media (prefers-reduced-motion: no-preference) {
+  .lit:not([data-late]) {
+    animation: spot 640ms ease-out backwards;
+  }
+}
+
+.lit[data-late] {
+  opacity: 0;
+}
+
+@keyframes spot {
+  0% {
+    opacity: 0;
+    filter: brightness(1);
+  }
+
+  35% {
+    opacity: 1;
+    filter: brightness(1.6);
+  }
+}

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
 import { Equalizer } from '@/components/stage/Equalizer';
@@ -25,6 +26,7 @@ export type RowInHand = { data: HaveData; use?: RowUse };
  */
 export function CompRow({
   row,
+  at,
   units,
   items,
   sort,
@@ -33,6 +35,8 @@ export function CompRow({
   hand,
 }: Omit<CompRows, 'rows'> & {
   row: CompRowView;
+  /** Son rang dans la liste : les premières s'allument d'abord. */
+  at?: number;
   sort: Sort | 'hand';
   /** Le patch d'avant, pour dire d'où vient la compo. */
   previous: string | null;
@@ -56,8 +60,8 @@ export function CompRow({
       : null;
 
   return (
-    <li className={styles.row} data-light={row.tier} data-comp-row="">
-      <Link href={`/meta/${row.id}`} className={styles.link} data-comp={row.id} data-use={says ? '' : undefined}>
+    <li className={styles.row} style={at === undefined ? undefined : ({ '--at': at } as CSSProperties)} data-light={row.tier} data-comp-row="">
+      <Link href={`/meta/${row.id}`} art={row.art} className={styles.link} data-comp={row.id} data-use={says ? '' : undefined}>
         <span className={styles.face} data-cost={row.cost}>
           <picture>
             <source media={`(min-width: ${WIDE}px)`} srcSet={row.strip} />

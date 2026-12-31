@@ -7,6 +7,11 @@
 }
 
 /*
+ * Le reste de la page se regarde depuis l'en-tête (:has(~ …)), jamais depuis <html> : là, chaque élément ajouté quelque
+ * part ferait recalculer le style de toute la page.
+ */
+
+/*
  * Fil lavande : il avance quand la page demandée met plus d'un instant à venir (voir i18n/Link). Il ne dit pas où en
  * est le chargement, seulement que le clic est pris en compte.
  */
@@ -19,7 +24,7 @@
   pointer-events: none;
 }
 
-:global(html:has([data-nav-pending])) .rail {
+.header:has([data-nav-pending], ~ * [data-nav-pending]) .rail {
   animation: charge 5s cubic-bezier(0.1, 0.8, 0.2, 1) 140ms both;
 }
 
@@ -75,25 +80,25 @@
  * nom de la fiche quand il a défilé. Une page quittée reste dans le document, cachée par un style : elle ne compte pas.
  */
 @media (max-width: 999px) {
-  :global(html:has([data-sheet]:not([style*='none']))) .header {
+  .header:has(~ main > [data-sheet]:not([style*='none'])) {
     position: fixed;
     inset: 0 0 auto;
     visibility: hidden;
     transform: translateY(-100%);
   }
 
-  :global(html:has([data-sheet]:not([style*='none']))) .header:has(.here[data-slide]) {
+  .header:has(~ main > [data-sheet]:not([style*='none'])):has(.here[data-slide]) {
     transition:
       transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
       visibility 240ms;
   }
 
-  :global(html:has([data-sheet]:not([style*='none']))) .header:has(.here[data-shown]) {
+  .header:has(~ main > [data-sheet]:not([style*='none'])):has(.here[data-shown]) {
     visibility: visible;
     transform: none;
   }
 
-  :global(html:has([data-sheet]:not([style*='none']))) :is(.logo, .end) {
+  .header:has(~ main > [data-sheet]:not([style*='none'])) :is(.logo, .end) {
     display: none;
   }
 

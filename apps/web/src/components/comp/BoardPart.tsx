@@ -21,7 +21,7 @@ export function BoardPart({ plan, odds }: Pick<CompSheet, 'plan' | 'odds'>) {
   const t = useTranslations('comp');
   const tu = useTranslations('ui');
   const n = numbers(useLocale());
-  const { boards, board, show } = useSheet();
+  const { boards, board, before, show } = useSheet();
   const { on } = useLight();
   // Un trait gardé que ce niveau n'a pas n'éteint pas le plateau : il attend le niveau qui l'a.
   const lit = on?.kind === 'trait' && board.traits.some((x) => x.trait.id === on.key) ? on.key : null;
@@ -50,7 +50,7 @@ export function BoardPart({ plan, odds }: Pick<CompSheet, 'plan' | 'odds'>) {
           </div>
         </div>
         <div className={styles.seats}>
-          <HexBoard units={board.units} label={t('boardLabel', { level: board.level })} lit={lit} />
+          <HexBoard units={board.units} before={before?.units} label={t('boardLabel', { level: board.level })} lit={lit} />
         </div>
         <ul className={styles.traits} aria-label={t('traits')}>
           {board.traits.map((x) => (

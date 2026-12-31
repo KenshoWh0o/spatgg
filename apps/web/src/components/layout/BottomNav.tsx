@@ -6,7 +6,7 @@ import { Icon } from '@/components/icons/Icon';
 import { Link } from '@/i18n/navigation';
 import styles from './BottomNav.module.css';
 import { Here } from './Here';
-import { activeIndex, NAV_ITEMS } from './nav-items';
+import { activeIndex, keepsPlace, NAV_ITEMS } from './nav-items';
 
 /**
  * Barre du bas au téléphone : une capsule qui flotte sous le pouce. Une lampe éclaire la rubrique ouverte et glisse vers
@@ -24,6 +24,7 @@ function Tabs({ pathname }: { pathname: string | null }) {
         <Link
           key={item.key}
           href={item.href}
+          scroll={keepsPlace(pathname, item.href) ? false : undefined}
           className={styles.link}
           data-lit={index === lit || undefined}
           aria-current={index === open ? 'page' : undefined}

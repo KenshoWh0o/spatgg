@@ -64,7 +64,7 @@ export function SheetBar({ tier, name, back, action }: { tier?: Tier; name: stri
       {slot
         ? createPortal(
             <div ref={bar} className={styles.bar} hidden>
-              <Link href={back.href} className={styles.back}>
+              <Link href={back.href} scroll={back.kept ? false : undefined} className={styles.back}>
                 <Icon name="back" />
                 <span className="sr-only">
                   {back.before} {back.to}

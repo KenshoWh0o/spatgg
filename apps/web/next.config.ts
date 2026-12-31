@@ -12,6 +12,8 @@ const TILE_FILES = ['./public/game/19.2/champions/*.webp', './public/game/19.2/i
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // En développement, le badge de Next se pose sur le premier onglet de la barre du bas.
+  devIndicators: false,
   transpilePackages: ['@spatgg/tokens', '@spatgg/game-data', '@spatgg/stats'],
   redirects: async () => redirects(),
   // Lu par src/proxy.ts : les adresses qui n'y sont pas donnent une vraie page 404.

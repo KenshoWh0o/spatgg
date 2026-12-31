@@ -83,7 +83,7 @@ export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]
   const margin = t('read.margin', { avg: n.place(comp.avg), margin: n.place(comp.margin) });
   const total = comp.places.reduce((sum, count) => sum + count, 0);
   const goal = reroll?.target === 9 ? 3 : 2;
-  const back = { href: '/meta', before: t('backBefore'), to: t('backTo') };
+  const back = { href: '/meta', before: t('backBefore'), to: t('backTo'), kept: true };
   const label = (text: string, tip: string) => <span data-tip={`text:${tip}`}>{text}</span>;
 
   // Ce que les blocs repliés disent d'eux-mêmes, au téléphone.

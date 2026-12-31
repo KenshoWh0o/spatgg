@@ -17,6 +17,8 @@ type SheetState = {
   boards: BoardView[];
   /** Le plateau affiché : celui dont on copie le code. */
   board: BoardView;
+  /** Celui qu'on regardait avant de changer de niveau. */
+  before?: BoardView;
   show: (level: number) => void;
   copy: () => void;
   copied: boolean;
@@ -38,7 +40,7 @@ export function Sheet({ boards, main, missing, children }: { boards: BoardView[]
   const tc = useTranslations('copy');
   const format = useFormatter();
   const copyCode = useCopy();
-  const [at, setAt] = useState(main);
+  const [{ at, from }, setAt] = useState<{ at: number; from?: number }>({ at: main });
   const [copied, setCopied] = useState<number | null>(null);
   const board = boards[at];
 
@@ -50,7 +52,7 @@ export function Sheet({ boards, main, missing, children }: { boards: BoardView[]
 
   const show = (level: number) => {
     const next = boards.findIndex((b) => b.level === level);
-    if (next >= 0) setAt(next);
+    if (next >= 0 && next !== at) setAt({ at: next, from: at });
   };
   const copy = async () => {
     const { code, level } = board;
@@ -64,7 +66,7 @@ export function Sheet({ boards, main, missing, children }: { boards: BoardView[]
     void copy();
   });
 
-  return <Context value={{ boards, board, show, copy: () => void copy(), copied: copied === board.level }}>{children}</Context>;
+  return <Context value={{ boards, board, before: from === undefined ? undefined : boards[from], show, copy: () => void copy(), copied: copied === board.level }}>{children}</Context>;
 }
 
 /**

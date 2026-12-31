@@ -53,3 +53,13 @@ describe('les éléments collants restent sous l’en-tête collant', () => {
     });
   }
 });
+
+describe('le style ne se recalcule pas pour rien', () => {
+  it('aucune règle ne regarde toute la page depuis <html> ou <body> pour en habiller une partie', () => {
+    // « html:has(x) .y » : le navigateur revoit alors les 2 900 éléments de Méta à chaque élément ajouté, 0,2 s sur un téléphone lent.
+    const wide = cssFiles(root).flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/(?:^|[\s(,])(?:html|body|:root)[^\s,{]*:has\([^{]*\)\)?\s+[^\s,{][^,{]*/gm)].map((m) => `${relative(root, file)} : ${m[0].trim()}`),
+    );
+    expect(wide).toEqual([]);
+  });
+});

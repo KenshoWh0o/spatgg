@@ -36,26 +36,32 @@ export const MiniBoard = ({ units }: { units: SeatView[] }) => (
   </span>
 );
 
+/** Une unité garde son nom d'un plateau à l'autre, même en double : c'est la même case qui glisse. */
+const named = (units: SeatView[]) => units.map((seat, i) => ({ ...seat, key: `${seat.unit.id}-${units.slice(0, i).filter((x) => x.unit.id === seat.unit.id).length}` }));
+
 /**
  * Plateau de 4 rangées de 7 cases, comme en jeu : la rangée du haut fait face à l'adversaire. Les étoiles en haut de la
  * case, les objets en bas : une unité garde ses étoiles visibles même derrière un porteur. `lit` : le trait à éclairer.
- * Au doigt, toucher une unité l'explique ; sa page est dans l'infobulle.
+ * `before` : le plateau montré juste avant, à qui comparer celui-ci. Au doigt, toucher une unité l'explique ; sa page est
+ * dans l'infobulle.
  */
-export function HexBoard({ units, label, lit = null }: { units: SeatView[]; label: string; lit?: string | null }) {
+export function HexBoard({ units, before, label, lit = null }: { units: SeatView[]; before?: SeatView[]; label: string; lit?: string | null }) {
   const t = useTranslations('ui');
+  const had = before && new Set(named(before).map((seat) => seat.key));
   return (
     <div className={styles.frame} data-board="" data-tip-keep="">
       <div className={styles.board}>
         <Cells />
         <ul aria-label={label} data-lit={lit ? '' : undefined}>
-          {units.map(({ unit, stars, items, row, col, traits, href }, i) => (
+          {named(units).map(({ key, unit, stars, items, row, col, traits, href }) => (
             <li
-              key={`${unit.id}-${i}`}
+              key={key}
               className={styles.seat}
               style={at(row, col)}
               data-seat={unit.id}
               data-cost={costOf(unit.cost)}
               data-on={(lit && traits.includes(lit)) || undefined}
+              data-new={(had && !had.has(key)) || undefined}
             >
               <Link href={href} className={styles.unit} data-tip={`unit:${unit.id}`} data-tip-tap="">
                 <span className={styles.hex}>

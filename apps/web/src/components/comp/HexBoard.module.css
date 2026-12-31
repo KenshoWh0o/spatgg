@@ -19,13 +19,15 @@
   inset: 0;
 }
 
+/* Une case se place en parts d'elle-même : quand l'écran change de largeur, rien ne glisse. */
 .cell,
 .seat {
   position: absolute;
-  top: calc(var(--row) * var(--hex) * 0.866);
-  left: calc(var(--col) * var(--hex));
+  top: 0;
+  left: 0;
   width: var(--hex);
   height: calc(var(--hex) * 1.1547);
+  translate: calc(var(--col) * 100%) calc(var(--row) * 75%);
 }
 
 .cell::before {
@@ -36,13 +38,32 @@
   content: '';
 }
 
+/* La rangée du dessus passe devant : ses objets couvrent les étoiles de celle du dessous, jamais l'inverse. */
 .seat {
   --cost: var(--cost-1);
   --star-size: calc(var(--hex) * 0.2);
 
+  z-index: calc(4 - var(--row));
   transition:
+    translate 420ms cubic-bezier(0.35, 0.7, 0.2, 1),
     opacity 150ms,
     filter 150ms;
+}
+
+/* À un autre niveau, les unités gardées glissent jusqu'à leur case ; les nouvelles se posent. */
+@media (prefers-reduced-motion: no-preference) {
+  .seat[data-new] .unit,
+  .seat[data-new] .items {
+    animation: land 320ms ease-out backwards;
+    animation-delay: 120ms;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    translate: 0 -12%;
+  }
 }
 
 .seat[data-cost='2'] {
@@ -73,11 +94,13 @@
   filter: brightness(1.18);
 }
 
+/* On ne touche que l'hexagone : les coins de sa boîte appartiennent aux cases voisines. */
 .unit {
   position: absolute;
   inset: 2.2%;
   display: grid;
   justify-items: center;
+  pointer-events: none;
 }
 
 .hex {
@@ -86,6 +109,7 @@
   padding: 5%;
   background: var(--cost);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  pointer-events: auto;
 }
 
 .hex img {

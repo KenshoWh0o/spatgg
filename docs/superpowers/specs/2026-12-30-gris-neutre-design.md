@@ -196,10 +196,14 @@ Le set 19 se passe sur scène : ici, ce sont les champions qu'on éclaire. C'est
 navigateur), les projecteurs s'allument, S d'abord, puis tout le classement : 1,5 s au plus sur un appareil courant. Le
 texte se lit avant que ça commence, et un clic n'attend jamais.
 
-**Les autres mouvements répondent à un geste et montrent ce qui change** : les portraits d'une ligne vont se poser sur
-leurs cases, puis reviennent à leur ligne ; sur téléphone, la case du champion quitte la ligne et s'ouvre en grande
-illustration, puis se referme et y retourne ; au changement de niveau, les unités glissent et les nouvelles se posent ;
-la spatule du logo se retourne quand un code est copié. Une demi-seconde environ, et l'écran répond pendant ce temps.
+**Les autres mouvements répondent à un geste et montrent ce qui change.** En ouvrant une fiche, son illustration
+s'éclaire sur place ; si elle tarde, elle s'allume quand elle arrive au lieu d'apparaître d'un coup. En revenant, la
+liste reprend sa place et la ligne quittée s'éclaire un instant. Au changement de niveau, les unités gardées glissent
+jusqu'à leur case et les nouvelles se posent. Une demi-seconde environ, et l'écran répond pendant ce temps.
+
+**Aucun zoom** (demande du 31 décembre) : rien ne grandit ni ne vole d'une page à l'autre. Les portraits de la ligne qui
+allaient se poser sur leurs cases, la case qui s'ouvrait en grande illustration et la spatule du logo qui se retournait,
+présents dans la maquette, sont retirés.
 
 Pour qui demande moins d'animations à son appareil, rien ne bouge et les lumières sont déjà posées.
 

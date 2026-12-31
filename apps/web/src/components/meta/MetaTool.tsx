@@ -9,6 +9,7 @@ import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
 import { PageHead } from '@/components/ui/PageHead';
 import { useCopy } from '@/components/ui/use-copy';
+import { leaveList } from '@/lib/come-back';
 import { FILTERS, leaveTrail, listComps, SORTS, type Sort } from '@/lib/comp-list';
 import type { CompRows, CompRowView } from '@/lib/comp-rows';
 import { useEarlyInput } from '@/lib/early-input';
@@ -19,6 +20,7 @@ import type { MapLayout } from '@/lib/meta-map';
 import { togglePin, usePins } from '@/lib/pins';
 import { useRemembered } from '@/lib/remember';
 import { isWide } from '@/lib/screen';
+import { Arrival } from './Arrival';
 import { CompTable } from './CompTable';
 import { HAND_PANEL, HandAddress, HandButton } from './Hand';
 import { HandPanel } from './HandPanel';
@@ -174,6 +176,7 @@ export function MetaTool({
   /** La fiche qu'on ouvre garde cette liste : sa précédente et sa suivante sont celles qu'on voit ici. */
   const leave = (event: React.MouseEvent) => {
     if (!(event.target instanceof Element) || !event.target.closest('a[data-comp]')) return;
+    leaveList();
     leaveTrail(
       (graph ? list : shown).map((row) => row.id),
       t('trail', { filter: typed ? 'search' : filter, sort: byHand ? 'hand' : sort }),
@@ -184,6 +187,7 @@ export function MetaTool({
   const everything = filter === 'all' && !typed;
   return (
     <section aria-label={t('listLabel')} onKeyDown={onKeyDown} onClickCapture={leave} data-searching={searching || undefined} data-hand={(hand.open && !graph) || undefined} className={styles.tool}>
+      <Arrival />
       <Suspense fallback={null}>
         <HandAddress data={hand.data} onRead={hand.read} />
       </Suspense>

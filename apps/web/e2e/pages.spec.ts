@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { devices } from '@playwright/test';
 import { expect, open, PAGES, test } from './kit';
+import { crossedTexts } from './measure';
 
 /** Largeurs promises par le cahier des charges (360 à 1440 px), plus un grand écran. */
 const WIDTHS = [360, 768, 1100, 1440, 1920];
@@ -16,6 +17,7 @@ for (const path of PAGES) {
       await page.setViewportSize({ width, height: 900 });
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(extra, `${width} px`).toBeLessThanOrEqual(0);
+      expect(await crossedTexts(page), `textes l'un sur l'autre, ${width} px`).toEqual([]);
     }
     const broken = await page.locator('img').evaluateAll((list) => (list as HTMLImageElement[]).filter((i) => i.complete && !i.naturalWidth).map((i) => i.src));
     expect(broken).toEqual([]);

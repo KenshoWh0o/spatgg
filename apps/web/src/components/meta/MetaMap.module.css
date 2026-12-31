@@ -88,9 +88,27 @@
   filter: brightness(calc(0.46 + 0.54 * var(--light)));
 }
 
-.node[data-picked-point] {
+.node[data-picked-point],
+.node[data-back] {
   outline: var(--border-thick) solid var(--accent);
   outline-offset: var(--border-hairline);
+}
+
+/* De retour d'une fiche, la compo quittée reste cerclée un instant. */
+@media (prefers-reduced-motion: no-preference) {
+  .node[data-back] {
+    animation: come-back 1400ms ease-out forwards;
+  }
+}
+
+@keyframes come-back {
+  60% {
+    outline-color: var(--accent);
+  }
+
+  to {
+    outline-color: transparent;
+  }
 }
 
 .text {

@@ -106,7 +106,7 @@
 
 .alone ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-11) + var(--space-5)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(calc(30 * var(--space-1)), 1fr));
   gap: var(--space-1) var(--space-3);
 }
 
