@@ -171,24 +171,30 @@ S  Jhin Classique        ▣ ▣ ▣ ▣ ▣ ▣ ▣ ▣ ▣                   �
 ### Fiche compo : tout pour la partie, sur un écran
 
 ```
-‹ Méta                                                                   Jhin Classique ›
+‹ Méta                                                                                 ‹ 1 sur 42 ›
 S  ▣ Jax Garde du corps    4,23 place   54 % top 4   21 % victoires   0,6 joueur    [Copier le code] [Épingler]
      Reroll à 2 PO, relances au niveau 6
 
-Plateau   6  7  [8]  9  10             Objets
+Plateau   6  7  [8]  9  10             Objets                              [Par trois] [Un par un]
   ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                         ▣ Jax        ▪▪▪ 4,06 (71 %)   ▪▪▪ 3,92   ▪▪▪ 4,31
    ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                        ▣ Séraphine  ▪▪▪ 3,47 (20 %)   …
   ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                         ▣ Nasus      ▪▪▪ 3,61 (7 %)    …
-   ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                        Composants à prendre   ▪ 3,5  ▪ 3,2  ▪ 3,1 …
-6 Garde du corps  5 K/DA  2 EDM         Montée   2-1 niv. 4 | 3-1 niv. 5 | 3-2 niv. 6, relance ici | …
+   ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                        Composants à prendre   ▪ 3,5  ▪ 3,1  ▪ 3,1 …
+6 Garde du corps  5 K/DA  2 EDM         Pour commencer   ▣ Jax  ▣ Nasus  ▣ Séraphine …
+Montée   2-1 niv. 4 | 3-1 niv. 5 | 3-2 niv. 6 | 4-5 niv. 7 | …
 ```
 
-- Téléphone, dans l'ordre : nom et chiffres, bouton du code, plateau, objets, composants, montée, puis les blocs.
-- Dessous, en blocs courts : Pour commencer ; Si ça ne vient pas ; Ce qui la rend meilleure ; Concurrence (seul, à deux,
+Une maquette cliquable de Méta et des 42 fiches, avec les vrais chiffres, a servi à régler cette page : la montée passe
+sous le plateau, « Pour commencer » rejoint les composants, et un seul choix, « Par trois » ou « Un par un », remplace
+la ligne d'écarts répétée sous chaque porteur.
+
+- Téléphone, dans l'ordre : nom et chiffres, bouton du code, plateau, objets, composants, pour commencer, montée, puis
+  les blocs.
+- Dessous, en blocs courts : Si ça ne vient pas ; Ce qui la rend meilleure ; Concurrence (seul, à deux,
   et vers quoi pivoter) ; Places de 1 à 8 ; Au patch 19.2.
 - Ordinateur : ces blocs sont ouverts, sur deux ou trois colonnes. Téléphone : repliés, avec leur résumé
   (« Seul dessus 4,02, à deux 5,48 »).
-- Compo précédente et suivante, dans l'ordre du classement de Méta, en haut à droite.
+- Compo précédente et suivante, dans l'ordre du classement de Méta, en haut à droite, avec le rang (« 1 sur 42 »).
 - « Un seul écran » vaut pour les 42 compos, donc aussi pour celles qui ont le plus de porteurs.
 
 ### Profil : le rang et les parties d'abord
@@ -297,7 +303,7 @@ Chaque ligne devient un test automatique, sur 1440 × 900 et 390 × 844.
 | --- | --- | --- |
 | Première compo dans Méta | 232 / 411 px | 200 / 200 px au plus |
 | Compos visibles sans défiler dans Méta | 9 / 4 | 14 / 8 au moins |
-| Plateau de la fiche compo | 905 / 867 px | 200 / 260 px au plus |
+| Plateau de la fiche compo | 905 / 867 px | 220 / 310 px au plus |
 | Fiche compo : plateau, objets, composants et montée | étalés sur 3 écrans d'ordinateur | un seul écran d'ordinateur |
 | Première partie du profil | 1 076 / 1 539 px | 300 / 400 px au plus |
 | Première ligne de Stats | 809 / 993 px | 220 / 260 px au plus |
