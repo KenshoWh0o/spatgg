@@ -1,70 +1,99 @@
-/** Carte d'un joueur : son nom, son rang, ses chiffres et le mur de ses dernières parties. */
+/** Carte d'un joueur : son nom, son rang, ses badges, ses chiffres, ses vingt dernières places et ses compos. */
 import type { getTranslations } from 'next-intl/server';
 import { numbers } from '@/lib/format';
-import { averageTier } from '@/lib/perf';
+import { placeTone } from '@/lib/perf';
 import type { ProfileView } from '@/lib/players/profile';
 import { hasDivision, isRank } from '@/lib/players/rank';
-import { artView } from '@/lib/views';
+import { artView, unitView } from '@/lib/views';
 import { CARD } from './format';
-import { color, DISPLAY, fitSize, HALO, MARGIN, paintStage, printCard, SANS, size, TIER_INK, wall } from './stage';
+import { Face, Figures, Name, Sheet } from './pieces';
+import { color, DISPLAY, embed, MARGIN, paintStage, printCard, size } from './stage';
 
-type T = Awaited<ReturnType<typeof getTranslations<'player'>>>;
-/** Parties montrées sur le mur : au plus et au moins (le reste des colonnes est éteint). */
-const COLUMNS = { max: 40, min: 20 };
+type T = Awaited<ReturnType<typeof getTranslations<never>>>;
 
+/** Haut des cases de ses dernières places. */
+export const PLACES_TOP = 472;
+const LAST = 20;
+const TILES = { first: ['best', 'on-accent'], top: ['tier-a', 'on-accent'], low: ['place-low', 'ink'] } as const;
+
+/** `t` : tous les messages de la langue. */
 export async function playerCard(view: ProfileView, locale: string, t: T): Promise<Buffer> {
   const n = numbers(locale);
-  const { summary, games } = view;
+  const { summary } = view;
   const width = CARD.width - 2 * MARGIN;
-  const columns = Math.min(Math.max(games.length, COLUMNS.min), COLUMNS.max);
-  const stage = await paintStage({
-    arts: view.faces.map(artView),
-    front: wall(games.map((g) => g.place), columns, { x: MARGIN, y: 446, width, height: 104 }),
-  });
+  const gap = size('space-1');
+  const side = (width - (LAST - 1) * gap) / LAST;
+  const portrait = size('portrait-sm', 1.4);
+  const below = PLACES_TOP + side + size('space-3');
 
   const rank = view.ranks.at(-1);
-  const rankName = rank && isRank(rank.tier) ? t(`ranks.${rank.tier}`) + (hasDivision(rank.tier) ? ` ${rank.division}` : '') : null;
-  const top = view.comps.slice(0, 3).map((c) => `${c.lead} ${c.trait ?? ''}`.trim());
-  const tier = summary.avg !== null && summary.n >= 5 ? averageTier(summary.avg) : null;
-  const name = fitSize(`${view.name} #${view.tag}`, 150, width * 0.86);
-  const figures = [
-    { value: summary.avg === null ? '…' : n.place(summary.avg), label: t('card.avg'), tint: tier ? color(TIER_INK[tier]) : color('ink') },
-    { value: n.percent(summary.top4), label: t('card.top4'), tint: color('ink') },
-    { value: n.percent(summary.win), label: t('card.win'), tint: color('ink') },
-    { value: n.count(summary.n), label: t('card.games', { count: summary.n }), tint: color('ink') },
-  ];
+  const rankName = rank && isRank(rank.tier) ? t(`player.ranks.${rank.tier}`) + (hasDivision(rank.tier) ? ` ${rank.division}` : '') : null;
+  const played = await Promise.all(view.comps.slice(0, 3).map(async (comp) => ({ ...comp, face: await embed(comp.carry.icon, portrait) })));
+  const text = size('type-body-size');
+  const chip = size('control-small', 1.35);
+  const badges = view.badges.map((b) => {
+    if ('count' in b) return t(`player.badges.${b.key}`, { count: b.count });
+    return b.key === 'main' ? t('player.badges.main', { unit: unitView(b.unit, locale).name }) : t(`player.badges.${b.key}`);
+  });
+  const stage = await paintStage({ art: view.faces[0] ? artView(view.faces[0]) : undefined });
 
   return printCard(
     stage,
-    <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', paddingLeft: MARGIN, paddingRight: MARGIN, color: color('ink'), ...SANS }}>
-      <div style={{ display: 'flex', alignItems: 'flex-end', height: 262 }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', ...DISPLAY, ...HALO, fontSize: name, lineHeight: 1 }}>
-          {view.name}
-          <span style={{ marginLeft: name * 0.06, color: color('ink-muted'), fontSize: name * 0.44 }}>#{view.tag}</span>
-        </div>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', height: 62, fontSize: size('type-label-size'), color: color('ink-muted') }}>
-        {rank && rankName ? (
-          <>
-            <div style={{ display: 'flex', width: 8, height: 38, marginRight: 14, background: color(`rank-${rank.tier.toLowerCase()}` as 'rank-gold') }} />
-            <span style={{ marginRight: 18, ...DISPLAY, fontSize: size('type-figure-s-size'), color: color('ink') }}>
-              {t('rank', { rank: rankName, lp: n.count(rank.lp) })}
-            </span>
-            {t('rankRecord', { top4: rank.wins, games: rank.wins + rank.losses })}
-          </>
-        ) : null}
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', height: 118 }}>
-        {figures.map((figure) => (
-          <div key={figure.label} style={{ display: 'flex', flexDirection: 'column', marginRight: 48 }}>
-            <span style={{ ...DISPLAY, fontSize: size('type-figure-l-size'), lineHeight: 1, color: figure.tint }}>{figure.value}</span>
-            <span style={{ fontSize: size('type-label-size'), lineHeight: 1.2, color: color('ink-muted') }}>{figure.label}</span>
+    <Sheet
+      head={[
+        <Name key="nom" lines={[view.name]} />,
+        <div key="tag" style={{ display: 'flex', alignItems: 'center', marginTop: size('space-1'), fontSize: size('type-head-size'), color: color('ink-muted') }}>
+          <span>#{view.tag}</span>
+          {rank && rankName ? (
+            <div style={{ display: 'flex', alignItems: 'center', marginLeft: size('space-3') }}>
+              <div style={{ display: 'flex', width: size('space-1', 1.5), height: size('space-4'), marginRight: size('space-1-5'), borderRadius: size('radius-xs'), background: color(`rank-${rank.tier.toLowerCase()}` as 'rank-gold') }} />
+              <span style={{ ...DISPLAY, color: color('ink') }}>{t('player.rank', { rank: rankName, lp: n.count(rank.lp) })}</span>
+            </div>
+          ) : null}
+        </div>,
+        badges.length ? (
+          <div key="badges" style={{ display: 'flex', flexWrap: 'wrap', height: chip, marginTop: size('space-2', 1.75), overflow: 'hidden' }}>
+            {badges.map((name) => (
+              <div key={name} style={{ display: 'flex', alignItems: 'center', height: chip, paddingLeft: size('space-2'), paddingRight: size('space-2'), marginRight: size('space-1'), borderRadius: size('radius-chip'), background: color('surface-raised'), fontSize: size('type-label-size', 2.1) }}>
+                {name}
+              </div>
+            ))}
           </div>
-        ))}
+        ) : null,
+      ]}
+    >
+      <Figures
+        figures={[
+          { value: summary.avg === null ? '…' : n.place(summary.avg), label: t('player.card.avg') },
+          { value: n.percent(summary.top4), label: t('player.card.top4') },
+          { value: n.percent(summary.win), label: t('player.card.win') },
+          { value: n.count(summary.n), label: t('player.card.games', { count: summary.n }) },
+        ]}
+      />
+      <div style={{ position: 'absolute', display: 'flex', left: MARGIN, top: PLACES_TOP }}>
+        {view.games.slice(0, LAST).map(({ id, place }) => {
+          const [fill, ink] = TILES[placeTone(place)];
+          return (
+            <div key={id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: side, height: side, marginRight: gap, borderRadius: size('radius-md'), background: color(fill), color: color(ink), ...DISPLAY, fontSize: size('type-title-size', 1.3) }}>
+              {place}
+            </div>
+          );
+        })}
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', height: 56, marginTop: 110, fontSize: size('type-label-size'), color: color('ink-muted') }}>
-        {top.length ? t('card.plays', { comps: top.join(', ') }) : ''}
-      </div>
-    </div>,
+      {played.length ? (
+        <div style={{ position: 'absolute', display: 'flex', alignItems: 'center', left: MARGIN, top: below, width, height: portrait, fontSize: text }}>
+          <span style={{ flexShrink: 0, marginRight: size('space-3'), color: color('ink-muted') }}>{t('player.card.plays')}</span>
+          {/* Une compo (ou un badge) qui ne tient plus passe à la ligne suivante, hors du cadre : jamais de nom coupé. */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', flexGrow: 1, flexShrink: 1, flexBasis: 0, height: portrait, overflow: 'hidden' }}>
+            {played.map(({ id, lead, trait, carry, face }) => (
+              <div key={id} style={{ display: 'flex', alignItems: 'center', height: portrait, marginRight: size('space-5') }}>
+                <Face src={face} cost={carry.cost} side={portrait} />
+                <span style={{ marginLeft: size('space-1-5') }}>{[lead, trait].filter(Boolean).join(' ')}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </Sheet>,
   );
 }

@@ -167,19 +167,17 @@ export type PatchRow = Omit<ChangeView, 'on'> & {
 };
 
 export type WallTile = { id: string; ref: string; anchor: string; name: string; icon: string; unit: UnitView | null };
-export type WallColumn = { key: string; up: WallTile[]; down: WallTile[] };
 
 export type PatchView = {
   rows: PatchRow[];
   counts: Record<Way, number>;
-  /** Le mur de l'image à partager : renforcés au-dessus de la ligne, affaiblis en dessous, les plus joués au plus près. */
-  wall: WallColumn[];
+  /** Les vignettes de l'image à partager : champions du moins cher au plus cher, puis traits, puis objets. */
+  wall: Record<'up' | 'down', WallTile[]>;
   /** Augments renforcés et affaiblis : trop nombreux pour le mur, qui n'en donne que le compte. */
   augments: { up: number; down: number };
 };
 
 const KINDS: PatchRow['kind'][] = ['champion', 'trait', 'item', 'augment'];
-const COLUMNS = ['1', '2', '3', '4', '5', '7', 'trait', 'item'];
 const hrefs = { champion: unitHref, trait: traitHref, item: itemHref };
 const things = { champion: championById, trait: traitById, item: itemById, augment: augmentById };
 
@@ -263,14 +261,14 @@ export function patchView(diff: PatchDiff, locale: string): PatchView {
   rows.push(...(diff.system ?? []).map((rule) => ruleRow(rule, locale)));
 
   const tile = ({ id, ref, anchor, name, icon, unit }: PatchRow): WallTile => ({ id, ref, anchor, name, icon, unit });
-  const column = (row: PatchRow) => (row.kind === 'champion' ? String(row.unit!.cost > 5 ? 7 : row.unit!.cost) : row.kind);
-  const solid = rows.filter((row) => row.kind !== 'augment' && row.kind !== 'system');
+  const solid = rows.filter((row) => row.kind !== 'augment' && row.kind !== 'system' && !row.onlyThreeStars);
   const augments = rows.filter((row) => row.kind === 'augment');
   const count = (among: PatchRow[], way: Way) => among.filter((row) => row.way === way).length;
-  const lit = (key: string, way: Way) => solid.filter((row) => column(row) === key && row.way === way && !row.onlyThreeStars).map(tile);
+  // Le tri garde l'ordre des lignes à coût égal ; ce qui n'a pas de coût vient après, traits d'abord.
+  const lit = (way: Way) => solid.filter((row) => row.way === way).sort((a, b) => (a.unit?.cost ?? 9) - (b.unit?.cost ?? 9)).map(tile);
   return {
     rows,
-    wall: COLUMNS.map((key) => ({ key, up: lit(key, 'up'), down: lit(key, 'down') })),
+    wall: { up: lit('up'), down: lit('down') },
     counts: { up: count(rows, 'up'), down: count(rows, 'down'), other: count(rows, 'other') },
     augments: { up: count(augments, 'up'), down: count(augments, 'down') },
   };

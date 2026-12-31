@@ -58,8 +58,7 @@
     "reroll2": "2-cost reroll",
     "reroll3": "3-cost reroll",
     "carry4": "4-cost carry",
-    "carry5": "5-cost carry",
-    "reroll": "Reroll"
+    "carry5": "5-cost carry"
   },
   "copy": {
     "short": "Copy code",
@@ -221,7 +220,6 @@
     "error": "Search could not load.",
     "retry": "Try again",
     "empty": "Nothing matches “{query}”.",
-    "suggestions": "Comps of the moment and pages",
     "results": "{count, plural, =0 {no results} one {# result} other {# results}}",
     "close": "Close search",
     "hint": "↑ ↓ to choose, Enter to open, Esc to close",
@@ -252,9 +250,7 @@
       "prismatic": "Prismatic augment"
     },
     "playerSub": "{games, plural, one {# known game} other {# known games}}",
-    "playerOpen": "Open the profile of {name}",
     "playerOpenSub": "Look this player up at Riot",
-    "players": "Players",
     "pages": {
       "meta": {
         "label": "Meta",
@@ -294,20 +290,30 @@
       },
       "hand": {
         "label": "My items",
-        "sub": "What do I have? The comps that go with your items and emblems"
+        "sub": "The comps that go with what you have",
+        "also": "What do I have?"
       },
       "unlocks": {
         "label": "Unlocks",
         "sub": "The champions to unlock, and how"
       }
-    }
+    },
+    "groups": {
+      "players": "Your players",
+      "comps": "Comps right now",
+      "pages": "Pages"
+    },
+    "near": "Closest to “{query}”",
+    "with": "with {names}, {sub}",
+    "playerFollowed": "Player you follow",
+    "playerSeen": "Seen on this device",
+    "clear": "Clear"
   },
   "tips": {
     "recipe": "Recipe",
     "unlock": "To unlock: {condition}",
     "mana": "mana {mana}",
     "items": "Most held items",
-    "loading": "Loading…",
     "more": {
       "unit": "All its stats",
       "trait": "The trait's page",
@@ -476,7 +482,6 @@
     },
     "share": {
       "action": "Share",
-      "link": "Copy link",
       "linkDone": "Link copied",
       "linkFailed": "The browser refused to copy",
       "card": "Download the card"
@@ -582,7 +587,7 @@
       "top4": "top 4",
       "win": "wins",
       "games": "{count, plural, one {game} other {games}}",
-      "plays": "Mostly plays {comps}"
+      "plays": "Mostly plays"
     },
     "titles": {
       "games": "Games",
@@ -815,7 +820,6 @@
       "delta": "Effect",
       "perGame": "Per game",
       "holders": "Best holders",
-      "best": "Tiers",
       "units": "Champions"
     },
     "sorts": {
@@ -974,10 +978,6 @@
       "changes": "Changes",
       "meta": "In the meta"
     },
-    "wall": {
-      "trait": "Traits",
-      "item": "Items"
-    },
     "ways": {
       "up": "buffed",
       "down": "nerfed",
@@ -1004,8 +1004,6 @@
     "list": {
       "placeholder": "Ahri, Jazz, Nashor…",
       "wayLabel": "Direction of the change",
-      "up": "Buffed {count}",
-      "down": "Nerfed {count}",
       "mine": "My comps",
       "shown": "{count, plural, =0 {No change matches.} one {# change} other {# changes}}",
       "none": "Nothing matches in this patch. Try another word or remove a filter.",
@@ -1047,6 +1045,11 @@
       "up": "Buffed",
       "down": "Nerfed",
       "other": "Adjusted"
+    },
+    "card": {
+      "up": "{count, plural, one {# buffed} other {# buffed}}",
+      "down": "{count, plural, one {# nerfed} other {# nerfed}}",
+      "augments": "{count, plural, one {including # augment} other {including # augments}}"
     }
   },
   "planner": {
@@ -1493,5 +1496,10 @@
     },
     "noteTitle": "Reading these numbers",
     "note": "The most expensive ones often place high because you unlock them when the game is already going well: their placement does not say they win it."
+  },
+  "pageError": {
+    "title": "This page couldn't be shown",
+    "text": "The network may have dropped, or the site slipped up. Reloading usually fixes it.",
+    "retry": "Try again"
   }
 }

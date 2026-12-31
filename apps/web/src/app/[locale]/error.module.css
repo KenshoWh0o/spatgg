@@ -1,0 +1,12 @@
+.failed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: var(--reading-max);
+  padding-block: var(--space-6) var(--space-9);
+}
+
+.failed p {
+  color: var(--ink-muted);
+}

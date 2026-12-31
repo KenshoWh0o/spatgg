@@ -58,8 +58,7 @@
     "reroll2": "Reroll à 2 PO",
     "reroll3": "Reroll à 3 PO",
     "carry4": "Carry à 4 PO",
-    "carry5": "Carry à 5 PO et plus",
-    "reroll": "Reroll"
+    "carry5": "Carry à 5 PO et plus"
   },
   "copy": {
     "short": "Copier le code",
@@ -221,7 +220,6 @@
     "error": "La recherche n'a pas pu se charger.",
     "retry": "Réessayer",
     "empty": "Rien ne correspond à « {query} ».",
-    "suggestions": "Compos du moment et pages",
     "results": "{count, plural, =0 {aucun résultat} one {# résultat} other {# résultats}}",
     "close": "Fermer la recherche",
     "hint": "↑ ↓ pour choisir, Entrée pour ouvrir, Échap pour fermer",
@@ -252,9 +250,7 @@
       "prismatic": "Augment prismatique"
     },
     "playerSub": "{games, plural, one {# partie connue} other {# parties connues}}",
-    "playerOpen": "Ouvrir le profil de {name}",
     "playerOpenSub": "Chercher ce joueur chez Riot",
-    "players": "Joueurs",
     "pages": {
       "meta": {
         "label": "Méta",
@@ -294,20 +290,30 @@
       },
       "hand": {
         "label": "Mes objets",
-        "sub": "J'ai quoi ? Les compos qui vont avec tes objets et emblèmes"
+        "sub": "Les compos qui vont avec ce que tu as",
+        "also": "J'ai quoi ?"
       },
       "unlocks": {
         "label": "Déblocages",
         "sub": "Les champions à débloquer, et comment"
       }
-    }
+    },
+    "groups": {
+      "players": "Tes joueurs",
+      "comps": "Compos du moment",
+      "pages": "Pages"
+    },
+    "near": "Le plus proche de « {query} »",
+    "with": "avec {names}, {sub}",
+    "playerFollowed": "Joueur suivi",
+    "playerSeen": "Vu sur cet appareil",
+    "clear": "Effacer"
   },
   "tips": {
     "recipe": "Recette",
     "unlock": "À débloquer : {condition}",
     "mana": "mana {mana}",
     "items": "Objets les plus portés",
-    "loading": "Chargement…",
     "more": {
       "unit": "Toutes ses stats",
       "trait": "La page du trait",
@@ -476,7 +482,6 @@
     },
     "share": {
       "action": "Partager",
-      "link": "Copier le lien",
       "linkDone": "Lien copié",
       "linkFailed": "Copie refusée par le navigateur",
       "card": "Télécharger la carte"
@@ -582,7 +587,7 @@
       "top4": "top 4",
       "win": "victoires",
       "games": "{count, plural, one {partie} other {parties}}",
-      "plays": "Joue surtout {comps}"
+      "plays": "Joue surtout"
     },
     "titles": {
       "games": "Parties",
@@ -815,7 +820,6 @@
       "delta": "Effet",
       "perGame": "Par partie",
       "holders": "Meilleurs porteurs",
-      "best": "Paliers",
       "units": "Champions"
     },
     "sorts": {
@@ -974,10 +978,6 @@
       "changes": "Changements",
       "meta": "Dans la méta"
     },
-    "wall": {
-      "trait": "Traits",
-      "item": "Objets"
-    },
     "ways": {
       "up": "renforcé",
       "down": "affaibli",
@@ -1004,8 +1004,6 @@
     "list": {
       "placeholder": "Ahri, Jazz, Nashor…",
       "wayLabel": "Sens du changement",
-      "up": "Renforcés {count}",
-      "down": "Affaiblis {count}",
       "mine": "Mes compos",
       "shown": "{count, plural, =0 {Aucun changement ne correspond.} one {# changement} other {# changements}}",
       "none": "Rien ne correspond dans ce patch. Essaie un autre mot ou retire un filtre.",
@@ -1047,6 +1045,11 @@
       "up": "Renforcés",
       "down": "Affaiblis",
       "other": "Ajustés"
+    },
+    "card": {
+      "up": "{count, plural, one {# renforcé} other {# renforcés}}",
+      "down": "{count, plural, one {# affaibli} other {# affaiblis}}",
+      "augments": "{count, plural, one {dont # augment} other {dont # augments}}"
     }
   },
   "planner": {
@@ -1493,5 +1496,10 @@
     },
     "noteTitle": "Lire ces chiffres",
     "note": "Les plus chers finissent souvent haut parce qu'on les débloque quand la partie va déjà bien : leur place ne dit pas qu'ils la font gagner."
+  },
+  "pageError": {
+    "title": "La page n'a pas pu s'afficher",
+    "text": "Le réseau a peut-être coupé, ou le site a eu un raté. Recharger suffit le plus souvent.",
+    "retry": "Réessayer"
   }
 }

@@ -5,11 +5,6 @@
   padding-block: var(--space-3) var(--space-9);
 }
 
-.page h1 {
-  font: var(--type-title-xl);
-  letter-spacing: var(--type-title-xl-tracking);
-}
-
 .page header p {
   color: var(--ink-muted);
 }
@@ -20,10 +15,6 @@
   gap: var(--space-4) var(--space-8);
   padding-block: var(--space-6);
   border-block-start: var(--border-hairline) solid var(--line);
-}
-
-.section h2 {
-  font: var(--type-title-m);
 }
 
 .section > div {
@@ -53,10 +44,10 @@
 
 .section a {
   padding-block: var(--space-1);
-  color: var(--light-cyan);
+  color: var(--link);
 }
 
-@media (min-width: 720px) {
+@media (min-width: 1000px) {
   .page {
     padding-block-start: var(--space-5);
   }

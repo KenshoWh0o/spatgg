@@ -520,8 +520,17 @@ noms clairs : Rencontres (avec les chances des trois augments) et Déblocages.
 ### Le reste
 
 Joueurs, comparaison, analyse d'une partie, À propos, page introuvable, recherche Ctrl+K, infobulles, chargements et
-images à partager (profil, compo, patch) prennent la même charte. Les images à partager portent la signature : le visage
-fondu dans le gris, sans texte dessus.
+images à partager (profil, compo, patch) prennent la même charte.
+
+- **Images à partager** : elles portent la signature, un seul grand visage à droite, fondu dans le gris, sans texte
+  dessus. Compo : le nom, le tier, le style, trois chiffres, le plateau et les objets des porteurs. Profil : le nom, le
+  rang, les badges, quatre chiffres, les 20 dernières places et les compos les plus jouées. Patch : la phrase du patch,
+  puis tout ce qui monte et tout ce qui descend, en deux groupes.
+- **Recherche** : au téléphone, elle prend l'écran, clavier prêt ; la flèche la quitte, la croix efface. Sans rien taper :
+  les joueurs suivis ou vus, les compos du moment, les pages. Chaque résultat dit pourquoi il sort (« avec Nasus »), les
+  mots se tapent dans n'importe quel ordre, et une faute de frappe est pardonnée quand rien d'autre ne correspond.
+- **Page introuvable** : Rechercher et Voir la méta. **Page qui n'a pas pu s'afficher** (réseau coupé, panne) : dit dans
+  la langue du site, l'en-tête et la barre restent là, un bouton Réessayer.
 
 **Navigation.** Cinq entrées, les mêmes et dans le même ordre sur ordinateur et sur téléphone : Méta, Stats, Joueurs,
 Patch, Outils. « J'ai quoi ? » n'en est plus une ; Patch prend sa place dans la barre du bas.

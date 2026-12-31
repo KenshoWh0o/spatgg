@@ -4,6 +4,19 @@ import { cascade } from './cascade';
 import { expect, onFakePlayers, open, PAGES, PLAYER, test } from './kit';
 import { crossedTexts, smallTargets } from './measure';
 
+/** Ce qu'axe reproche à la page, sauf ces règles (`but`), et les cibles trop petites pour un doigt. */
+async function faults(page: Page, but: string[] = []): Promise<string[]> {
+  const axe = new AxeBuilder({ page }).options({
+    runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+    rules: Object.fromEntries(but.map((rule) => [rule, { enabled: false }])),
+  });
+  const { violations } = await axe.analyze();
+  return [
+    ...violations.map((v) => `${v.id} (${v.nodes.length}) : ${v.nodes.slice(0, 3).map((n) => `${n.target} ${n.failureSummary?.split('\n')[1]?.trim()}`).join(' | ')}`),
+    ...(await smallTargets(page)).map((target) => `cible de moins de 24 px : ${target}`),
+  ];
+}
+
 /** Largeurs promises par le cahier des charges (360 à 1440 px), plus un grand écran. */
 const WIDTHS = [360, 768, 1100, 1440, 1920];
 
@@ -48,14 +61,15 @@ for (const path of PAGES) {
 
 /** Ce qui ne se voit qu'après un geste : ce style-là non plus ne dépend pas de l'ordre des feuilles. */
 const button = (name: string | RegExp) => (page: Page) => page.getByRole('button', { name }).first().click();
-const OPENED: [what: string, path: string, act: (page: Page) => Promise<unknown>][] = [
+const OPENED: [what: string, path: string, act: (page: Page) => Promise<unknown>, but?: string[]][] = [
   ['le graphique', '/meta', button(/graphique/i)],
   ['le panneau « Mes objets »', '/meta', button('Mes objets')],
   ['la recherche', '/stats', (page) => page.keyboard.press('Control+k')],
-  ['une infobulle', '/stats/items', (page) => page.locator('main [data-tip^="item:"]').first().hover()],
+  // Une bulle décrit l'élément visé : ce n'est pas une partie de la page, à ranger sous un repère.
+  ['une infobulle', '/stats/items', (page) => page.locator('main [data-tip^="item:"]').first().hover(), ['region']],
   ...(onFakePlayers ? [['une partie', PLAYER.path, button(/^Voir la partie/)] as (typeof OPENED)[number]] : []),
 ];
-for (const [what, path, act] of OPENED) {
+for (const [what, path, act, but] of OPENED) {
   test(`${what} : un style qui ne dépend pas de l’ordre des feuilles`, async ({ page }) => {
     await open(page, path);
     await act(page);
@@ -63,6 +77,16 @@ for (const [what, path, act] of OPENED) {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
       expect((await cascade(page)).fragile, `${width} px`).toEqual([]);
+    }
+  });
+  test(`${what} : accessible et sans débordement, au téléphone et sur ordinateur`, async ({ page }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await open(page, path);
+      await act(page);
+      await page.waitForTimeout(500);
+      expect(await faults(page, but), `${width} px`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${width} px`).toBeLessThanOrEqual(0);
     }
   });
 }
@@ -74,9 +98,7 @@ for (const [name, size] of [['ordinateur', {}], ['téléphone', devices['iPhone 
     for (const path of PAGES) {
       test(path, async ({ page }) => {
         await open(page, path);
-        const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
-        expect(violations.map((v) => `${v.id} (${v.nodes.length}) : ${v.nodes.slice(0, 3).map((n) => `${n.target} ${n.failureSummary?.split('\n')[1]?.trim()}`).join(' | ')}`)).toEqual([]);
-        expect(await smallTargets(page), 'cibles de moins de 24 px').toEqual([]);
+        expect(await faults(page)).toEqual([]);
       });
     }
   });

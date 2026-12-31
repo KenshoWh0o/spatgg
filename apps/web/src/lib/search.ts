@@ -27,11 +27,13 @@ function startsWord(text: string, word: string): boolean {
 }
 
 /**
- * Filtre de tous les tableaux : chaque mot tapé se trouve dans les mots-clés de la ligne. Jusqu'à trois caractères, il
- * doit commencer un mot : « ie » trouve la Lame d'infini (Infinity Edge), pas toutes les « séries ».
+ * Jusqu'à trois caractères, un mot tapé doit en commencer un : « ie » trouve la Lame d'infini (Infinity Edge), pas
+ * toutes les « séries ». À partir de quatre, il peut être n'importe où.
  */
-export const hasWords = (keys: string, words: string[]): boolean =>
-  words.every((word) => (word.length > 3 ? keys.includes(word) : startsWord(keys, word)));
+const within = (text: string, word: string) => (word.length > 3 ? text.includes(word) : startsWord(text, word));
+
+/** Filtre de tous les tableaux : chaque mot tapé se trouve dans les mots-clés de la ligne. */
+export const hasWords = (keys: string, words: string[]): boolean => words.every((word) => within(keys, word));
 
 /**
  * Un filtre, souvent retenu de la visite d'avant, ne doit jamais cacher ce qu'on tape : si la recherche ne trouve rien
@@ -69,6 +71,9 @@ export type SearchEntry = {
   cost?: number;
 };
 
+/** Un résultat. `why` : les noms qui l'ont fait sortir, quand ce n'est pas le sien (une unité d'une compo, un composant). */
+export type Found = SearchEntry & { why?: string[] };
+
 const KIND_ORDER: SearchKind[] = ['comp', 'champion', 'trait', 'item', 'augment', 'page'];
 
 /** Sans ponctuation : « k/da » se lit « kda ». */
@@ -81,20 +86,49 @@ export function searchKeys(texts: string[]): string {
   return plain === keys ? keys : `${keys} ${plain}`;
 }
 
+/** Les textes d'une entrée, normalisés une fois : la palette les relit à chaque frappe. */
+type Texts = { label: string; others: string[]; names: string; keys: string };
+const known = new WeakMap<SearchEntry, Texts>();
+function textsOf(entry: SearchEntry): Texts {
+  let texts = known.get(entry);
+  if (!texts) {
+    const label = normalizeSearch(entry.label);
+    const others = (entry.alias ?? []).map(normalizeSearch);
+    texts = { label, others, names: searchKeys([label, ...others]), keys: searchKeys([entry.keys]) };
+    known.set(entry, texts);
+  }
+  return texts;
+}
+
 /**
- * 0 : le libellé commence par la recherche, ou c'est exactement un autre nom de la chose ; 1 : un de ses mots, ou un
- * autre nom, commence par elle ; 2 : le libellé ou un autre nom la contient ; 3 : les mots-clés ; -1 : rien.
+ * Du plus proche au plus lointain. 0 : le libellé commence par la recherche, mots entiers, ou c'est exactement un autre
+ * nom de la chose ; 1 : il commence par elle ; 2 : un de ses mots, ou un autre nom, commence par elle ; 3 : elle est
+ * dans un de ses noms ; 4 : dans les mots-clés ; 5 : tous les mots tapés s'y trouvent, dans un autre ordre ; -1 : rien.
  */
 function rank(entry: SearchEntry, query: string, plain: string): number {
-  const label = normalizeSearch(entry.label);
-  const starts = (text: string) => text.startsWith(query) || (plain !== '' && text.startsWith(plain));
-  const others = (entry.alias ?? []).map(normalizeSearch);
-  if (starts(label) || starts(bare(label)) || others.includes(query)) return 0;
-  if (label.split(/[^\p{L}\p{N}]+/u).some((word) => word !== '' && starts(word)) || others.some(starts)) return 1;
-  if ([label, ...others].some((name) => name.includes(query) || (plain !== '' && bare(name).includes(plain)))) return 2;
-  const keys = normalizeSearch(entry.keys);
-  if (keys.includes(query) || (plain !== '' && bare(keys).includes(plain))) return 3;
-  return -1;
+  const { label, others, names, keys } = textsOf(entry);
+  const asked = plain && plain !== query ? [query, plain] : [query];
+  const starts = (text: string) => asked.some((q) => text.startsWith(q));
+  const whole = (text: string) => asked.some((q) => text.startsWith(q) && !LETTER.test(text[q.length] ?? ''));
+  if (whole(label) || whole(bare(label)) || others.includes(query)) return 0;
+  if (starts(label) || starts(bare(label))) return 1;
+  if (label.split(/[^\p{L}\p{N}]+/u).some((word) => word !== '' && starts(word)) || others.some(starts)) return 2;
+  if (asked.some((q) => within(names, q))) return 3;
+  if (asked.some((q) => within(keys, q))) return 4;
+  const words = wordsOf(query);
+  return words.length > 1 && hasWords(`${names} ${keys}`, words) ? 5 : -1;
+}
+
+/** Ce qui a un nom à citer ; les traits d'un champion, eux, sont déjà écrits sous le sien. */
+const NAMED: SearchKind[] = ['champion', 'trait', 'item'];
+
+function reasons(entry: SearchEntry, words: string[], entries: SearchEntry[]): string[] {
+  if (entry.kind === 'champion' || entry.kind === 'page') return [];
+  const { names, keys } = textsOf(entry);
+  const cites = (e: SearchEntry, word: string) =>
+    NAMED.includes(e.kind) && within(textsOf(e).names, word) && ` ${keys} `.includes(` ${textsOf(e).label} `);
+  const cited = words.filter((word) => !within(names, word)).map((word) => entries.find((e) => cites(e, word))?.label);
+  return [...new Set(cited.filter((name) => name !== undefined))];
 }
 
 /**
@@ -102,7 +136,7 @@ function rank(entry: SearchEntry, query: string, plain: string): number {
  * trait, objet, augment, page) puis dans l'ordre des entrées (les compos y sont de la meilleure à la moins bonne).
  * Une recherche vide propose les 5 premières compos, puis les pages.
  */
-export function searchEntries(entries: SearchEntry[], query: string, limit = 12): SearchEntry[] {
+export function searchEntries(entries: SearchEntry[], query: string, limit = 12): Found[] {
   const q = normalizeSearch(query);
   if (!q) {
     return [...entries.filter((e) => e.kind === 'comp').slice(0, 5), ...entries.filter((e) => e.kind === 'page')];
@@ -117,6 +151,51 @@ export function searchEntries(entries: SearchEntry[], query: string, limit = 12)
         KIND_ORDER.indexOf(a.entry.kind) - KIND_ORDER.indexOf(b.entry.kind) ||
         a.index - b.index,
     )
+    .slice(0, limit)
+    .map(({ entry, rank }) => {
+      const why = rank < 4 ? [] : reasons(entry, wordsOf(q), entries);
+      return why.length ? { ...entry, why } : entry;
+    });
+}
+
+/**
+ * Fautes de frappe entre `typed` et le début de `name` (qui n'est peut-être pas fini) : une lettre en trop, oubliée,
+ * changée, ou deux voisines inversées valent chacune une faute.
+ */
+function slips(typed: string, name: string): number {
+  let before: number[] = [];
+  let row = Array.from({ length: name.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= typed.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= name.length; j++) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + Number(typed[i - 1] !== name[j - 1]));
+      if (i > 1 && j > 1 && typed[i - 1] === name[j - 2] && typed[i - 2] === name[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
+    }
+    [before, row] = [row, next];
+  }
+  return Math.min(...row);
+}
+
+/**
+ * Quand rien ne correspond : ce qui ressemble le plus à ce qu'on a tapé. Une faute permise dès quatre lettres, deux dès
+ * huit ; en dessous, tout se ressemblerait.
+ */
+export function nearEntries(entries: SearchEntry[], query: string, limit = 5): SearchEntry[] {
+  const typed = bare(normalizeSearch(query)).trim();
+  const allowed = typed.length < 4 ? 0 : typed.length < 8 ? 1 : 2;
+  if (!allowed) return [];
+  const distance = (entry: SearchEntry) => {
+    const { label, others } = textsOf(entry);
+    const names = [label, ...others].map(bare);
+    // Le nom entier, puis chaque suite de mots qui le finit : « Shojin » se trouve dans « Lance de Shojin ».
+    const starts = names.flatMap((name) => name.split(' ').map((_, i, words) => words.slice(i).join(' ')));
+    // Deux lettres inversées, ou la première oubliée : le mot commence quand même par l'une des deux premières.
+    return Math.min(...starts.filter((name) => name.slice(0, 2).includes(typed[0])).map((name) => slips(typed, name)), Infinity);
+  };
+  return entries
+    .map((entry, index) => ({ entry, index, far: distance(entry) }))
+    .filter((x) => x.far <= allowed)
+    .sort((a, b) => a.far - b.far || KIND_ORDER.indexOf(a.entry.kind) - KIND_ORDER.indexOf(b.entry.kind) || a.index - b.index)
     .slice(0, limit)
     .map((x) => x.entry);
 }

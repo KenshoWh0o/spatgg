@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findRows, hasWords, matchesSearch, normalizeSearch, searchEntries, wordsOf, type SearchEntry } from '../src/lib/search';
+import { findRows, hasWords, matchesSearch, nearEntries, normalizeSearch, searchEntries, wordsOf, type SearchEntry } from '../src/lib/search';
 
 describe('normalizeSearch', () => {
   it('retire les accents et met en minuscules', () => {
@@ -65,15 +65,16 @@ describe('findRows, un filtre et une recherche ensemble', () => {
   });
 });
 
+const entry = (kind: SearchEntry['kind'], label: string, keys = ''): SearchEntry => ({
+  kind,
+  label,
+  sub: '',
+  href: `/${kind}/${label}`,
+  icon: null,
+  keys,
+});
+
 describe('searchEntries', () => {
-  const entry = (kind: SearchEntry['kind'], label: string, keys = ''): SearchEntry => ({
-    kind,
-    label,
-    sub: '',
-    href: `/${kind}/${label}`,
-    icon: null,
-    keys,
-  });
   const entries = [
     entry('page', 'Kayou'),
     entry('item', 'Lame de Kayle'),
@@ -120,6 +121,17 @@ describe('searchEntries', () => {
     ]);
   });
 
+  it('le mot entier passe devant celui qui ne fait que commencer pareil', () => {
+    const cast = [entry('comp', 'Viego Bourreau'), entry('comp', 'Vi Rock'), entry('champion', 'Vi'), entry('champion', 'Viego')];
+    expect(searchEntries(cast, 'vi').map((e) => e.label)).toEqual(['Vi Rock', 'Vi', 'Viego Bourreau', 'Viego']);
+  });
+
+  it('jusqu’à trois lettres : le début d’un mot, pas un morceau pris au milieu', () => {
+    const cast = [entry('champion', 'Viego'), entry('comp', 'Mel Rock', 'annie vi'), entry('trait', 'Indé', 'viego vi')];
+    expect(searchEntries(cast, 'ie')).toEqual([]);
+    expect(searchEntries(cast, 'vi').map((e) => e.label)).toEqual(['Viego', 'Mel Rock', 'Indé']);
+  });
+
   it('ignore accents, casse et ponctuation : « kda » trouve K/DA', () => {
     expect(searchEntries(entries, 'KDA')[0].label).toBe('K/DA Akali');
     expect(searchEntries(entries, 'meta')[0].label).toBe('Méta');
@@ -132,5 +144,60 @@ describe('searchEntries', () => {
 
   it('limite le nombre de résultats', () => {
     expect(searchEntries(entries, 'a', 2)).toHaveLength(2);
+  });
+
+  const roster = [
+    entry('comp', 'Vayne Colosse', 'vayne kayle malzahar'),
+    entry('comp', 'Kayle Attaquant', 'kayle mel'),
+    entry('champion', 'Kayle', 'pentakill attaquant'),
+    entry('champion', 'Vayne', 'rock colosse'),
+    entry('trait', 'Colosse', 'vayne'),
+    entry('item', 'Lance de Shojin', 'epee bf larme de la deesse'),
+    entry('item', 'Épée BF'),
+  ];
+
+  it('plusieurs mots, dans n’importe quel ordre : ce qui les a tous', () => {
+    expect(searchEntries(roster, 'attaquant kayle').map((e) => e.label)).toEqual(['Kayle Attaquant', 'Kayle']);
+    expect(searchEntries(roster, 'kayle vayne').map((e) => e.label)).toEqual(['Vayne Colosse']);
+  });
+
+  it('dit pourquoi une chose sort quand ce n’est pas par son nom', () => {
+    const why = (query: string, label: string) => searchEntries(roster, query).find((e) => e.label === label)?.why;
+    expect(why('kayl', 'Vayne Colosse')).toEqual(['Kayle']);
+    expect(why('kayle vayne', 'Vayne Colosse')).toEqual(['Kayle']);
+    expect(why('epee', 'Lance de Shojin')).toEqual(['Épée BF']);
+    // « vi » : la compo a Viego, pas Vi.
+    const cast = [entry('champion', 'Vi'), entry('champion', 'Viego'), entry('comp', 'Mel Rock', 'mel viego')];
+    expect(searchEntries(cast, 'vi').at(-1)).toMatchObject({ label: 'Mel Rock', why: ['Viego'] });
+    // Par son nom : rien à expliquer. Un champion montre déjà ses traits.
+    expect(why('kayl', 'Kayle Attaquant')).toBeUndefined();
+    expect(why('colosse', 'Vayne')).toBeUndefined();
+  });
+});
+
+describe('nearEntries, une faute de frappe', () => {
+  const names = [
+    { ...entry('item', 'Lance de Shojin'), alias: ['Spear of Shojin'] },
+    entry('comp', 'Malzahar Prodige'),
+    entry('champion', 'Malzahar'),
+    entry('champion', 'Jhin'),
+    entry('champion', 'Mordekaiser'),
+    entry('champion', 'Séraphine'),
+  ];
+  const near = (query: string) => nearEntries(names, query).map((e) => e.label);
+  it('une lettre oubliée, en trop, changée, ou deux inversées', () => {
+    for (const typed of ['malzhar', 'malzahhar', 'malsahar', 'mlazahar']) expect(near(typed), typed).toEqual(['Malzahar Prodige', 'Malzahar']);
+    expect(near('hjin')).toEqual(['Jhin']);
+    // Deux fautes, à partir de huit lettres : l'orthographe au son.
+    expect(near('Sérafine')).toEqual(['Séraphine']);
+  });
+  it('au milieu d’un nom, sur un nom pas fini, et dans l’autre langue', () => {
+    expect(near('shojn')).toEqual(['Lance de Shojin']);
+    expect(near('spera of')).toEqual(['Lance de Shojin']);
+    expect(near('mordz')).toEqual(['Mordekaiser']);
+  });
+  it('rien sous quatre lettres, ni trop loin', () => {
+    expect(near('jix')).toEqual([]);
+    expect(near('zzzzzz')).toEqual([]);
   });
 });

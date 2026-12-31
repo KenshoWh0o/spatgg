@@ -1,6 +1,6 @@
 /**
- * Images à partager : la même scène que le site (projecteurs, illustrations en tranches, points lumineux), peinte
- * d'un bloc, avec les textes posés par-dessus. Couleurs et tailles viennent des tokens, comme partout.
+ * Images à partager : le gris du site, un visage qui s'y fond à droite, les textes à gauche et dessous, jamais dessus.
+ * Couleurs et tailles viennent des tokens, comme partout.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -11,143 +11,85 @@ import tokens from '@spatgg/tokens/tokens.json';
 import type { ArtView } from '../views';
 import { CARD } from './format';
 
-/** Marge du texte. La carte se regarde souvent à la moitié de sa taille : ses textes valent deux fois ceux du site. */
 export const MARGIN = 56;
+/** Les textes du haut s'arrêtent là ; à leur droite, il n'y a que le visage. */
+export const TEXT_END = 640;
+/** Hauteur où le visage a fini de s'éteindre. */
+export const FLOOR = 440;
+/** La carte se regarde souvent à la moitié de sa taille : ses textes valent deux fois ceux du site. */
 export const SCALE = 2;
 
 type TokenName = keyof typeof tokens;
 export const color = (name: TokenName): string => tokens[name];
-/** Taille d'un token en pixels de la carte ; pour une taille fluide, sa valeur la plus grande. */
+/** Taille d'un token, en pixels de la carte. */
 export const size = (name: TokenName, scale = SCALE): number => {
-  const last = tokens[name].match(/([\d.]+)px\)?$/);
-  if (!last) throw new Error(`${name} n'est pas une taille`);
-  return Number(last[1]) * scale;
+  const number = tokens[name].match(/^([\d.]+)px$/);
+  if (!number) throw new Error(`${name} n'est pas une taille`);
+  return Number(number[1]) * scale;
 };
 
 const inPublic = (file: string) => path.join(process.cwd(), 'public', file);
-/** Une image du site, prête à être posée dans un dessin SVG. */
-export async function embed(file: string): Promise<string> {
-  const png = await sharp(await fs.readFile(inPublic(file))).png({ compressionLevel: 1 }).toBuffer();
+/** Une image du site, à la taille où on la dessine, prête à être posée dans un dessin SVG. */
+export async function embed(file: string, side: number): Promise<string> {
+  const png = await sharp(await fs.readFile(inPublic(file))).resize(Math.ceil(side), Math.ceil(side), { fit: 'cover' }).png({ compressionLevel: 1 }).toBuffer();
   return `data:image/png;base64,${png.toString('base64')}`;
 }
+
 const inFonts = (file: string) => path.join(process.cwd(), 'src/lib/cards/fonts', file);
 let fonts: Promise<{ name: string; data: Buffer; weight: 500 | 800 }[]> | undefined;
-/** Lues une fois : Archivo pour les noms et les chiffres, Geist pour le reste. */
+/** Lues une fois : Bricolage pour les noms et les chiffres, Geist pour le reste. */
 const loadFonts = () =>
   (fonts ??= Promise.all([
-    fs.readFile(inFonts('archivo-extracondensed-800.ttf')).then((data) => ({ name: 'Archivo', data, weight: 800 as const })),
+    fs.readFile(inFonts('bricolage-grotesque-800.ttf')).then((data) => ({ name: 'Bricolage', data, weight: 800 as const })),
     fs.readFile(inFonts('geist-500.ttf')).then((data) => ({ name: 'Geist', data, weight: 500 as const })),
   ]));
-export const DISPLAY = { fontFamily: 'Archivo', fontWeight: 800 };
+export const DISPLAY = { fontFamily: 'Bricolage', fontWeight: 800, letterSpacing: '-0.022em', lineHeight: 1 };
 export const SANS = { fontFamily: 'Geist', fontWeight: 500 };
-/** Halo sombre derrière un texte qui déborde sur l'illustration. */
-export const HALO = { textShadow: `0 0 ${size('space-5')}px ${color('surface-base')}` };
-/** Texte rempli par le prisme : réservé au meilleur (tier S). */
-export const PRISM = { backgroundImage: color('gradient-prism'), backgroundClip: 'text', color: 'transparent' };
-/** Couleur du texte d'un tier, comme sur le site. */
-export const TIER_INK = { S: 'text-s', A: 'text-a', B: 'text-b', C: 'text-c', D: 'text-d' } as const;
-
-/** Largeur moyenne d'un signe, en part de la taille du texte : lettres latines d'Archivo resserré, et idéogrammes. */
-const NARROW = 0.46;
-const WIDE = 1.02;
-const isWide = (sign: string) => /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uff60]/u.test(sign);
-/** La plus grande taille, jusqu'à `max`, à laquelle `text` tient sur une ligne de `width`. */
-export function fitSize(text: string, max: number, width: number): number {
-  const signs = [...text].reduce((sum, sign) => sum + (isWide(sign) ? WIDE : NARROW), 0);
-  return Math.min(max, Math.floor(width / Math.max(signs, 1)));
-}
-
-/** Pastilles allumées par une place : toutes pour une victoire, une seule pour une 8e place. */
-export const litCells = (place: number) => 9 - place;
-
-/** Le mur de LED des dernières parties, de la plus ancienne à la plus récente. */
-export function wall(places: number[], columns: number, box: { x: number; y: number; width: number; height: number }): string {
-  const [w, h] = [box.width / columns, box.height / 8];
-  const gap = h / 5;
-  const shown = places.slice(0, columns).reverse();
-  const stops = [2, 3, 4, 5].map((i, k) => `<stop offset="${[0, 0.4, 0.75, 1][k]}" stop-color="${color(`prism-${i}` as TokenName)}"/>`).join('');
-  const prism = `<linearGradient id="prisme" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${box.y + box.height}" y2="${box.y}">${stops}</linearGradient>`;
-  const cells = Array.from({ length: columns }, (_, i) => {
-    // Un joueur peu connu remplit le mur par la droite, comme sur sa page.
-    const place = shown[i - (columns - shown.length)];
-    return Array.from({ length: 8 }, (_, row) => {
-      const lit = place !== undefined && row < litCells(place);
-      const fill = !lit ? color('surface-raised') : place === 1 ? 'url(#prisme)' : color(`tone-${place}` as TokenName);
-      const y = box.y + box.height - (row + 1) * h;
-      return `<rect x="${box.x + i * w}" y="${y + gap / 2}" width="${w - gap}" height="${h - gap}" fill="${fill}"/>`;
-    }).join('');
-  }).join('');
-  return `<defs>${prism}</defs>${cells}`;
-}
-
-/** Part de la largeur prise par chaque illustration. */
-const SHARES: Record<number, number[]> = { 1: [1], 2: [0.62, 0.38], 3: [0.48, 0.28, 0.24] };
-const clamp = (min: number, value: number, max: number) => Math.min(Math.max(value, min), max);
-/** Les points lumineux finissent un peu plus bas que l'image nette (part de la hauteur). */
-const FADE = 0.08;
 
 /**
- * La scène. `arts` : une à trois illustrations, à droite. `from` : où elles commencent (part de la largeur) ; `floor` :
- * où elles finissent de s'effacer vers le bas (part de la hauteur). `melt` : longueur du fondu vers la gauche, 1 quand
- * un texte passe dessus. `front` : dessin ajouté devant (mur, portraits…).
+ * Largeur d'un signe de Bricolage gras, en part de sa taille : mesurée dans la police, arrondie au-dessus par famille.
+ * Ce qu'elle ne dessine pas (coréen, chinois, émojis) compte pour un carré.
  */
-export async function paintStage({
-  arts,
-  from = 0.4,
-  floor = 0.62,
-  melt = 1,
-  front = '',
-}: {
-  arts: ArtView[];
-  from?: number;
-  floor?: number;
-  melt?: number;
-  front?: string;
-}): Promise<Buffer> {
-  const { width: W, height: H } = CARD;
-  const slant = size('slant');
-  const pitch = size('led-pitch');
-  const start = W * from;
-  const shares = SHARES[Math.min(arts.length, 3)] ?? [];
-  // Plus bas, l'illustration est effacée : inutile de l'agrandir jusque-là, le visage y perdrait sa place.
-  const reach = H * (floor + FADE);
-  const slices = await Promise.all(
-    arts.slice(0, 3).map(async ({ art, focus: [fx, fy] }, i) => {
-      const left = start + shares.slice(0, i).reduce((a, b) => a + b, 0) * (W - start) - (i ? slant : 0);
-      const right = start + shares.slice(0, i + 1).reduce((a, b) => a + b, 0) * (W - start);
-      const side = Math.max(right - left, reach);
-      const x = left + clamp(right - left - side, (right - left) / 2 - fx * side, 0);
-      const y = clamp(reach - side, H * floor * 0.48 - fy * side, 0);
-      const last = i === shares.length - 1;
-      return {
-        clip: `<clipPath id="tranche${i}"><polygon points="${left + (i ? slant : 0)},0 ${right},0 ${right - (last ? 0 : slant)},${H} ${left},${H}"/></clipPath>`,
-        image: `<g clip-path="url(#tranche${i})"><image x="${x}" y="${y}" width="${side}" height="${side}" preserveAspectRatio="none" href="${await embed(art)}"/></g>`,
-      };
-    }),
-  );
-  const ink = color('ink');
-  /** Voile qui efface l'image vers la gauche, entre `none` (invisible) et `full` (nette), et vers le bas, de `floor` à `end`. */
-  const veil = (id: string, none: number, full: number, floor: number, end: number) => `
-    <linearGradient id="${id}-cote"><stop offset="${none}" stop-color="${ink}" stop-opacity="0"/><stop offset="${full}" stop-color="${ink}"/></linearGradient>
-    <linearGradient id="${id}-sol" x1="0" y1="0" x2="0" y2="1"><stop offset="${floor}" stop-color="${ink}"/><stop offset="${end}" stop-color="${ink}" stop-opacity="0"/></linearGradient>
-    <mask id="${id}-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${id}-cote)"/></mask>
-    <mask id="${id}-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${id}-sol)"/></mask>`;
-  const beam = (id: string, tint: string, cx: number, r: number) =>
-    `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${cx * W}" cy="0" r="${r * W}"><stop offset="0" stop-color="${tint}" stop-opacity="0.34"/><stop offset="1" stop-color="${tint}" stop-opacity="0"/></radialGradient>`;
-  const images = slices.map((s) => s.image).join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}">
+const wide = (sign: string) =>
+  /[^\u0000-\u024f]/u.test(sign) ? 1.03 : /[MWmw@%&ŒœÆæ]/.test(sign) ? 0.98 : /[A-ZÀ-Þ0-9#_]/.test(sign) ? 0.74 : /[Iijl.,:;'’ ]/.test(sign) ? 0.31 : /[frt()-]/.test(sign) ? 0.46 : 0.65;
+/** La plus grande taille, jusqu'à `max`, à laquelle `text` tient sur une ligne de `width`. */
+export const fitSize = (text: string, max: number, width: number): number =>
+  Math.min(max, Math.floor(width / Math.max([...text].reduce((sum, sign) => sum + wide(sign), 0), 1)));
+
+const clamp = (min: number, value: number, max: number) => Math.min(Math.max(value, min), max);
+/** Un fondu doux : la part de l'image qui reste, à mesure qu'on avance. */
+const SOFT = [[0, 0], [0.2, 0.09], [0.4, 0.33], [0.6, 0.67], [0.8, 0.91], [1, 1]];
+const fade = (id: string, from: { x: number; y: number }, to: { x: number; y: number }) => `
+  <linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}">
+    ${SOFT.map(([at, left]) => `<stop offset="${at}" stop-color="${color('ink')}" stop-opacity="${left}"/>`).join('')}
+  </linearGradient>
+  <mask id="${id}-voile" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="${CARD.width}" height="${CARD.height}">
+    <rect width="${CARD.width}" height="${CARD.height}" fill="url(#${id})"/>
+  </mask>`;
+
+/** Largeur visée pour un visage, en pixels de la carte. */
+const FACE = 270;
+/** Le visage, cadré au milieu de sa place, éteint vers la gauche et vers le bas. */
+async function face({ art, focus: [fx, fy, share] }: ArtView, floor: number): Promise<string> {
+  const room = CARD.width - TEXT_END;
+  const side = clamp(room + 40, FACE / share, room * 1.5);
+  const x = clamp(CARD.width - side, TEXT_END + room * 0.56 - fx * side, TEXT_END);
+  const y = clamp(floor - side, floor * 0.44 - fy * side, 0);
+  return `
     <defs>
-      ${slices.map((s) => s.clip).join('')}
-      ${veil('nette', from + 0.1 * melt, from + 0.34 * melt, floor - 0.26, floor)}
-      ${veil('points', from, from + 0.18 * melt, floor - 0.14, floor + FADE)}
-      ${beam('gauche', color('light-pink'), 0.12, 0.62)}${beam('droite', color('light-cyan'), 0.9, 0.55)}${beam('milieu', color('tone-4'), 0.5, 0.6)}
-      <pattern id="led" width="${pitch}" height="${pitch}" patternUnits="userSpaceOnUse"><circle cx="${pitch / 2}" cy="${pitch / 2}" r="${size('led-dot')}" fill="${ink}"/></pattern>
-      <mask id="mur" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#led)"/></mask>
+      ${fade('cote', { x: TEXT_END, y: 0 }, { x: TEXT_END + room * 0.45, y: 0 })}
+      ${fade('sol', { x: 0, y: floor }, { x: 0, y: floor * 0.42 })}
     </defs>
-    <rect width="${W}" height="${H}" fill="${color('surface-base')}"/>
-    <rect width="${W}" height="${H}" fill="url(#gauche)"/><rect width="${W}" height="${H}" fill="url(#droite)"/><rect width="${W}" height="${H}" fill="url(#milieu)"/>
-    <g mask="url(#mur)"><g mask="url(#points-m1)"><g mask="url(#points-m2)">${images}</g></g></g>
-    <g mask="url(#nette-m1)"><g mask="url(#nette-m2)">${images}</g></g>
+    <g mask="url(#cote-voile)"><g mask="url(#sol-voile)">
+      <image x="${x}" y="${y}" width="${side}" height="${side}" href="${await embed(art, side)}"/>
+    </g></g>`;
+}
+
+/** Le fond d'une image à partager. `floor` : où le visage a fini de s'éteindre. `front` : dessin ajouté devant. */
+export async function paintStage({ art, floor = FLOOR, front = '' }: { art?: ArtView; floor?: number; front?: string }): Promise<Buffer> {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.width}" height="${CARD.height}">
+    <rect width="${CARD.width}" height="${CARD.height}" fill="${color('surface-base')}"/>
+    ${art ? await face(art, floor) : ''}
     ${front}
   </svg>`;
   return sharp(Buffer.from(svg), { unlimited: true }).png({ compressionLevel: 1 }).toBuffer();
@@ -163,13 +105,13 @@ export const COST_DEFS = `<defs><linearGradient id="cout7" x1="0" y1="0" x2="1" 
  */
 export async function vignette({ key, icon, cost, x, y, side }: { key: string; icon: string; cost?: number; x: number; y: number; side: number }) {
   const line = size('border-thick');
-  const round = size('radius-sm');
+  const round = size('radius-md');
   const inner = side - 2 * line;
-  const frame = cost === undefined ? color('surface-hover') : cost === 7 ? 'url(#cout7)' : color(`cost-${cost}` as TokenName);
+  const frame = cost === undefined ? color('surface-raised') : cost === 7 ? 'url(#cout7)' : color(`cost-${cost}` as TokenName);
   return `
     <clipPath id="v-${key}"><rect x="${x + line}" y="${y + line}" width="${inner}" height="${inner}" rx="${round - line}"/></clipPath>
     <rect x="${x}" y="${y}" width="${side}" height="${side}" rx="${round}" fill="${frame}"/>
-    <image x="${x + line}" y="${y + line}" width="${inner}" height="${inner}" clip-path="url(#v-${key})" href="${await embed(icon)}"/>`;
+    <image x="${x + line}" y="${y + line}" width="${inner}" height="${inner}" clip-path="url(#v-${key})" href="${await embed(icon, inner)}"/>`;
 }
 
 /** Pose les textes (`layer`) et le logo sur la scène. */

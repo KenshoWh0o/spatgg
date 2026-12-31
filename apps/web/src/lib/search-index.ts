@@ -116,8 +116,10 @@ export function buildSearchIndex(locale: AppLocale): SearchEntry[] {
     sub: t(`pages.${page.key}.sub`),
     href: page.href,
     icon: page.icon,
-    // « Outils » n'est pas une page : le mot mène aux cinq.
-    keys: page.href.startsWith('/tools/') ? keys(MESSAGES[locale].nav.tools) : '',
+    // « J'ai quoi ? » : la question à laquelle répond « Mes objets ».
+    ...(page.key === 'hand' && { alias: [t('pages.hand.also')] }),
+    // Ce qu'on y fait mène aussi à la page. « Outils » n'en est pas une : le mot mène aux cinq.
+    keys: keys(t(`pages.${page.key}.sub`), page.href.startsWith('/tools/') ? MESSAGES[locale].nav.tools : null),
   }));
 
   return [...compEntries, ...champions, ...traits, ...items, ...augments, ...pages];

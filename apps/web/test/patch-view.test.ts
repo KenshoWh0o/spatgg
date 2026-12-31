@@ -86,14 +86,18 @@ describe('page d’un patch', () => {
     expect(view.augments.up).toBeGreaterThan(0);
   });
 
-  it('dresse le mur : une colonne par coût, puis les traits et les objets, sans ce qui ne change qu’à 3★', () => {
-    expect(view.wall.map((c) => c.key)).toEqual(['1', '2', '3', '4', '5', '7', 'trait', 'item']);
-    const names = (key: string, way: 'up' | 'down') => view.wall.find((c) => c.key === key)![way].map((x) => x.name).sort();
-    expect(names('1', 'up')).toEqual(['Lillia', 'Neeko', 'Varus']);
-    expect(names('1', 'down')).toEqual(['Ziggs']);
-    expect(names('4', 'down')).toEqual(['Aurora', 'Graves']);
-    expect(names('7', 'up')).toEqual(['Smeech']);
-    expect(view.wall.flatMap((c) => [...c.up, ...c.down]).map((x) => x.name)).not.toContain('Garen');
+  it('range les vignettes : champions du moins cher au plus cher, traits, objets, sans ce qui ne change qu’à 3★', () => {
+    const { up, down } = view.wall;
+    const at = (tiles: typeof up, cost: number) => tiles.filter((x) => x.unit?.cost === cost).map((x) => x.name).sort();
+    expect(at(up, 1)).toEqual(['Lillia', 'Neeko', 'Varus']);
+    expect(at(down, 1)).toEqual(['Ziggs']);
+    expect(at(down, 4)).toEqual(['Aurora', 'Graves']);
+    expect(up.filter((x) => (x.unit?.cost ?? 0) > 5).map((x) => x.name)).toEqual(['Smeech']);
+    expect([...up, ...down].map((x) => x.name)).not.toContain('Garen');
+    for (const tiles of [up, down]) {
+      const order = tiles.map((x) => (x.unit ? x.unit.cost : x.ref.startsWith('trait') ? 10 : 11));
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+    }
   });
 
   it('compte tout ce que la page montre, règles du jeu comprises', () => {

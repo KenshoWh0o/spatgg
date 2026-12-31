@@ -57,6 +57,12 @@ describe('les pages dans la recherche', () => {
   const pages = buildSearchIndex('fr').filter((entry) => entry.kind === 'page');
   const found = (text: string) => searchEntries(buildSearchIndex('fr'), text).filter((entry) => entry.kind === 'page').map((entry) => entry.href);
 
+  it('se trouvent aussi par ce qu’on y fait', () => {
+    expect(found("j'ai quoi")).toEqual(['/meta?c=']);
+    expect(found('chances')).toContain('/tools/reroll');
+    expect(found('copier code')).toContain('/tools/planner');
+  });
+
   it('toutes les pages du site qui ont une adresse fixe, sauf l’accueil et les catégories de Stats', () => {
     expect(pages.map((page) => page.href).sort()).toEqual(
       ['/about', '/meta', '/meta?c=', '/patch', '/players', '/stats', ...TOOLS.map((tool) => tool.href)].sort(),

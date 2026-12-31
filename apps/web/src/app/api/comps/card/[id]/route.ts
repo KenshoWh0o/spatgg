@@ -9,5 +9,5 @@ export async function GET(request: NextRequest, { params }: RouteContext<'/api/c
   const comp = compById.get((await params).id);
   if (!comp || !statsVisible) return noCard();
   const locale = askedLocale(request);
-  return sendCard(await compCard(comp, locale, await getTranslations({ locale, namespace: 'comp' })), 3600, 86400);
+  return sendCard(await compCard(comp, locale, await getTranslations({ locale })), 3600, 86400);
 }

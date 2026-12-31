@@ -13,5 +13,5 @@ export async function GET(request: NextRequest) {
   const answer = who ? await db.profile(who, 100) : null;
   if (answer && !answer.ok) return Response.json({ error: 'base' }, { status: 503 });
   if (!answer?.data) return noCard();
-  return sendCard(await playerCard(profileView(answer.data, locale), locale, await getTranslations({ locale, namespace: 'player' })), 300, 3600);
+  return sendCard(await playerCard(profileView(answer.data, locale), locale, await getTranslations({ locale })), 300, 3600);
 }

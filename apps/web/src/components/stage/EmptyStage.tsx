@@ -17,3 +17,6 @@ export function EmptyStage({ title, back, children }: { title: string; back: Bac
     </div>
   );
 }
+
+/** Ses boutons, côte à côte s'il y a la place. */
+export const Actions = ({ children }: { children: ReactNode }) => <div className={styles.actions}>{children}</div>;

@@ -1,11 +1,13 @@
+/* Au téléphone, tout l'écran : le champ en haut, les résultats entre lui et le clavier. */
 .dialog {
-  width: min(100% - 2 * var(--space-3), var(--dialog-width));
+  width: 100%;
   max-width: none;
+  height: 100dvh;
   max-height: none;
-  margin: var(--space-3) auto auto;
+  margin: 0;
   padding: 0;
   border: 0;
-  background: transparent;
+  background: var(--surface-base);
   color: var(--ink);
 }
 
@@ -13,28 +15,20 @@
   background: var(--surface-veil);
 }
 
-@media (min-width: 640px) {
-  .dialog {
-    margin-block-start: 12vh;
-  }
-}
-
 .panel {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  max-height: min(76vh, 100%);
-  border: var(--border-hairline) solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface-panel);
-  box-shadow: var(--shadow-float);
+  height: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
 }
 
 .field {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  gap: var(--space-1);
+  min-height: var(--header-height);
+  padding-inline: var(--space-1);
   border-block-end: var(--border-hairline) solid var(--line);
   color: var(--ink-subtle);
 }
@@ -48,7 +42,7 @@
   outline: 0;
   background: transparent;
   color: var(--ink);
-  font: var(--type-lead);
+  font: var(--type-field);
 }
 
 .input::placeholder {
@@ -56,8 +50,9 @@
   opacity: 1;
 }
 
-.close {
+.side {
   display: grid;
+  flex: none;
   place-items: center;
   width: var(--touch-target);
   height: var(--touch-target);
@@ -67,14 +62,17 @@
   color: var(--ink-muted);
 }
 
-.close:hover {
+.side:hover {
   background: var(--surface-raised);
   color: var(--ink);
 }
 
-.body {
+/* C'est la liste elle-même qui défile : les flèches du champ la parcourent. */
+.list {
+  flex: 1;
   overflow-y: auto;
-  padding: var(--space-2);
+  overscroll-behavior: contain;
+  padding: var(--space-2) var(--space-1) calc(var(--space-5) + env(safe-area-inset-bottom, 0%));
 }
 
 .status {
@@ -86,7 +84,7 @@
 }
 
 .heading {
-  padding: var(--space-2) var(--space-3) var(--space-1);
+  padding: var(--space-3) var(--space-3) var(--space-1);
   color: var(--ink-subtle);
   font: var(--type-label);
 }
@@ -95,7 +93,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: var(--control-height);
+  min-height: var(--row-height);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-md);
   cursor: pointer;
@@ -112,8 +110,8 @@
   place-items: center;
   flex: none;
   overflow: hidden;
-  width: var(--portrait-sm);
-  height: var(--portrait-sm);
+  width: var(--portrait-md);
+  height: var(--portrait-md);
   border-radius: var(--radius-sm);
   background: var(--surface-raised);
   color: var(--ink-muted);
@@ -168,13 +166,7 @@
   display: grid;
   flex: 1;
   min-width: 0;
-}
-
-.label,
-.sub {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .label {
@@ -204,14 +196,56 @@
   font: var(--type-small);
 }
 
-@media (hover: hover) and (min-width: 640px) {
-  .hint {
-    display: block;
+@media (max-width: 999px) {
+  .wide {
+    display: none;
+  }
+
+  /* Trois places suffisent : le nom passe d'abord. */
+  .places > :nth-child(n + 4) {
+    display: none;
   }
 }
 
-@media (max-width: 480px) {
-  .places > :nth-child(n + 4) {
+@media (min-width: 1000px) {
+  .dialog {
+    width: var(--dialog-width);
+    height: auto;
+    margin: 12vh auto auto;
+    background: transparent;
+  }
+
+  .panel {
+    overflow: hidden;
+    height: auto;
+    max-height: 76vh;
+    border: var(--border-hairline) solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-panel);
+    box-shadow: var(--shadow-float);
+  }
+
+  .phone {
     display: none;
+  }
+
+  .field {
+    gap: var(--space-3);
+    padding-inline: var(--space-4) var(--space-1);
+  }
+
+  .list {
+    padding: var(--space-1) var(--space-2) var(--space-2);
+  }
+
+  .visual {
+    width: var(--portrait-sm);
+    height: var(--portrait-sm);
+  }
+}
+
+@media (hover: hover) and (min-width: 1000px) {
+  .hint {
+    display: block;
   }
 }

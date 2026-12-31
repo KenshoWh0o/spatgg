@@ -60,6 +60,31 @@ test('une adresse inconnue répond 404 dès la première visite et propose la su
   await expect(page.getByRole('heading', { level: 1, name: "This page isn't on the bill" })).toBeVisible();
 });
 
+test('une page introuvable propose Méta et la recherche', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, '/meta/rien-du-tout');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: 'Voir la méta' })).toBeVisible();
+  // Au téléphone, l'en-tête et sa loupe ne sont pas sur cette page : la recherche est ici.
+  await main.getByRole('button', { name: 'Rechercher' }).click();
+  await expect(page.getByRole('dialog', { name: 'Recherche' }).getByRole('combobox')).toBeFocused();
+});
+
+test.describe('un fichier perdu en route', () => {
+  // Au téléphone : sur ordinateur, le code des outils est déjà là, demandé d'avance par les liens visibles.
+  test.use({ viewport: { width: 390, height: 844 }, expected: /ERR_FAILED|ChunkLoadError/ });
+  test('la page le dit dans la langue du site, et Réessayer la charge', async ({ page }) => {
+    await open(page, '/');
+    await page.route('**/_next/static/chunks/**', (route) => route.abort());
+    await page.getByRole('main').locator('a[href="/tools/reroll"]').first().click();
+    await expect(page.getByRole('heading', { level: 1, name: "La page n'a pas pu s'afficher" })).toBeVisible();
+    await page.unroute('**/_next/static/chunks/**');
+    await page.getByRole('button', { name: 'Réessayer' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: /Reroll/ })).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/tools/reroll');
+  });
+});
+
 test('un lien vers une partie y mène, même après être passé d’un patch à un autre', async ({ page }) => {
   await open(page, '/patch/19.3');
   await page.getByRole('main').getByRole('link', { name: /^19\.2/ }).first().click();
