@@ -1,193 +1,202 @@
+/*
+ * Qui l'emporte quand deux règles se contredisent : la page, puis la pièce commune (components/ui, stage, icons), puis
+ * les réglages de base ci-dessous. Sans ces couches, c'est l'ordre des feuilles qui décide, et il change d'une
+ * construction à l'autre.
+ */
+@layer base, pieces;
+
 @import '@spatgg/tokens/tokens.css';
 
-/*
- * Les polices sont chargées par next/font (servies par le site, sans appel à Google à chaque visite).
- * next/font leur donne un nom interne : on le place en tête des piles définies dans tokens.json.
- */
-:root {
-  --font-display: var(--font-next-display), system-ui, sans-serif;
-  --font-sans: var(--font-next-sans), system-ui, sans-serif;
-
-  /* Marge latérale commune à l'en-tête, au contenu et au pied de page (alignés sur le même bord). */
-  --gutter: var(--space-4);
-
-  /* Haut des éléments collants et des ancres : juste sous l'en-tête collant du site. */
-  --sticky-top: calc(var(--header-height) + var(--space-3));
-
-  /* Place prise en bas par la barre flottante du téléphone, marge comprise. */
-  --bottom-nav: calc(var(--bar-height) + var(--space-3) + env(safe-area-inset-bottom, 0%));
-
-  color-scheme: dark;
-}
-
-/* Une seule coupure : la même que celle des tokens (docs/tokens.json, « breakpoint »). */
-@media (min-width: 1000px) {
+@layer base {
+  /*
+   * Les polices sont chargées par next/font (servies par le site, sans appel à Google à chaque visite).
+   * next/font leur donne un nom interne : on le place en tête des piles définies dans tokens.json.
+   */
   :root {
-    --gutter: var(--space-7);
-    --bottom-nav: 0%;
+    --font-display: var(--font-next-display), system-ui, sans-serif;
+    --font-sans: var(--font-next-sans), system-ui, sans-serif;
+
+    /* Marge latérale commune à l'en-tête, au contenu et au pied de page (alignés sur le même bord). */
+    --gutter: var(--space-4);
+
+    /* Haut des éléments collants et des ancres : juste sous l'en-tête collant du site. */
+    --sticky-top: calc(var(--header-height) + var(--space-3));
+
+    /* Place prise en bas par la barre flottante du téléphone, marge comprise. */
+    --bottom-nav: calc(var(--bar-height) + var(--space-3) + env(safe-area-inset-bottom, 0%));
+
+    color-scheme: dark;
   }
-}
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+  /* Une seule coupure : la même que celle des tokens (docs/tokens.json, « breakpoint »). */
+  @media (min-width: 1000px) {
+    :root {
+      --gutter: var(--space-7);
+      --bottom-nav: 0%;
+    }
+  }
 
-html {
-  background: var(--surface-base);
-  /* Une ancre (#section) ne s'arrête pas sous l'en-tête collant. */
-  scroll-padding-top: var(--sticky-top);
-  -webkit-text-size-adjust: 100%;
-}
-
-/* Fenêtre ouverte (recherche) : la page derrière ne défile plus. */
-html:has(dialog[open]) {
-  overflow: hidden;
-}
-
-/*
- * Éléments à infobulle (TipLayer) : l'appui long ouvre la bulle, pas le menu du navigateur (iOS)
- * ni la sélection du texte.
- */
-[data-tip] {
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-body {
-  margin: 0;
-  background: var(--surface-base);
-  color: var(--ink);
-  font: var(--type-body);
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
-  /* Une illustration peut aller jusqu'au bord de la fenêtre, barre de défilement comprise : rien ne dépasse. */
-  overflow-x: clip;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-dl,
-dd,
-figure {
-  margin: 0;
-}
-
-h1 {
-  font: var(--type-title);
-  letter-spacing: var(--type-title-tracking);
-}
-
-h2 {
-  font: var(--type-head);
-  letter-spacing: var(--type-head-tracking);
-}
-
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* « 1re », « 8es » : l'exposant ne pousse pas la ligne au-dessus. */
-sup {
-  line-height: 0;
-}
-
-a {
-  color: var(--link);
-  text-underline-offset: var(--space-1);
-}
-
-a:hover {
-  color: var(--ink);
-}
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-input,
-select {
-  color: inherit;
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-:focus-visible {
-  outline: var(--border-thick) solid var(--accent);
-  outline-offset: var(--border-thick);
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-/* La lumière d'une compo suit sa force : le visage d'un S est en plein jour, celui d'un D dans l'ombre. */
-[data-light='S'] {
-  --light: 1;
-}
-
-[data-light='A'] {
-  --light: 0.8;
-}
-
-[data-light='B'] {
-  --light: 0.52;
-}
-
-[data-light='C'] {
-  --light: 0.32;
-}
-
-[data-light='D'] {
-  --light: 0.18;
-}
-
-/* Texte lu par les lecteurs d'écran mais invisible à l'œil. */
-.sr-only {
-  position: absolute;
-  overflow: hidden;
-  clip-path: inset(50%);
-  width: var(--border-hairline);
-  height: var(--border-hairline);
-  white-space: nowrap;
-}
-
-/* La vignette d'une ligne devient l'en-tête de la fiche. */
-::view-transition-group(.morph) {
-  animation-duration: 340ms;
-  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 1ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 1ms !important;
-    scroll-behavior: auto !important;
+    box-sizing: border-box;
   }
 
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+  html {
+    background: var(--surface-base);
+    /* Une ancre (#section) ne s'arrête pas sous l'en-tête collant. */
+    scroll-padding-top: var(--sticky-top);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Fenêtre ouverte (recherche) : la page derrière ne défile plus. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  /*
+   * Éléments à infobulle (TipLayer) : l'appui long ouvre la bulle, pas le menu du navigateur (iOS)
+   * ni la sélection du texte.
+   */
+  [data-tip] {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    background: var(--surface-base);
+    color: var(--ink);
+    font: var(--type-body);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    /* Une illustration peut aller jusqu'au bord de la fenêtre, barre de défilement comprise : rien ne dépasse. */
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+  }
+
+  h1 {
+    font: var(--type-title);
+    letter-spacing: var(--type-title-tracking);
+  }
+
+  h2 {
+    font: var(--type-head);
+    letter-spacing: var(--type-head-tracking);
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* « 1re », « 8es » : l'exposant ne pousse pas la ligne au-dessus. */
+  sup {
+    line-height: 0;
+  }
+
+  a {
+    color: var(--link);
+    text-underline-offset: var(--space-1);
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select {
+    color: inherit;
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: var(--border-thick) solid var(--accent);
+    outline-offset: var(--border-thick);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  /* La lumière d'une compo suit sa force : le visage d'un S est en plein jour, celui d'un D dans l'ombre. */
+  [data-light='S'] {
+    --light: 1;
+  }
+
+  [data-light='A'] {
+    --light: 0.8;
+  }
+
+  [data-light='B'] {
+    --light: 0.52;
+  }
+
+  [data-light='C'] {
+    --light: 0.32;
+  }
+
+  [data-light='D'] {
+    --light: 0.18;
+  }
+
+  /* Texte lu par les lecteurs d'écran mais invisible à l'œil. */
+  .sr-only {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+    white-space: nowrap;
+  }
+
+  /* La vignette d'une ligne devient l'en-tête de la fiche. */
+  ::view-transition-group(.morph) {
+    animation-duration: 340ms;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
   }
 }

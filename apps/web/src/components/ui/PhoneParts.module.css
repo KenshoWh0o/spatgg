@@ -1,19 +1,22 @@
-.choice {
-  margin-block-start: var(--space-4);
-}
-
-.part {
-  min-width: 0;
-}
-
-@media (max-width: 999px) and (scripting: enabled) {
-  .part:not([data-shown]) {
-    display: none;
+@layer pieces {
+  /* « div » : plus fort que les segments (controls.module.css), quel que soit l'ordre des feuilles. */
+  div.choice {
+    margin-block-start: var(--space-4);
   }
-}
 
-@media (min-width: 1000px) {
-  .choice {
-    display: none;
+  .part {
+    min-width: 0;
+  }
+
+  @media (max-width: 999px) and (scripting: enabled) {
+    .part:not([data-shown]) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    div.choice {
+      display: none;
+    }
   }
 }

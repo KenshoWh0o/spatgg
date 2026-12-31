@@ -1,94 +1,96 @@
-.eq {
-  --height: var(--space-6);
+@layer pieces {
+  .eq {
+    --height: var(--space-6);
 
-  position: relative;
-  display: inline-flex;
-  align-items: flex-end;
-  gap: var(--border-thick);
-  flex: none;
-}
+    position: relative;
+    display: inline-flex;
+    align-items: flex-end;
+    gap: var(--border-thick);
+    flex: none;
+  }
 
-.xs {
-  width: calc(var(--space-9) + var(--space-2-5));
-}
+  .xs {
+    width: calc(var(--space-9) + var(--space-2-5));
+  }
 
-.md {
-  --height: calc(var(--space-6) * 2);
+  .md {
+    --height: calc(var(--space-6) * 2);
 
-  display: flex;
-  gap: var(--space-1);
-}
+    display: flex;
+    gap: var(--space-1);
+  }
 
-.lg {
-  --height: calc(var(--space-6) * 3);
+  .lg {
+    --height: calc(var(--space-6) * 3);
 
-  display: flex;
-  gap: var(--space-1);
-}
+    display: flex;
+    gap: var(--space-1);
+  }
 
-.col {
-  --tone: var(--line-field);
+  .col {
+    --tone: var(--line-field);
 
-  display: grid;
-  flex: 1;
-  gap: var(--space-0-5);
-}
+    display: grid;
+    flex: 1;
+    gap: var(--space-0-5);
+  }
 
-.col[data-tone='top'] {
-  --tone: var(--ink-muted);
-}
+  .col[data-tone='top'] {
+    --tone: var(--ink-muted);
+  }
 
-.col[data-tone='first'] {
-  --tone: var(--best);
-}
+  .col[data-tone='first'] {
+    --tone: var(--best);
+  }
 
-/* La barre est posée en bas d'une colonne de hauteur fixe : le texte autour ne bouge jamais. */
-.bar {
-  align-self: end;
-  height: max(calc(var(--height) * var(--h)), var(--border-hairline));
-  margin-block-start: calc(var(--height) - max(calc(var(--height) * var(--h)), var(--border-hairline)));
-  border-radius: var(--border-hairline) var(--border-hairline) 0 0;
-  background: var(--tone);
-}
+  /* La barre est posée en bas d'une colonne de hauteur fixe : le texte autour ne bouge jamais. */
+  .bar {
+    align-self: end;
+    height: max(calc(var(--height) * var(--h)), var(--border-hairline));
+    margin-block-start: calc(var(--height) - max(calc(var(--height) * var(--h)), var(--border-hairline)));
+    border-radius: var(--border-hairline) var(--border-hairline) 0 0;
+    background: var(--tone);
+  }
 
-.md .bar,
-.lg .bar {
-  border-radius: var(--border-thick) var(--border-thick) 0 0;
-}
+  .md .bar,
+  .lg .bar {
+    border-radius: var(--border-thick) var(--border-thick) 0 0;
+  }
 
-.place {
-  color: var(--ink-subtle);
-  font: var(--type-small);
-  text-align: center;
-}
+  .place {
+    color: var(--ink-subtle);
+    font: var(--type-small);
+    text-align: center;
+  }
 
-.lg .place {
-  color: var(--ink);
-  font: var(--type-label);
-}
+  .lg .place {
+    color: var(--ink);
+    font: var(--type-label);
+  }
 
-.value {
-  margin-block-start: calc(-1 * var(--space-0-5));
-  color: var(--ink-subtle);
-  font: var(--type-small);
-  text-align: center;
-  white-space: nowrap;
-}
+  .value {
+    margin-block-start: calc(-1 * var(--space-0-5));
+    color: var(--ink-subtle);
+    font: var(--type-small);
+    text-align: center;
+    white-space: nowrap;
+  }
 
-/* Part que donnerait le hasard : au-dessus de la ligne, la place arrive plus souvent que la normale. */
-.chance {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: calc(var(--height) * (1 - var(--h)));
-  border-block-start: var(--border-hairline) dashed var(--ink-subtle);
-  pointer-events: none;
-}
+  /* Part que donnerait le hasard : au-dessus de la ligne, la place arrive plus souvent que la normale. */
+  .chance {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(var(--height) * (1 - var(--h)));
+    border-block-start: var(--border-hairline) dashed var(--ink-subtle);
+    pointer-events: none;
+  }
 
-.chance span {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  color: var(--ink-subtle);
-  font: var(--type-small);
-  text-align: end;
+  .chance span {
+    position: absolute;
+    inset-block-end: calc(var(--height) * var(--rise));
+    inset-inline-end: 0;
+    color: var(--ink-subtle);
+    font: var(--type-small);
+    text-align: end;
+  }
 }

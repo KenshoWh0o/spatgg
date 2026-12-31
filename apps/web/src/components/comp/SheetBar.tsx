@@ -6,6 +6,9 @@ import { Icon } from '@/components/icons/Icon';
 import { HERE } from '@/components/layout/here-slot';
 import { TierMark } from '@/components/stage/TierMark';
 import { Link } from '@/i18n/navigation';
+import { useGo } from '@/i18n/use-go';
+import { useSheetOf } from '@/lib/come-back';
+import { isFree, useKeys } from '@/lib/keys';
 import type { Tier } from '@/lib/perf';
 import { useWide } from '@/lib/screen';
 import type { Back } from './SheetHero';
@@ -15,13 +18,20 @@ const never = () => () => {};
 
 /**
  * La fiche dans l'en-tête du site : quand son nom a défilé, il y revient, avec son tier ; quand son action a défilé aussi
- * (tout élément `data-main-action` de la page), `action` la remplace. Jamais les deux à la fois.
+ * (tout élément `data-main-action` de la page), `action` la remplace. Jamais les deux à la fois. `of` : ce que sa ligne
+ * dit d'elle dans la liste où mène le retour ; on la retrouve éclairée en revenant, et Échap y ramène.
  */
-export function SheetBar({ tier, name, back, action }: { tier?: Tier; name: string; back: Back; action?: ReactNode }) {
+export function SheetBar({ of, tier, name, back, action }: { of?: string; tier?: Tier; name: string; back: Back; action?: ReactNode }) {
   const mark = useRef<HTMLElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const slot = useSyncExternalStore(never, () => document.getElementById(HERE), () => null);
   const wide = useWide();
+  const { go, marker } = useGo();
+  useSheetOf(of);
+  useKeys((event) => {
+    // Échap ferme d'abord l'infobulle ouverte.
+    if (of && event.key === 'Escape' && isFree(event) && !document.querySelector('[role="tooltip"]')) go(back.href, { scroll: !back.kept });
+  });
 
   useLayoutEffect(() => {
     const sheet = mark.current?.closest('[data-sheet]');
@@ -61,6 +71,7 @@ export function SheetBar({ tier, name, back, action }: { tier?: Tier; name: stri
   return (
     <>
       <i ref={mark} hidden />
+      {marker}
       {slot
         ? createPortal(
             <div ref={bar} className={styles.bar} hidden>

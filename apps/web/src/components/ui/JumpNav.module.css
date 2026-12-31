@@ -1,46 +1,48 @@
-.bar {
-  position: sticky;
-  z-index: 10;
-  top: var(--header-height);
-  margin-inline: calc(-1 * var(--gutter));
-  border-block-end: var(--border-hairline) solid var(--line-soft);
-  background: var(--surface-nav);
-  backdrop-filter: blur(var(--blur-nav));
-}
+@layer pieces {
+  .bar {
+    position: sticky;
+    z-index: 10;
+    top: var(--header-height);
+    margin-inline: calc(-1 * var(--gutter));
+    border-block-end: var(--border-hairline) solid var(--line-soft);
+    background: var(--surface-nav);
+    backdrop-filter: blur(var(--blur-nav));
+  }
 
-/* Le fondu de droite tombe sur la marge quand tous les liens tiennent : il ne se voit qu'en cas de besoin. */
-.links {
-  position: relative;
-  display: flex;
-  gap: var(--space-5);
-  overflow-x: auto;
-  padding-inline: var(--gutter) var(--space-8);
-  mask-image: linear-gradient(to left, transparent, var(--ink) var(--space-8));
-  scrollbar-width: none;
-}
-
-.links a {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  min-height: var(--touch-target);
-  border-block-end: var(--border-thick) solid transparent;
-  color: var(--ink-muted);
-  font: var(--type-label);
-  text-decoration: none;
-}
-
-.links a:hover {
-  color: var(--ink);
-}
-
-.links a[aria-current] {
-  border-color: var(--light-cyan);
-  color: var(--ink);
-}
-
-@media (prefers-reduced-motion: no-preference) {
+  /* Le fondu de droite tombe sur la marge quand tous les liens tiennent : il ne se voit qu'en cas de besoin. */
   .links {
-    scroll-behavior: smooth;
+    position: relative;
+    display: flex;
+    gap: var(--space-5);
+    overflow-x: auto;
+    padding-inline: var(--gutter) var(--space-8);
+    mask-image: linear-gradient(to left, transparent, var(--ink) var(--space-8));
+    scrollbar-width: none;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-height: var(--touch-target);
+    border-block-end: var(--border-thick) solid transparent;
+    color: var(--ink-muted);
+    font: var(--type-label);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--ink);
+  }
+
+  .links a[aria-current] {
+    border-color: var(--light-cyan);
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .links {
+      scroll-behavior: smooth;
+    }
   }
 }

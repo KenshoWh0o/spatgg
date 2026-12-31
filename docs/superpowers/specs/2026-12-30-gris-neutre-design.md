@@ -448,6 +448,11 @@ Parties                                                   Compos          Champi
 - Fiches champion, objet, trait : portrait de 48 px, nom, chiffres sur une ligne, puis deux colonnes de blocs. Champion
   : objets, étoiles et compos à gauche ; sort, statistiques, chances en boutique et patch à droite ; son visage en tête,
   comme sur une fiche compo.
+- Précisé à la construction : un palier de trait est un hexagone dans son métal, le nombre d'unités dedans. Les trois fiches
+  ont la même action pleine, « J'ai … : quelles compos ? », là où une fiche compo copie son code. Une fiche objet est
+  éclairée par son meilleur porteur, une fiche trait par ses trois champions les plus joués. Au téléphone, la réponse
+  (trios d'un champion, premier porteur d'un objet, premier palier d'un trait) se voit sans défiler ; le reste est replié
+  sous un titre qui le résume. Revenir d'une fiche rend sa place à la liste et éclaire la ligne quittée.
 
 ### Patch : la liste d'abord
 
@@ -589,3 +594,6 @@ beau ni qu'on s'y retrouve : cela, seuls l'utilisateur et de vrais joueurs peuve
 - L'ordre exact des blocs du bas des fiches.
 - Comment les visages sont préparés : une bande par champion pour l'ordinateur, une case pour le téléphone, cadrées sur
   le visage, et la couleur de sa lueur, faites à la construction du site.
+- Décidé à la construction : la feuille de style d'une page l'emporte sur celle d'une pièce commune, qui l'emporte sur les
+  réglages de base (couches `base` et `pieces`). Sans cela, c'est l'ordre des feuilles qui décide, et il change d'une
+  construction à l'autre.

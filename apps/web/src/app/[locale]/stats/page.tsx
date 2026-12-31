@@ -1,24 +1,27 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ChampionTable } from '@/components/stats/ChampionTable';
-import { StatsHead } from '@/components/stats/StatsHead';
+import { previousPatch, statsAbout, StatsNote, StatsOff } from '@/components/stats/StatsPage';
 import { statsVisible } from '@/lib/comps';
+import { THIN } from '@/lib/stat-rows';
 import { unitRows } from '@/lib/stat-tables';
-import styles from './page.module.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('statsPage');
   return { title: t('titles.champions'), description: t('descriptions.champions') };
 }
 
-/** Statistiques des champions : les meilleurs porteurs sur scène, puis tous les champions, comparés à coût égal. */
+/** Statistiques des champions, comparés à ceux du même coût. */
 export default async function Page() {
-  const locale = await getLocale();
+  if (!statsVisible) return <StatsOff current="champions" />;
   const t = await getTranslations('statsPage');
   return (
-    <div className={styles.page}>
-      <StatsHead current="champions" locale={locale} />
-      {statsVisible ? <ChampionTable rows={unitRows(locale)} /> : <p>{t('off')}</p>}
-    </div>
+    <>
+      <ChampionTable rows={unitRows(await getLocale())} about={await statsAbout()} previous={previousPatch} />
+      <StatsNote thin={THIN} moved>
+        <p>{t('vsCostText')}</p>
+        <p>{t('partsText')}</p>
+      </StatsNote>
+    </>
   );
 }

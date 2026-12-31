@@ -1,21 +1,21 @@
 'use client';
 
-import { Suspense, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
-import { openPalette, PAGE_SEARCH_EVENT } from '@/components/search/SearchButton';
+import { openPalette } from '@/components/search/SearchButton';
+import { SearchHead } from '@/components/search/SearchHead';
+import { usePageSearch } from '@/components/search/use-page-search';
 import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
-import { PageHead } from '@/components/ui/PageHead';
+import { Menu } from '@/components/ui/Menu';
 import { useCopy } from '@/components/ui/use-copy';
 import { leaveList } from '@/lib/come-back';
 import { FILTERS, leaveTrail, listComps, SORTS, type Sort } from '@/lib/comp-list';
 import type { CompRows, CompRowView } from '@/lib/comp-rows';
-import { useEarlyInput } from '@/lib/early-input';
 import { numbers } from '@/lib/format';
 import { countAll, rankWith, type Have } from '@/lib/have';
-import { isFree, useKeys } from '@/lib/keys';
 import type { MapLayout } from '@/lib/meta-map';
 import { togglePin, usePins } from '@/lib/pins';
 import { useRemembered } from '@/lib/remember';
@@ -48,26 +48,24 @@ export function MetaTool({
   parts,
 }: CompRows & { maps: { wide: MapLayout; phone: MapLayout }; games: number; patch: string; previous: string | null; parts: Parts }) {
   const t = useTranslations('metaPage');
+  const tu = useTranslations('ui');
   const copyCode = useCopy();
   const n = numbers(useLocale());
   const pins = usePins();
-  const [query, setQuery] = useState('');
-  /** Téléphone : le champ a pris la place du titre. */
-  const [searching, setSearching] = useState(false);
   const [filter, setFilter] = useRemembered('meta-style', FILTERS, 'all');
   const [sort, setSort] = useRemembered('meta-tri', SORTS, 'avg');
   const [flip, setFlip] = useState(false);
   const [view, setView] = useRemembered('meta-vue', VIEWS, 'table');
   const [copied, setCopied] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
-  useEarlyInput(input, query, setQuery);
+  const search = usePageSearch(input);
   const start = useRef<HTMLDivElement>(null);
   const hand = useHand(parts, start);
   const opener = useRef<HTMLButtonElement>(null);
   /** Vrai quand on a choisi de trier par un chiffre, des objets en main. */
   const [byFigure, setByFigure] = useState(false);
 
-  const typed = useDeferredValue(query);
+  const typed = useDeferredValue(search.query);
   const held = countAll(hand.have);
   const byHand = held > 0 && !byFigure;
   const { list, counts, beyond } = useMemo(
@@ -84,29 +82,6 @@ export function MetaTool({
     return { sorted: order.map((id) => byId.get(id)!), uses, rest, data };
   }, [data, have, list]);
   const shown = ranked && byHand ? ranked.sorted : list;
-
-  const search = () => {
-    // Le champ doit être à l'écran avant de recevoir le focus, dans le même appui : sinon l'iPhone n'ouvre pas le clavier.
-    flushSync(() => setSearching(true));
-    window.scrollTo({ top: 0 });
-    input.current?.focus({ preventScroll: true });
-  };
-  useKeys((event) => {
-    if (event.key !== '/' || !isFree(event)) return;
-    event.preventDefault();
-    search();
-  });
-  const onSearch = useEffectEvent(search);
-  useLayoutEffect(() => {
-    // La loupe de l'en-tête : au téléphone, elle cherche ici. Sur ordinateur, le champ est déjà là, elle ouvre la palette.
-    const listen = (event: Event) => {
-      if (isWide()) return;
-      event.preventDefault();
-      onSearch();
-    };
-    window.addEventListener(PAGE_SEARCH_EVENT, listen);
-    return () => window.removeEventListener(PAGE_SEARCH_EVENT, listen);
-  }, []);
 
   useEffect(() => {
     if (!copied) return;
@@ -138,28 +113,20 @@ export function MetaTool({
     (isWide() ? panel?.querySelector('input') : panel)?.focus({ preventScroll: true });
     hand.settle('open');
   };
-  const endSearch = () => {
-    setQuery('');
-    setSearching(false);
-    if (isWide()) input.current?.focus();
-    else input.current?.blur();
-  };
   const seeAll = () => {
-    setQuery('');
-    setSearching(false);
+    search.clear();
     setFilter('all');
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    // Échap dans le champ : il s'en occupe (SearchHead).
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     const field = event.target === input.current;
     const here = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-comp]') : null;
     if (event.key === 'Escape') {
-      if (!field && !hand.open) return;
+      if (!hand.open) return;
       event.preventDefault();
-      if (!field) showHand(false);
-      else if (query || searching) endSearch();
-      else input.current?.blur();
+      showHand(false);
     } else if ((field || here) && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
       const links = [...event.currentTarget.querySelectorAll<HTMLAnchorElement>('a[data-comp]')];
       const at = (here ? links.indexOf(here) : -1) + (event.key === 'ArrowDown' ? 1 : -1);
@@ -186,46 +153,20 @@ export function MetaTool({
   const graph = view === 'graph';
   const everything = filter === 'all' && !typed;
   return (
-    <section aria-label={t('listLabel')} onKeyDown={onKeyDown} onClickCapture={leave} data-searching={searching || undefined} data-hand={(hand.open && !graph) || undefined} className={styles.tool}>
+    <section aria-label={t('listLabel')} onKeyDown={onKeyDown} onClickCapture={leave} data-searching={search.open || undefined} data-hand={(hand.open && !graph) || undefined} className={styles.tool}>
       <Arrival />
       <Suspense fallback={null}>
         <HandAddress data={hand.data} onRead={hand.read} />
       </Suspense>
-      <PageHead
+      <SearchHead
         title={t('title')}
-        note={
-          <>
-            <span className={styles.wide}>{t('note', { patch, games: n.count(games) })}</span>
-            <span className={styles.phone}>{t('patch', { patch })}</span>
-          </>
-        }
-        className={styles.top}
-      >
-        <div className={styles.search}>
-          <label className={controls.field}>
-            <Icon name="search" small />
-            <span className="sr-only">{t('searchLabel')}</span>
-            <input
-              ref={input}
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t('searchPlaceholder')}
-              autoComplete="off"
-              spellCheck={false}
-              enterKeyHint="search"
-            />
-            {query ? null : (
-              <kbd className={controls.key} aria-hidden="true">
-                /
-              </kbd>
-            )}
-          </label>
-          <button type="button" className={styles.close} aria-label={t('searchClose')} data-empty={!query || undefined} onClick={endSearch}>
-            <Icon name="close" small />
-          </button>
-        </div>
-      </PageHead>
+        note={t('note', { patch, games: n.count(games) })}
+        short={t('patch', { patch })}
+        search={search}
+        input={input}
+        label={t('searchLabel')}
+        placeholder={t('searchPlaceholder')}
+      />
 
       <div className={styles.bar}>
         <div role="group" aria-label={t('styleLabel')} className={`${controls.segments} ${styles.filters}`}>
@@ -274,26 +215,17 @@ export function MetaTool({
           )}
         </p>
         {graph ? null : (
-          <span className={styles.sort}>
-            <span aria-hidden="true">{t(`sortNames.${byHand ? 'hand' : sort}`)}</span>
-            <Icon name="down" small />
-            <select
-              aria-label={t('sortBy')}
-              value={byHand ? 'hand' : sort}
-              onChange={(event) => {
-                const key = event.target.value as Sort | 'hand';
-                setByFigure(key !== 'hand');
-                setFlip(false);
-                if (key !== 'hand') setSort(key);
-              }}
-            >
-              {(held ? (['hand', ...SORTS] as const) : SORTS).map((key) => (
-                <option key={key} value={key}>
-                  {t(`sortNames.${key}`)}
-                </option>
-              ))}
-            </select>
-          </span>
+          <Menu
+            label={tu('sortBy')}
+            value={byHand ? 'hand' : sort}
+            options={(held ? (['hand', ...SORTS] as const) : SORTS).map((key) => ({ value: key, label: t(`sortNames.${key}`) }))}
+            onPick={(key) => {
+              setByFigure(key !== 'hand');
+              setFlip(false);
+              if (key !== 'hand') setSort(key);
+            }}
+            className={styles.sort}
+          />
         )}
         <button type="button" className={styles.view} aria-label={t(graph ? 'toList' : 'toGraph')} onClick={() => setView(graph ? 'table' : 'graph')}>
           <Icon name={graph ? 'list' : 'map'} />
@@ -310,7 +242,7 @@ export function MetaTool({
               {t('clear')}
             </button>
             {typed ? (
-              <button type="button" className={`${controls.button} ${controls.quiet}`} onClick={() => openPalette(query)}>
+              <button type="button" className={`${controls.button} ${controls.quiet}`} onClick={() => openPalette(search.query)}>
                 {t('searchSite')}
               </button>
             ) : null}

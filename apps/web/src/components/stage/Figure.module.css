@@ -1,62 +1,69 @@
-/*
- * Téléphone : un panneau, des cases égales séparées d'un filet. Ordinateur : les chiffres posés sur la ligne, sans cadre.
- */
-.figures {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  min-width: 0;
-  padding-block: var(--space-3);
-  border-radius: var(--radius-lg);
-  background: var(--surface-panel);
-}
-
-.figure {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  justify-content: flex-end;
-  min-width: 0;
-  padding-inline: var(--space-1);
-  text-align: center;
-}
-
-.figure + .figure {
-  border-inline-start: var(--border-hairline) solid var(--surface-hover);
-}
-
-.label {
-  color: var(--ink-subtle);
-  font: var(--type-small);
-}
-
-.value {
-  margin: 0;
-  font: var(--type-head);
-  letter-spacing: var(--type-head-tracking);
-  white-space: nowrap;
-}
-
-.note {
-  white-space: nowrap;
-}
-
-@media (min-width: 1000px) {
+@layer pieces {
+  /*
+   * Téléphone : un panneau, des cases égales séparées d'un filet. Ordinateur : les chiffres posés sur la ligne, sans cadre.
+   */
   .figures {
-    grid-auto-columns: auto;
-    justify-content: start;
-    gap: calc(var(--space-7) - var(--space-0-5));
-    padding: 0;
-    background: none;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    min-width: 0;
+    padding-block: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--surface-panel);
   }
 
   .figure {
-    align-items: flex-start;
-    padding: 0;
-    text-align: start;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    padding-inline: var(--space-1);
+    text-align: center;
   }
 
   .figure + .figure {
-    border: 0;
+    border-inline-start: var(--border-hairline) solid var(--surface-hover);
+  }
+
+  .label {
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  .value {
+    margin: 0;
+    font: var(--type-head);
+    letter-spacing: var(--type-head-tracking);
+    white-space: nowrap;
+  }
+
+  .value > span {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  .note {
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1000px) {
+    .figures {
+      grid-auto-columns: auto;
+      justify-content: start;
+      gap: calc(var(--space-7) - var(--space-0-5));
+      padding: 0;
+      background: none;
+    }
+
+    .figure {
+      align-items: flex-start;
+      padding: 0;
+      text-align: start;
+    }
+
+    .figure + .figure {
+      border: 0;
+    }
   }
 }

@@ -1,99 +1,101 @@
-/* Glissière de table de mixage : une fente, et un curseur à repère central qu'on attrape facilement. */
-.fader {
-  --cap: var(--space-6);
+@layer pieces {
+  /* Glissière de table de mixage : une fente, et un curseur à repère central qu'on attrape facilement. */
+  .fader {
+    --cap: var(--space-6);
 
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
 
-.head label {
-  font: var(--type-strong);
-}
+  .head label {
+    font: var(--type-strong);
+  }
 
-.head output {
-  color: var(--ink);
-  font: var(--type-figure-s);
-  white-space: nowrap;
-}
+  .head output {
+    color: var(--ink);
+    font: var(--type-figure-s);
+    white-space: nowrap;
+  }
 
-.hint {
-  color: var(--ink-subtle);
-  font: var(--type-small);
-}
+  .hint {
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
 
-.fader input {
-  width: 100%;
-  height: var(--touch-target);
-  margin: 0;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
+  .fader input {
+    width: 100%;
+    height: var(--touch-target);
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
 
-.fader input:disabled {
-  cursor: default;
-  opacity: 0.4;
-}
+  .fader input:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
 
-.fader input::-webkit-slider-runnable-track {
-  height: var(--meter-height);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(
-    to right,
-    var(--light-cyan) calc(var(--at) * (100% - var(--cap)) + var(--cap) / 2),
-    var(--surface-hover) 0
-  );
-}
+  .fader input::-webkit-slider-runnable-track {
+    height: var(--meter-height);
+    border-radius: var(--radius-pill);
+    background: linear-gradient(
+      to right,
+      var(--light-cyan) calc(var(--at) * (100% - var(--cap)) + var(--cap) / 2),
+      var(--surface-hover) 0
+    );
+  }
 
-.fader input::-moz-range-track {
-  height: var(--meter-height);
-  border-radius: var(--radius-pill);
-  background: var(--surface-hover);
-}
+  .fader input::-moz-range-track {
+    height: var(--meter-height);
+    border-radius: var(--radius-pill);
+    background: var(--surface-hover);
+  }
 
-.fader input::-moz-range-progress {
-  height: var(--meter-height);
-  border-radius: var(--radius-pill);
-  background: var(--light-cyan);
-}
+  .fader input::-moz-range-progress {
+    height: var(--meter-height);
+    border-radius: var(--radius-pill);
+    background: var(--light-cyan);
+  }
 
-.fader input::-webkit-slider-thumb {
-  width: var(--cap);
-  height: var(--space-7);
-  margin-block-start: calc((var(--meter-height) - var(--space-7)) / 2);
-  border: 0;
-  border-radius: var(--radius-xs);
-  appearance: none;
-  background: linear-gradient(to right, var(--ink) 44%, var(--surface-deep) 44% 56%, var(--ink) 56%);
-  box-shadow: var(--shadow-float);
-}
+  .fader input::-webkit-slider-thumb {
+    width: var(--cap);
+    height: var(--space-7);
+    margin-block-start: calc((var(--meter-height) - var(--space-7)) / 2);
+    border: 0;
+    border-radius: var(--radius-xs);
+    appearance: none;
+    background: linear-gradient(to right, var(--ink) 44%, var(--surface-deep) 44% 56%, var(--ink) 56%);
+    box-shadow: var(--shadow-float);
+  }
 
-.fader input::-moz-range-thumb {
-  width: var(--cap);
-  height: var(--space-7);
-  border: 0;
-  border-radius: var(--radius-xs);
-  background: linear-gradient(to right, var(--ink) 44%, var(--surface-deep) 44% 56%, var(--ink) 56%);
-  box-shadow: var(--shadow-float);
-}
+  .fader input::-moz-range-thumb {
+    width: var(--cap);
+    height: var(--space-7);
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: linear-gradient(to right, var(--ink) 44%, var(--surface-deep) 44% 56%, var(--ink) 56%);
+    box-shadow: var(--shadow-float);
+  }
 
-.fader input:focus-visible {
-  outline: 0;
-}
+  .fader input:focus-visible {
+    outline: 0;
+  }
 
-.fader input:focus-visible::-webkit-slider-thumb {
-  outline: var(--border-thick) solid var(--light-cyan);
-  outline-offset: var(--border-thick);
-}
+  .fader input:focus-visible::-webkit-slider-thumb {
+    outline: var(--border-thick) solid var(--light-cyan);
+    outline-offset: var(--border-thick);
+  }
 
-.fader input:focus-visible::-moz-range-thumb {
-  outline: var(--border-thick) solid var(--light-cyan);
-  outline-offset: var(--border-thick);
+  .fader input:focus-visible::-moz-range-thumb {
+    outline: var(--border-thick) solid var(--light-cyan);
+    outline-offset: var(--border-thick);
+  }
 }

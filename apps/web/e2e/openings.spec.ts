@@ -42,7 +42,7 @@ test('un lien mène à la page déjà filtrée, ou à la bonne partie', async ({
   await open(page, '/tools/openings');
   await page.getByRole('link', { name: "135 d'or" }).click();
   await page.waitForURL(/augments/);
-  await expect(page.getByRole('radio', { name: 'Or', exact: true })).toBeChecked();
+  await expect(page.getByRole('combobox', { name: "Rang de l'augment" })).toHaveValue('gold');
   await open(page, '/stats/champions/alune');
   await page.getByRole('link', { name: 'Tous les champions à débloquer' }).click();
   await page.waitForURL(/#debloquer/);

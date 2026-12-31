@@ -1,7 +1,6 @@
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--list-width) * 0.84)), 1fr));
-  gap: 0 var(--space-7);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .list li {
@@ -9,10 +8,10 @@
 
   display: grid;
   grid-template-columns: var(--trait-size-lg) minmax(0, 1fr);
-  gap: var(--space-4);
   align-items: start;
-  padding-block: var(--space-4);
-  border-block-start: var(--border-hairline) solid var(--line-soft);
+  gap: var(--space-3);
+  padding-block: var(--space-2-5) var(--space-3);
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
 .list li[data-tier='gold'] {
@@ -20,11 +19,16 @@
 }
 
 .list li[data-tier='prismatic'] {
-  --rank: var(--gradient-prism);
+  --rank: var(--trait-chromatic);
 }
 
 .list li[data-tier='next'] {
-  --rank: var(--line);
+  --rank: var(--line-field);
+}
+
+/* Dans la fiche d'un trait, le titre du bloc est déjà sous un trait. */
+.list:not([data-linked]) li:first-child {
+  border: 0;
 }
 
 /* L'icône de l'augment, peinte dans le métal de son rang comme dans le jeu. */
@@ -37,7 +41,6 @@
 
 /* Riot n'a pas encore publié l'image : un losange à la place. */
 .icon[data-empty] {
-  background: var(--rank);
   mask: none;
   clip-path: polygon(50% 18%, 82% 50%, 50% 82%, 18% 50%);
 }
@@ -46,31 +49,43 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 var(--space-3);
-  font: var(--type-strong);
+  gap: 0 var(--space-2-5);
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
+}
+
+.list small {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  letter-spacing: normal;
+}
+
+.list small[data-news='up'] {
+  color: var(--gain);
+}
+
+.list small[data-news='down'] {
+  color: var(--loss);
+}
+
+.list small[data-news='up']::before,
+.list small[data-news='down']::before {
+  display: inline-block;
+  width: var(--space-2);
+  height: calc(var(--space-1) + var(--border-hairline));
+  margin-inline-end: var(--space-1);
+  background: currentcolor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  vertical-align: var(--border-hairline);
+  content: '';
+}
+
+.list small[data-news='down']::before {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
 .list p {
   color: var(--ink-muted);
-  font: var(--type-body);
-}
-
-.rank {
-  color: var(--ink-subtle);
-  font: var(--type-small);
-}
-
-.news {
-  color: var(--light-cyan);
-  font: var(--type-small);
-}
-
-.news[data-news='up'] {
-  color: var(--gain);
-}
-
-.news[data-news='down'] {
-  color: var(--loss);
 }
 
 .traits {
@@ -82,13 +97,14 @@
 .traits a {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: var(--control-small);
-  color: var(--ink-muted);
+  gap: var(--space-1-5);
+  min-height: var(--space-6);
   font: var(--type-label);
-  text-decoration: none;
 }
 
-.traits a:hover {
-  color: var(--light-cyan);
+@media (min-width: 1000px) {
+  .list[data-linked] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-7);
+  }
 }

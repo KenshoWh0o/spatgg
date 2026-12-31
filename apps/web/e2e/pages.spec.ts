@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { devices } from '@playwright/test';
-import { expect, open, PAGES, test } from './kit';
+import { devices, type Page } from '@playwright/test';
+import { cascade } from './cascade';
+import { expect, onFakePlayers, open, PAGES, PLAYER, test } from './kit';
 import { crossedTexts } from './measure';
 
 /** Largeurs promises par le cahier des charges (360 à 1440 px), plus un grand écran. */
@@ -19,6 +20,10 @@ for (const path of PAGES) {
       expect(extra, `${width} px`).toBeLessThanOrEqual(0);
       expect(await crossedTexts(page), `textes l'un sur l'autre, ${width} px`).toEqual([]);
     }
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await cascade(page), `style qui dépend de l'ordre des feuilles, ${width} px`).toEqual({ layers: ['base', 'pieces'], fragile: [] });
+    }
     const broken = await page.locator('img').evaluateAll((list) => (list as HTMLImageElement[]).filter((i) => i.complete && !i.naturalWidth).map((i) => i.src));
     expect(broken).toEqual([]);
   });
@@ -29,6 +34,27 @@ for (const path of PAGES) {
     await expect(page.locator('h1')).toHaveCount(1);
     // Aucun mot français oublié dans les parties écrites par le site.
     await expect(page.locator('main')).not.toContainText(/\b(place moyenne|parties classées|Objets|Champions les plus|Voir plus|Fermer)\b/);
+  });
+}
+
+/** Ce qui ne se voit qu'après un geste : ce style-là non plus ne dépend pas de l'ordre des feuilles. */
+const button = (name: string | RegExp) => (page: Page) => page.getByRole('button', { name }).first().click();
+const OPENED: [what: string, path: string, act: (page: Page) => Promise<unknown>][] = [
+  ['le graphique', '/meta', button(/graphique/i)],
+  ['le panneau « Mes objets »', '/meta', button('Mes objets')],
+  ['la recherche', '/stats', (page) => page.keyboard.press('Control+k')],
+  ['une infobulle', '/stats/items', (page) => page.locator('main [data-tip^="item:"]').first().hover()],
+  ...(onFakePlayers ? [['une partie', PLAYER.path, button(/^Voir la partie/)] as (typeof OPENED)[number]] : []),
+];
+for (const [what, path, act] of OPENED) {
+  test(`${what} : un style qui ne dépend pas de l’ordre des feuilles`, async ({ page }) => {
+    await open(page, path);
+    await act(page);
+    await page.waitForTimeout(400);
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect((await cascade(page)).fragile, `${width} px`).toEqual([]);
+    }
   });
 }
 

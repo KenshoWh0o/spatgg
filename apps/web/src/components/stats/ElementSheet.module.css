@@ -1,0 +1,391 @@
+/*
+ * Les fiches champion, objet et trait. L'illustration déborde de la fiche sans la quitter (voir SheetHero), et les deux
+ * colonnes n'en font qu'une au téléphone.
+ */
+.sheet {
+  position: relative;
+  isolation: isolate;
+  container: fiche / inline-size;
+}
+
+.wide {
+  display: none;
+}
+
+/* Sous le nom : ce qui le définit dans le jeu, chaque trait et chaque composant menant à sa fiche. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+.facts :is(a, span:not(a *)) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-height: var(--space-6);
+}
+
+.facts a {
+  color: var(--ink);
+  font: var(--type-label);
+  text-decoration: none;
+}
+
+.facts a:hover {
+  color: var(--accent);
+}
+
+.picture {
+  width: var(--portrait-lg);
+  height: var(--portrait-lg);
+  border-radius: var(--radius-sm);
+}
+
+.hex > span {
+  --side: calc(var(--portrait-lg) * 0.8);
+}
+
+.figures {
+  margin-block-start: var(--space-4);
+}
+
+.have {
+  width: 100%;
+  margin-block-start: var(--space-3);
+  text-wrap: balance;
+}
+
+/* Ce que fait l'objet ou le trait, dans les mots du jeu. */
+.lead {
+  display: grid;
+  gap: var(--space-1);
+  max-width: var(--reading-max);
+  margin-block-start: var(--space-4);
+}
+
+.lead ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  font: var(--type-strong);
+}
+
+.text {
+  max-width: var(--reading-max);
+  color: var(--ink-muted);
+}
+
+.quiet {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.cols > div {
+  /* Les traits d'un tableau s'arrêtent où s'arrêtent ceux des autres blocs. */
+  --table-pad: calc(0 * var(--space-1));
+
+  min-width: 0;
+}
+
+.part {
+  margin-block-start: var(--space-6);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  margin-block-end: var(--space-2-5);
+}
+
+.head p {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+/* Les blocs repliés se suivent d'un trait à l'autre ; le premier s'écarte de ce qui le précède. */
+.part + :not(.part),
+.cols > :has(> .part:last-child) + div {
+  margin-block-start: var(--space-6);
+}
+
+.trio {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.spell {
+  display: grid;
+  grid-template-columns: var(--portrait-md) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2-5);
+  margin-block-end: var(--space-2);
+}
+
+.spell img {
+  width: var(--portrait-md);
+  height: var(--portrait-md);
+  border-radius: var(--radius-sm);
+}
+
+.spell h3 {
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
+}
+
+.sheetStats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-7);
+}
+
+.sheetStats div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-1-5);
+}
+
+.sheetStats div + div {
+  border-block-start: var(--border-hairline) solid var(--line);
+}
+
+.sheetStats dt {
+  color: var(--ink-muted);
+}
+
+.sheetStats dd {
+  margin: 0;
+  font: var(--type-num);
+  text-align: end;
+}
+
+/* Une colonne par niveau : la chance qu'une case de la boutique montre ce coût. */
+.odds {
+  --height: calc(12 * var(--space-1));
+
+  display: flex;
+  align-items: end;
+  gap: var(--space-1-5);
+  margin-block: var(--space-3) var(--space-2);
+}
+
+.odds li {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  white-space: nowrap;
+}
+
+.odds b {
+  color: var(--ink-muted);
+  font: var(--type-label);
+}
+
+.odds i {
+  width: 100%;
+  height: max(calc(var(--height) * var(--h)), var(--border-thick));
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  background: var(--place-low);
+}
+
+.odds [data-best] b {
+  color: var(--ink);
+}
+
+.odds [data-best] i {
+  background: var(--best);
+}
+
+.sheetStats dt::first-letter {
+  text-transform: uppercase;
+}
+
+.go {
+  margin-block-start: var(--space-3);
+}
+
+/* Ce que donne chaque composant, à qui va un emblème : une rangée d'images, l'effet de chacune dessous. */
+.group + .group {
+  margin-block-start: var(--space-4);
+}
+
+.group h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-small);
+  color: var(--ink);
+  font: var(--type-strong);
+  text-decoration: none;
+}
+
+.group h3 a:hover {
+  color: var(--accent);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--portrait-md));
+  gap: var(--space-2) var(--space-3);
+  margin-block-start: var(--space-1);
+}
+
+.lines {
+  margin-block-end: var(--space-2);
+}
+
+.options a {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.options a > :last-child:not(:first-child) {
+  font: var(--type-small);
+}
+
+/* Les paliers d'un trait : ce qu'il faut, ce que ça donne, et comment on finit. */
+.steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto calc(11 * var(--space-1));
+  align-items: center;
+  gap: var(--space-0-5) var(--space-3);
+  padding-block: var(--space-2-5);
+}
+
+.steps li + li {
+  border-block-start: var(--border-hairline) solid var(--line);
+}
+
+.steps strong {
+  display: block;
+  font: var(--type-strong);
+}
+
+.steps small {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.steps .place {
+  font: var(--type-head);
+  letter-spacing: var(--type-head-tracking);
+  text-align: end;
+}
+
+.steps [data-best] .place {
+  color: var(--best);
+}
+
+.steps .what {
+  grid-column: 2 / -1;
+  color: var(--ink-muted);
+}
+
+.steps .trap {
+  color: var(--loss);
+}
+
+.steps [data-thin] {
+  color: var(--ink-subtle);
+}
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(20 * var(--space-1)), 1fr));
+  gap: var(--space-4) var(--space-2);
+}
+
+.members a {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-0-5);
+  color: var(--ink-muted);
+  font: var(--type-small);
+  text-decoration: none;
+}
+
+.members a > :first-child {
+  margin-block-end: var(--space-1);
+}
+
+.members a:hover {
+  color: var(--accent);
+}
+
+.members strong {
+  color: var(--ink);
+  font: var(--type-num);
+}
+
+@media (min-width: 1000px) {
+  .wide {
+    display: contents;
+  }
+
+  .facts :is(a, span:not(a *)) {
+    margin-block: calc(-1 * var(--space-0-5));
+  }
+
+  .figures {
+    margin: 0;
+  }
+
+  .have {
+    justify-self: start;
+    width: auto;
+    margin: 0;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(14 * var(--space-1));
+    margin-block-start: var(--space-4);
+  }
+
+  .lead + .cols {
+    margin-block-start: var(--space-5);
+  }
+
+  .lead {
+    margin-block-start: 0;
+  }
+
+  /* Sur ordinateur, tout est ouvert : les blocs se suivent, chacun sous son trait. */
+  .part,
+  .part + :not(.part),
+  .cols > :has(> .part:last-child) + div {
+    margin-block-start: 0;
+  }
+
+  .part {
+    padding-block-end: var(--space-4);
+    border-block-start: var(--border-hairline) solid var(--line);
+  }
+
+  .head {
+    align-items: center;
+    margin: 0;
+    padding-block: var(--space-3) var(--space-2-5);
+  }
+
+  .sheetStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Les PV et le rôle s'écrivent en toutes lettres : une ligne chacun. */
+  .sheetStats [data-wide] {
+    grid-column: 1 / -1;
+  }
+}

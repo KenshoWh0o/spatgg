@@ -2,14 +2,14 @@
  * Lignes des tableaux de statistiques, construites côté serveur et réduites à ce que le tableau montre.
  * Chaque chiffre vient de packages/stats ; ici on ne fait que comparer et regrouper.
  */
-import type { TraitStats } from '@spatgg/stats';
+import type { Previous, TraitStats } from '@spatgg/stats';
 import { stats } from './comps';
 import { championById, game, itemById, otherNames, traitById, tr } from './game';
 import { searchKeys } from './search';
 import { itemHref, traitHref, unitHref } from './slugs';
-import type { ItemRow, Part, TraitRow, TraitStep, UnitRow } from './stat-rows';
+import type { ItemRow, Part, Result, TraitRow, TraitStep, UnitRow } from './stat-rows';
 import { isSure, trendOf } from './trend';
-import { artView, itemView, unitView } from './views';
+import { itemView, unitView } from './views';
 
 /** Les lignes d'une langue ne se calculent qu'une fois : chaque fiche d'élément reprend la sienne. */
 function perLocale<Row>(build: (locale: string) => Row[]): (locale: string) => Row[] {
@@ -23,10 +23,12 @@ function perLocale<Row>(build: (locale: string) => Row[]): (locale: string) => R
 
 const round = (value: number, digits = 3) => Math.round(value * 10 ** digits) / 10 ** digits;
 
-/* ---------- Champions ---------- */
+function movedOf(own: { n: number; avg: number; previous: Previous | null }): Result['moved'] {
+  const way = trendOf(own)?.way ?? 'steady';
+  return way === 'steady' ? null : { way, before: own.previous!.avg };
+}
 
-/** Plateaux où il porte trois objets, pour comparer un porteur aux autres (marge d'erreur : 0,26 place). */
-const CARRIED = 300;
+/* ---------- Champions ---------- */
 
 /** Place moyenne de tous les champions d'un coût, pondérée par leurs plateaux. */
 const costAverage = new Map<number, number>();
@@ -56,12 +58,11 @@ export const unitRows = perLocale((locale): UnitRow[] => {
       win: u.win,
       pick: u.pick,
       places: u.places,
-      trend: trendOf(u)?.way ?? null,
+      moved: movedOf(u),
       vsCost: round(vsCost),
       sure: isSure(vsCost, u.n),
       stars: [1, 2, 3].map((star) => part(u.byStar.find((s) => s.star === star))) as UnitRow['stars'],
       full: part(u.full),
-      art: u.full.n >= CARRIED ? artView(u.id) : null,
     };
   });
 });
@@ -89,7 +90,7 @@ export const itemRows = perLocale((locale): ItemRow[] => {
       win: i.win,
       perGame: i.pick * 8,
       places: i.places,
-      trend: trendOf(i)?.way ?? null,
+      moved: movedOf(i),
       delta: i.delta,
       sure: i.delta !== null && isSure(i.delta, i.n),
       holders: i.holders

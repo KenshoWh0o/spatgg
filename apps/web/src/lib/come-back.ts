@@ -23,9 +23,10 @@ export function leaveList() {
   list = { path: window.location.pathname, y: window.scrollY };
 }
 
-/** Pose sur une fiche ce qu'il faut pour la retrouver dans sa liste quand on la quitte. */
-export function useSheetOf(id: string) {
+/** Pose sur une fiche ce qu'il faut pour la retrouver dans sa liste quand on la quitte. Sans `id`, elle n'a pas de liste. */
+export function useSheetOf(id: string | undefined) {
   useLayoutEffect(() => {
+    if (!id) return;
     let keys = false;
     const key = () => void (keys = true);
     const pointer = () => void (keys = false);

@@ -1,0 +1,66 @@
+/* Pastille du coût, à la couleur de la bordure des portraits. */
+.cost {
+  --cost: var(--cost-1);
+
+  width: var(--star-size);
+  height: var(--star-size);
+  background: var(--cost);
+  transform: rotate(45deg);
+}
+
+.cost[data-cost='2'] {
+  --cost: var(--cost-2);
+}
+
+.cost[data-cost='3'] {
+  --cost: var(--cost-3);
+}
+
+.cost[data-cost='4'] {
+  --cost: var(--cost-4);
+}
+
+.cost[data-cost='5'] {
+  --cost: var(--cost-5);
+}
+
+.cost[data-cost='7'] {
+  --cost: var(--cost-7);
+}
+
+.slide {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+}
+
+@media (max-width: 999px) {
+  /* Sept choix courts : ils se partagent la ligne. */
+  .costs {
+    flex-wrap: nowrap;
+  }
+
+  .costs > label {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding: 0 var(--space-2);
+  }
+
+  /* Des mots plus longs que l'écran : la ligne glisse d'un bord à l'autre. */
+  .slide,
+  .slide fieldset {
+    flex-wrap: nowrap;
+  }
+
+  .slide {
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .slide > * {
+    flex: none;
+  }
+}

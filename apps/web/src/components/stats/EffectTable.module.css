@@ -1,0 +1,5 @@
+.holders {
+  display: inline-flex;
+  gap: var(--space-1);
+  vertical-align: middle;
+}

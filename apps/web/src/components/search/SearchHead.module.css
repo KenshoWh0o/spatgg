@@ -1,0 +1,91 @@
+.box {
+  position: relative;
+}
+
+.top {
+  min-height: var(--control-height);
+  margin-block-start: var(--space-1);
+}
+
+.wide,
+.close[data-empty] {
+  display: none;
+}
+
+/* Téléphone : la loupe de l'en-tête fait glisser le champ à la place du titre. */
+.search {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(var(--space-4));
+}
+
+.box[data-searching] .search {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 180ms,
+    transform 180ms;
+}
+
+.box[data-searching] :is(h1, .phone) {
+  visibility: hidden;
+}
+
+.search > label {
+  height: 100%;
+  padding-inline-end: var(--control-height);
+}
+
+.close {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+}
+
+.close:hover {
+  color: var(--ink);
+}
+
+.box[data-searching] .close[data-empty] {
+  display: grid;
+}
+
+@media (min-width: 1000px) {
+  .top {
+    margin-block-start: 0;
+  }
+
+  .phone {
+    display: none;
+  }
+
+  .wide {
+    display: inline;
+  }
+
+  .search {
+    position: relative;
+    inset: auto;
+    visibility: visible;
+    width: calc(75 * var(--space-1));
+    opacity: 1;
+    transform: none;
+  }
+
+  .box[data-searching] h1 {
+    visibility: visible;
+  }
+
+  .box[data-searching] .close[data-empty] {
+    display: none;
+  }
+}

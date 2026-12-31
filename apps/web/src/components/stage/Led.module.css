@@ -1,17 +1,19 @@
-.led {
-  background:
-    radial-gradient(circle at center, var(--ink) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline)))
-      0 0 / var(--led-pitch) var(--led-pitch),
-    var(--ink-muted);
-  background-clip: text;
-  color: transparent;
-  font: var(--type-figure-xl);
-  white-space: nowrap;
-}
-
-@media (forced-colors: active) {
+@layer pieces {
   .led {
-    background: none;
-    color: CanvasText;
+    background:
+      radial-gradient(circle at center, var(--ink) 0 var(--led-dot), transparent calc(var(--led-dot) + var(--border-hairline)))
+        0 0 / var(--led-pitch) var(--led-pitch),
+      var(--ink-muted);
+    background-clip: text;
+    color: transparent;
+    font: var(--type-figure-xl);
+    white-space: nowrap;
+  }
+
+  @media (forced-colors: active) {
+    .led {
+      background: none;
+      color: CanvasText;
+    }
   }
 }

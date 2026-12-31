@@ -1,33 +1,35 @@
-.tile {
-  --side: var(--tile-md);
+@layer pieces {
+  .tile {
+    --side: var(--tile-md);
 
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: var(--side);
-  height: var(--side);
-  border-radius: var(--radius-sm);
-  background: var(--place-low);
-  color: var(--ink);
-  font: var(--type-mark);
-}
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--side);
+    height: var(--side);
+    border-radius: var(--radius-sm);
+    background: var(--place-low);
+    color: var(--ink);
+    font: var(--type-mark);
+  }
 
-.sm {
-  --side: var(--tile-sm);
-}
+  .sm {
+    --side: var(--tile-sm);
+  }
 
-.lg {
-  --side: var(--tile-lg);
+  .lg {
+    --side: var(--tile-lg);
 
-  font: var(--type-mark-lg);
-}
+    font: var(--type-mark-lg);
+  }
 
-.tile[data-tone='first'] {
-  background: var(--best);
-  color: var(--on-accent);
-}
+  .tile[data-tone='first'] {
+    background: var(--best);
+    color: var(--on-accent);
+  }
 
-.tile[data-tone='top'] {
-  background: var(--tier-a);
-  color: var(--on-accent);
+  .tile[data-tone='top'] {
+    background: var(--tier-a);
+    color: var(--on-accent);
+  }
 }

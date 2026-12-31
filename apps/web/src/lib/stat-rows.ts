@@ -4,12 +4,19 @@
  */
 import type { Item } from '@spatgg/game-data';
 import type { ItemView, UnitView } from '@/components/stage/Portrait';
-import type { ArtView } from '@/components/stage/StageArt';
-import { isSure, type Trend } from './trend';
+import { isSure } from './trend';
 
 /** Moyenne d'un sous-ensemble, et sa part de l'ensemble. */
 export type Part = { n: number; avg: number; share: number };
-export type Result = { n: number; avg: number; top4: number; win: number; places: number[]; trend: Trend['way'] | null };
+export type Result = {
+  n: number;
+  avg: number;
+  top4: number;
+  win: number;
+  places: number[];
+  /** Sa place moyenne d'avant, quand le patch l'a déplacée au-delà de la marge d'erreur. « up » : il finit mieux. */
+  moved: { way: 'up' | 'down'; before: number } | null;
+};
 
 export type UnitRow = UnitView &
   Result & {
@@ -26,8 +33,6 @@ export type UnitRow = UnitView &
     stars: [Part | null, Part | null, Part | null];
     /** Avec trois objets : ce qu'il vaut comme porteur. */
     full: Part | null;
-    /** Son illustration, s'il a porté assez souvent pour monter sur le podium. */
-    art: ArtView | null;
   };
 
 export type ItemRow = ItemView &
@@ -90,16 +95,9 @@ export function isTrap(steps: TraitStep[], index: number): boolean {
   return gap > 0 && isSure(gap, Math.min(step.n, before.n) / 2);
 }
 
-/**
- * Les meilleurs porteurs, avec trois objets : cinq d'un même coût, ou le meilleur de chaque coût (`cost` à null), du
- * moins cher au plus cher. Comparer tous les coûts ensemble ne ferait que classer les prix.
- */
-export function bestCarriers(rows: UnitRow[], cost: number | null): UnitRow[] {
-  const carriers = sortRows(rows.filter((r) => r.art), (r) => r.full!.avg, 'up');
-  if (cost !== null) return carriers.filter((r) => r.cost === cost).slice(0, 5);
-  const costs = [...new Set(carriers.map((r) => r.cost))].sort((a, b) => a - b);
-  return costs.map((c) => carriers.find((r) => r.cost === c)!);
-}
+/** Moins de plateaux que ça : le chiffre reste, en gris. Pour un palier de trait, plus rare, on en demande moins. */
+export const THIN = 100;
+export const THIN_STEP = 60;
 
 export type Way = 'up' | 'down';
 

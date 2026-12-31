@@ -73,55 +73,10 @@
   margin-block-start: var(--space-7);
 }
 
-/* Le détail : des lignes, jamais des cartes. */
-.lines li {
-  display: grid;
-  grid-auto-columns: auto;
-  grid-auto-flow: column;
-  grid-template-columns: var(--portrait-md) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-2-5);
-  min-height: calc(11 * var(--space-1));
-  padding-block: var(--space-1-5);
-}
-
-/* Un objet est un peu plus petit qu'un portrait : il reste centré dans sa colonne. */
-.lines li > :first-child {
-  justify-self: center;
-}
-
-.lines li + li,
-.lines + .lines {
-  border-block-start: var(--border-hairline) solid var(--line);
-}
-
-.about a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--space-6);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.about a:hover {
-  color: var(--accent);
-}
-
-.lines small,
 .crowd small {
   display: block;
   color: var(--ink-subtle);
   font: var(--type-small);
-}
-
-.value {
-  text-align: end;
-  white-space: nowrap;
-}
-
-.value strong,
-.crowd strong {
-  font: var(--type-num);
 }
 
 .sub {

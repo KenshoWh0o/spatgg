@@ -3,6 +3,9 @@ import { numbers } from '@/lib/format';
 import { placeTone } from '@/lib/perf';
 import styles from './Equalizer.module.css';
 
+/** Une place sur huit. */
+const CHANCE = 0.125;
+
 /**
  * Huit barres, une par place de la 1re à la 8e. On voit d'un coup d'œil si une compo, une unité ou un joueur gagne
  * souvent, finit au milieu ou ferme la marche. Mêmes tons que les places : victoire, top 4, défaite.
@@ -25,6 +28,8 @@ export function Equalizer({
   const shares = places.map((count) => count / total);
   // Échelle commune à tout le site : 25 % remplit la hauteur, sauf si une place dépasse.
   const top = Math.max(0.25, ...shares);
+  // Le mot couvre les deux dernières barres : il se pose au-dessus de la plus haute quand elle dépasse la ligne.
+  const rise = Math.max(0, ...shares.slice(-2).map((share) => share - CHANCE));
   const label = t('placesLabel', {
     list: shares.map((share, i) => t('placeShare', { place: i + 1, share: n.percent(share) })).join(', '),
   });
@@ -36,7 +41,7 @@ export function Equalizer({
       aria-hidden={hidden || undefined}
     >
       {size === 'lg' ? (
-        <span className={styles.chance} style={{ ['--h' as string]: 0.125 / top }}>
+        <span className={styles.chance} style={{ ['--h' as string]: CHANCE / top, ['--rise' as string]: rise / top }}>
           <span>{t('chance')}</span>
         </span>
       ) : null}

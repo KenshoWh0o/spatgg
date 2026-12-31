@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { useTranslations } from 'next-intl';
+import { SortButton } from '@/components/ui/SortButton';
 import { SORTS, type Sort } from '@/lib/comp-list';
 import type { CompRows, CompRowView } from '@/lib/comp-rows';
 import type { HaveData, Ranked } from '@/lib/have';
@@ -51,19 +52,11 @@ export function CompTable({
           )}
           {keys.map((key) =>
             onSort ? (
-              <button
-                key={key}
-                type="button"
-                className={styles.sort}
-                aria-pressed={sort === key}
-                data-key={key}
-                data-flip={(sort === key && flip) || undefined}
-                data-tip={`text:${t(`hints.${key}`)}`}
-                onClick={() => onSort(key)}
-              >
-                <span className="sr-only">{t('sortBy')} </span>
-                {t(`sorts.${key}`)}
-              </button>
+              <span key={key} className={styles.sort} data-key={key}>
+                <SortButton on={sort === key} flip={flip} hint={t(`hints.${key}`)} onClick={() => onSort(key)}>
+                  {t(`sorts.${key}`)}
+                </SortButton>
+              </span>
             ) : (
               <span key={key} className={styles.sort} data-tip={`text:${t(`hints.${key}`)}`}>
                 {t(`sorts.${key}`)}

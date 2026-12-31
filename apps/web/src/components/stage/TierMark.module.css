@@ -1,45 +1,47 @@
-.mark {
-  --side: calc(var(--tile-sm) + var(--space-0-5));
-
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: var(--side);
-  height: calc(var(--side) * 1.1547);
-  background: var(--surface-raised);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  color: var(--ink-subtle);
-  font: var(--type-mark);
-}
-
-.lg {
-  --side: var(--tile-lg);
-
-  font: var(--type-mark-lg);
-}
-
-.mark[data-tier='S'] {
-  background: var(--best);
-  color: var(--on-accent);
-}
-
-.mark[data-tier='A'] {
-  background: var(--tier-a);
-  color: var(--on-accent);
-}
-
-.mark[data-tier='B'] {
-  background: var(--tier-b);
-  color: var(--ink);
-}
-
-.mark[data-tier='C'] {
-  background: var(--tier-c);
-  color: var(--ink);
-}
-
-@media (forced-colors: active) {
+@layer pieces {
   .mark {
-    clip-path: none;
+    --side: calc(var(--tile-sm) + var(--space-0-5));
+
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--side);
+    height: calc(var(--side) * 1.1547);
+    background: var(--surface-raised);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    color: var(--ink-subtle);
+    font: var(--type-mark);
+  }
+
+  .lg {
+    --side: var(--tile-lg);
+
+    font: var(--type-mark-lg);
+  }
+
+  .mark[data-tier='S'] {
+    background: var(--best);
+    color: var(--on-accent);
+  }
+
+  .mark[data-tier='A'] {
+    background: var(--tier-a);
+    color: var(--on-accent);
+  }
+
+  .mark[data-tier='B'] {
+    background: var(--tier-b);
+    color: var(--ink);
+  }
+
+  .mark[data-tier='C'] {
+    background: var(--tier-c);
+    color: var(--ink);
+  }
+
+  @media (forced-colors: active) {
+    .mark {
+      clip-path: none;
+    }
   }
 }

@@ -1,19 +1,21 @@
-.avg,
-.delta {
-  color: var(--ink);
-  font: var(--type-num);
-  white-space: nowrap;
-}
+@layer pieces {
+  .avg,
+  .delta {
+    color: var(--ink);
+    font: var(--type-num);
+    white-space: nowrap;
+  }
 
-.avg[data-thin],
-.delta {
-  color: var(--ink-subtle);
-}
+  .avg[data-thin],
+  .delta {
+    color: var(--ink-subtle);
+  }
 
-.delta[data-way='up'] {
-  color: var(--gain);
-}
+  .delta[data-way='up'] {
+    color: var(--gain);
+  }
 
-.delta[data-way='down'] {
-  color: var(--loss);
+  .delta[data-way='down'] {
+    color: var(--loss);
+  }
 }

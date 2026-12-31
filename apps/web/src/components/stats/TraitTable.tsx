@@ -1,129 +1,149 @@
 'use client';
 
-import { useDeferredValue, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useMemo, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Icon } from '@/components/icons/Icon';
-import { Avg } from '@/components/stage/Avg';
+import { Arrival } from '@/components/meta/Arrival';
+import { usePageSearch } from '@/components/search/use-page-search';
 import { ItemIcon } from '@/components/stage/ItemIcon';
 import { Portrait } from '@/components/stage/Portrait';
+import { StepMark } from '@/components/stage/StepMark';
 import { TraitMark } from '@/components/stage/TraitMark';
-import controls from '@/components/ui/controls.module.css';
+import { Menu } from '@/components/ui/Menu';
+import { SortButton } from '@/components/ui/SortButton';
 import { Link } from '@/i18n/navigation';
-import { useEarlyInput } from '@/lib/early-input';
+import { leaveList } from '@/lib/come-back';
 import { numbers } from '@/lib/format';
-import { useRemembered } from '@/lib/remember';
 import { hasWords, normalizeSearch, wordsOf } from '@/lib/search';
-import { bestStep, isTrap, sortRows, type TraitRow } from '@/lib/stat-rows';
-import shared from './StatTables.module.css';
+import { bestStep, isTrap, sortRows, THIN_STEP, type TraitRow } from '@/lib/stat-rows';
+import { StatsTop, type StatsAbout } from './StatsTop';
 import styles from './TraitTable.module.css';
+import { useSort } from './use-sort';
 
-const SORTS = ['best', 'pick', 'name'] as const;
-/** Moins de plateaux que ça : le chiffre reste, sans couleur. */
-const THIN = 60;
+const SORTS = [
+  { key: 'best', value: (row: TraitRow) => bestStep(row.steps)?.avg ?? null },
+  { key: 'pick', value: (row: TraitRow) => row.pick, first: 'down' },
+  { key: 'name', value: (row: TraitRow) => row.name },
+] as const;
 
 /** Un trait par ligne, et ce que vaut chacun de ses paliers : on voit où il prend, et où il ne faut pas s'arrêter. */
-export function TraitTable({ rows }: { rows: TraitRow[] }) {
+export function TraitTable({ rows, about }: { rows: TraitRow[]; about: StatsAbout }) {
   const t = useTranslations('statsPage');
+  const tu = useTranslations('ui');
   const n = numbers(useLocale());
-  const [sort, setSort] = useRemembered('stats-traits-tri', SORTS, 'best');
-  const [query, setQuery] = useState('');
+  const { sort, way, flip, onSort } = useSort('stats-traits', [...SORTS], 'best');
   const input = useRef<HTMLInputElement>(null);
-  useEarlyInput(input, query, setQuery);
-  const search = normalizeSearch(useDeferredValue(query));
+  const search = usePageSearch(input);
+  const query = normalizeSearch(useDeferredValue(search.query));
 
   const [several, single] = useMemo(() => {
-    const words = wordsOf(search);
+    const words = wordsOf(query);
     const found = rows.filter((row) => hasWords(row.keys, words));
-    const value = { best: (r: TraitRow) => bestStep(r.steps)?.avg ?? null, pick: (r: TraitRow) => r.pick, name: (r: TraitRow) => r.name }[sort];
-    const sorted = sortRows(found, value, sort === 'pick' ? 'down' : 'up');
-    return [sorted.filter((r) => !r.unique), sorted.filter((r) => r.unique)];
-  }, [rows, search, sort]);
+    const { value } = SORTS.find((x) => x.key === sort)!;
+    return [sortRows(found.filter((r) => !r.unique), value, way), sortRows(found.filter((r) => r.unique), (r) => r.name, 'up')];
+  }, [rows, query, sort, way]);
+  const title = (key: 'name' | 'pick' | 'best', text: string, legend?: string) => (
+    <span className={styles[key]}>
+      <SortButton on={sort === key} flip={flip} hint={key === 'name' ? undefined : t(`hints.${key}`)} onClick={() => onSort(key)}>
+        {key === 'name' ? <span className="sr-only">{t('sorts.name')}, </span> : null}
+        {text}
+      </SortButton>
+      {legend ? <span className={styles.legend}>{legend}</span> : null}
+    </span>
+  );
+  const count = t('traitCount', { count: several.length });
 
   return (
-    <div className={shared.page}>
-      <section className={shared.all} aria-labelledby="tableau-titre">
-        <div className={shared.bar}>
-          <fieldset className={controls.chips}>
-            <legend className="sr-only">{t('sortBy')}</legend>
-            {SORTS.map((key) => (
-              <label key={key} className={controls.chip}>
-                <input type="radio" name="sort" value={key} checked={sort === key} onChange={() => setSort(key)} />
-                {t(`traitSorts.${key}`)}
-              </label>
-            ))}
-          </fieldset>
-          <label className={`${controls.field} ${shared.search}`}>
-            <Icon name="search" small />
-            <span className="sr-only">{t('filterTraits')}</span>
-            <input
-              ref={input}
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t('traitsPlaceholder')}
-              autoComplete="off"
-              spellCheck={false}
-            />
-          </label>
-        </div>
-        <h2 id="tableau-titre">{t('traitsTitle')}</h2>
-        <p>{t('traitsText')}</p>
+    <section>
+      <StatsTop current="traits" about={about} search={search} input={input} />
+      <div
+        className={styles.list}
+        onClickCapture={(event) => {
+          if (event.target instanceof Element && event.target.closest('a')) leaveList();
+        }}
+      >
+        <Arrival link="data-element" />
         {several.length ? (
-          <ul className={styles.traits}>
-            {several.map((row) => {
-              const best = bestStep(row.steps);
-              return (
-                <li key={row.id}>
-                  <Link href={row.href} prefetch={false} className={styles.name}>
-                    <TraitMark trait={row} style={best?.style ?? 1} size="lg" named={false} />
-                    <span className={shared.label}>
+          <>
+            <div className={styles.head} data-columns="">
+              {title('name', count)}
+              {title('pick', t('columns.pick'))}
+              {title('best', t('sorts.best'), t('stepsLegend'))}
+              <span className={styles.units}>{t('columns.units')}</span>
+              <span className={styles.count}>{count}</span>
+              <Menu
+                label={tu('sortBy')}
+                value={sort}
+                options={SORTS.map(({ key }) => ({ value: key as string, label: t(`sorts.${key}`) }))}
+                onPick={onSort}
+                className={styles.menu}
+              />
+            </div>
+            <ul className={styles.rows}>
+              {several.map((row) => {
+                const best = bestStep(row.steps);
+                return (
+                  <li key={row.id} className={styles.row} data-row="">
+                    <Link href={row.href} prefetch={false} className={styles.link} data-element={`trait:${row.id}`}>
+                      <TraitMark trait={row} style={best?.style ?? 1} size="lg" named={false} />
                       <b>{row.name}</b>
                       <small>{t('activeIn', { share: n.percent(row.pick) })}</small>
+                    </Link>
+                    <span className={styles.pick} aria-hidden="true">
+                      {n.percent(row.pick)}
                     </span>
-                  </Link>
-                  <ol className={styles.steps}>
-                    {row.steps.map((step, i) => (
-                      <li key={step.min} data-best={step === best || undefined}>
-                        <TraitMark trait={row} style={step.style} count={step.min} named={false} tip={false} />
-                        {step.avg === null ? <span className={shared.none}>–</span> : <Avg value={step.avg} thin={step.n < THIN} />}
-                        <small>{n.percent(step.share)}</small>
-                        {isTrap(row.steps, i) ? <span className={styles.trap}>{t('trap')}</span> : null}
-                      </li>
-                    ))}
-                  </ol>
-                  <span className={styles.units}>
+                    <ol className={styles.steps}>
+                      {row.steps.map((step, i) => (
+                        <li key={step.min} data-step="" data-best={step === best || undefined}>
+                          <StepMark count={step.min} style={step.style} />
+                          <span className={styles.place} data-thin={step.n < THIN_STEP || undefined}>
+                            {step.avg === null ? '–' : n.place(step.avg)}
+                          </span>
+                          <small>
+                            {n.percent(step.share)}
+                            {isTrap(row.steps, i) ? <b>{t('trap')}</b> : null}
+                          </small>
+                          {step === best ? <span className="sr-only">{t('bestStep')}</span> : null}
+                        </li>
+                      ))}
+                    </ol>
+                    <span className={styles.units}>
+                      {row.units.map((unit) => (
+                        <Portrait key={unit.id} unit={unit} size="xs" />
+                      ))}
+                      {row.emblem ? <ItemIcon item={row.emblem} size="sm" /> : null}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        ) : null}
+        {several.length || single.length ? null : (
+          <p role="status" className={styles.none}>
+            {t('none')}
+          </p>
+        )}
+
+        {single.length ? (
+          <section className={styles.single} aria-labelledby="uniques-titre">
+            <h2 id="uniques-titre">{t('uniqueTitle')}</h2>
+            <p>{t('uniqueText')}</p>
+            <ul>
+              {single.map((row) => (
+                <li key={row.id}>
+                  <Link href={row.href} prefetch={false} data-element={`trait:${row.id}`}>
+                    <TraitMark trait={row} style={3} named={false} />
+                    <span>{row.name}</span>
                     {row.units.map((unit) => (
                       <Portrait key={unit.id} unit={unit} size="xs" />
                     ))}
-                    {row.emblem ? <ItemIcon item={row.emblem} size="sm" /> : null}
-                  </span>
+                  </Link>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
+          </section>
         ) : null}
-        {several.length || single.length ? null : <p role="status">{t('none')}</p>}
-      </section>
-
-      {single.length ? (
-        <section className={shared.all} aria-labelledby="uniques-titre">
-          <h2 id="uniques-titre">{t('uniqueTitle')}</h2>
-          <p>{t('uniqueText')}</p>
-          <ul className={styles.uniques}>
-            {single.map((row) => (
-              <li key={row.id}>
-                <Link href={row.href} prefetch={false}>
-                  <TraitMark trait={row} style={3} named={false} />
-                  <span>{row.name}</span>
-                  {row.units.map((unit) => (
-                    <Portrait key={unit.id} unit={unit} size="xs" />
-                  ))}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-    </div>
+      </div>
+    </section>
   );
 }

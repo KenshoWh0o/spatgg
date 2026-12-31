@@ -5,13 +5,13 @@ import { Link } from '@/i18n/navigation';
 import type { AugmentRow } from '@/lib/augments';
 import styles from './AugmentList.module.css';
 
-/** Des augments, un par bloc : leur image à la couleur de leur rang, leur nom, leur effet, et le trait qu'ils servent. */
+/** Des augments : leur image à la couleur de leur rang, leur nom, leur effet, et le trait qu'ils servent. */
 export function AugmentList({ rows, linked = true }: { rows: AugmentRow[]; linked?: boolean }) {
   const t = useTranslations('statsPage');
   return (
-    <ul className={styles.list}>
+    <ul className={styles.list} data-linked={linked || undefined}>
       {rows.map((row) => (
-        <li key={row.id} data-tier={row.tier ?? 'next'}>
+        <li key={row.id} data-tier={row.tier ?? 'next'} data-row="">
           <span
             className={styles.icon}
             data-empty={row.icon ? undefined : true}
@@ -20,13 +20,9 @@ export function AugmentList({ rows, linked = true }: { rows: AugmentRow[]; linke
           />
           <div>
             <h3>
-              {row.name}
-              {linked || !row.tier ? null : <span className={styles.rank}>{t(`tiers.${row.tier}`)}</span>}
-              {row.news ? (
-                <span className={styles.news} data-news={row.news}>
-                  {t(`news.${row.news}`)}
-                </span>
-              ) : null}
+              <span>{row.name}</span>
+              {linked || !row.tier ? null : <small>{t(`tiers.${row.tier}`)}</small>}
+              {row.news ? <small data-news={row.news}>{t(`news.${row.news}`)}</small> : null}
             </h3>
             <p>
               <Rich text={row.text} />

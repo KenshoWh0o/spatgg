@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Fragment, type ReactNode } from 'react';
+import { Fragment } from 'react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { BoardPart } from '@/components/comp/BoardPart';
@@ -18,6 +18,7 @@ import { Delta } from '@/components/stage/Avg';
 import { Equalizer } from '@/components/stage/Equalizer';
 import { Figure, Figures } from '@/components/stage/Figure';
 import { ItemIcon } from '@/components/stage/ItemIcon';
+import { Line, Lines } from '@/components/stage/Lines';
 import { Moved } from '@/components/stage/Moved';
 import { Portrait } from '@/components/stage/Portrait';
 import { TierMark } from '@/components/stage/TierMark';
@@ -97,7 +98,7 @@ export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]
   return (
     <article className={styles.sheet} data-sheet="">
       <Sheet boards={sheet.boards} main={sheet.mainBoard} missing={missingCodes(comp, locale)}>
-        <SheetBar tier={comp.tier} name={names.full} back={back} action={<SheetCopy />} />
+        <SheetBar of={comp.id} tier={comp.tier} name={names.full} back={back} action={<SheetCopy />} />
         <SheetHero
           arts={sheet.arts}
           back={back}
@@ -328,43 +329,5 @@ export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]
         <p className={styles.wide}>{t('read.keys')}</p>
       </Note>
     </article>
-  );
-}
-
-const Lines = ({ label, children }: { label?: string; children: ReactNode }) => (
-  <ul aria-label={label} className={styles.lines}>
-    {children}
-  </ul>
-);
-
-/** Une ligne de détail : une image, un nom et sa précision, un chiffre à droite. */
-function Line({
-  icon,
-  name,
-  detail,
-  mark,
-  value,
-  margin,
-}: {
-  icon: ReactNode;
-  name: ReactNode;
-  detail?: ReactNode;
-  mark?: ReactNode;
-  value: ReactNode;
-  margin?: string;
-}) {
-  return (
-    <li>
-      {icon}
-      <span className={styles.about}>
-        {name}
-        {detail ? <small>{detail}</small> : null}
-      </span>
-      {mark}
-      <span className={styles.value}>
-        <strong>{value}</strong>
-        {margin ? <small>{margin}</small> : null}
-      </span>
-    </li>
   );
 }

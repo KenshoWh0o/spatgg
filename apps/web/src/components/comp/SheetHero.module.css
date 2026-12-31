@@ -51,7 +51,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: var(--high);
+  min-height: var(--high);
   padding-block-start: var(--space-2);
 }
 
@@ -72,10 +72,14 @@
   white-space: nowrap;
 }
 
+/*
+ * Un nom de trois lignes descend au lieu de monter : plus haut, il serait sur la partie encore claire de l'illustration.
+ */
 .idn {
   display: flex;
   align-items: flex-end;
   gap: var(--space-2-5);
+  margin-block-start: max(0 * var(--space-1), calc(var(--high) - 31.5 * var(--space-1)));
 }
 
 .idn h1 {
@@ -202,6 +206,7 @@
     align-items: center;
     gap: var(--space-3);
     min-height: calc(12 * var(--space-1));
+    margin: 0;
   }
 
   .idn h1 {

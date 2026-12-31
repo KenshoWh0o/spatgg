@@ -1,3 +1,5 @@
+// En premier : cette feuille dit l'ordre des couches de style.
+import '@/styles/global.css';
 import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
@@ -15,7 +17,6 @@ import { routing } from '@/i18n/routing';
 import { armFirstLight } from '@/lib/first-light';
 import { INDEXABLE, siteUrl } from '@/lib/site';
 import { fontDisplay, fontSans } from '../fonts';
-import '@/styles/global.css';
 import styles from './layout.module.css';
 
 export function generateStaticParams() {

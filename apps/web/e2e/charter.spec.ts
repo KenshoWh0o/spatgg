@@ -9,8 +9,8 @@ import { bottoms, cutTexts, onScreen, textSizes, vivid } from './measure';
  */
 const { defaultBrowserType: _browser, ...phone } = devices['iPhone 13'];
 const SCREENS = [
-  { name: 'ordinateur', use: { viewport: { width: 1440, height: 900 } }, sizes: 4, first: 200, rows: 14, colour: 0.1, board: 220, end: 900, game: 300, line: 48 },
-  { name: 'téléphone', use: { ...phone, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, sizes: 6, first: 200, rows: 6, colour: 0.14, board: 370, end: 620, game: 400, line: 52 },
+  { name: 'ordinateur', use: { viewport: { width: 1440, height: 900 } }, sizes: 4, first: 200, rows: 14, colour: 0.1, board: 220, end: 900, game: 300, line: 48, stat: 220, height: 40 },
+  { name: 'téléphone', use: { ...phone, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, sizes: 6, first: 200, rows: 6, colour: 0.14, board: 370, end: 620, game: 400, line: 52, stat: 260, height: 52 },
 ];
 
 for (const screen of SCREENS) {
@@ -64,6 +64,48 @@ for (const screen of SCREENS) {
       await page.evaluate(() => document.querySelectorAll('details').forEach((el) => (el.open = true)));
       const sizes = await textSizes(page);
       expect(sizes.length, sizes.join(', ')).toBeLessThanOrEqual(screen.sizes);
+    });
+
+    for (const [name, path] of [['champions', '/stats'], ['objets', '/stats/items'], ['traits', '/stats/traits'], ['augments', '/stats/augments']] as const) {
+      test(`Stats, ${name} : la première ligne est haut dans l’écran, peu de tailles, peu de couleurs vives`, async ({ page }) => {
+        await open(page, path);
+        expect((await onScreen(page, '[data-row]')).top).toBeLessThanOrEqual(screen.stat);
+        expect(await vivid(page)).toBeLessThanOrEqual(0.08);
+        await page.evaluate(() => document.querySelectorAll('details').forEach((el) => (el.open = true)));
+        const sizes = await textSizes(page);
+        expect(sizes.length, sizes.join(', ')).toBeLessThanOrEqual(screen.sizes);
+        if (path !== '/stats' && path !== '/stats/items') return;
+        // Un tableau : une ligne par élément, toutes à la même hauteur, sauf un nom trop long au téléphone.
+        const heights = await page.locator('[data-row]').evaluateAll((rows) => rows.map((row) => Math.round(row.getBoundingClientRect().height)).sort((a, b) => a - b));
+        expect(heights[0]).toBe(screen.height);
+        expect(heights[Math.floor(heights.length * 0.9)], heights.join(', ')).toBe(screen.height);
+      });
+    }
+
+    // Les objets d'un champion, le premier porteur d'un objet, le premier palier d'un trait. Trois traits, un nom long, un
+    // champion à débloquer, un à 7 PO, les plus longs textes du jeu : là où la fiche a le plus à dire avant.
+    const ANSWERS = [
+      ...['jax', 'akali-true-damage', 'annie', 'janna', 'nunu-willump', 'smeech', 'swain', 'viego'].map((slug) => [`/stats/champions/${slug}`, '[data-part="trios"]']),
+      ...['spear-of-shojin', 'hand-of-justice', 'adaptive-helm', 'choreographer-emblem', 'thiefs-gloves'].map((slug) => [`/stats/items/${slug}`, '[data-part="porteurs"] [data-row]:first-child']),
+      ['/stats/items/b-f-sword', '[data-part="fabriquer"] [data-row]:first-child'],
+      ...['jazz', 'hyperpop', 'beach-pop', 'k-da'].map((slug) => [`/stats/traits/${slug}`, '[data-part="paliers"] li:first-child']),
+    ];
+    test('fiches champion, objet, trait : la réponse se voit sans défiler, peu de tailles, peu de couleurs vives', async ({ page }) => {
+      const wrong: string[] = [];
+      for (const [path, answer] of ANSWERS) {
+        await page.goto(path);
+        for (const [part, bottom] of Object.entries(await bottoms(page, [answer]))) if (bottom > (screen.end === 900 ? 900 : 770)) wrong.push(`${path} : ${part} finit à ${bottom}`);
+      }
+      expect(wrong).toEqual([]);
+      for (const path of ['/stats/champions/jax', '/stats/items/spear-of-shojin', '/stats/traits/jazz']) {
+        await open(page, path);
+        expect(await vivid(page, { art: false }), path).toBeLessThanOrEqual(0.08);
+        const folds = page.locator('main button[aria-expanded="false"]:visible');
+        while (await folds.count()) await folds.first().click();
+        await page.evaluate(() => document.querySelectorAll('details').forEach((el) => (el.open = true)));
+        const sizes = await textSizes(page);
+        expect(sizes.length, `${path} : ${sizes.join(', ')}`).toBeLessThanOrEqual(screen.sizes);
+      }
     });
 
     test('profil : la première partie est haut dans l’écran, et une partie tient sur une ligne', async ({ page }) => {

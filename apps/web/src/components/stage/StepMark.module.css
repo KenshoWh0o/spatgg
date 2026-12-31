@@ -1,0 +1,37 @@
+@layer pieces {
+  .step {
+    --metal: var(--trait-bronze);
+
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(var(--tile-sm) * 0.9);
+    height: var(--tile-sm);
+    background: var(--metal);
+    color: var(--on-accent);
+    font: var(--type-mark);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+
+  .step[data-style='0'] {
+    --metal: var(--place-low);
+
+    color: var(--ink);
+  }
+
+  .step[data-style='2'] {
+    --metal: var(--trait-silver);
+  }
+
+  .step[data-style='3'] {
+    --metal: var(--trait-unique);
+  }
+
+  .step[data-style='4'] {
+    --metal: var(--trait-gold);
+  }
+
+  .step:is([data-style='5'], [data-style='6']) {
+    --metal: var(--trait-chromatic);
+  }
+}

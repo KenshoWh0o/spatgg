@@ -1,0 +1,10 @@
+.list {
+  margin-block-start: var(--space-1);
+  /* Quand le tri change, le navigateur ne doit pas suivre une ligne qui a changé de rang. */
+  overflow-anchor: none;
+}
+
+.none {
+  padding-block: var(--space-6);
+  color: var(--ink-muted);
+}

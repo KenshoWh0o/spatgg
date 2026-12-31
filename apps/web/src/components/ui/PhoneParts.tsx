@@ -20,7 +20,7 @@ export function PhoneParts({ label, parts, className }: { label: string; parts: 
           </button>
         ))}
       </div>
-      <div className={className ? `${styles.parts} ${className}` : styles.parts}>
+      <div className={className}>
         {parts.map((part, i) => (
           <div key={i} className={styles.part} data-part={part.key} data-shown={part.key === shown || undefined}>
             {part.content}

@@ -1,11 +1,13 @@
-.icon {
-  flex: none;
-  width: var(--icon-ui);
-  height: var(--icon-ui);
-  stroke-width: var(--icon-stroke);
-}
+@layer pieces {
+  .icon {
+    flex: none;
+    width: var(--icon-ui);
+    height: var(--icon-ui);
+    stroke-width: var(--icon-stroke);
+  }
 
-.small {
-  width: var(--icon-small);
-  height: var(--icon-small);
+  .small {
+    width: var(--icon-small);
+    height: var(--icon-small);
+  }
 }

@@ -1,0 +1,64 @@
+@layer pieces {
+  .lines li {
+    position: relative;
+    display: grid;
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    grid-template-columns: var(--portrait-md) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2-5);
+    min-height: calc(11 * var(--space-1));
+    padding-block: var(--space-1-5);
+  }
+
+  /* Un objet est un peu plus petit qu'un portrait : il reste centré dans sa colonne. */
+  .lines li > :first-child {
+    justify-self: center;
+  }
+
+  .lines li + li,
+  .lines + .lines {
+    border-block-start: var(--border-hairline) solid var(--line);
+  }
+
+  .about a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-6);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .about a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .about a:hover {
+    color: var(--accent);
+  }
+
+  /* Ce qui s'explique au survol passe devant le lien de la ligne. */
+  .lines [data-tip] {
+    position: relative;
+    z-index: 1;
+  }
+
+  .lines small {
+    display: block;
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  /* Une place fait toujours la même largeur : ce qui est à sa gauche reste aligné d'une ligne à l'autre. */
+  .value {
+    min-width: calc(9 * var(--space-1));
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .value strong {
+    font: var(--type-num);
+  }
+}

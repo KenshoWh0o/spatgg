@@ -1,0 +1,28 @@
+/* La recette, à côté du nom : les deux composants, sans légende. */
+.recipe {
+  display: inline-flex;
+  align-self: center;
+  gap: var(--space-0-5);
+}
+
+.recipe img {
+  width: var(--item-sm);
+  height: var(--item-sm);
+  border-radius: var(--radius-xs);
+}
+
+.holders {
+  display: inline-flex;
+  gap: var(--space-3);
+  vertical-align: middle;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.holders > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  /* Trois porteurs, trois colonnes : le chiffre commence toujours au même endroit. */
+  min-width: calc(16 * var(--space-1));
+}

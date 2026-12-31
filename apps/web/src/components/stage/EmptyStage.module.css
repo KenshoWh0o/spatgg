@@ -1,31 +1,33 @@
-.empty {
-  --hero-high: calc(58 * var(--space-1));
+@layer pieces {
+  .empty {
+    --hero-high: calc(58 * var(--space-1));
 
-  position: relative;
-  isolation: isolate;
-  container: fiche / inline-size;
-}
+    position: relative;
+    isolation: isolate;
+    container: fiche / inline-size;
+  }
 
-/* La lumière est éteinte : il n'y a personne à montrer ici. */
-.empty [data-stage-art] img {
-  filter: brightness(0.5) saturate(0.7);
-}
+  /* La lumière est éteinte : il n'y a personne à montrer ici. */
+  .empty [data-stage-art] img {
+    filter: brightness(0.5) saturate(0.7);
+  }
 
-.text {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
-  gap: var(--space-4);
-  max-width: var(--reading-max);
-  margin-block-start: var(--space-3);
-}
-
-.text > p {
-  color: var(--ink-muted);
-}
-
-@media (min-width: 1000px) {
   .text {
-    margin-block-start: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--space-4);
+    max-width: var(--reading-max);
+    margin-block-start: var(--space-3);
+  }
+
+  .text > p {
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 1000px) {
+    .text {
+      margin-block-start: 0;
+    }
   }
 }

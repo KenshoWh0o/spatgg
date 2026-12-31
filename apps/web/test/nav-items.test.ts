@@ -21,9 +21,13 @@ describe('navigation', () => {
     }
   });
 
-  it('laisse la liste des compos reprendre sa place quand on y revient depuis une fiche, et seulement elle', () => {
+  it('laisse une liste reprendre sa place quand on y revient depuis une de ses fiches, et seulement elle', () => {
     expect(keepsPlace('/meta/jax-bodyguard', '/meta')).toBe(true);
+    expect(keepsPlace('/stats/champions/jax', '/stats')).toBe(true);
     expect(keepsPlace('/meta/jax-bodyguard', '/stats')).toBe(false);
+    expect(keepsPlace('/stats/items/shojin', '/stats')).toBe(false);
+    expect(keepsPlace('/stats/items', '/stats')).toBe(false);
+    expect(keepsPlace('/stats', '/toString')).toBe(false);
     expect(keepsPlace('/meta', '/meta')).toBe(false);
     expect(keepsPlace('/patch', '/meta')).toBe(false);
     expect(keepsPlace(null, '/meta')).toBe(false);

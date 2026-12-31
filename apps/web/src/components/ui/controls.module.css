@@ -1,258 +1,260 @@
-/*
- * Boutons, choix et champs. La lavande veut dire « ça se clique » ou « c'est choisi » ; un seul bouton plein par écran :
- * l'action pour laquelle on est là. Au téléphone les formes sont plus rondes et plus hautes, par les tokens.
- */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: var(--control-height);
-  padding: var(--space-1) var(--space-3-5);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  color: var(--ink);
-  font: var(--type-strong);
-  text-align: center;
-  text-decoration: none;
-  transition: background-color 120ms;
-}
-
-.button:hover {
-  background: var(--surface-hover);
-  color: var(--ink);
-}
-
-.button[aria-pressed='true'] {
-  color: var(--accent);
-}
-
-.primary {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.primary:hover {
-  background: var(--accent-hover);
-  color: var(--on-accent);
-}
-
-.quiet {
-  background: transparent;
-  color: var(--accent);
-}
-
-.quiet:hover {
-  background: var(--select);
-  color: var(--accent);
-}
-
-/* Bouton d'une seule icône : rond au téléphone, carré à coins doux sur ordinateur. */
-.square {
-  width: var(--control-small);
-  min-height: var(--control-small);
-  padding: 0;
-  border-radius: var(--radius-chip);
-}
-
-.button[aria-disabled='true'],
-.button:disabled {
-  background: var(--surface-panel);
-  color: var(--ink-subtle);
-  cursor: default;
-}
-
-/* Un rond sombre posé sur une illustration : l'icône se lit quel que soit le dessin derrière. */
-.knob {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--control-small);
-  height: var(--control-small);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--surface-knob);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.knob[aria-pressed='true'] {
-  color: var(--accent);
-}
-
-/* Un choix parmi quelques mots. Téléphone : un rail, le mot choisi dans sa case. Ordinateur : les mots, sans rail. */
-.segments {
-  display: flex;
-  max-width: 100%;
-  overflow-x: auto;
-  padding: calc(3 * var(--border-hairline));
-  border-radius: var(--radius-md);
-  background: var(--surface-panel);
-  scrollbar-width: none;
-}
-
-.segment {
-  display: inline-flex;
-  flex: 1 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1-5);
-  min-width: var(--control-small);
-  min-height: var(--control-small);
-  padding: 0 var(--space-2);
-  border: 0;
-  border-radius: var(--radius-in);
-  background: transparent;
-  color: var(--ink-muted);
-  font: var(--type-tab);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 120ms;
-}
-
-.segment:is([aria-selected='true'], [aria-pressed='true'], [aria-current='page']) {
-  background: var(--chosen);
-  color: var(--accent);
-}
-
-/* Filtres qui passent à la ligne : case ou bouton radio masqué, avec une étiquette visible. */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1-5);
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1-5);
-  min-height: var(--control-small);
-  padding: 0 var(--space-3-5);
-  border: 0;
-  border-radius: var(--radius-chip);
-  background: var(--surface-panel);
-  color: var(--ink-muted);
-  font: var(--type-tab);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 120ms;
-}
-
-.chip input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.chip:is(:has(input:checked), [aria-pressed='true'], [aria-current='page']) {
-  background: var(--chosen);
-  color: var(--accent);
-}
-
-.chip:has(input:focus-visible) {
-  outline: var(--border-thick) solid var(--accent);
-  outline-offset: var(--border-thick);
-}
-
-/* Champ de recherche avec son icône. Le texte tapé fait au moins 16 px au téléphone : la page ne s'agrandit pas. */
-.field {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--control-height);
-  padding-inline: var(--space-3-5);
-  border-radius: var(--radius-md);
-  background: var(--surface-panel);
-  color: var(--ink-subtle);
-}
-
-.field:focus-within {
-  box-shadow: inset 0 0 0 var(--border-thick) var(--accent);
-}
-
-.field input {
-  flex: 1;
-  min-width: 0;
-  align-self: stretch;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--ink);
-  font: var(--type-field);
-}
-
-.field input::placeholder {
-  color: var(--ink-subtle);
-  opacity: 1;
-}
-
-.field input::-webkit-search-cancel-button {
-  display: none;
-}
-
-/* Raccourci clavier : écrit seulement là où il y a un clavier. */
-.key {
-  display: none;
-  color: var(--ink-subtle);
-  font: var(--type-label);
-}
-
-@media (hover: hover) {
-  .segment:not([aria-selected='true'], [aria-pressed='true'], [aria-current='page']):hover,
-  .chip:not(:has(input:checked), [aria-pressed='true'], [aria-current='page']):hover {
+@layer pieces {
+  /*
+   * Boutons, choix et champs. La lavande veut dire « ça se clique » ou « c'est choisi » ; un seul bouton plein par écran :
+   * l'action pour laquelle on est là. Au téléphone les formes sont plus rondes et plus hautes, par les tokens.
+   */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--control-height);
+    padding: var(--space-1) var(--space-3-5);
+    border: 0;
+    border-radius: var(--radius-md);
     background: var(--surface-raised);
     color: var(--ink);
+    font: var(--type-strong);
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 120ms;
   }
-}
 
-@media (min-width: 1000px) {
-  .segments {
-    gap: var(--space-1);
-    overflow: visible;
+  .button:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  .button[aria-pressed='true'] {
+    color: var(--accent);
+  }
+
+  .primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .primary:hover {
+    background: var(--accent-hover);
+    color: var(--on-accent);
+  }
+
+  .quiet {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .quiet:hover {
+    background: var(--select);
+    color: var(--accent);
+  }
+
+  /* Bouton d'une seule icône : rond au téléphone, carré à coins doux sur ordinateur. */
+  .square {
+    width: var(--control-small);
+    min-height: var(--control-small);
     padding: 0;
-    background: none;
+    border-radius: var(--radius-chip);
+  }
+
+  .button[aria-disabled='true'],
+  .button:disabled {
+    background: var(--surface-panel);
+    color: var(--ink-subtle);
+    cursor: default;
+  }
+
+  /* Un rond sombre posé sur une illustration : l'icône se lit quel que soit le dessin derrière. */
+  .knob {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--control-small);
+    height: var(--control-small);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--surface-knob);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .knob[aria-pressed='true'] {
+    color: var(--accent);
+  }
+
+  /* Un choix parmi quelques mots. Téléphone : un rail, le mot choisi dans sa case. Ordinateur : les mots, sans rail. */
+  .segments {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: calc(3 * var(--border-hairline));
+    border-radius: var(--radius-md);
+    background: var(--surface-panel);
+    scrollbar-width: none;
   }
 
   .segment {
-    flex: none;
-    padding: 0 var(--space-2-5);
+    display: inline-flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1-5);
+    min-width: var(--control-small);
+    min-height: var(--control-small);
+    padding: 0 var(--space-2);
+    border: 0;
+    border-radius: var(--radius-in);
+    background: transparent;
+    color: var(--ink-muted);
+    font: var(--type-tab);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 120ms;
   }
 
+  .segment:is([aria-selected='true'], [aria-pressed='true'], [aria-current='page']) {
+    background: var(--chosen);
+    color: var(--accent);
+  }
+
+  /* Filtres qui passent à la ligne : case ou bouton radio masqué, avec une étiquette visible. */
   .chips {
-    gap: var(--space-1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1-5);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 
   .chip {
-    padding: 0 var(--space-2-5);
-    background: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    min-height: var(--control-small);
+    padding: 0 var(--space-3-5);
+    border: 0;
+    border-radius: var(--radius-chip);
+    background: var(--surface-panel);
+    color: var(--ink-muted);
+    font: var(--type-tab);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 120ms;
   }
 
-  .segment:is([aria-selected='true'], [aria-pressed='true'], [aria-current='page']),
+  .chip input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
   .chip:is(:has(input:checked), [aria-pressed='true'], [aria-current='page']) {
-    background: var(--select);
+    background: var(--chosen);
+    color: var(--accent);
   }
 
+  .chip:has(input:focus-visible) {
+    outline: var(--border-thick) solid var(--accent);
+    outline-offset: var(--border-thick);
+  }
+
+  /* Champ de recherche avec son icône. Le texte tapé fait au moins 16 px au téléphone : la page ne s'agrandit pas. */
   .field {
-    padding-inline: var(--space-3);
-    border: var(--border-hairline) solid var(--line-field);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-height);
+    padding-inline: var(--space-3-5);
+    border-radius: var(--radius-md);
+    background: var(--surface-panel);
+    color: var(--ink-subtle);
   }
 
   .field:focus-within {
-    border-color: var(--accent);
-    box-shadow: none;
+    box-shadow: inset 0 0 0 var(--border-thick) var(--accent);
   }
 
+  .field input {
+    flex: 1;
+    min-width: 0;
+    align-self: stretch;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font: var(--type-field);
+  }
+
+  .field input::placeholder {
+    color: var(--ink-subtle);
+    opacity: 1;
+  }
+
+  .field input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  /* Raccourci clavier : écrit seulement là où il y a un clavier. */
   .key {
-    display: inline;
+    display: none;
+    color: var(--ink-subtle);
+    font: var(--type-label);
+  }
+
+  @media (hover: hover) {
+    .segment:not([aria-selected='true'], [aria-pressed='true'], [aria-current='page']):hover,
+    .chip:not(:has(input:checked), [aria-pressed='true'], [aria-current='page']):hover {
+      background: var(--surface-raised);
+      color: var(--ink);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .segments {
+      gap: var(--space-1);
+      overflow: visible;
+      padding: 0;
+      background: none;
+    }
+
+    .segment {
+      flex: none;
+      padding: 0 var(--space-2-5);
+    }
+
+    .chips {
+      gap: var(--space-1);
+    }
+
+    .chip {
+      padding: 0 var(--space-2-5);
+      background: none;
+    }
+
+    .segment:is([aria-selected='true'], [aria-pressed='true'], [aria-current='page']),
+    .chip:is(:has(input:checked), [aria-pressed='true'], [aria-current='page']) {
+      background: var(--select);
+    }
+
+    .field {
+      padding-inline: var(--space-3);
+      border: var(--border-hairline) solid var(--line-field);
+    }
+
+    .field:focus-within {
+      border-color: var(--accent);
+      box-shadow: none;
+    }
+
+    .key {
+      display: inline;
+    }
   }
 }

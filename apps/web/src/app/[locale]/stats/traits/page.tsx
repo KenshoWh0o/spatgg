@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { statsAbout, StatsNote, StatsOff } from '@/components/stats/StatsPage';
 import { TraitTable } from '@/components/stats/TraitTable';
-import { StatsHead } from '@/components/stats/StatsHead';
 import { statsVisible } from '@/lib/comps';
+import { THIN_STEP } from '@/lib/stat-rows';
 import { traitRows } from '@/lib/stat-tables';
-import styles from '../page.module.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('statsPage');
@@ -13,12 +13,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Statistiques des traits : ce que vaut chaque palier. */
 export default async function Page() {
-  const locale = await getLocale();
+  if (!statsVisible) return <StatsOff current="traits" />;
   const t = await getTranslations('statsPage');
   return (
-    <div className={styles.page}>
-      <StatsHead current="traits" locale={locale} />
-      {statsVisible ? <TraitTable rows={traitRows(locale)} /> : <p>{t('off')}</p>}
-    </div>
+    <>
+      <TraitTable rows={traitRows(await getLocale())} about={await statsAbout()} />
+      <StatsNote thin={THIN_STEP}>
+        <p>{t('traitsText')}</p>
+      </StatsNote>
+    </>
   );
 }

@@ -1,118 +1,233 @@
-.wrap {
-  min-width: 0;
+.box {
+  position: relative;
+  container: chiffres / inline-size;
 }
 
-.phone {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding-block-end: var(--space-2);
-  color: var(--ink-subtle);
-  font: var(--type-label);
-}
-
-.phone select {
-  flex: 1;
-  min-height: var(--touch-target);
-  padding-inline: var(--space-3);
-  border: var(--border-hairline) solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface-panel);
-  color: var(--ink);
-  font: var(--type-body);
-}
-
+/* La ligne survolée dépasse un peu de chaque côté : le texte, lui, reste aligné sur la page. */
 .table {
-  width: 100%;
-  border-collapse: collapse;
+  --pad: var(--table-pad, var(--space-2));
+
+  width: calc(100% + 2 * var(--pad));
+  margin-inline: calc(-1 * var(--pad));
+  border-spacing: 0;
+}
+
+.table :is(th, td) {
+  padding: 0 0 0 var(--space-3-5);
+  font-weight: inherit;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.table :is(th, td):first-child {
+  padding-inline-start: var(--pad);
+  text-align: start;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: var(--pad);
 }
 
 .table thead th {
   position: sticky;
-  z-index: 2;
+  z-index: 5;
   top: var(--header-height);
-  height: var(--touch-target);
-  padding: 0 0 0 var(--space-3);
+  height: var(--control-small);
   background: var(--surface-base);
   color: var(--ink-subtle);
   font: var(--type-label);
-  text-align: end;
-  white-space: nowrap;
 }
 
-.table thead th:first-child {
-  padding-inline-start: 0;
-  text-align: start;
+.wide {
+  display: none;
 }
 
-.table thead button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: var(--touch-target);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.table thead button:hover,
-.table thead th[aria-sort] {
-  color: var(--ink);
-}
-
-/* Le sens du tri : un triangle vers le haut (petit d'abord) ou vers le bas. */
-.way {
-  width: var(--star-size);
-  height: var(--star-size);
-  background: transparent;
-}
-
-.table th[aria-sort] .way {
-  background: var(--light-cyan);
-  clip-path: polygon(50% 20%, 100% 90%, 0 90%);
-}
-
-.table th[aria-sort='descending'] .way {
-  clip-path: polygon(0 10%, 100% 10%, 50% 80%);
+/* Téléphone : le menu du tri déborde sur la colonne des noms, il ne l'élargit pas. */
+.menu {
+  position: absolute;
+  inset: 0 var(--pad) 0 auto;
 }
 
 .table tbody tr {
-  border-block-start: var(--border-hairline) solid var(--line-soft);
+  height: var(--row-height);
 }
 
-.table tbody tr:hover {
-  background: var(--surface-panel);
+.table tbody :is(th, td) {
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
+/* Le lien va d'un bord à l'autre de la ligne : la largeur du tableau, mesurée depuis la première cellule. */
 .table tbody th {
-  padding: 0;
-  font-weight: inherit;
-  text-align: start;
+  position: relative;
+  white-space: normal;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.link::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: calc(100cqw + 2 * var(--pad));
+  content: '';
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: var(--border-thick) solid var(--accent);
+  outline-offset: calc(-1 * var(--border-thick));
+}
+
+/* Ce qui s'explique au survol passe devant le lien de la ligne. */
+.table tbody [data-tip] {
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  display: grid;
+  min-width: 0;
+}
+
+.label b {
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
+}
+
+.label > :not(b) {
+  color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
 .table td {
-  padding: var(--space-1) 0 var(--space-1) var(--space-3);
   color: var(--ink-muted);
-  font: var(--type-figure-s);
-  text-align: end;
-  white-space: nowrap;
 }
 
 .table td[data-active] {
   color: var(--ink);
 }
 
-@media (max-width: 959px) {
+.mean[data-thin] {
+  color: var(--ink-subtle);
+}
+
+.under {
+  display: block;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+@media (max-width: 999px) {
   .table :is(td, thead th:not(:first-child)):not([data-shown]) {
+    display: none;
+  }
+
+  .table [data-shown] {
+    padding-inline-end: var(--pad);
+  }
+
+  .table tbody tr:active {
+    background: var(--surface-panel);
+  }
+
+  /* Un seul chiffre par ligne, celui du tri : il a la taille d'un titre. */
+  .table td,
+  .table td :is(span, b) {
+    font: var(--type-head);
+    letter-spacing: var(--type-head-tracking);
+  }
+
+  .mean small {
     display: none;
   }
 }
 
-@media (min-width: 960px) {
-  .phone {
+@media (hover: hover) {
+  .table tbody tr:hover {
+    background: var(--surface-panel);
+  }
+}
+
+@media (min-width: 1000px) {
+  .table {
+    --pad: var(--table-pad, var(--space-2-5));
+  }
+
+  .phone,
+  .menu,
+  .under {
     display: none;
+  }
+
+  .wide {
+    display: inline;
+  }
+
+  .table th[data-fit] {
+    width: 0;
+  }
+
+  .link > [data-cost] {
+    --side: var(--portrait-sm);
+  }
+
+  .label[data-line] {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2-5);
+  }
+
+  .table td[data-active] {
+    font: var(--type-num);
+  }
+
+  .mean {
+    display: inline-grid;
+    justify-items: end;
+  }
+
+  .mean small {
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  @container chiffres (min-width: 1180px) {
+    .label,
+    .mean {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-2-5);
+    }
+
+    .mean {
+      gap: var(--space-1-5);
+    }
+
+    .mean small {
+      min-width: calc(9 * var(--space-1));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* De retour d'une fiche, la ligne quittée s'éclaire un instant. */
+  .link[data-back]::after {
+    animation: come-back 1400ms ease-out;
+  }
+}
+
+@keyframes come-back {
+  0%,
+  40% {
+    background: var(--select);
   }
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { stats } from '@/lib/comps';
 import { traitById } from '@/lib/game';
-import { bestCarriers, bestStep, isTrap, sortRows, type TraitStep } from '@/lib/stat-rows';
+import { bestStep, isTrap, sortRows, type TraitStep } from '@/lib/stat-rows';
 import { itemRows, traitRows, traitSteps, unitRows } from '@/lib/stat-tables';
 
 const near = (a: number, b: number, gap = 0.006) => expect(Math.abs(a - b)).toBeLessThan(gap);
@@ -29,14 +29,10 @@ describe('tableau des champions', () => {
     near(one!.share + two!.share + three!.share, 1);
   });
 
-  it('met sur le podium les meilleurs porteurs d’un coût, ou le meilleur de chaque coût', () => {
-    const four = bestCarriers(rows, 4);
-    expect(four).toHaveLength(5);
-    expect(four.every((r) => r.cost === 4 && r.full!.n >= 300)).toBe(true);
-    expect(four.map((r) => r.full!.avg)).toEqual(four.map((r) => r.full!.avg).sort((a, b) => a - b));
-    const each = bestCarriers(rows, null).map((r) => r.cost);
-    expect(each).toEqual([...new Set(each)].sort((a, b) => a - b));
-    expect(each).toEqual(expect.arrayContaining([1, 2, 3, 4, 5]));
+  it('dit d’où vient la place quand le patch l’a déplacée, et se tait sinon', () => {
+    const moved = [...rows, ...itemRows('fr')].filter((r) => r.moved);
+    expect(moved.length).toBeGreaterThan(0);
+    for (const r of moved) expect(r.moved!.before > r.avg, r.id).toBe(r.moved!.way === 'up');
   });
 
   it('se trouve par son nom ou par ses traits, sans accent', () => {

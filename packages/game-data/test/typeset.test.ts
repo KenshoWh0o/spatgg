@@ -5,6 +5,8 @@ describe('typographie française', () => {
   it('garde un signe double avec le mot qui le précède', () => {
     expect(typeset('Compos touchées : Ahri ; et toi ?')).toBe('Compos touchées\u00a0: Ahri\u00a0; et toi\u00a0?');
     expect(typeset('le palier « Classique » (4)')).toBe('le palier «\u00a0Classique\u00a0» (4)');
+    // Deux signes à la suite : chacun est collé.
+    expect(typeset('avec « 3 objets » : la place')).toBe('avec «\u00a03 objets\u00a0»\u00a0: la place');
   });
 
   it('sépare le nombre du signe %, sans jamais les couper', () => {

@@ -1,24 +1,31 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { ChangeStory } from '@/components/patch/ChangeList';
+import { SheetBar } from '@/components/comp/SheetBar';
+import { SheetHero } from '@/components/comp/SheetHero';
 import { Avg, Delta } from '@/components/stage/Avg';
 import { Equalizer } from '@/components/stage/Equalizer';
+import { Figure, Figures } from '@/components/stage/Figure';
 import { ItemIcon } from '@/components/stage/ItemIcon';
+import { Line, Lines } from '@/components/stage/Lines';
 import { Portrait } from '@/components/stage/Portrait';
 import { Rich } from '@/components/stage/Rich';
+import { StepMark } from '@/components/stage/StepMark';
 import { TraitMark } from '@/components/stage/TraitMark';
 import { AugmentList } from '@/components/stats/AugmentList';
-import { Block, CompLinks, ElementHero } from '@/components/stats/Element';
-import styles from '@/components/stats/Element.module.css';
+import { CompLines, Part, PatchFold } from '@/components/stats/ElementSheet';
+import styles from '@/components/stats/ElementSheet.module.css';
+import { StatsNote } from '@/components/stats/StatsPage';
+import controls from '@/components/ui/controls.module.css';
+import { Fold } from '@/components/ui/Fold';
 import { Link } from '@/i18n/navigation';
 import { statsVisible } from '@/lib/comps';
 import { traitSheet } from '@/lib/element-sheets';
-import { haveLink } from '@/lib/have-data';
 import { numbers } from '@/lib/format';
 import { game, tr } from '@/lib/game';
+import { haveLink } from '@/lib/have-data';
 import { traitBySlug } from '@/lib/slugs';
-import { bestStep, isTrap } from '@/lib/stat-rows';
+import { bestStep, isTrap, THIN } from '@/lib/stat-rows';
 
 /** Une fiche par trait, construite au build ; une adresse inconnue donne une vraie page 404. */
 export function generateStaticParams() {
@@ -39,7 +46,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/stats/tr
   return { title: name, description: t('traitDescription', { name, patch: game.meta.patch }) };
 }
 
-/** Fiche d'un trait : ce que vaut chaque palier, puis ses champions, son emblème, ses compos et ses augments. */
+/** Fiche d'un trait : ce que vaut chaque palier, ses champions et son emblème à gauche ; ses compos et ses augments à droite. */
 export default async function Page({ params }: PageProps<'/[locale]/stats/traits/[slug]'>) {
   const trait = traitBySlug.get((await params).slug);
   if (!trait) notFound();
@@ -49,107 +56,113 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/traits
   const tu = await getTranslations('ui');
   const n = numbers(locale);
   const sheet = traitSheet(trait, locale);
-  const best = bestStep(sheet.steps);
-  const top = trait.tiers.at(-1)?.style ?? 0;
   const { emblem } = sheet;
+  const best = statsVisible ? bestStep(sheet.steps) : undefined;
+  const top = trait.tiers.at(-1)?.style ?? 0;
+  const have = emblem && statsVisible ? haveLink(emblem.item.id, locale) : null;
+  const back = { href: '/stats/traits', before: t('backBefore'), to: ts('pages.traits'), kept: true };
+  const label = (text: string, tip: string) => <span data-tip={`text:${tip}`}>{text}</span>;
+  const units = (count: number) => (trait.countsStars ? tu('stars', { count }) : t('stepUnits', { count }));
 
   return (
-    <article className={styles.page}>
-      <ElementHero
-        back={{ href: '/stats/traits', label: t('backTraits') }}
+    <article className={styles.sheet} data-sheet="">
+      <SheetBar of={`trait:${trait.id}`} name={sheet.trait.name} back={back} />
+      <SheetHero
         arts={sheet.arts}
-        picture={
-          <span className={styles.emblemMark}>
+        back={back}
+        mark={
+          <span className={styles.hex}>
             <TraitMark trait={sheet.trait} style={top} size="lg" tip={false} named={false} />
           </span>
         }
         title={sheet.trait.name}
-        sub={<span>{sheet.unique ? t('onlyOther') : statsVisible && sheet.pick ? ts('activeIn', { share: n.percent(sheet.pick) }) : null}</span>}
-      />
-
-      <div className={styles.lead}>
-        {sheet.text ? (
-          <p className={styles.text}>
-            <Rich text={sheet.text} />
-          </p>
+        sub={sheet.unique ? t('onlyOther') : sheet.units.length ? ts('unitCount', { count: sheet.units.length }) : null}
+      >
+        {statsVisible && sheet.pick ? (
+          <Figures className={styles.figures}>
+            {best?.avg == null ? null : <Figure value={n.place(best.avg)} label={label(t('placeAt', { step: units(best.min) }), ts('hints.best'))} />}
+            <Figure value={n.percent(sheet.pick)} label={label(t('seen'), t('activeText'))} />
+          </Figures>
         ) : null}
-        {sheet.note ? <p className={styles.quiet}>{sheet.note}</p> : null}
-      </div>
+        {have ? (
+          <Link href={have.href} className={`${controls.button} ${controls.primary} ${styles.have}`} prefetch={false}>
+            {t('have', { name: have.name })}
+          </Link>
+        ) : null}
+      </SheetHero>
 
-      {sheet.steps.length ? (
-        <Block id="paliers" title={t('steps')} text={statsVisible ? t('stepsText') : undefined}>
-          <ol className={styles.steps}>
-            {sheet.steps.map((step, i) => (
-              <li key={step.min} data-best={(statsVisible && step === best) || undefined}>
-                <div className={styles.stepHead}>
-                  <TraitMark trait={sheet.trait} style={step.style} size="lg" tip={false} named={false} />
-                  <p>
-                    <strong>{trait.countsStars ? tu('stars', { count: step.min }) : t('stepUnits', { count: step.min })}</strong>
-                    {statsVisible ? <small>{step.avg === null ? t('stepNever') : t('stepShare', { share: n.percent(step.share) })}</small> : null}
-                  </p>
-                </div>
-                {statsVisible && step.avg !== null ? (
-                  <div className={styles.stepPlaces}>
-                    <Avg value={step.avg} thin={step.n < 100} />
-                    <Equalizer places={step.places} />
-                  </div>
-                ) : null}
-                {statsVisible && isTrap(sheet.steps, i) ? <p className={styles.trap}>{t('trapText')}</p> : null}
-                {step.text ? (
-                  <p className={styles.stepText}>
-                    <Rich text={step.text} />
-                  </p>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-        </Block>
+      {sheet.text || sheet.note ? (
+        <div className={styles.lead}>
+          {sheet.text ? (
+            <p className={styles.text}>
+              <Rich text={sheet.text} />
+            </p>
+          ) : null}
+          {sheet.note ? <p className={styles.quiet}>{sheet.note}</p> : null}
+        </div>
       ) : null}
 
-      <div className={styles.columns}>
-        <div className={styles.column}>
-          <Block id="champions" title={t('members')} text={sheet.units.length ? undefined : t('noMembers')}>
-            <ul className={styles.members}>
-              {sheet.units.map(({ unit, row }) => (
-                <li key={unit.id}>
-                  <Link href={unit.href} prefetch={false}>
-                    <Portrait unit={unit} size="md" named={false} />
-                    <span>{unit.name}</span>
-                    {row && statsVisible ? <Avg value={row.avg} thin={row.n < 100} /> : null}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Block>
-          <Block id="patch" title={t('patchTitle', { patch: game.meta.patch })}>
-            {sheet.change ? <ChangeStory change={sheet.change} /> : <p className={styles.quiet}>{t('patchNone')}</p>}
-          </Block>
-          {sheet.augments.length ? (
-            <Block id="augments" title={t('augments')}>
-              <AugmentList rows={sheet.augments} linked={false} />
-            </Block>
+      <div className={styles.cols}>
+        <div>
+          {sheet.steps.length ? (
+            <Part id="paliers" title={t('steps')} hint={statsVisible ? t('placeHint') : undefined}>
+              <ol className={styles.steps} aria-labelledby="paliers">
+                {sheet.steps.map((step, i) => (
+                  <li key={step.min} data-best={step === best || undefined}>
+                    <StepMark count={step.min} style={step.style} />
+                    <div>
+                      <strong>{units(step.min)}</strong>
+                      {statsVisible ? <small>{step.avg === null ? t('stepNever') : t('stepShare', { share: n.percent(step.share) })}</small> : null}
+                    </div>
+                    {statsVisible && step.avg !== null ? (
+                      <>
+                        <Equalizer places={step.places} />
+                        <span className={styles.place} data-thin={step.n < THIN || undefined}>
+                          {n.place(step.avg)}
+                        </span>
+                      </>
+                    ) : null}
+                    {statsVisible && isTrap(sheet.steps, i) ? <p className={`${styles.what} ${styles.trap}`}>{t('trapText')}</p> : null}
+                    {step.text ? (
+                      <p className={styles.what}>
+                        <Rich text={step.text} />
+                      </p>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            </Part>
           ) : null}
-        </div>
-        <div className={styles.column}>
-          {emblem ? (
-            <Block id="embleme" title={t('emblem')}>
-              <ul className={styles.links}>
-                <li>
-                  <Link href={emblem.item.href} data-tip={`item:${emblem.item.id}`}>
-                    <ItemIcon item={emblem.item} size="lg" named={false} tip={false} />
-                    {emblem.item.name}
-                    {emblem.delta === null || !statsVisible ? null : <Delta value={emblem.delta} sure={emblem.sure} />}
-                  </Link>
-                </li>
-                {emblem.recipe.map((part, i) => (
-                  <li key={`${part.id}-${i}`}>
-                    <Link href={part.href} data-tip={`item:${part.id}`}>
-                      <ItemIcon item={part} size="md" named={false} tip={false} />
-                      <small>{part.name}</small>
+          <Part id="champions" title={t('members')}>
+            {sheet.units.length ? (
+              <ul className={styles.members}>
+                {sheet.units.map(({ unit, row }) => (
+                  <li key={unit.id}>
+                    <Link href={unit.href} prefetch={false}>
+                      <Portrait unit={unit} size="md" named={false} />
+                      <span>{unit.name}</span>
+                      {row && statsVisible ? <Avg value={row.avg} thin={row.n < THIN} /> : null}
                     </Link>
                   </li>
                 ))}
               </ul>
+            ) : (
+              <p className={styles.quiet}>{t('noMembers')}</p>
+            )}
+          </Part>
+          {emblem ? (
+            <Fold
+              title={t('emblem')}
+              summary={emblem.delta === null || !statsVisible ? emblem.item.name : `${emblem.item.name} ${n.signed(emblem.delta)}`}
+            >
+              <Lines className={styles.lines}>
+                <Line
+                  icon={<ItemIcon item={emblem.item} size="lg" named={false} />}
+                  name={<Link href={emblem.item.href}>{emblem.item.name}</Link>}
+                  detail={emblem.recipe.length ? emblem.recipe.map((part) => part.name).join(' + ') : t('noRecipe')}
+                  value={emblem.delta === null || !statsVisible ? undefined : <Delta value={emblem.delta} sure={emblem.sure} />}
+                />
+              </Lines>
               {emblem.holders.length && statsVisible ? (
                 <>
                   <p className={styles.quiet}>{t('emblemText')}</p>
@@ -158,24 +171,45 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/traits
                       <li key={holder.unit.id}>
                         <Link href={holder.unit.href} prefetch={false}>
                           <Portrait unit={holder.unit} size="md" />
-                          <span className={styles.effect}>
-                            <Delta value={holder.delta} sure={holder.sure} />
-                          </span>
+                          <Delta value={holder.delta} sure={holder.sure} />
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </>
               ) : null}
-            </Block>
-          ) : null}
-          {statsVisible && sheet.comps.length ? (
-            <Block id="compos" title={t('traitComps')} text={t('playedInText')}>
-              <CompLinks comps={sheet.comps} have={emblem ? haveLink(emblem.item.id, locale) : null} />
-            </Block>
+            </Fold>
           ) : null}
         </div>
+
+        <div>
+          {statsVisible && sheet.comps.length ? (
+            <Fold
+              title={t('traitComps')}
+              summary={sheet.comps
+                .slice(0, 2)
+                .map((comp) => comp.names.full)
+                .join(', ')}
+            >
+              <CompLines comps={sheet.comps} />
+            </Fold>
+          ) : null}
+          {sheet.augments.length ? (
+            <Fold title={t('augments')} summary={t('augmentCount', { count: sheet.augments.length })}>
+              <AugmentList rows={sheet.augments} linked={false} />
+            </Fold>
+          ) : null}
+          <PatchFold change={sheet.change} patch={game.meta.patch} />
+        </div>
       </div>
+
+      {statsVisible && sheet.pick ? (
+        <StatsNote thin={THIN}>
+          <p>{t('stepsText')}</p>
+          <p>{t('playedInText')}</p>
+          {emblem ? <p>{ts('effectText')}</p> : null}
+        </StatsNote>
+      ) : null}
     </article>
   );
 }

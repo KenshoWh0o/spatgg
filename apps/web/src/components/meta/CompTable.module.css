@@ -94,17 +94,7 @@
 
   .sort {
     justify-self: end;
-    min-height: var(--space-6);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
     white-space: nowrap;
-  }
-
-  button.sort:hover {
-    color: var(--ink);
   }
 
   /* Serré, son titre partage la case de « Compo » : c'est là que la colonne s'écrit. */
@@ -117,25 +107,5 @@
       grid-area: 1 / 4 / 2 / 5;
       justify-self: start;
     }
-  }
-
-  .sort[aria-pressed='true'] {
-    color: var(--accent);
-  }
-
-  /* Le sens du tri : le meilleur en haut, ou en bas après un second clic. */
-  .sort[aria-pressed='true']::before {
-    display: inline-block;
-    width: calc(2 * var(--space-1));
-    height: var(--space-1);
-    margin-inline-end: var(--space-1);
-    background: currentcolor;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    vertical-align: var(--border-thick);
-    content: '';
-  }
-
-  .sort[data-flip]::before {
-    transform: rotate(180deg);
   }
 }

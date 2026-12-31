@@ -1,20 +1,22 @@
-.stars {
-  display: inline-flex;
-  filter: drop-shadow(0 0 var(--border-hairline) var(--surface-base)) drop-shadow(0 var(--border-hairline) 0 var(--surface-base));
-  pointer-events: none;
-}
+@layer pieces {
+  .stars {
+    display: inline-flex;
+    filter: drop-shadow(0 0 var(--border-hairline) var(--surface-base)) drop-shadow(0 var(--border-hairline) 0 var(--surface-base));
+    pointer-events: none;
+  }
 
-/* Une seule boîte, découpée en autant d'étoiles qu'il en faut. */
-.stars i {
-  width: calc(var(--n) * var(--star-size));
-  aspect-ratio: var(--n);
-  background: var(--star);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .3l1.45 3 3.25.4-2.4 2.25.65 3.25L5 7.6 2.05 9.2l.65-3.25L.3 3.7l3.25-.4z'/%3E%3C/svg%3E")
-    0 / calc(100% / var(--n)) 100% repeat-x;
-}
-
-@media (forced-colors: active) {
+  /* Une seule boîte, découpée en autant d'étoiles qu'il en faut. */
   .stars i {
-    forced-color-adjust: none;
+    width: calc(var(--n) * var(--star-size));
+    aspect-ratio: var(--n);
+    background: var(--star);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .3l1.45 3 3.25.4-2.4 2.25.65 3.25L5 7.6 2.05 9.2l.65-3.25L.3 3.7l3.25-.4z'/%3E%3C/svg%3E")
+      0 / calc(100% / var(--n)) 100% repeat-x;
+  }
+
+  @media (forced-colors: active) {
+    .stars i {
+      forced-color-adjust: none;
+    }
   }
 }

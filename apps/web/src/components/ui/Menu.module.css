@@ -1,0 +1,39 @@
+@layer pieces {
+  .menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--control-small);
+    color: var(--ink-muted);
+    font: var(--type-tab);
+    white-space: nowrap;
+  }
+
+  /* Un texte de 17 px au téléphone, pour que l'iPhone n'agrandisse pas la page. */
+  .menu select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font: var(--type-field);
+  }
+
+  .menu option {
+    background: var(--surface-float);
+    color: var(--ink);
+  }
+
+  .menu:focus-within {
+    border-radius: var(--radius-xs);
+    outline: var(--border-thick) solid var(--accent);
+    outline-offset: var(--border-thick);
+  }
+
+  @media (hover: hover) {
+    .menu:hover {
+      color: var(--ink);
+    }
+  }
+}

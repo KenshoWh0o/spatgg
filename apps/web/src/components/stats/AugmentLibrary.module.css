@@ -1,28 +1,33 @@
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-6);
-}
-
-.search {
-  flex: 1 1 calc(var(--list-width) * 0.6);
-  max-width: calc(var(--list-width) * 0.9);
-}
-
-.filters fieldset[disabled] {
-  opacity: 0.55;
-}
-
-.group {
+.groups {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-block-start: var(--space-1);
+  overflow-anchor: none;
+}
+
+/* Le rang reste sous l'en-tête tant qu'on est dans son groupe. */
+.title {
+  position: sticky;
+  z-index: 5;
+  top: var(--header-height);
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
+  height: calc(var(--space-8) - var(--space-1));
+  background: var(--surface-base);
 }
 
-.group h2 {
-  font: var(--type-title-m);
-}
-
-.group h2 span {
+.title span {
   color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.more {
+  margin-block-start: var(--space-2);
+}
+
+.none {
+  padding-block: var(--space-6);
+  color: var(--ink-muted);
 }

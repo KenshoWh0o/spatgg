@@ -1,0 +1,36 @@
+@layer pieces {
+  .sort {
+    min-width: var(--space-6);
+    min-height: var(--space-6);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    white-space: nowrap;
+  }
+
+  .sort:hover {
+    color: var(--ink);
+  }
+
+  .sort[data-on] {
+    color: var(--accent);
+  }
+
+  .sort[data-on]::before {
+    display: inline-block;
+    width: calc(2 * var(--space-1));
+    height: var(--space-1);
+    margin-inline-end: var(--space-1);
+    background: currentcolor;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    vertical-align: var(--border-thick);
+    content: '';
+  }
+
+  .sort[data-flip]::before {
+    transform: rotate(180deg);
+  }
+}

@@ -1,4 +1,5 @@
-.head {
+/* « div » : plus fort que l'en-tête commun des parties (Sheet.module.css), quel que soit l'ordre des feuilles. */
+div.head {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--space-3);
@@ -9,7 +10,7 @@
 }
 
 /* Le sens des deux chiffres : une ligne à lui au téléphone, à côté du titre quand la place le permet. */
-.head .sense {
+div.head .sense {
   flex-basis: 100%;
   order: 3;
   margin-block-start: var(--space-1);
@@ -160,7 +161,7 @@
 }
 
 @media (min-width: 1000px) {
-  .head {
+  div.head {
     flex-wrap: nowrap;
   }
 
@@ -173,7 +174,7 @@
     background: linear-gradient(var(--select) 0 0), var(--surface-base);
   }
 
-  .head .sense {
+  div.head .sense {
     display: none;
   }
 
@@ -244,7 +245,7 @@
 
 /* La place suffit : trois trios de front, le plus joué d'abord, chaque colonne nommée une seule fois. */
 @container fiche (min-width: 1176px) {
-  .head .sense {
+  div.head .sense {
     display: block;
     flex-basis: auto;
     order: 0;

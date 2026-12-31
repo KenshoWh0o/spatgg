@@ -6,7 +6,7 @@ const NBSP = '\u00a0';
 
 export const typeset = (text: string): string =>
   text
-    .replace(/(\S) ([;?!»]|:(?!:))/g, `$1${NBSP}$2`)
+    .replace(/(?<=\S) ([;?!»]|:(?!:))/g, `${NBSP}$1`)
     .replace(/« /g, `«${NBSP}`)
     .replace(/(\d(?:<[^>]+>)*)\s?%/g, `$1${NBSP}%`)
     .replace(/([\d}]) (%|(?:PO|PV|XP|AP|AD)(?![A-Za-zÀ-ÿ]))/g, `$1${NBSP}$2`);

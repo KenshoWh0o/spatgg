@@ -1,74 +1,76 @@
-.fold {
-  border-block-start: var(--border-hairline) solid var(--line);
-}
-
-.title {
-  display: none;
-}
-
-.toggle button {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: center;
-  align-items: center;
-  column-gap: var(--space-3);
-  width: 100%;
-  min-height: calc(var(--row-height) + var(--space-3-5));
-  padding: var(--space-2) 0;
-  border: 0;
-  background: none;
-  text-align: start;
-}
-
-.name {
-  font: var(--type-name);
-  letter-spacing: var(--type-name-tracking);
-}
-
-.summary {
-  grid-column: 1;
-  color: var(--ink-subtle);
-  font: var(--type-small);
-}
-
-.arrow {
-  grid-area: 1 / 2 / 3 / 3;
-  color: var(--ink-subtle);
-  transition: transform 160ms;
-}
-
-.fold[data-open] .arrow {
-  transform: rotate(180deg);
-}
-
-.body {
-  display: none;
-  padding-block: var(--space-0-5) var(--space-4);
-}
-
-.fold[data-open] .body {
-  display: block;
-}
-
-/* Sans JavaScript, rien ne peut s'ouvrir : tout est déjà là. */
-@media (scripting: none) {
-  .body {
-    display: block;
+@layer pieces {
+  .fold {
+    border-block-start: var(--border-hairline) solid var(--line);
   }
-}
 
-@media (min-width: 1000px) {
   .title {
-    display: block;
-    padding-block: var(--space-3) var(--space-2-5);
-  }
-
-  .toggle {
     display: none;
   }
 
+  .toggle button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    column-gap: var(--space-3);
+    width: 100%;
+    min-height: calc(var(--row-height) + var(--space-3-5));
+    padding: var(--space-2) 0;
+    border: 0;
+    background: none;
+    text-align: start;
+  }
+
+  .name {
+    font: var(--type-name);
+    letter-spacing: var(--type-name-tracking);
+  }
+
+  .summary {
+    grid-column: 1;
+    color: var(--ink-subtle);
+    font: var(--type-small);
+  }
+
+  .arrow {
+    grid-area: 1 / 2 / 3 / 3;
+    color: var(--ink-subtle);
+    transition: transform 160ms;
+  }
+
+  .fold[data-open] .arrow {
+    transform: rotate(180deg);
+  }
+
   .body {
+    display: none;
+    padding-block: var(--space-0-5) var(--space-4);
+  }
+
+  .fold[data-open] .body {
     display: block;
-    padding-block-start: 0;
+  }
+
+  /* Sans JavaScript, rien ne peut s'ouvrir : tout est déjà là. */
+  @media (scripting: none) {
+    .body {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .title {
+      display: block;
+      padding-block: var(--space-3) var(--space-2-5);
+    }
+
+    .toggle {
+      display: none;
+    }
+
+    .body {
+      display: block;
+      padding-block-start: 0;
+    }
   }
 }

@@ -114,6 +114,12 @@
   gap: var(--space-3);
 }
 
+.story > p > a {
+  display: inline-block;
+  margin-block: calc(-1 * var(--space-1));
+  padding-block: var(--space-1);
+}
+
 
 /* La raison : c'est Riot qui parle, son nom est posé devant comme celui d'un interlocuteur. */
 .why {
