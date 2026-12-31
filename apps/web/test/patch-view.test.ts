@@ -4,7 +4,9 @@ import { compSheet } from '@/lib/comp-sheet';
 import { compById, comps, stats } from '@/lib/comps';
 import { championById, itemById } from '@/lib/game';
 import { compShifts, patchFaces, patchOf, patchVersions, patchView, unitShifts } from '@/lib/patch-view';
-import { foldRows, keepRows } from '@/lib/patch-filter';
+import { readOpening } from '@/lib/openings';
+import { openingsData } from '@/lib/openings-data';
+import { FAMILIES, listChanges, NO_FILTER, type PatchFilter } from '@/lib/patch-filter';
 
 const plain = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ');
 const view = patchView(patches.current, 'fr');
@@ -91,14 +93,30 @@ describe('page d’un patch', () => {
     expect(names('1', 'down')).toEqual(['Ziggs']);
     expect(names('4', 'down')).toEqual(['Aurora', 'Graves']);
     expect(names('7', 'up')).toEqual(['Smeech']);
-    expect(view.aside.three.map((x) => x.name)).toContain('Garen');
-    expect(view.aside.both.map((x) => x.name)).toEqual(expect.arrayContaining(['Twisted Fate', 'Jazz', 'Kayle']));
+    expect(view.wall.flatMap((c) => [...c.up, ...c.down]).map((x) => x.name)).not.toContain('Garen');
   });
 
-  it('compte tout ce que la page montre', () => {
+  it('compte tout ce que la page montre, règles du jeu comprises', () => {
     const { up, down, other } = view.counts;
     expect(up + down + other).toBe(view.rows.length);
-    expect(view.rows).toHaveLength(patches.current.changes.length);
+    expect(view.rows).toHaveLength(patches.current.changes.length + patches.current.system!.length);
+  });
+
+  it('range les règles du jeu à la fin, chacune avec son sens et son adresse', () => {
+    const rules = view.rows.slice(-patches.current.system!.length);
+    expect(rules.map((r) => [plain(r.name), r.kind, r.way])).toEqual([
+      ['Rencontre Abonnement en or', 'system', 'up'],
+      ['Rencontre Superstar', 'system', 'other'],
+      ['Diadèmes et couronnes', 'system', 'other'],
+      // Double Up gagne d'un côté et perd de l'autre.
+      ['Double Up', 'system', 'other'],
+    ]);
+    // Une rencontre s'ouvre dans l'outil des rencontres ; une règle générale n'a pas de page.
+    const opened = rules.map((r) => r.href && readOpening(new URL(r.href, 'https://spatgg.test').searchParams, openingsData('fr')).encounter);
+    expect(opened).toEqual(['GoldSubscription', 'SuperstarEncounter', null, null]);
+    expect(rules[0].extra[0].text).toContain('à chaque phase');
+    expect(rules.every((r) => r.shift === null && !r.comps.length && r.anchor.startsWith('system-'))).toBe(true);
+    expect(patchView(patches.next!, 'fr').rows.some((r) => r.kind === 'system')).toBe(false);
   });
 
   it('donne une adresse à chaque patch connu, et rien aux autres', () => {
@@ -128,11 +146,6 @@ describe('en tête de la page', () => {
     expect(patchFaces(patchOf('19.2')!.diff)).toEqual(up.slice(0, 3).map((comp) => comp.carry.id));
   });
 
-  it('donne à chaque champion son illustration, pour le détail du mur', () => {
-    expect(row('DA_Thresh19').art?.art).toContain('/art/');
-    expect(view.rows.filter((r) => r.kind !== 'champion').every((r) => r.art === null)).toBe(true);
-  });
-
   it('montre les champions concernés quand le patch n’est pas encore joué', () => {
     const faces = patchFaces(patchOf('19.3')!.diff);
     expect(faces).toHaveLength(3);
@@ -141,42 +154,59 @@ describe('en tête de la page', () => {
 });
 
 describe('filtres de la page', () => {
-  const kept = (filter: Parameters<typeof keepRows>[1]) => keepRows(view.rows, filter).rows;
-  const all = { way: 'all', query: '', pins: [] } as const;
+  const listed = (filter: Partial<PatchFilter>) => listChanges(view.rows, { ...NO_FILTER, ...filter });
+  const ids = (filter: Partial<PatchFilter>) => listed(filter).list.map((r) => r.id);
+  /** Ce qui est dans le filtre : ce qu'une recherche trouve ailleurs (`beyond`) n'y est pas. */
+  const inside = (filter: Partial<PatchFilter>) => (listed(filter).beyond ? [] : ids(filter));
 
   it('garde les renforcés, les affaiblis ou les ajustés', () => {
-    expect(kept(all)).toHaveLength(view.rows.length);
-    expect(kept({ ...all, way: 'up' })).toHaveLength(view.counts.up);
-    expect(kept({ ...all, way: 'down' })).toHaveLength(view.counts.down);
-    expect(kept({ ...all, way: 'other' })).toHaveLength(view.counts.other);
+    expect(listed({}).list).toEqual(view.rows);
+    for (const way of ['up', 'down', 'other'] as const) expect(ids({ way })).toHaveLength(view.counts[way]);
+  });
+
+  it('annonce sur chaque filtre exactement ce qu’il montrera, les autres filtres gardés', () => {
+    const states: Partial<PatchFilter>[] = [
+      {},
+      { way: 'down' },
+      { family: 'item' },
+      { family: 'champion', way: 'up', query: 'jazz' },
+      { mine: true, pins: ['jhin-classical'] },
+      { family: 'champion', mine: true, pins: ['jhin-classical', 'ahri-jazz'] },
+    ];
+    for (const state of states) {
+      const { counts } = listed(state);
+      for (const family of ['all', ...FAMILIES] as const) expect(inside({ ...state, family }), JSON.stringify({ ...state, family })).toHaveLength(counts.family[family]);
+      for (const way of ['up', 'down', 'other'] as const) expect(inside({ ...state, way }), JSON.stringify({ ...state, way })).toHaveLength(counts.way[way]);
+      if (state.pins) expect(inside({ ...state, mine: true })).toHaveLength(counts.mine);
+    }
+    expect(listed({}).counts.family.all).toBe(view.rows.length);
   });
 
   it('cherche par nom ou par compo, sans accent ni majuscule', () => {
-    expect(kept({ ...all, query: 'seraphine' }).map((r) => r.id)).toContain('DA_Seraphine19_Indie');
+    expect(ids({ query: 'seraphine' })).toContain('DA_Seraphine19_Indie');
     // Par le nom anglais d'un objet ou d'un augment, sur la page en français.
     const other = view.rows.find((r) => r.kind === 'item' && itemById.get(r.id)?.name.en !== r.name)!;
-    expect(kept({ ...all, query: itemById.get(other.id)!.name.en }).map((r) => r.id)).toContain(other.id);
-    const forComp = kept({ ...all, query: 'jhin class' }).map((r) => r.id);
+    expect(ids({ query: itemById.get(other.id)!.name.en })).toContain(other.id);
+    const forComp = ids({ query: 'jhin class' });
     expect(forComp).toEqual(expect.arrayContaining(['DA_Thresh19', 'DA_Vladimir19']));
     expect(forComp).not.toContain('DA_Lillia19');
+    // Une règle du jeu se cherche comme le reste.
+    expect(listed({ query: 'double up' }).list.map((r) => r.kind)).toContain('system');
   });
 
-  it('replie la suite d’une longue famille, jamais le résultat d’un filtre', () => {
-    const champions = view.rows.filter((r) => r.kind === 'champion');
-    const [shown, folded] = foldRows(champions, false);
-    expect(shown).toEqual(champions.slice(0, 10));
-    expect(folded).toHaveLength(champions.length - 10);
-    expect(foldRows(champions, true)).toEqual([champions, []]);
-    // Replier trois lignes ne ferait gagner que le bouton.
-    const items = view.rows.filter((r) => r.kind === 'item');
-    expect(foldRows(items, false)).toEqual([items, []]);
+  it('montre ce qu’elle trouve ailleurs quand le filtre ne contient rien de ce qu’on tape', () => {
+    expect(listed({ family: 'item', query: 'thresh' })).toMatchObject({ beyond: true });
+    expect(ids({ family: 'item', query: 'thresh' })).toContain('DA_Thresh19');
+    expect(listed({ family: 'champion', query: 'thresh' })).toMatchObject({ beyond: false });
+    expect(listed({ query: 'zzzz' })).toMatchObject({ list: [], beyond: false });
   });
 
-  it('ne garde que ce qui touche mes compos épinglées', () => {
-    const mine = kept({ ...all, way: 'mine', pins: ['jhin-classical'] });
+  it('ne garde que ce qui touche mes compos épinglées, et se croise avec le sens', () => {
+    const mine = listed({ mine: true, pins: ['jhin-classical'] }).list;
     expect(mine.map((r) => r.id)).toContain('DA_Thresh19');
     expect(mine.every((r) => r.comps.some((c) => c.id === 'jhin-classical'))).toBe(true);
-    expect(kept({ ...all, way: 'mine' })).toHaveLength(0);
+    expect(ids({ mine: true, way: 'down', pins: ['jhin-classical'] }).length).toBeLessThan(mine.length);
+    expect(ids({ mine: true })).toHaveLength(0);
   });
 });
 

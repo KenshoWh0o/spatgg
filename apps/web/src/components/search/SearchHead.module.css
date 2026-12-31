@@ -8,8 +8,14 @@
 }
 
 .wide,
+.bare p,
 .close[data-empty] {
   display: none;
+}
+
+/* Des boutons à côté du nom : tout est centré sur eux, au lieu d'être posé sur la ligne d'écriture. */
+.level {
+  align-items: center;
 }
 
 /* Téléphone : la loupe de l'en-tête fait glisser le champ à la place du titre. */
@@ -30,7 +36,7 @@
     transform 180ms;
 }
 
-.box[data-searching] :is(h1, .phone) {
+.box[data-searching] :is(h1, .phone, .beside, .more) {
   visibility: hidden;
 }
 
@@ -72,6 +78,10 @@
     display: inline;
   }
 
+  .bare p {
+    display: block;
+  }
+
   .search {
     position: relative;
     inset: auto;
@@ -81,7 +91,7 @@
     transform: none;
   }
 
-  .box[data-searching] h1 {
+  .box[data-searching] :is(h1, .beside, .more) {
     visibility: visible;
   }
 

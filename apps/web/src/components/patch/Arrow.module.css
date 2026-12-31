@@ -1,0 +1,9 @@
+.arrow {
+  display: inline-block;
+  width: var(--space-2-5);
+  height: var(--space-1-5);
+  margin-inline-start: var(--space-1);
+  background: var(--ink-subtle);
+  clip-path: polygon(0 38%, 58% 38%, 58% 0, 100% 50%, 58% 100%, 58% 62%, 0 62%);
+  vertical-align: var(--border-thick);
+}

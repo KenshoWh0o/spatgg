@@ -45,15 +45,15 @@
   text-transform: uppercase;
 }
 
-/* L'ancienne valeur barrée, la nouvelle en couleur ; dans un triplet, seul le niveau le plus joué est en pleine lumière. */
-.values s,
+/* De l'ancienne valeur à la nouvelle, celle-ci en couleur ; dans un triplet, seul le niveau le plus joué est en pleine lumière. */
+.old,
 .now {
   color: var(--ink-subtle);
   font: var(--type-body);
   white-space: nowrap;
 }
 
-.values s b {
+.old b {
   color: var(--ink-muted);
 }
 
@@ -82,11 +82,10 @@
 }
 
 .new {
-  color: var(--light-cyan);
+  color: var(--ink);
   font: var(--type-label);
 }
 
-/* Une phrase plutôt qu'une valeur : le sens est dit par un petit triangle. */
 .extra {
   max-width: var(--reading-max);
   color: var(--ink-muted);
@@ -94,19 +93,9 @@
   white-space: pre-line;
 }
 
-.extra[data-way]::before {
-  content: '';
-  display: inline-block;
-  width: var(--star-size);
-  height: var(--star-size);
+/* Une phrase plutôt qu'une valeur : son sens, s'il n'est pas déjà dit, est un signe devant elle. */
+.extra > [data-way] {
   margin-inline-end: var(--space-2);
-  background: var(--gain);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.extra[data-way='down']::before {
-  background: var(--loss);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
 .story {
@@ -119,7 +108,6 @@
   margin-block: calc(-1 * var(--space-1));
   padding-block: var(--space-1);
 }
-
 
 /* La raison : c'est Riot qui parle, son nom est posé devant comme celui d'un interlocuteur. */
 .why {
@@ -146,28 +134,10 @@
   white-space: nowrap;
 }
 
-.way::before {
-  content: '';
-  width: var(--star-size);
-  height: var(--star-size);
-  background: var(--ink-subtle);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-}
-
 .way[data-way='up'] {
   color: var(--gain);
 }
 
-.way[data-way='up']::before {
-  background: var(--gain);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
 .way[data-way='down'] {
   color: var(--loss);
-}
-
-.way[data-way='down']::before {
-  background: var(--loss);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }

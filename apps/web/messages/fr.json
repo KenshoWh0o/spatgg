@@ -978,45 +978,35 @@
     "title": "Patch {patch}",
     "description": "Les {count} changements du patch {patch} de TFT : ce qui change, pourquoi, quelles compos sont touchées et ce que nos parties mesurent.",
     "upcomingDescription": "Ce que le patch {patch} de TFT prépare, lu sur le serveur de test : tout peut encore changer.",
-    "headline": "{up} monte, {down} descend",
+    "headline": "On joue plus {up}, moins {down}.",
     "released": "Sorti le {date}",
     "releasedUpdated": "Sorti le {date}, retouché le {updates}",
     "expected": "Prévu le {date}",
     "soon": "Date pas encore annoncée",
     "upcomingText": "{count, plural, one {# changement déjà visible} other {# changements déjà visibles}} sur le serveur de test. Tout peut encore bouger avant la sortie.",
-    "official": "Lire les notes officielles",
+    "official": "Notes de Riot",
     "versions": "Patchs",
     "current": "en cours",
     "next": "à venir",
     "share": {
-      "image": "Télécharger l'image"
+      "image": "Télécharger l'image",
+      "action": "Partager",
+      "link": "Partager le lien"
     },
     "sections": {
       "label": "Parties de la page",
-      "wall": "En un coup d'œil",
-      "moves": "Méta",
       "champion": "Champions",
       "trait": "Traits",
       "item": "Objets",
       "augment": "Augments",
       "system": "Règles",
-      "next": "Et ensuite"
+      "all": "Tout",
+      "changes": "Changements",
+      "meta": "Dans la méta"
     },
     "wall": {
-      "title": "Qui gagne, qui perd",
-      "text": "Au-dessus de la ligne, ce que le patch renforce ; en dessous, ce qu'il affaiblit. Les plus joués touchent la ligne. Choisis une vignette pour voir ce qui change.",
-      "up": "{column}, renforcés",
-      "down": "{column}, affaiblis",
-      "none": "aucun",
       "trait": "Traits",
-      "item": "Objets",
-      "bothTitle": "Ajustés",
-      "bothText": "Ils gagnent d'un côté et perdent de l'autre, ou fonctionnent autrement.",
-      "threeTitle": "Seulement à 3★",
-      "threeText": "À 4 PO et plus, moins d'un plateau sur cent y arrive.",
-      "spot": "Changement choisi",
-      "augmentsTitle": "Augments",
-      "augmentsText": "<gain>{up} renforcés</gain>, <loss>{down} affaiblis</loss>. <link>Voir la liste</link>"
+      "item": "Objets"
     },
     "ways": {
       "up": "renforcé",
@@ -1026,10 +1016,9 @@
       "removed": "désactivé"
     },
     "moves": {
-      "title": "Ce qui a bougé dans la méta",
-      "text": "Part des plateaux où chaque compo est jouée, avant ({before}) et après ({after}). Plus jouée ne veut pas dire plus forte : la place moyenne dit si elle finit mieux.",
-      "up": "De plus en plus jouées",
-      "down": "De moins en moins jouées",
+      "text": "Part des plateaux où la compo est jouée, avant le patch ({before}) puis après ({after}).",
+      "up": "Plus jouées",
+      "down": "Moins jouées",
       "play": "Présence",
       "place": "Place moyenne",
       "touchesUp": "{count, plural, one {# élément renforcé} other {# éléments renforcés}}",
@@ -1037,48 +1026,41 @@
       "from": "avant",
       "to": "après",
       "steady": "dans la marge d'erreur",
-      "unitsTitle": "Les champions qui ont suivi",
-      "unitsText": "Points de présence gagnés ou perdus. Un triangle : le patch y a touché. Sans triangle, c'est la méta seule qui les a portés ou lâchés."
+      "unitsUp": "Champions plus joués",
+      "unitsDown": "Champions moins joués",
+      "points": "Points de présence gagnés ou perdus. Un triangle : le patch y a touché.",
+      "steadyTip": "Dans la marge d'erreur : l'écart peut n'être qu'un hasard."
     },
     "list": {
-      "title": "Tous les changements",
-      "filter": "Filtrer par nom ou par compo",
       "placeholder": "Ahri, Jazz, Nashor…",
       "wayLabel": "Sens du changement",
-      "all": "Tous {count}",
       "up": "Renforcés {count}",
       "down": "Affaiblis {count}",
-      "other": "Ajustés {count}",
       "mine": "Mes compos",
       "shown": "{count, plural, =0 {Aucun changement ne correspond.} one {# changement} other {# changements}}",
       "none": "Rien ne correspond dans ce patch. Essaie un autre mot ou retire un filtre.",
       "clear": "Tout afficher",
-      "three": "Ne changent qu'à 3★",
       "augmentText": "Riot ne publie pas les résultats des augments : on peut dire ce qui change, pas ce que ça vaut.",
-      "rest": {
-        "champion": "{count, plural, one {Voir l'autre champion} other {Voir les # autres champions}}",
-        "trait": "{count, plural, one {Voir l'autre trait} other {Voir les # autres traits}}",
-        "item": "{count, plural, one {Voir l'autre objet} other {Voir les # autres objets}}",
-        "augment": "{count, plural, one {Voir l'autre augment} other {Voir les # autres augments}}"
-      }
+      "search": "Chercher un changement, un champion ou une compo",
+      "familyLabel": "Famille",
+      "effect": "Effet mesuré"
     },
     "row": {
       "before": "avant",
       "now": "maintenant",
-      "pending": "Changé le {date}, après nos dernières parties : pas encore d'effet mesuré.",
-      "play": "Présence",
-      "place": "Place",
+      "pending": "Changé le {date} : pas encore mesuré.",
       "comps": "Compos touchées",
       "more": "et {count} de plus",
       "holders": "Porté par",
       "why": "Riot",
-      "effect": "Voir l'effet mesuré et les compos touchées"
+      "effect": "Voir l'effet mesuré et les compos touchées",
+      "played": "Qui le joue",
+      "three": "à 3★ seulement",
+      "threeHint": "À 4 PO et plus, moins d'un plateau sur cent y arrive.",
+      "open": "{name} : pourquoi, effet mesuré, compos touchées",
+      "sheet": "Voir sa fiche",
+      "place": "Place"
     },
-    "system": {
-      "title": "Règles du jeu et rencontres"
-    },
-    "nextTitle": "Et ensuite, le {patch}",
-    "nextLink": "Voir ce qui se prépare",
     "method": {
       "title": "Lire ces chiffres",
       "source": "La liste, les raisons (marquées « Riot ») et les valeurs d'avant viennent des notes officielles de Riot, relues le {date} et reformulées ; les valeurs d'après viennent des fichiers du jeu.",
@@ -1086,7 +1068,15 @@
       "sample": "Avant : {gamesBefore} parties classées du patch {previous}, {before}. Après : {gamesAfter} parties du patch {patch}, {after}. Émeraude et plus, EUW.",
       "cause": "Un écart réunit tout ce que le patch a changé, et ce que les joueurs ont eu envie d'essayer : il ne prouve pas l'effet d'un seul changement. En gris, il tient dans la marge d'erreur.",
       "upcoming": "Lu en comparant les fichiers du jeu en ligne et ceux du serveur de test. Riot n'a encore rien publié : la liste est provisoire et sans doute incomplète.",
-      "touched": "Une compo est dite touchée quand l'élément est sur au moins un de ses plateaux sur quatre ; pour un trait, elle doit aussi atteindre le palier qui change."
+      "touched": "Une compo est dite touchée quand l'élément est sur au moins un de ses plateaux sur quatre ; pour un trait, elle doit aussi atteindre le palier qui change.",
+      "moves": "Dans la méta, on ne voit que les compos dont la part de plateaux a bougé plus que le hasard ne l'explique. Plus jouée ne veut pas dire plus forte : la place moyenne dit si elle finit mieux.",
+      "units": "Sous chaque champion, les points de présence gagnés ou perdus. Un triangle : le patch y a touché. Sans triangle, c'est la méta seule qui l'a porté ou lâché.",
+      "three": "À 3★ seulement : à 4 PO et plus, moins d'un plateau sur cent y arrive."
+    },
+    "wayNames": {
+      "up": "Renforcés",
+      "down": "Affaiblis",
+      "other": "Ajustés"
     }
   },
   "planner": {

@@ -1,187 +1,43 @@
-.page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-9);
-  min-width: 0;
-  padding-block-end: var(--space-9);
-}
-
-/* La scène va jusqu'au bord de l'écran ; le texte garde les marges de la page. */
-.scene {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: var(--space-5);
-  min-height: var(--hero-height-small);
-  margin-inline: calc(-1 * var(--gutter)) calc(50% - 50vw);
-  padding: var(--space-5) calc(50vw - 50%) 0 var(--gutter);
-  isolation: isolate;
-}
-
-.scene .art {
-  --fade-side: 104%;
-  --sharp-side: 74%;
-  --fade-base: 46%;
-  --face-line: 26cqh;
-
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-}
-
 .state {
   color: var(--ink-subtle);
-  font: var(--type-label);
+  font: var(--type-small);
 }
 
-.heading {
-  display: grid;
-  gap: var(--space-2);
-  max-width: calc(var(--list-width) * 1.1);
-  padding-block-start: var(--space-11);
-  text-shadow: var(--shadow-text);
+[aria-current='page'] > .state {
+  color: inherit;
 }
 
-.heading h1 {
-  font: var(--type-title-xl);
-  letter-spacing: var(--type-title-xl-tracking);
-}
-
-.headline {
-  font: var(--type-title-s);
-  text-wrap: balance;
-}
-
-.date {
-  color: var(--ink);
-}
-
-/* Un bandeau d'un bord à l'autre de la fenêtre ; ses liens restent alignés sur la page. */
-.page .jump {
-  margin-block: calc(-1 * var(--space-7)) calc(-1 * var(--space-5));
-  margin-inline: calc(50% - 50vw);
-  padding-inline: calc(50vw - 50% - var(--gutter));
-}
-
-.aim {
-  color: var(--ink);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  min-width: 0;
-  scroll-margin-top: var(--touch-target);
-}
-
-.section > h2,
-.next h2 {
-  font: var(--type-title-m);
-}
-
-.sub {
-  padding-block-start: var(--space-5);
-  font: var(--type-title-s);
-}
-
-.intro {
-  max-width: var(--reading-max);
+.summary {
+  margin-block-start: var(--space-2);
   color: var(--ink-muted);
 }
 
-.system {
-  display: grid;
-  gap: var(--space-4);
-  scroll-margin-top: var(--touch-target);
-}
-
-.system h3 {
-  font: var(--type-title-s);
-}
-
-.system ul {
-  display: grid;
-  gap: var(--space-5) var(--space-7);
-}
-
-.system li {
-  display: grid;
-  align-content: start;
-  gap: var(--space-1);
-  max-width: var(--reading-max);
-}
-
-.system h4 {
+.summary b {
+  color: var(--ink);
   font: var(--type-strong);
 }
 
-.system p {
-  color: var(--ink-muted);
+.summary a {
+  white-space: nowrap;
 }
 
-.system .quiet {
-  color: var(--ink-subtle);
+.wide {
+  display: none;
 }
 
-/* Le patch suivant : une bande de lumière, pas une carte de plus. */
-.next {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-7);
-  padding: var(--space-6);
-  border-radius: var(--radius-lg);
-  background: var(--gradient-stage), var(--surface-panel);
-  scroll-margin-top: var(--touch-target);
-}
-
-.next p {
-  max-width: var(--reading-max);
-  padding-block-start: var(--space-2);
-  color: var(--ink-muted);
-}
-
-.method {
-  display: grid;
-  gap: var(--space-2);
-  max-width: var(--reading-max);
-  color: var(--ink-subtle);
-  font: var(--type-label);
-}
-
-.method h2 {
-  color: var(--ink-muted);
-  font: var(--type-strong);
-}
-
-@media (min-width: 720px) {
-  .system ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 999px) {
+  /* La version ouverte se lit seule ; les autres disent ce qu'elles sont. */
+  [aria-current='page'] > .state {
+    display: none;
   }
 }
 
 @media (min-width: 1000px) {
-  /* Le texte a sa place à gauche ; les visages commencent après. */
-  .scene .art {
-    --sharp-side: 58%;
-    --fade-side: 84%;
-    --fade-base: 0%;
-    --face-line: 42cqh;
-
-    inset-inline-start: 26%;
+  .phone {
+    display: none;
   }
 
-  .heading {
-    padding-block-start: 0;
+  .wide {
+    display: inline;
   }
 }

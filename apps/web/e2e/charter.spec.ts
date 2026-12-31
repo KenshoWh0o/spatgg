@@ -9,8 +9,8 @@ import { bottoms, cutTexts, onScreen, textSizes, vivid } from './measure';
  */
 const { defaultBrowserType: _browser, ...phone } = devices['iPhone 13'];
 const SCREENS = [
-  { name: 'ordinateur', use: { viewport: { width: 1440, height: 900 } }, sizes: 4, first: 200, rows: 14, colour: 0.1, board: 220, end: 900, game: 300, line: 48, stat: 220, height: 40 },
-  { name: 'téléphone', use: { ...phone, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, sizes: 6, first: 200, rows: 6, colour: 0.14, board: 370, end: 620, game: 400, line: 52, stat: 260, height: 52 },
+  { name: 'ordinateur', use: { viewport: { width: 1440, height: 900 } }, sizes: 4, first: 200, rows: 14, colour: 0.1, board: 220, end: 900, game: 300, line: 48, stat: 220, height: 40, patch: 260 },
+  { name: 'téléphone', use: { ...phone, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, sizes: 6, first: 200, rows: 6, colour: 0.14, board: 370, end: 620, game: 400, line: 52, stat: 260, height: 52, patch: 340 },
 ];
 
 for (const screen of SCREENS) {
@@ -106,6 +106,22 @@ for (const screen of SCREENS) {
         const sizes = await textSizes(page);
         expect(sizes.length, `${path} : ${sizes.join(', ')}`).toBeLessThanOrEqual(screen.sizes);
       }
+    });
+
+    test('Patch : le premier changement est haut dans l’écran, peu de tailles, peu de couleurs vives', async ({ page }) => {
+      await open(page, '/patch');
+      expect((await onScreen(page, '[data-change]')).top).toBeLessThanOrEqual(screen.patch);
+      expect(await vivid(page)).toBeLessThanOrEqual(0.08);
+      await page.evaluate(() => document.querySelectorAll('details').forEach((el) => (el.open = true)));
+      const folds = page.locator('[data-change] button[aria-expanded="false"]:visible');
+      for (let i = 0; i < 6 && (await folds.count()); i++) await folds.first().click();
+      const seen = new Set(await textSizes(page));
+      const parts = page.getByRole('group', { name: 'Parties de la page' }).getByRole('button', { name: 'Dans la méta' });
+      if (await parts.isVisible()) {
+        await parts.click();
+        for (const size of await textSizes(page)) seen.add(size);
+      }
+      expect(seen.size, [...seen].join(', ')).toBeLessThanOrEqual(screen.sizes);
     });
 
     test('profil : la première partie est haut dans l’écran, et une partie tient sur une ligne', async ({ page }) => {

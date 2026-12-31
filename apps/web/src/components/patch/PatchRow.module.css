@@ -1,0 +1,360 @@
+.row {
+  border-block-start: var(--border-hairline) solid var(--line);
+}
+
+/* Téléphone : l'image, le nom, et ce qui change sous lui ; la flèche tient sur la ligne du nom. */
+.line {
+  display: grid;
+  grid-template-columns: var(--portrait-md) minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-0-5) var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.row[data-folds] .line {
+  cursor: pointer;
+}
+
+.line > :first-child {
+  grid-row: 1 / 3;
+}
+
+/* Le signe reste devant la première ligne d'un nom qui en prend deux. */
+.name {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
+}
+
+.name > :first-child {
+  display: flex;
+  align-items: center;
+  height: var(--type-name-line);
+}
+
+.name :is(a, b) {
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+}
+
+/* Le lien se touche sur toute sa hauteur, sans écarter les lignes. */
+.name a {
+  display: inline-block;
+  min-width: var(--space-6);
+  margin-block: calc(-1 * var(--space-1));
+  padding-block: var(--space-1);
+}
+
+.name small {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  letter-spacing: normal;
+}
+
+.change {
+  display: grid;
+  grid-column: 2 / -1;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.toggle {
+  display: grid;
+  grid-area: 1 / 3;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-subtle);
+}
+
+.toggle svg {
+  transition: rotate 160ms;
+}
+
+/* L'icône de l'augment, peinte dans le métal de son rang comme dans le jeu. */
+.augment,
+.rule {
+  justify-self: center;
+  width: var(--trait-size-lg);
+  height: var(--trait-size-lg);
+}
+
+.augment {
+  --rank: var(--trait-silver);
+
+  background: var(--rank);
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.augment[data-tier='gold'] {
+  --rank: var(--trait-gold);
+}
+
+.augment[data-tier='prismatic'] {
+  --rank: var(--trait-chromatic);
+}
+
+.augment:not([data-tier]) {
+  --rank: var(--line-field);
+}
+
+/* Riot n'a pas encore publié l'image : un losange à la place. */
+.augment[data-empty] {
+  mask: none;
+  clip-path: polygon(50% 18%, 82% 50%, 50% 82%, 18% 50%);
+}
+
+.rule {
+  display: grid;
+  place-items: center;
+  color: var(--ink-subtle);
+}
+
+.more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: 0 0 var(--space-3) calc(var(--portrait-md) + var(--space-3));
+}
+
+.effect {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  color: var(--ink-subtle);
+}
+
+.effect div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.effect dt {
+  font: var(--type-small);
+}
+
+.played {
+  display: grid;
+  gap: var(--space-1-5);
+}
+
+.played p {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.played ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+}
+
+/* Les porteurs d'un objet : des portraits, sans nom à côté. */
+.played li > [data-cost] {
+  margin-block: var(--space-1);
+}
+
+.played a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-small);
+  color: var(--ink);
+  font: var(--type-strong);
+  text-decoration: none;
+}
+
+.rest {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.rest > :first-child {
+  display: none;
+}
+
+/* Le trait de la compo, au coin de son porteur : trois compos de Jinx se distinguent d'un regard. */
+.badge {
+  position: absolute;
+  inset-block-end: calc(-1 * var(--space-1));
+  inset-inline-end: calc(-1 * var(--space-1));
+  display: flex;
+}
+
+span.badge > * {
+  --side: calc(var(--star-size) + var(--space-1-5));
+  --fill: var(--surface-base);
+  --sign: var(--ink);
+}
+
+.sheet a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-small);
+  font: var(--type-strong);
+  text-decoration: none;
+}
+
+@media (max-width: 999px) {
+  /* Le nom d'une ligne qui s'ouvre n'est pas un second bouton : on touche la ligne, la fiche est dedans. */
+  .row[data-folds] .name a {
+    pointer-events: none;
+  }
+
+  .row[data-open] {
+    margin-inline: calc(-1 * var(--space-2));
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-lg);
+    background: var(--surface-panel);
+  }
+
+  .row[data-open] .toggle svg {
+    rotate: 180deg;
+  }
+}
+
+@media (max-width: 999px) and (scripting: enabled) {
+  .row:not([data-open]) .more {
+    display: none;
+  }
+}
+
+@media (min-width: 1000px) {
+  /* Tout sur la ligne : l'image, le nom, ce qui change et pourquoi. */
+  .row {
+    display: grid;
+    grid-template-columns: var(--portrait-md) calc(var(--patch-name) * var(--space-1)) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--patch-gap);
+    padding-block: var(--space-2-5);
+    scroll-margin-top: calc(11 * var(--space-1));
+  }
+
+  .line {
+    display: contents;
+  }
+
+  .toggle,
+  .sheet {
+    display: none;
+  }
+
+  .name {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .name a:hover {
+    color: var(--accent);
+  }
+
+  .change {
+    grid-area: 1 / 3;
+  }
+
+  /* Liste étroite : la raison, puis l'effet et les compos côte à côte, sous ce qui change. */
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: 2 / 3;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    margin-block-start: var(--space-2);
+    padding: 0;
+  }
+
+  .why {
+    flex-basis: 100%;
+    margin-block-start: calc(-1.5 * var(--space-1));
+  }
+
+  .played p,
+  .rest > :last-child {
+    display: none;
+  }
+
+  .rest > :first-child {
+    display: inline;
+  }
+
+  .played li > [data-cost] {
+    margin: 0;
+  }
+
+  /* À l'étroit, ce que le nom a à préciser passe sous lui. */
+  .name small {
+    display: block;
+  }
+
+  .played ul {
+    gap: var(--space-1-5);
+  }
+
+  .played a > :last-child {
+    position: absolute;
+    overflow: hidden;
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .played a {
+    position: relative;
+    min-height: 0;
+  }
+
+  @container changements (min-width: 800px) {
+    .row[data-folds] {
+      grid-template-columns: var(--patch-columns);
+    }
+
+    .more {
+      display: contents;
+    }
+
+    .why {
+      grid-area: 2 / 3;
+      margin-block-start: var(--space-0-5);
+    }
+
+    .effect {
+      display: grid;
+      grid-area: 1 / 4 / 3 / 5;
+      gap: 0;
+    }
+
+    .effect dt {
+      min-width: calc(13 * var(--space-1));
+    }
+
+    .played {
+      grid-area: 1 / 5 / 3 / 6;
+      justify-self: start;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* On arrive ici par une adresse : la ligne s'éclaire un instant. */
+  .row[data-back] {
+    animation: come-back 1400ms ease-out;
+  }
+}
+
+@keyframes come-back {
+  0%,
+  40% {
+    background: var(--select);
+  }
+}

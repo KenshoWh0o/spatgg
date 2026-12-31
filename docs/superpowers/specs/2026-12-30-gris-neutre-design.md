@@ -457,19 +457,24 @@ Parties                                                   Compos          Champi
 ### Patch : la liste d'abord
 
 ```
-Patch 19.2   [19.2] [19.3 à venir]   Sorti le 15 décembre, retouché le 18       [Partager] [Image] [Notes de Riot]
-Ahri Jazz monte, Ahri Chorégraphe descend. Riot veut ouvrir la méta : …
+Patch  [19.2 en cours] [19.3 à venir]  Sorti le 15 décembre, retouché le 18            [Partager]  [ Chercher ]
+On joue plus Ahri Jazz, moins Ahri Chorégraphe. Riot veut ouvrir la méta : …                     Notes de Riot
 
-[Tous 108] [▲ 63] [▼ 25] [Ajustés 20]     [ Chercher ]            Dans la méta
-Champions                                                         Plus jouées    Ahri Jazz     0,8 → 8 %
-▲ ▣ K'Santé   Bouclier 550/650/800 → 600/700/850 PV  +8 %          Moins jouées   Ahri Chor.    9 → 3,5 %
-       Pour qu'il sorte de l'ombre d'un Nasus 2★.   ▣▣▣▣ +14       Champions      …
+[Tout 112] Champions 38  Traits 8  Objets 12  Augments 50  Règles 4    ▲ Renforcés 64  ▼ Affaiblis 25  ◆ Ajustés 23
+Champions 38                                   Effet mesuré          Compos touchées    Dans la méta
+▣ ▲ K'Santé   Bouclier 550/650/800 →           Présence 33 → 36 %    ▣▣▣▣ +14           Plus jouées
+              600/700/850 PV +8 %              Place 4,44 → 4,44                        Ahri Jazz    0,8 → 8 %
+              Pour qu'il sorte de l'ombre…                                              …
 ```
 
 - Chaque ligne garde ce qui change, pourquoi, l'effet mesuré et les compos touchées. Sur téléphone, la ligne montre le
-  changement ; un appui ouvre le reste.
-- Téléphone : deux onglets, **Changements** et **Dans la méta**.
+  changement ; un appui n'importe où ouvre le reste.
+- Famille, sens et « Mes compos » se croisent ; chaque nombre est celui des lignes qu'on verrait.
+- Les règles du jeu (rencontres, couronnes, Double Up) sont une famille comme les autres, en fin de liste.
+- Téléphone : deux onglets, **Changements** et **Dans la méta** ; la date et le mot de Riot ouvrent le second.
 - Un changement qui ne concerne que les 3 étoiles le dit dans sa ligne.
+- Une popularité qui bouge reste en gris : seule la place moyenne a une couleur, hors de la marge d'erreur.
+- Une adresse (`#champion-ahri`) mène toujours à sa ligne, même si un filtre la cache.
 
 ### Accueil : un champ, dix compos, trois raccourcis
 

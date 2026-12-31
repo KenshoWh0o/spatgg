@@ -1,0 +1,26 @@
+.sign {
+  display: inline-block;
+  flex: none;
+  width: var(--star-size);
+}
+
+.sign::before {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--ink-subtle);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  content: '';
+}
+
+.sign[data-way='up']::before {
+  aspect-ratio: 9 / 8;
+  background: var(--gain);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.sign[data-way='down']::before {
+  aspect-ratio: 9 / 8;
+  background: var(--loss);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}

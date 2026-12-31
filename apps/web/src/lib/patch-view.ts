@@ -3,19 +3,20 @@
  * mesurent avant et après. Un écart mesuré réunit tout ce que le patch a changé, et ce que les joueurs ont décidé
  * d'essayer : il ne prouve pas l'effet d'un seul changement.
  */
-import type { PatchChange, PatchDiff } from '@spatgg/game-data';
+import type { PatchChange, PatchDiff, PatchSystem } from '@spatgg/game-data';
 import type { Comp, Mean, Previous, Tier } from '@spatgg/stats';
 import type { UnitView } from '@/components/stage/Portrait';
-import type { ArtView } from '@/components/stage/StageArt';
 import type { TraitView } from '@/components/stage/TraitMark';
 import { changeById, changesOf, changeView, patches, touches, type ChangeView } from './changes';
 import { compNames, comps, stats } from './comps';
-import { augmentById, championById, game, itemById, otherNames, traitById } from './game';
+import { augmentById, championById, game, itemById, otherNames, tr, traitById } from './game';
+import { encounterHref } from './openings';
 import { patchDay } from './patch';
+import { wayOf, type Way } from './patch-filter';
 import { searchKeys } from './search';
-import { itemHref, traitHref, unitHref } from './slugs';
+import { itemHref, slugify, traitHref, unitHref } from './slugs';
 import { trendOf } from './trend';
-import { artView, traitView, unitView } from './views';
+import { traitView, unitView } from './views';
 
 /* ---------- Les patchs connus ---------- */
 
@@ -142,16 +143,14 @@ export function patchFaces(diff: PatchDiff): string[] {
 /** Porteurs montrés pour un objet. */
 const SHOWN = 4;
 
-export type Way = 'up' | 'down' | 'other';
-export const wayOf = (direction: PatchChange['direction']): Way => (direction === 'up' || direction === 'down' ? direction : 'other');
-
 export type PatchRow = Omit<ChangeView, 'on'> & {
   id: string;
-  kind: PatchChange['kind'];
-  href: string;
-  /** Portrait bordé de son coût, et illustration, pour un champion. */
+  /** « system » : une règle du jeu ou une rencontre. */
+  kind: PatchChange['kind'] | 'system';
+  /** Sa page, s'il en a une. */
+  href: string | null;
+  /** Portrait bordé de son coût, pour un champion. */
   unit: UnitView | null;
-  art: ArtView | null;
   way: Way;
   /** Jour du changement, en toutes lettres, s'il est arrivé après la sortie du patch. */
   on: string | null;
@@ -172,20 +171,50 @@ export type WallColumn = { key: string; up: WallTile[]; down: WallTile[] };
 
 export type PatchView = {
   rows: PatchRow[];
-  /** Le mur d'égaliseur : renforcés au-dessus de la ligne, affaiblis en dessous, les plus joués au plus près. */
-  wall: WallColumn[];
-  /** Hors du mur : ce qui ne change qu'à 3★, et ce qui gagne d'un côté ce qu'il perd de l'autre. */
-  aside: { three: WallTile[]; both: WallTile[] };
   counts: Record<Way, number>;
+  /** Le mur de l'image à partager : renforcés au-dessus de la ligne, affaiblis en dessous, les plus joués au plus près. */
+  wall: WallColumn[];
   /** Augments renforcés et affaiblis : trop nombreux pour le mur, qui n'en donne que le compte. */
   augments: { up: number; down: number };
-  system: { name: string; why: string | null; extra: ChangeView['extra'] }[];
 };
 
-const KINDS: PatchChange['kind'][] = ['champion', 'trait', 'item', 'augment'];
+const KINDS: PatchRow['kind'][] = ['champion', 'trait', 'item', 'augment'];
 const COLUMNS = ['1', '2', '3', '4', '5', '7', 'trait', 'item'];
 const hrefs = { champion: unitHref, trait: traitHref, item: itemHref };
 const things = { champion: championById, trait: traitById, item: itemById, augment: augmentById };
+
+/** Une règle du jeu, écrite comme un changement : son sens est celui de ses phrases, si elles disent toutes le même. */
+function ruleRow({ name, why, extra, encounter }: PatchSystem, locale: string): PatchRow {
+  const ways = new Set(extra.map((x) => x.way));
+  const [only] = ways;
+  const direction = ways.size > 1 ? 'mixed' : only === 'neutral' ? 'text' : only;
+  const id = `system-${slugify(name.en)}`;
+  return {
+    id,
+    ref: `system:${id}`,
+    anchor: id,
+    kind: 'system',
+    name: tr(name, locale),
+    icon: '',
+    href: encounter ? encounterHref(encounter) : null,
+    unit: null,
+    direction,
+    way: wayOf(direction),
+    values: [],
+    extra: extra.map((x) => ({ way: x.way, text: tr(x.text, locale) })),
+    why: why ? tr(why, locale) : null,
+    full: null,
+    onlyThreeStars: false,
+    on: null,
+    pending: false,
+    pick: null,
+    shift: null,
+    comps: [],
+    holders: [],
+    tier: null,
+    keys: searchKeys([name.fr, name.en]),
+  };
+}
 
 export function patchView(diff: PatchDiff, locale: string): PatchView {
   const covered = isCovered(diff);
@@ -208,7 +237,6 @@ export function patchView(diff: PatchDiff, locale: string): PatchView {
         kind: change.kind,
         href: augment ? `/stats/augments?q=${encodeURIComponent(view.name)}` : hrefs[change.kind as keyof typeof hrefs](change.id),
         unit: change.kind === 'champion' ? unitView(change.id, locale) : null,
-        art: change.kind === 'champion' ? artView(change.id) : null,
         way: wayOf(change.direction),
         on: change.on ? patchDay(change.on, locale) : null,
         pending,
@@ -232,25 +260,18 @@ export function patchView(diff: PatchDiff, locale: string): PatchView {
       a.name.localeCompare(b.name, locale),
   );
 
+  rows.push(...(diff.system ?? []).map((rule) => ruleRow(rule, locale)));
+
   const tile = ({ id, ref, anchor, name, icon, unit }: PatchRow): WallTile => ({ id, ref, anchor, name, icon, unit });
   const column = (row: PatchRow) => (row.kind === 'champion' ? String(row.unit!.cost > 5 ? 7 : row.unit!.cost) : row.kind);
-  const solid = rows.filter((row) => row.kind !== 'augment');
+  const solid = rows.filter((row) => row.kind !== 'augment' && row.kind !== 'system');
   const augments = rows.filter((row) => row.kind === 'augment');
   const count = (among: PatchRow[], way: Way) => among.filter((row) => row.way === way).length;
   const lit = (key: string, way: Way) => solid.filter((row) => column(row) === key && row.way === way && !row.onlyThreeStars).map(tile);
   return {
     rows,
     wall: COLUMNS.map((key) => ({ key, up: lit(key, 'up'), down: lit(key, 'down') })),
-    aside: {
-      three: solid.filter((row) => row.onlyThreeStars).map(tile),
-      both: solid.filter((row) => row.way === 'other' && !row.onlyThreeStars).map(tile),
-    },
     counts: { up: count(rows, 'up'), down: count(rows, 'down'), other: count(rows, 'other') },
     augments: { up: count(augments, 'up'), down: count(augments, 'down') },
-    system: (diff.system ?? []).map((s) => ({
-      name: s.name[locale === 'en' ? 'en' : 'fr'],
-      why: s.why?.[locale === 'en' ? 'en' : 'fr'] ?? null,
-      extra: s.extra.map((x) => ({ way: x.way, text: x.text[locale === 'en' ? 'en' : 'fr'] })),
-    })),
   };
 }

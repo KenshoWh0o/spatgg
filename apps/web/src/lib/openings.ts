@@ -106,6 +106,10 @@ export function fitSeen(series: Series[], seen: Seen): Seen {
 export type Opening = { encounter: string | null; seen: Seen };
 const LETTERS: Record<string, AugmentTier> = { s: 'silver', g: 'gold', p: 'prismatic' };
 
+/** Une rencontre dans une adresse : son identifiant du jeu, sans le numéro du set. */
+export const encounterKey = (id: string) => id.replace(/^DA_\d+_/, '');
+export const encounterHref = (id: string) => `/tools/openings?r=${encounterKey(id)}`;
+
 export const encounterOf = (id: string | null, data: OpeningsData): Encounter | null =>
   data.families.flatMap((f) => f.encounters).find((e) => e.id === id) ?? null;
 

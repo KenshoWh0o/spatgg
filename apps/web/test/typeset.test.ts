@@ -17,7 +17,7 @@ describe('composition des messages', () => {
     const errors: string[] = [];
     const messages = typesetMessages(fr, 'fr');
     const t = createTranslator({ locale: 'fr', messages, onError: (e) => errors.push(e.message) });
-    expect(t('patchPage.row.pending', { date: '18 décembre' })).toContain('parties\u00a0: pas');
+    expect(t('patchPage.row.pending', { date: '18 décembre' })).toContain('décembre\u00a0: pas');
     expect(t('patchPage.list.shown', { count: 2 })).toBe('2 changements');
     expect(errors).toEqual([]);
   });

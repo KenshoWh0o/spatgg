@@ -1,0 +1,24 @@
+.move {
+  color: var(--ink-subtle);
+  font: var(--type-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.move b {
+  font: inherit;
+}
+
+.move[data-way] b {
+  color: var(--ink);
+  font: var(--type-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.move[data-way='up'] b {
+  color: var(--gain);
+}
+
+.move[data-way='down'] b {
+  color: var(--loss);
+}

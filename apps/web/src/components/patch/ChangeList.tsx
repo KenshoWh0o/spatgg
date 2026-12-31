@@ -5,7 +5,10 @@ import { Link } from '@/i18n/navigation';
 import type { ChangeView } from '@/lib/changes';
 import { numbers } from '@/lib/format';
 import { patchDay } from '@/lib/patch';
+import { wayOf } from '@/lib/patch-filter';
+import { Arrow } from './Arrow';
 import styles from './ChangeList.module.css';
+import { WaySign } from './WaySign';
 
 /** « 200/300/1500 », avec en gras le niveau d'étoile qu'on voit le plus. */
 function Levels({ text, star }: { text: string; star: number | null }) {
@@ -28,7 +31,7 @@ function Levels({ text, star }: { text: string; star: number | null }) {
 }
 
 /**
- * Ce qui change : chaque valeur, l'ancienne barrée et la nouvelle en couleur, puis ce que les valeurs ne disent pas.
+ * Ce qui change : chaque valeur, de l'ancienne à la nouvelle, celle-ci en couleur, puis ce que les valeurs ne disent pas.
  * `tagged` : le sens est déjà écrit à côté du nom ; une phrase ne le répète que si elle dit l'inverse.
  */
 export function ChangeValues({ change, tagged = false }: { change: ChangeView; tagged?: boolean }) {
@@ -41,9 +44,10 @@ export function ChangeValues({ change, tagged = false }: { change: ChangeView; t
         <li key={i} data-way={v.way ?? undefined}>
           {v.label || v.before ? <span className={styles.quiet}>{[v.label, v.before].filter(Boolean).join(', ')} </span> : null}
           <span className="sr-only">{t('row.before')} </span>
-          <s>
+          <span className={styles.old}>
             <Levels text={v.from} star={v.lead.star} />
-          </s>{' '}
+            <Arrow />
+          </span>{' '}
           <span className="sr-only">{t('row.now')} </span>
           <span className={styles.now}>
             <Levels text={v.to} star={v.lead.star} />
@@ -53,7 +57,8 @@ export function ChangeValues({ change, tagged = false }: { change: ChangeView; t
         </li>
       ))}
       {change.extra.map((x) => (
-        <li key={x.text} className={styles.extra} data-way={x.way === 'neutral' || (tagged && x.way === change.direction) ? undefined : x.way}>
+        <li key={x.text} className={styles.extra}>
+          {x.way === 'neutral' || (tagged && x.way === change.direction) ? null : <WaySign way={x.way} text={`${t(`ways.${x.way}`)}, `} />}
           {x.text}
         </li>
       ))}
@@ -78,9 +83,10 @@ export function Reason({ text }: { text: string }) {
 /** Le sens d'un changement, écrit et teinté : jamais la couleur seule. */
 export function WayTag({ change: { direction } }: { change: Pick<ChangeView, 'direction'> }) {
   const t = useTranslations('patchPage.ways');
-  const way = direction === 'up' || direction === 'down' ? direction : 'other';
+  const way = wayOf(direction);
   return (
     <span className={styles.way} data-way={way}>
+      <WaySign way={way} />
       {t(direction === 'added' || direction === 'removed' ? direction : way)}
     </span>
   );

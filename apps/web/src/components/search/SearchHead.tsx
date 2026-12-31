@@ -9,21 +9,26 @@ import styles from './SearchHead.module.css';
 import type { PageSearch } from './use-page-search';
 
 /**
- * L'en-tête d'une page où l'on cherche : son nom, une précision (`short` au téléphone), et le champ, toujours au même
- * endroit. Au téléphone, la loupe de l'en-tête du site le fait glisser à la place du titre.
+ * L'en-tête d'une page où l'on cherche : son nom, ce qui le complète (`beside`), une précision (`short` au téléphone, ou
+ * rien), ses commandes (`children`), et le champ, toujours au même endroit. Au téléphone, la loupe de l'en-tête du site le
+ * fait glisser à la place de tout le reste.
  */
 export function SearchHead({
   title,
+  beside,
   note,
   short,
+  children,
   search,
   input,
   label,
   placeholder,
 }: {
   title: ReactNode;
+  beside?: ReactNode;
   note: string;
-  short: string;
+  short?: string;
+  children?: ReactNode;
   search: PageSearch;
   input: RefObject<HTMLInputElement | null>;
   label: string;
@@ -34,14 +39,16 @@ export function SearchHead({
     <div className={styles.box} data-searching={search.open || undefined}>
       <PageHead
         title={title}
+        beside={beside ? <div className={styles.beside}>{beside}</div> : null}
         note={
           <>
             <span className={styles.wide}>{note}</span>
-            <span className={styles.phone}>{short}</span>
+            {short ? <span className={styles.phone}>{short}</span> : null}
           </>
         }
-        className={styles.top}
+        className={[styles.top, short ? '' : styles.bare, beside ? styles.level : ''].filter(Boolean).join(' ')}
       >
+        {children ? <div className={styles.more}>{children}</div> : null}
         <div className={styles.search}>
           <label className={controls.field}>
             <Icon name="search" small />

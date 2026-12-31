@@ -3,7 +3,7 @@ import { compLinks } from './element-sheets';
 import { stats } from './comps';
 import { championById, game, itemById, otherNames, traitById, tr } from './game';
 import { unlockText } from './game-text';
-import { AUGMENT_TIERS, type AugmentTier, type FamilyKey, type NextStep, type OpeningsData, type Seen, type Sign, type TextPart } from './openings';
+import { AUGMENT_TIERS, encounterKey, type AugmentTier, type FamilyKey, type NextStep, type OpeningsData, type Seen, type Sign, type TextPart } from './openings';
 import { searchKeys } from './search';
 import { traitHref, unitHref } from './slugs';
 import { traitView, unitView } from './views';
@@ -119,7 +119,7 @@ export function openingsData(locale: string): OpeningsData {
     .map((e) => ({ ...e, chance: e.chance ?? 0 }))
     .sort((a, b) => b.chance - a.chance || tr(a.name, locale).localeCompare(tr(b.name, locale), locale))
     .map((e) => {
-      const id = e.id.replace(/^DA_19_/, '');
+      const id = encounterKey(e.id);
       return {
         id,
         name: tr(e.name, locale),

@@ -1,0 +1,149 @@
+.parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.filters {
+  margin-block-start: var(--space-2);
+}
+
+.wide {
+  display: none;
+}
+
+/* Au téléphone, le mot reste dit à qui n'a pas le triangle sous les yeux. */
+.word {
+  position: absolute;
+  overflow: hidden;
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.count {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  letter-spacing: normal;
+}
+
+[aria-pressed='true'] > .count {
+  color: inherit;
+}
+
+/* Les colonnes d'une ligne (PatchRow) et de ses titres : image, nom, ce qui change, effet mesuré, compos touchées. */
+.list {
+  --patch-gap: var(--space-3-5);
+  --patch-name: 33;
+  --patch-columns: var(--portrait-md) calc(var(--patch-name) * var(--space-1)) minmax(0, 1fr) calc(36 * var(--space-1)) calc(44 * var(--space-1));
+
+  container: changements / inline-size;
+  overflow-anchor: none;
+}
+
+.family + .family {
+  margin-block-start: var(--space-6);
+}
+
+/* Des noms plus longs, et rien à leur droite que le texte. */
+.family:is([data-family='augment'], [data-family='system']) {
+  --patch-name: 46;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--space-8) + var(--space-1));
+}
+
+.head p {
+  display: none;
+}
+
+.none {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  color: var(--ink-muted);
+}
+
+@media (min-width: 1000px) {
+  .parts {
+    grid-template-columns: minmax(0, 1fr) calc(70 * var(--space-1));
+    gap: 0 var(--space-7);
+  }
+
+  .parts > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Voir MetaMoves : la colonne part du bas de la page et remonte jusqu'en haut de la liste. */
+  .parts > :nth-child(3) {
+    display: flex;
+    align-items: end;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+    margin-block-start: var(--space-3);
+  }
+
+  .phone {
+    display: none;
+  }
+
+  .wide {
+    display: flex;
+  }
+
+  .word {
+    position: static;
+    overflow: visible;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  /* La famille, et ce que disent ses colonnes, restent sous l'en-tête tant qu'on est dans ses lignes. */
+  .head {
+    position: sticky;
+    z-index: 5;
+    top: var(--header-height);
+    background: var(--surface-base);
+  }
+
+  @container changements (min-width: 800px) {
+    .head {
+      display: grid;
+      grid-template-columns: var(--patch-columns);
+      column-gap: var(--patch-gap);
+    }
+
+    .head h2 {
+      grid-column: 1 / 4;
+    }
+
+    .head p {
+      display: block;
+      color: var(--ink-subtle);
+      font: var(--type-label);
+    }
+
+    .measured {
+      grid-column: 4;
+    }
+
+    .played {
+      grid-column: 5;
+    }
+
+    [data-family='augment'] .head {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    [data-family='augment'] .head h2 {
+      grid-column: auto;
+    }
+  }
+}
