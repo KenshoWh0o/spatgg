@@ -1,68 +1,111 @@
-import type { CSSProperties } from 'react';
-import { getLocale, getTranslations } from 'next-intl/server';
+'use client';
+
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Portrait } from '@/components/stage/Portrait';
 import { Link } from '@/i18n/navigation';
-import { comps, compNames } from '@/lib/comps';
+import type { CompRows } from '@/lib/comp-rows';
 import { numbers } from '@/lib/format';
-import { mapLayout } from '@/lib/meta-map';
-import { unitView } from '@/lib/views';
+import type { MapLayout } from '@/lib/meta-map';
+import { useWide } from '@/lib/screen';
+import { CompRow } from './CompRow';
 import styles from './MetaMap.module.css';
 
-const pc = (value: number) => `${Math.round(value * 10000) / 100}%`;
+const share = (part: number, whole: number) => `${Math.round((part / whole) * 1e5) / 1e3}%`;
 
 /**
- * Carte de la méta : toutes les compos sur un seul dessin, popularité en largeur, résultat en hauteur.
- * Chaque portrait est un lien vers sa fiche ; son nom complet et ses chiffres sont dans son étiquette.
+ * Toutes les compos sur une grille de carrés : en haut celles qui finissent le mieux, à droite les plus jouées. Un filtre
+ * cache des compos, il n'en déplace aucune. Ordinateur : un clic ouvre la fiche. Téléphone : un premier appui montre la
+ * compo au-dessus de la barre, un second (sur elle ou sur son portrait) ouvre sa fiche.
  */
-export async function MetaMap() {
-  const t = await getTranslations('metaPage');
-  const locale = await getLocale();
+export function MetaMap({ rows, units, items, maps, previous }: CompRows & { maps: { wide: MapLayout; phone: MapLayout }; previous: string | null }) {
+  const t = useTranslations('metaPage');
+  const locale = useLocale();
   const n = numbers(locale);
-  const plain = new Intl.NumberFormat(locale);
-  const { points, xTicks, yTicks } = mapLayout(comps);
+  const plain = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const parts = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 2 });
+  const wide = useWide();
+  const { columns, rows: high, xLines, yLines, xTicks, yTicks, points } = maps[wide ? 'wide' : 'phone'];
   const at = new Map(points.map((p) => [p.id, p]));
+  const [picked, setPicked] = useState<string | null>(null);
+  const card = useRef<HTMLUListElement>(null);
+  const shown = wide ? undefined : rows.find((row) => row.id === picked);
+
+  // Toucher ailleurs, ou Échap : la compo montrée s'en va.
+  useEffect(() => {
+    if (!picked) return;
+    const outside = (event: PointerEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target?.closest('[data-graph] a') && !card.current?.contains(target)) setPicked(null);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPicked(null);
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [picked]);
+
   return (
     <figure className={styles.figure}>
-      <div className={styles.map}>
-        {yTicks.map((tick) => (
-          <span key={tick.value} className={styles.y} style={{ top: pc(tick.at) }} aria-hidden="true">
-            <span>{plain.format(tick.value)}</span>
-          </span>
-        ))}
-        {xTicks.map((tick) => (
-          <span key={tick.value} className={styles.x} style={{ left: pc(tick.at) }} aria-hidden="true">
-            <span>{plain.format(tick.value)}</span>
-          </span>
-        ))}
-        <span className={styles.best} aria-hidden="true">
-          {t('cornerBest')}
-        </span>
-        <span className={styles.busy} aria-hidden="true">
-          {t('cornerBusy')}
-        </span>
-        <ul aria-label={t('mapTitle')}>
-          {comps.map((comp) => {
-            const point = at.get(comp.id)!;
-            const names = compNames(comp, locale);
-            return (
-              <li key={comp.id} style={{ '--x': pc(point.x), '--y': pc(point.y) } as CSSProperties} data-tier={comp.tier}>
-                <Link
-                  href={`/meta/${comp.id}`}
-                  className={styles.node}
-                  aria-label={t('pointLabel', { name: names.full, avg: n.place(comp.avg), perGame: n.short(comp.perGame) })}
-                >
-                  <Portrait unit={unitView(comp.carry, locale)} tip={false} named={false} />
-                  <span className={styles.tag} aria-hidden="true">
-                    <strong>{names.full}</strong>
-                    {n.place(comp.avg)}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+      <div className={styles.graph} data-graph="">
+        <p className={styles.title}>{t('axisY')}</p>
+        <div className={styles.plot} style={{ '--columns': columns, '--rows': high } as CSSProperties}>
+          {xLines.map((line) => (
+            <i key={line} className={styles.across} data-line="x" style={{ left: share(line, columns) }} />
+          ))}
+          {yLines.map((line) => (
+            <i key={line} className={styles.down} data-line="y" style={{ top: share(line, high) }} />
+          ))}
+          {yTicks.map((tick) => (
+            <span key={tick.value} className={styles.y} style={{ top: share(tick.at, high) }} aria-hidden="true">
+              {plain.format(tick.value)}
+            </span>
+          ))}
+          {xTicks.map((tick) => (
+            <span key={tick.value} className={styles.x} style={{ left: share(tick.at, columns) }} aria-hidden="true">
+              {parts.format(tick.value)}
+            </span>
+          ))}
+          <ul aria-label={t('mapTitle')}>
+            {rows.map((row) => {
+              const point = at.get(row.id);
+              if (!point) return null;
+              const name = row.trait ? `${row.lead} ${row.trait}` : row.lead;
+              const says = t('pointLabel', { name, avg: n.place(row.avg), pick: n.percent(row.pick) });
+              return (
+                <li key={row.id} style={{ left: share(point.x, columns), top: share(point.y, high) }} data-light={row.tier}>
+                  <Link
+                    href={`/meta/${row.id}`}
+                    className={styles.node}
+                    data-comp={row.id}
+                    data-picked-point={row.id === shown?.id || undefined}
+                    data-tip={wide ? `text:${says}` : undefined}
+                    onClick={(event) => {
+                      if (wide || picked === row.id) return;
+                      event.preventDefault();
+                      setPicked(row.id);
+                    }}
+                  >
+                    <span className="sr-only">{says}</span>
+                    <Portrait unit={{ id: row.carry, ...units[row.carry] }} tip={false} named={false} />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <p className={styles.unit}>{t('axisX')}</p>
       </div>
-      <figcaption className={styles.axis}>{t('axisX')}</figcaption>
+      <figcaption className={styles.text}>{t('mapText')}</figcaption>
+      {shown ? (
+        <ul ref={card} className={styles.card} data-picked="">
+          <CompRow row={shown} units={units} items={items} sort="avg" previous={previous} />
+        </ul>
+      ) : null}
     </figure>
   );
 }

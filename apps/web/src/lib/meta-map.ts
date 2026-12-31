@@ -1,76 +1,102 @@
 /**
- * Carte de la méta : toutes les compos sur un seul écran. À droite les plus jouées, en haut les meilleures.
- * Coordonnées de 0 à 1 dans le cadre ; les portraits qui se touchent s'écartent un peu (moins d'un portrait).
+ * Le graph de la méta : toutes les compos sur un seul dessin. En haut les meilleures, à droite les plus jouées, derrière
+ * elles une grille de carrés réguliers. Tout est compté en cases : l'écran décide ensuite de leur taille.
  */
-export type MapInput = { id: string; perGame: number; avg: number };
-export type MapPoint = { id: string; x: number; y: number };
-export type MapTick = { value: number; at: number };
+export type MapInput = { id: string; pick: number; avg: number };
+export type Tick = { value: number; at: number };
+export type Frame = {
+  /** Cases pour passer d'une part de joueurs à son double. */
+  octave: number;
+  /** Écart de place moyenne d'une case. */
+  step: number;
+  /** Côté d'un portrait, et vide laissé entre deux portraits. */
+  node: number;
+  gap: number;
+};
 export type MapLayout = {
-  points: MapPoint[];
-  xTicks: MapTick[];
-  yTicks: MapTick[];
-  /** Largeur du cadre pour une hauteur de 1, et côté d'un portrait dans la même unité. */
-  size: { ratio: number; node: number };
+  columns: number;
+  rows: number;
+  xLines: number[];
+  yLines: number[];
+  xTicks: Tick[];
+  yTicks: Tick[];
+  points: { id: string; x: number; y: number }[];
 };
 
-const SIZE = { ratio: 1.6, node: 0.088 };
-const X_TICKS = [0.02, 0.05, 0.1, 0.2, 0.4, 0.8];
-const Y_TICKS = [4, 4.25, 4.5, 4.75, 5, 5.5, 6];
-/** Échelle verticale qui ouvre le haut : c'est entre les bonnes compos que les écarts comptent. */
-const LIFT = 0.62;
+/** Sur ordinateur des cases larges ; au téléphone, plus de hauteur que de largeur : chaque portrait reste à sa place. */
+export const FRAMES = {
+  wide: { octave: 3, step: 0.25, node: 0.55, gap: 0.05 },
+  phone: { octave: 1, step: 0.2, node: 0.48, gap: 0.04 },
+} as const satisfies Record<string, Frame>;
 
-export function mapLayout(input: MapInput[]): MapLayout {
-  const xs = input.map((p) => Math.log(p.perGame));
-  const ys = input.map((p) => p.avg);
-  const margin = { x: SIZE.node / SIZE.ratio / 2 + 0.01, y: SIZE.node / 2 + 0.01 };
-  const [x0, x1] = spread(Math.min(...xs), Math.max(...xs), 0.4);
-  const [y0, y1] = spread(Math.min(...ys), Math.max(...ys), 0.2);
-  const px = (perGame: number) => margin.x + ((Math.log(perGame) - x0) / (x1 - x0)) * (1 - 2 * margin.x);
-  const py = (avg: number) => margin.y + Math.max(0, (avg - y0) / (y1 - y0)) ** LIFT * (1 - 2 * margin.y);
-  const points = input.map((p) => ({ id: p.id, x: px(p.perGame), y: py(p.avg) }));
-  const home = points.map((p) => ({ ...p }));
+/** Une part de joueurs qui tombe sur un trait : les autres graduations la doublent ou la divisent par deux. */
+const ROUND = 0.01;
+/** Tours de calcul, dont les derniers sans rappel vers la vraie place : plus rien ne se touche. */
+const ROUNDS = 800;
+const PULLED = 640;
+const PULL = 0.03;
 
-  // Ressorts : chaque paire trop proche s'écarte, chaque point revient doucement vers sa vraie place.
-  for (let round = 0; round < 260; round++) {
-    const pull = round < 200 ? 0.04 : 0;
-    points.forEach((p, i) => {
-      p.x += (home[i].x - p.x) * pull;
-      p.y += (home[i].y - p.y) * pull;
-    });
+const round = (value: number) => Math.round(value * 1e6) / 1e6;
+/** Les bords tombent au milieu d'une case : les traits dépassent d'une demi-case, comme un morpion. */
+const before = (value: number) => Math.floor(value - 0.5) + 0.5;
+const after = (value: number) => Math.ceil(value + 0.5) - 0.5;
+
+export function mapLayout(input: readonly MapInput[], frame: Frame): MapLayout {
+  if (!input.length) return { columns: 0, rows: 0, xLines: [], yLines: [], xTicks: [], yTicks: [], points: [] };
+  const edge = frame.node / 2 + frame.gap / 2;
+  const across = input.map((p) => frame.octave * Math.log2(p.pick / ROUND));
+  const down = input.map((p) => p.avg / frame.step);
+  const [x0, x1] = [before(Math.min(...across) - edge), after(Math.max(...across) + edge)];
+  const [y0, y1] = [before(Math.min(...down) - edge), after(Math.max(...down) + edge)];
+  const [columns, rows] = [x1 - x0, y1 - y0];
+
+  const points = spread(
+    input.map((p, i) => ({ id: p.id, x: across[i] - x0, y: down[i] - y0 })),
+    frame.node + frame.gap,
+    { left: edge, right: columns - edge, top: edge, bottom: rows - edge },
+  );
+  const lines = (count: number) => Array.from({ length: count }, (_, i) => i + 0.5);
+  const xTicks: Tick[] = [];
+  for (let k = Math.ceil(x0 / frame.octave); k * frame.octave < x1; k++) xTicks.push({ value: ROUND * 2 ** k, at: k * frame.octave - x0 });
+  return {
+    columns,
+    rows,
+    xLines: lines(columns),
+    yLines: lines(rows),
+    xTicks,
+    yTicks: lines(rows).map((at) => ({ value: round((y0 + at) * frame.step), at })),
+    points: points.map((p) => ({ id: p.id, x: round(p.x), y: round(p.y) })),
+  };
+}
+
+type Point = { id: string; x: number; y: number };
+
+/** Deux portraits qui se touchent s'écartent par le côté le plus court ; chacun est rappelé vers sa vraie place. */
+function spread(home: Point[], side: number, edge: { left: number; right: number; top: number; bottom: number }): Point[] {
+  const points = home.map((p) => ({ ...p }));
+  for (let turn = 0; turn < ROUNDS; turn++) {
+    if (turn < PULLED) {
+      points.forEach((p, i) => {
+        p.x += (home[i].x - p.x) * PULL;
+        p.y += (home[i].y - p.y) * PULL;
+      });
+    }
     for (let i = 0; i < points.length; i++) {
       for (let j = i + 1; j < points.length; j++) {
         const [a, b] = [points[i], points[j]];
-        let dx = (b.x - a.x) * SIZE.ratio;
-        let dy = b.y - a.y;
-        let gap = Math.hypot(dx, dy);
-        if (gap >= SIZE.node) continue;
-        const push = (SIZE.node - gap) / 2;
-        if (gap < 1e-6) {
-          // Même place exacte : une direction fixe par paire, pour un dessin identique à chaque calcul.
-          const angle = (i * 7 + j * 13) % 360;
-          [dx, dy, gap] = [Math.cos(angle), Math.sin(angle), 1];
-        }
-        const [ux, uy] = [dx / gap, dy / gap];
-        a.x -= (ux * push) / SIZE.ratio;
-        a.y -= uy * push;
-        b.x += (ux * push) / SIZE.ratio;
-        b.y += uy * push;
+        const wide = side - Math.abs(b.x - a.x);
+        const high = side - Math.abs(b.y - a.y);
+        if (wide <= 0 || high <= 0) continue;
+        const axis = wide < high ? 'x' : 'y';
+        const push = (Math.min(wide, high) / 2) * (b[axis] < a[axis] ? -1 : 1);
+        a[axis] -= push;
+        b[axis] += push;
       }
     }
     for (const p of points) {
-      p.x = clamp(p.x, margin.x, 1 - margin.x);
-      p.y = clamp(p.y, margin.y, 1 - margin.y);
+      p.x = Math.min(Math.max(p.x, edge.left), edge.right);
+      p.y = Math.min(Math.max(p.y, edge.top), edge.bottom);
     }
   }
-  const yTicks = Y_TICKS.filter((value) => value > y0 && value < y1).map((value) => ({ value, at: py(value) }));
-  const xTicks = X_TICKS.map((value) => ({ value, at: px(value) })).filter((t) => t.at >= 0 && t.at <= 1);
-  return { points, xTicks, yTicks, size: SIZE };
+  return points;
 }
-
-/** Une étendue minimale, pour ne pas étirer un écart insignifiant sur toute la hauteur. */
-function spread(min: number, max: number, least: number): [number, number] {
-  const missing = Math.max(0, least - (max - min)) / 2;
-  return [min - missing, max + missing];
-}
-
-const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);

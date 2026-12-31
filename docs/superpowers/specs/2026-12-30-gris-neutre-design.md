@@ -181,10 +181,10 @@ Le set 19 se passe sur scène : ici, ce sont les champions qu'on éclaire. C'est
 
 1. **La lumière dit la force.** Chaque ligne de compo porte le visage de son carry : une bande sur ordinateur, une case
    du plateau sur téléphone, cerclée de la couleur du coût. Plus le tier est haut, plus il est éclairé : S 100 %,
-   A 80 %, B 52 %, C 32 %, D 18 %. La lettre du tier est toujours posée dessus. Le survol éclaire le visage en entier. Sur
-   téléphone, les meilleurs jettent en plus une lueur de leur propre couleur sur le fond, qui s'éteint vite quand le
-   tier baisse. Ce sens est le même partout, y compris quand la liste est reclassée selon ses propres objets : la lumière
-   dit toujours le tier, jamais la correspondance.
+   A 80 %, B 52 %, C 32 %, D 18 %. La lettre du tier est toujours posée dessus. Le survol éclaire le visage en entier. Ce
+   sens est le même partout, y compris quand la liste est reclassée selon ses propres objets : la lumière dit toujours le
+   tier, jamais la correspondance. (La lueur derrière les meilleurs, sur téléphone, est retirée le 31 décembre : une
+   couleur floue sur le fond, c'est ce que l'utilisateur appelle « une tâche ».)
 2. **La lumière répond.** Toucher un composant éclaire les objets qu'il fait ; toucher un trait éclaire ses unités ; le
    reste s'assombrit. Un second appui remet tout. À la souris, le survol suffit.
 3. **Le champion ouvre sa fiche.** En tête d'une compo, d'un champion ou d'un profil. Ordinateur : jusqu'à trois visages
@@ -306,7 +306,15 @@ Compo                        Unités               Ses objets  1re à 8e   ▾ P
 - Le tier reste écrit sur chaque ligne : le tableau garde son sens quand on trie autrement que par place.
 - Un clic ouvre la fiche, en pleine page. Plus de liste permanente à gauche : une seule chose à la fois. Au retour, la
   ligne qu'on quitte s'éclaire un instant.
-- Clavier : `/` cherche, les flèches descendent dans la liste, Entrée ouvre, Échap revient.
+- Clavier : `/` cherche, les flèches descendent dans la liste, Entrée ouvre, Échap revient. C copie le code de la ligne.
+- **Le graphique** (demandé le 31 décembre : « le graph de la méta », « une grille en mode morpion »). Les mêmes compos,
+  les mêmes filtres et la même recherche, sur une seconde vue : bouton « Graphique » au bout de la ligne des filtres sur
+  ordinateur, icône à côté du tri sur téléphone. En haut, celles qui finissent le mieux ; à droite, les plus jouées,
+  chaque pas doublant la part des joueurs. Derrière, une grille droite de gros carrés, un trait fin, sans cadre ni fond.
+  Les portraits sont carrés, bordés de leur coût et éclairés selon le tier. Un filtre cache des compos, il n'en déplace
+  aucune ; deux portraits qui se toucheraient s'écartent (0,09 place au plus sur ordinateur, 0,06 sur téléphone), et c'est
+  écrit dans « Lire ces chiffres ». Ordinateur : le survol dit le nom et les deux chiffres, le clic ouvre la fiche.
+  Téléphone : un appui montre la compo au-dessus de la barre, un second ouvre sa fiche.
 
 ### Mes objets, dans Méta
 
@@ -482,7 +490,7 @@ Patch, Outils. « J'ai quoi ? » n'en est plus une ; Patch prend sa place dans l
 | Élément retiré | Où la retrouver |
 | --- | --- |
 | Affiche de noms géants (accueil) | Les 10 premières compos en tableau, les 42 dans Méta |
-| Carte « fort / disputé » (Méta) | Colonnes « Place » et « Jouée », triables |
+| Carte « fort / disputé » en tête de Méta | Vue « Graphique » de Méta ; colonnes « Place » et « Jouée », triables |
 | « Joueurs par partie » (Méta, fiche) | « Jouée », en part des joueurs ; le bloc Concurrence garde seul, à deux, à trois |
 | « Ce que le patch a déplacé » (Méta) | Flèche dans la ligne ; liste sur l'accueil et sur Patch |
 | Liste des compos à gauche des fiches | Page Méta, recherche Ctrl+K, compo précédente et suivante |

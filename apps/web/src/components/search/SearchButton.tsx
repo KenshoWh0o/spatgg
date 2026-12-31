@@ -5,14 +5,21 @@ import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
 import styles from './SearchButton.module.css';
 
-/** Nom de l'événement qui ouvre la palette de recherche (écouté par CommandPalette). */
+/** Nom de l'événement qui ouvre la palette de recherche (écouté par CommandPalette) ; `detail` : ce qui est déjà tapé. */
 export const SEARCH_EVENT = 'spatgg:search';
+/** Envoyé d'abord : une page qui a son propre champ (Méta, au téléphone) le prend à son compte avec `preventDefault`. */
+export const PAGE_SEARCH_EVENT = 'spatgg:search-here';
 
 const noSubscription = () => () => {};
 const isApplePlatform = () => /Mac|iPhone|iPad/.test(navigator.platform);
 
-/** Demande l'ouverture de la palette de recherche. */
-export const openSearch = () => window.dispatchEvent(new CustomEvent(SEARCH_EVENT));
+/** Ouvre la palette de recherche de tout le site. */
+export const openPalette = (query = '') => window.dispatchEvent(new CustomEvent(SEARCH_EVENT, { detail: query }));
+
+/** La loupe : le champ de la page si elle en a un ici, sinon la palette. */
+export const openSearch = () => {
+  if (window.dispatchEvent(new CustomEvent(PAGE_SEARCH_EVENT, { cancelable: true }))) openPalette();
+};
 
 /**
  * Raccourci affiché, qui suit le clavier : ⌘ K sur Mac, Ctrl K ailleurs (Ctrl K marche partout).

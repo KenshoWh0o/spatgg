@@ -47,7 +47,8 @@ test('une adresse inconnue répond 404 dès la première visite et propose la su
 
 test('un lien de la page mène à sa partie, même après être passé d’une compo à une autre', async ({ page }) => {
   await open(page, '/meta/jax-bodyguard');
-  await page.locator('a[data-comp="jhin-classical"]').first().click();
+  await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Méta' }).click();
+  await page.locator('a[data-comp="jhin-classical"]').click();
   await page.waitForURL('**/meta/jhin-classical');
   await expect(page.getByRole('heading', { level: 1, name: /Jhin/ })).toBeVisible();
   await page.getByRole('navigation', { name: 'Parties de la fiche' }).getByRole('link', { name: 'Montée' }).click();

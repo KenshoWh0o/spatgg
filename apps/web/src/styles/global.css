@@ -131,6 +131,27 @@ button {
   color: var(--on-accent);
 }
 
+/* La lumière d'une compo suit sa force : le visage d'un S est en plein jour, celui d'un D dans l'ombre. */
+[data-light='S'] {
+  --light: 1;
+}
+
+[data-light='A'] {
+  --light: 0.8;
+}
+
+[data-light='B'] {
+  --light: 0.52;
+}
+
+[data-light='C'] {
+  --light: 0.32;
+}
+
+[data-light='D'] {
+  --light: 0.18;
+}
+
 /* Texte lu par les lecteurs d'écran mais invisible à l'œil. */
 .sr-only {
   position: absolute;

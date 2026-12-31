@@ -1,0 +1,255 @@
+.top {
+  position: relative;
+  min-height: var(--control-height);
+  margin-block-start: var(--space-1);
+}
+
+.wide,
+.views,
+.close[data-empty] {
+  display: none;
+}
+
+/* Téléphone : la loupe de l'en-tête fait glisser le champ à la place du titre. */
+.search {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(var(--space-4));
+}
+
+.tool[data-searching] .search {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 180ms,
+    transform 180ms;
+}
+
+.tool[data-searching] .top h1,
+.tool[data-searching] .phone {
+  visibility: hidden;
+}
+
+.search > label {
+  height: 100%;
+  padding-inline-end: var(--control-height);
+}
+
+.close {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+}
+
+.close:hover {
+  color: var(--ink);
+}
+
+.tool[data-searching] .close[data-empty] {
+  display: grid;
+}
+
+.bar {
+  margin-block-start: var(--space-2);
+}
+
+.pins {
+  position: absolute;
+  overflow: hidden;
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+  clip-path: inset(50%);
+}
+
+.count {
+  color: var(--ink-subtle);
+  font: inherit;
+}
+
+.count:not([data-pins]) {
+  display: none;
+}
+
+[aria-pressed='true'] > .count {
+  color: inherit;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--control-small);
+  margin-block-start: var(--space-0-5);
+}
+
+/* « Émeraude et plus » passe à la ligne, donc hors de vue, quand la place manque. */
+.found {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  overflow: hidden;
+  height: var(--type-small-line);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.found > span {
+  white-space: pre;
+}
+
+.sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-small);
+  color: var(--ink-muted);
+  font: var(--type-tab);
+}
+
+/* Le menu du téléphone, posé sur le mot : un texte de 17 px, pour que l'iPhone n'agrandisse pas la page. */
+.sort select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font: var(--type-field);
+}
+
+.sort:focus-within {
+  border-radius: var(--radius-xs);
+  outline: var(--border-thick) solid var(--accent);
+  outline-offset: var(--border-thick);
+}
+
+.view {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-small);
+  height: var(--control-small);
+  margin-inline-end: calc(-1 * var(--space-2));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+}
+
+.none {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-6);
+  color: var(--ink-muted);
+}
+
+.none p {
+  flex: 1 1 100%;
+}
+
+.none button {
+  margin-inline-start: calc(-1 * var(--space-3-5));
+}
+
+/* « Code copié » : une phrase au-dessus de tout, le temps de la lire. */
+.said {
+  position: fixed;
+  z-index: 35;
+  inset: auto 0 calc(var(--bottom-nav) + var(--space-4));
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-float);
+  box-shadow: var(--shadow-float);
+  color: var(--ink);
+  font: var(--type-body);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 160ms;
+}
+
+.said[data-shown] {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (min-width: 1000px) {
+  .top {
+    margin-block-start: 0;
+  }
+
+  .phone,
+  .line .sort,
+  .view {
+    display: none;
+  }
+
+  .wide {
+    display: inline;
+  }
+
+  .search {
+    position: relative;
+    inset: auto;
+    visibility: visible;
+    width: calc(75 * var(--space-1));
+    opacity: 1;
+    transform: none;
+  }
+
+  .tool[data-searching] .top h1 {
+    visibility: visible;
+  }
+
+  .tool[data-searching] .close[data-empty] {
+    display: none;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-start: var(--space-2-5);
+    margin-inline: calc(-1 * var(--space-2-5));
+  }
+
+  .views {
+    display: flex;
+  }
+
+  .pins {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .count:not([data-pins]) {
+    display: inline;
+  }
+
+  /* Le compte est déjà écrit sur chaque filtre : ici, il n'est plus que lu à voix haute. */
+  .line {
+    position: absolute;
+    overflow: hidden;
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+    clip-path: inset(50%);
+  }
+
+  .graph {
+    margin-block-start: var(--space-3);
+  }
+}

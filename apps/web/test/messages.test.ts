@@ -45,7 +45,7 @@ describe('textes FR et EN', () => {
     expect(tf('ui.games', { count: 2 })).toBe('2 parties');
     expect(te('ui.games', { count: 1 })).toBe('1 game');
     expect(tf('ui.boards', { count: 1 })).toBe('1 plateau');
-    expect(tf('metaPage.count', { count: 0 })).toBe('0 compo');
+    expect(tf('metaPage.some', { count: 0, total: 42 })).toBe('0 compo sur 42');
     expect(tf('search.results', { count: 0 })).toBe('aucun résultat');
     expect(tf('playerSearch.games', { count: 1 })).toBe('1 partie connue');
   });

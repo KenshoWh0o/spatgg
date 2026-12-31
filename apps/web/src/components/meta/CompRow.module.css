@@ -1,0 +1,359 @@
+/*
+ * Une compo dans une liste. Au téléphone : une case du plateau avec son champion, le nom en entier, le chiffre du tri en
+ * grand. Sur ordinateur : une ligne de tableau, dont les colonnes viennent de CompTable (--columns).
+ */
+.row {
+  position: relative;
+  isolation: isolate;
+}
+
+.link {
+  display: grid;
+  grid-template: auto auto auto / calc(16 * var(--space-1) + var(--space-0-5)) minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: var(--space-3-5);
+  margin-inline: calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.link:active {
+  background: var(--surface-panel);
+  color: var(--ink);
+}
+
+.link:focus-visible {
+  outline-offset: calc(-1 * var(--border-thick));
+}
+
+/* Le champion dans une case, cerclé de son coût. Plus la compo est forte, plus il est éclairé. */
+.face {
+  --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --cost: var(--cost-1);
+
+  position: relative;
+  grid-area: 1 / 1 / 4 / 2;
+  align-self: center;
+  aspect-ratio: 0.866;
+}
+
+.face::before {
+  position: absolute;
+  inset: 0;
+  background: var(--cost);
+  clip-path: var(--hex);
+  filter: brightness(calc(0.42 + 0.58 * var(--light)));
+  content: '';
+}
+
+.face img {
+  position: absolute;
+  inset: calc(1.1547 * var(--border-thick)) var(--border-thick);
+  width: calc(100% - 2 * var(--border-thick));
+  height: calc(100% - 2.3094 * var(--border-thick));
+  clip-path: var(--hex);
+  filter: brightness(calc(0.3 + 0.7 * var(--light)));
+  object-fit: cover;
+}
+
+.face[data-cost='2'] {
+  --cost: var(--cost-2);
+}
+
+.face[data-cost='3'] {
+  --cost: var(--cost-3);
+}
+
+.face[data-cost='4'] {
+  --cost: var(--cost-4);
+}
+
+.face[data-cost='5'] {
+  --cost: var(--cost-5);
+}
+
+.face[data-cost='7'] {
+  --cost: var(--cost-7);
+}
+
+.tier {
+  position: relative;
+  grid-area: 1 / 1 / 4 / 2;
+  align-self: end;
+  justify-self: end;
+  margin: 0 calc(-1 * var(--space-1-5)) calc(3 * var(--border-hairline)) 0;
+}
+
+/* Un vide de la couleur du fond détache la lettre du visage. */
+.face::after {
+  --side: calc(var(--tile-sm) + var(--space-2));
+
+  position: absolute;
+  inset: auto calc(-1 * var(--space-1-5) - 3 * var(--border-hairline)) 0 auto;
+  width: var(--side);
+  height: calc(var(--side) * 1.1547);
+  background: var(--behind, var(--surface-base));
+  clip-path: var(--hex);
+  content: '';
+}
+
+/* Le nom n'est jamais raccourci : il s'arrête avant le grand chiffre, et passe sur deux lignes s'il le faut. */
+.name {
+  grid-area: 1 / 2 / 2 / 4;
+  padding-inline-end: calc(14 * var(--space-1));
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
+  text-wrap: balance;
+}
+
+.link:has(.moved) .name {
+  padding-inline-end: calc(18 * var(--space-1));
+}
+
+.style {
+  grid-area: 2 / 2;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.units {
+  display: flex;
+  grid-area: 3 / 2 / 4 / 4;
+  gap: calc(3 * var(--border-hairline));
+  margin-block-start: calc(var(--space-2) + var(--border-hairline));
+}
+
+/* Neuf unités tiennent toujours : --fixed est la largeur prise par le reste de la ligne (ici, celle du téléphone). */
+.units > span {
+  --side: min(var(--portrait-sm), calc((100cqw - var(--fixed, 26 * var(--space-1))) / 9));
+}
+
+.items,
+.places,
+.fig,
+.do {
+  display: none;
+}
+
+.fig {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.fig[data-role='big'] {
+  display: block;
+  grid-area: 1 / 3;
+  font: var(--type-head);
+  letter-spacing: var(--type-head-tracking);
+}
+
+.fig[data-role='small'] {
+  display: block;
+  grid-area: 2 / 3;
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+/* Ce que mesure le chiffre : écrit sous le grand, lu par les lecteurs d'écran partout. */
+.what {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: var(--border-hairline);
+  height: var(--border-hairline);
+}
+
+.fig[data-role='small'] .what {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+
+/* Une flèche : le patch a déplacé la compo, au-delà de la marge d'erreur. */
+.moved::before {
+  display: inline-block;
+  width: var(--space-2);
+  height: calc(var(--space-1) + var(--space-0-5));
+  margin-inline-end: calc(var(--space-1) + var(--border-hairline));
+  background: var(--gain);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  vertical-align: var(--border-thick);
+  content: '';
+}
+
+.moved[data-way='down']::before {
+  background: var(--loss);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.fig[data-role='small'] .moved {
+  display: none;
+}
+
+@media (hover: hover) {
+  .row:hover .link {
+    background: var(--surface-panel);
+  }
+
+  .row:hover {
+    --light: 1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .link {
+    grid-template: 1fr 1fr / var(--columns);
+    align-items: center;
+    column-gap: var(--between);
+    height: calc(12 * var(--space-1));
+    margin-inline: calc(-1 * var(--space-2-5));
+    padding: 0 var(--space-2-5);
+    border-block-start: var(--border-hairline) solid var(--line);
+    border-radius: 0;
+  }
+
+  /* Le visage est une bande qui s'éteint avant le nom. */
+  .face {
+    position: absolute;
+    inset: var(--border-hairline) auto 0 calc(-1 * var(--space-2-5));
+    z-index: -1;
+    align-self: stretch;
+    width: var(--band);
+    aspect-ratio: auto;
+    opacity: var(--light);
+    mask: linear-gradient(90deg, var(--ink) 48%, transparent);
+    transition: opacity 180ms;
+  }
+
+  .face::before,
+  .face::after {
+    content: none;
+  }
+
+  .face img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: none;
+    filter: none;
+    object-position: 50% 42%;
+  }
+
+  .link > * {
+    grid-row: 1 / 3;
+  }
+
+  .tier {
+    grid-column: 1;
+    align-self: center;
+    justify-self: center;
+    margin: 0;
+  }
+
+  .name,
+  .link:has(.moved) .name {
+    grid-area: 1 / 2 / 2 / 3;
+    align-self: end;
+    margin-inline-end: calc(-1 * var(--space-2-5));
+    padding: 0 0 0 var(--inset);
+    text-wrap: nowrap;
+  }
+
+  .name span {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .style {
+    grid-area: 2 / 2 / 3 / 3;
+    align-self: start;
+    padding-inline-start: var(--inset);
+    white-space: nowrap;
+  }
+
+  .units {
+    grid-column: 3;
+    gap: calc(var(--space-1) + var(--border-hairline));
+    margin: 0;
+  }
+
+  .items {
+    display: flex;
+    grid-column: 4;
+    gap: var(--space-1);
+  }
+
+  .items > * {
+    width: var(--portrait-xs);
+    height: var(--portrait-xs);
+  }
+
+  .places {
+    display: var(--bars);
+    grid-column: 5;
+  }
+
+  .fig,
+  .fig[data-role] {
+    display: block;
+    grid-area: 1 / auto / 3 / auto;
+    color: var(--ink-muted);
+    font: var(--type-body);
+    letter-spacing: normal;
+  }
+
+  .fig[data-fig='avg'] {
+    color: var(--ink);
+    font: var(--type-num);
+  }
+
+  .fig[data-role='small'] .what {
+    position: absolute;
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+    clip-path: inset(50%);
+  }
+
+  .fig[data-role] .moved {
+    display: inline;
+  }
+
+  .do {
+    position: absolute;
+    inset: 0 calc(-1 * var(--space-2-5) + var(--space-1)) 0 auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .do button {
+    display: grid;
+    place-items: center;
+    width: var(--control-small);
+    height: var(--control-small);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--ink-subtle);
+  }
+
+  .do button:hover {
+    background: var(--surface-raised);
+    color: var(--accent);
+  }
+
+  .do button[aria-pressed='true'] {
+    color: var(--accent);
+  }
+
+  .do button[data-done] {
+    color: var(--gain);
+  }
+
+  .do [data-pin] {
+    display: var(--pins);
+  }
+}

@@ -1,121 +1,134 @@
+/* Une grille de morpion : de gros carrés, des traits simples, rien d'autre. */
 .figure {
   display: grid;
-  gap: var(--space-6);
-  padding: var(--space-5) 0 0 var(--space-7);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
 }
 
-.map {
+.graph {
+  /* Place des chiffres, à gauche et sous la grille. */
+  --aside: var(--space-7);
+
   position: relative;
-  aspect-ratio: 1.6;
-  border-radius: var(--radius-lg);
-  /* Plus on monte vers la gauche, plus la lumière est forte : le coin à viser. */
-  background:
-    radial-gradient(70% 90% at 0% 0%, var(--beam-pink), transparent 72%),
-    radial-gradient(60% 70% at 100% 0%, var(--beam-violet), transparent 70%), var(--surface-deep);
+  width: 100%;
+  max-width: calc(112 * var(--space-1));
+  margin-inline: auto;
 }
 
+.title,
+.unit,
 .x,
 .y {
-  position: absolute;
   color: var(--ink-subtle);
-  font: var(--type-small);
+  font: var(--type-label);
+}
+
+.plot {
+  position: relative;
+  margin-block: var(--space-0-5) var(--space-6);
+  margin-inline-start: var(--aside);
+  aspect-ratio: var(--columns) / var(--rows);
+}
+
+.across,
+.down {
+  position: absolute;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+  pointer-events: none;
+}
+
+.across {
+  inset-block: 0;
+  width: var(--border-hairline);
+}
+
+.down {
+  inset-inline: 0;
+  height: var(--border-hairline);
 }
 
 .y {
-  inset-inline: 0;
-  border-block-start: var(--border-hairline) solid var(--line-soft);
-}
-
-.y span {
   position: absolute;
-  inset: 0 calc(100% + var(--space-2)) auto auto;
-  font: var(--type-figure-s);
+  right: 100%;
+  padding-inline-end: var(--space-2-5);
   translate: 0 -50%;
 }
 
 .x {
-  inset-block: 0;
-  border-inline-start: var(--border-hairline) solid var(--line-soft);
-}
-
-.x span {
   position: absolute;
-  inset: calc(100% + var(--space-1)) auto auto 0;
-  font: var(--type-figure-s);
+  top: calc(100% + var(--space-1-5));
+  white-space: nowrap;
   translate: -50% 0;
 }
 
-.best,
-.busy {
+.unit {
+  text-align: end;
+}
+
+.plot li {
   position: absolute;
-  bottom: calc(100% + var(--space-1));
-  color: var(--ink-muted);
-  font: var(--type-label);
-}
-
-.best {
-  left: 0;
-}
-
-.busy {
-  right: 0;
-}
-
-.map li {
-  position: absolute;
-  top: var(--y);
-  left: var(--x);
+  width: calc(48% / var(--columns));
   translate: -50% -50%;
 }
 
-.map li:hover,
-.map li:focus-within {
-  z-index: 3;
-}
-
+/* Les traits s'arrêtent juste avant un portrait. */
 .node {
-  position: relative;
+  --around: calc(var(--border-thick) + var(--border-hairline));
+
   display: block;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.map li[data-tier='S'] .node {
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-glow);
+  box-shadow: 0 0 0 var(--around) var(--surface-base);
 }
 
-.map li[data-tier='D'] .node:not(:hover, :focus-visible) {
-  opacity: 0.55;
+.node > * {
+  --side: 100%;
 }
 
-.node:hover {
-  scale: 1.12;
+.node img {
+  filter: brightness(calc(0.46 + 0.54 * var(--light)));
 }
 
-.tag {
-  position: absolute;
-  z-index: 2;
-  inset: calc(100% + var(--space-1)) auto auto 50%;
-  display: none;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--ink);
-  color: var(--on-prism);
-  font: var(--type-label);
-  white-space: nowrap;
-  translate: -50% 0;
-  pointer-events: none;
+.node[data-picked-point] {
+  outline: var(--border-thick) solid var(--accent);
+  outline-offset: var(--border-hairline);
 }
 
-.node:hover .tag,
-.node:focus-visible .tag {
-  display: flex;
-}
-
-.axis {
+.text {
+  max-width: 76ch;
   color: var(--ink-subtle);
-  font: var(--type-label);
-  text-align: center;
+  font: var(--type-small);
+}
+
+/* La compo touchée, au-dessus de la barre du bas. */
+.card {
+  --behind: var(--surface-float);
+
+  container-type: inline-size;
+  position: fixed;
+  z-index: 25;
+  inset: auto var(--space-3-5) calc(var(--bottom-nav) + var(--space-2));
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-float);
+  background: var(--surface-float);
+  box-shadow: var(--shadow-float);
+}
+
+@media (hover: hover) {
+  .plot li:hover {
+    --light: 1;
+
+    z-index: 1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .graph {
+    --aside: calc(10 * var(--space-1));
+
+    max-width: none;
+  }
+
+  .plot li {
+    width: calc(55% / var(--columns));
+  }
 }

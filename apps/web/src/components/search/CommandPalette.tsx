@@ -91,11 +91,16 @@ export function CommandPalette() {
         open();
       }
     };
+    const onSearch = (event: Event) => {
+      const typed = event instanceof CustomEvent && typeof event.detail === 'string' ? event.detail : '';
+      if (typed) setQuery(typed);
+      open();
+    };
     window.addEventListener('keydown', onKey);
-    window.addEventListener(SEARCH_EVENT, open);
+    window.addEventListener(SEARCH_EVENT, onSearch);
     return () => {
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener(SEARCH_EVENT, open);
+      window.removeEventListener(SEARCH_EVENT, onSearch);
     };
   }, [open]);
 

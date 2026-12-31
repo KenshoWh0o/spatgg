@@ -6,7 +6,7 @@ const FICHE = '/meta/jax-bodyguard';
 test('une page neuve qui arrive sous une souris immobile n’ouvre rien', async ({ page }) => {
   // Où sera la souris : sur un élément à infobulle de la page d'arrivée.
   await open(page, FICHE);
-  const spot = await center(page.locator('main [data-tip^="unit:"]').first());
+  const spot = await center(page.locator('main [data-tip^="unit:"]:visible').first());
   await open(page, '/meta');
   await page.mouse.move(spot[0], spot[1]);
   const link = page.locator(`main a[href="${FICHE}"]`).first();
@@ -79,7 +79,7 @@ test('une phrase d’aide se lit au survol, sans rien charger', async ({ page })
   await open(page, '/meta');
   let asked = 0;
   page.on('request', (request) => (asked += Number(request.url().includes('/api/tips/'))));
-  await page.locator('main [data-tip^="text:"]:visible').first().hover();
-  await expect(page.getByRole('tooltip')).toContainText(/Tier [SABCD]/);
+  await page.locator('main [data-tier="A"][data-tip^="text:"]:visible').first().hover();
+  await expect(page.getByRole('tooltip')).toContainText('Tier A');
   expect(asked).toBe(0);
 });

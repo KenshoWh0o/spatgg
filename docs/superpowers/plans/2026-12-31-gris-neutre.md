@@ -151,13 +151,15 @@ it('tient en quatre tailles de texte sur ordinateur et six sur téléphone', () 
   valeur 0,86 ; les 188 fichiers existent et pèsent au plus 10 Ko chacun.
 - [ ] **Step 2 à 4: Échec, code, succès**, planche des 94 visages regardée à l'œil ; **Step 5: Commit**.
 
-### Task 5: Méta, le tableau
+### Task 5: Méta, le tableau et le graphique
 
 **Files:**
 - Create: `apps/web/src/lib/comp-list.ts`, `test/comp-list.test.ts`, `components/meta/{CompTable,CompRow,MetaTool}.{tsx,module.css}`
 - Modify: `lib/comp-rows.ts`, `src/app/[locale]/meta/{page.tsx,page.module.css}`, `messages/*.json`, `e2e/meta.spec.ts`, `e2e/pages.spec.ts`
 - Create: `e2e/charter.spec.ts` et `e2e/measure.ts` (les mesures du § 8)
-- Delete: `src/app/[locale]/meta/layout.tsx`, `components/meta/{CompList,MetaMap,MetaShell}.*`, `lib/meta-map.ts`, `test/meta-map.test.ts`
+- Rewrite: `components/meta/MetaMap.*`, `lib/meta-map.ts`, `test/meta-map.test.ts` : le graphique reste, en seconde vue, sur une
+  grille droite de carrés (demande du 31 décembre, design § 6)
+- Delete: `src/app/[locale]/meta/layout.tsx`, `components/meta/{CompList,MetaShell}.*`
 
 **Interfaces:**
 - Consumes: `Champion.{strip,hex,glow}` (tâche 4), `TierMark`, `Portrait`, `PageHead`, `Note`.

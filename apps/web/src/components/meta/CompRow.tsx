@@ -1,0 +1,108 @@
+import { useLocale, useTranslations } from 'next-intl';
+import { Icon } from '@/components/icons/Icon';
+import { Equalizer } from '@/components/stage/Equalizer';
+import { ItemIcon } from '@/components/stage/ItemIcon';
+import { Portrait } from '@/components/stage/Portrait';
+import { TierMark } from '@/components/stage/TierMark';
+import { Link } from '@/i18n/navigation';
+import { SORTS, type Sort } from '@/lib/comp-list';
+import type { CompRows, CompRowView } from '@/lib/comp-rows';
+import { numbers } from '@/lib/format';
+import { WIDE } from '@/lib/screen';
+import styles from './CompRow.module.css';
+
+/** Ce que font les boutons de la ligne, sur ordinateur. Au téléphone, épingler et copier sont sur la fiche. */
+export type RowActions = { pinned: boolean; onPin: () => void; copied: boolean; onCopy: () => void };
+
+/**
+ * Une compo dans une liste. La même ligne donne deux mises en page : une ligne de tableau sur ordinateur, un visage dans
+ * sa case et un grand chiffre au téléphone, celui du tri. Tout est un lien vers la fiche, sauf les deux boutons.
+ */
+export function CompRow({
+  row,
+  units,
+  items,
+  sort,
+  previous,
+  actions,
+}: Omit<CompRows, 'rows'> & {
+  row: CompRowView;
+  sort: Sort;
+  /** Le patch d'avant, pour dire d'où vient la compo. */
+  previous: string | null;
+  actions?: RowActions;
+}) {
+  const t = useTranslations('metaPage');
+  const ts = useTranslations('styles');
+  const n = numbers(useLocale());
+  const full = row.trait ? `${row.lead} ${row.trait}` : row.lead;
+  const second: Sort = sort === 'avg' ? 'top4' : 'avg';
+  const role = (key: Sort) => (key === sort ? 'big' : key === second ? 'small' : undefined);
+  const moved =
+    row.before != null && previous
+      ? t(row.trend === 'up' ? 'trendUp' : 'trendDown', { patch: previous, before: n.place(row.before), now: n.place(row.avg) })
+      : null;
+
+  return (
+    <li className={styles.row} data-light={row.tier} data-comp-row="">
+      <Link href={`/meta/${row.id}`} className={styles.link} data-comp={row.id}>
+        <span className={styles.face} data-cost={row.cost}>
+          <picture>
+            <source media={`(min-width: ${WIDE}px)`} srcSet={row.strip} />
+            <img src={row.hex} alt="" width={192} height={222} loading="lazy" decoding="async" />
+          </picture>
+        </span>
+        <TierMark tier={row.tier} className={styles.tier} />
+        <span className={styles.name} data-comp-name="">
+          {row.lead} <span>{row.trait}</span>
+        </span>
+        <span className={styles.style}>{ts(row.style)}</span>
+        <span className={styles.units}>
+          {row.units.map(([id, star], i) => (
+            <Portrait key={`${id}-${i}`} unit={{ id, ...units[id] }} size="sm" stars={star === 3 ? 3 : 0} />
+          ))}
+        </span>
+        <span className={styles.items}>
+          {row.items.map((id, i) => (
+            <ItemIcon key={`${id}-${i}`} item={{ id, ...items[id] }} />
+          ))}
+        </span>
+        <span className={styles.places}>
+          <Equalizer places={row.places} />
+        </span>
+        {SORTS.map((key) => (
+          <span key={key} className={styles.fig} data-fig={key} data-role={role(key)}>
+            {key === 'avg' ? (
+              <>
+                {moved ? (
+                  <span className={styles.moved} data-way={row.trend} data-tip={`text:${moved}`}>
+                    <span className="sr-only">{moved} </span>
+                  </span>
+                ) : null}
+                <span className={styles.what}>{t('units.place')} </span>
+                {n.place(row.avg)}
+              </>
+            ) : (
+              <>
+                {n.percent(row[key])}
+                <span className={styles.what}> {t(`units.${key}`)}</span>
+              </>
+            )}
+          </span>
+        ))}
+      </Link>
+      {actions ? (
+        <span className={styles.do}>
+          <button type="button" aria-pressed={actions.pinned} aria-label={t('pin', { name: full })} data-tip={`text:${t('pinShort')}`} onClick={actions.onPin} data-pin="">
+            <Icon name="pin" small solid={actions.pinned} />
+          </button>
+          {row.code ? (
+            <button type="button" aria-label={t('copyOf', { name: full })} data-tip={`text:${t('copyOf', { name: full })}`} data-done={actions.copied || undefined} onClick={actions.onCopy}>
+              <Icon name={actions.copied ? 'check' : 'copy'} small />
+            </button>
+          ) : null}
+        </span>
+      ) : null}
+    </li>
+  );
+}

@@ -1,12 +1,11 @@
 /** Les compos, réduites à ce que montre une ligne de liste. Construites côté serveur, une fois par langue. */
 import type { Tier } from '@spatgg/stats';
-import type { UnitView } from '@/components/stage/Portrait';
-import { focusPosition } from './art';
+import type { ItemView, UnitView } from '@/components/stage/Portrait';
 import { comps, compNames, compTeamCode, mainBoard, styleKey, type StyleKey } from './comps';
 import { championById, tr } from './game';
 import { normalizeSearch } from './search';
 import { trendOf, type Trend } from './trend';
-import { unitView } from './views';
+import { itemView, unitView } from './views';
 
 export type CompRowView = {
   id: string;
@@ -15,36 +14,54 @@ export type CompRowView = {
   tier: Tier;
   style: StyleKey;
   avg: number;
+  top4: number;
+  win: number;
+  /** Part des joueurs qui finissent sur cette compo. */
+  pick: number;
   places: number[];
-  art: string;
-  /** Cadrage du visage dans la tranche (object-position). */
-  at: string;
+  /** Le carry : son identifiant, son coût, et ses deux visages (bande sur ordinateur, hexagone au téléphone). */
+  carry: string;
+  cost: number;
+  strip: string;
+  hex: string;
   /** Plateau de référence : identifiant et étoiles. */
   units: [id: string, star: number][];
+  /** Les objets du carry : le trio le plus joué, sinon les trois objets les plus portés. */
+  items: ItemView['id'][];
   code: string | null;
   trend: Trend['way'] | null;
-  /** Nom, trait et unités, normalisés pour le filtre. */
+  /** Place moyenne au patch précédent, quand l'écart dépasse la marge d'erreur. */
+  before: number | null;
+  /** Nom, trait et unités, normalisés pour la recherche. */
   keys: string;
 };
-export type CompRows = { rows: CompRowView[]; units: Record<string, Omit<UnitView, 'id'>> };
-
-/** Format de la tranche d'une ligne (largeur / hauteur) : tokens row-art-width et row-height. */
-const ROW_RATIO = 1.9;
+export type CompRows = {
+  rows: CompRowView[];
+  units: Record<string, Omit<UnitView, 'id'>>;
+  items: Record<string, Omit<ItemView, 'id'>>;
+};
 
 export function compRows(locale: string): CompRows {
   const units: CompRows['units'] = {};
+  const items: CompRows['items'] = {};
   const rows = comps.map((comp): CompRowView => {
     const names = compNames(comp, locale);
     const carry = championById.get(comp.carry)!;
-    const at = focusPosition(carry.focus, ROW_RATIO);
     const board = mainBoard(comp)
       .units.map((u) => ({ ...u, champion: championById.get(u.id)! }))
       .sort((a, b) => a.champion.cost - b.champion.cost || a.id.localeCompare(b.id));
-    for (const { id } of board) {
+    for (const id of [comp.carry, ...board.map((u) => u.id)]) {
       const { name, cost, icon } = unitView(id, locale);
       units[id] ??= { name, cost, icon };
     }
+    const held = comp.carriers[0];
+    const worn = held.builds[0]?.items ?? held.items.slice(0, 3).map((item) => item.id);
+    for (const id of worn) {
+      const { name, icon } = itemView(id, locale);
+      items[id] ??= { name, icon };
+    }
     const known = comp.units.filter((u) => u.freq >= 0.3).map((u) => championById.get(u.id)!);
+    const trend = trendOf(comp)?.way ?? null;
     return {
       id: comp.id,
       lead: names.lead,
@@ -52,14 +69,21 @@ export function compRows(locale: string): CompRows {
       tier: comp.tier,
       style: styleKey(comp),
       avg: comp.avg,
+      top4: comp.top4,
+      win: comp.win,
+      pick: comp.pick,
       places: comp.places,
-      art: carry.artSmall,
-      at: `${at.x}% ${at.y}%`,
+      carry: comp.carry,
+      cost: carry.cost,
+      strip: carry.strip,
+      hex: carry.hex,
       units: board.map((u) => [u.id, u.star]),
+      items: worn,
       code: compTeamCode(comp),
-      trend: trendOf(comp)?.way ?? null,
+      trend,
+      before: trend === 'up' || trend === 'down' ? comp.previous!.avg : null,
       keys: normalizeSearch([names.full, comp.id.replace(/-/g, ' '), ...known.map((c) => tr(c.name, locale))].join(' ')),
     };
   });
-  return { rows, units };
+  return { rows, units, items };
 }
