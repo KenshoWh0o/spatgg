@@ -1,6 +1,6 @@
 # Gris neutre : un site plus petit, plus calme, plus simple
 
-Date : 30 décembre 2026. Ce document remplace la direction visuelle de
+Date : 30 décembre 2026, complété le 31 après deux maquettes cliquables. Ce document remplace la direction visuelle de
 `2026-12-30-la-tournee-design.md` (§ 6). Les données, les calculs et les adresses de ce premier document restent valables.
 
 ## 1. Ce que veut l'utilisateur
@@ -9,10 +9,15 @@ Ses mots : « la DA est un peu stylée mais si peu accessible. la base est meill
 minimaliste. privilégie le confort d'utilisation au "wow". là tout est gros, envahissant, ça nous perd. et la palette
 de couleurs et la DA est moche en vrai. faut que ça reste simple mais complet. »
 
-Le 30 décembre, entre deux pistes, il a choisi la **A : gris neutre**. Fond anthracite uni, le lavande du logo pour ce
+Le 30 décembre, entre deux pistes, son choix a été la **A : gris neutre**. Fond anthracite uni, le lavande du logo pour ce
 qui se clique, l'or pour le meilleur, aucune illustration : seuls les portraits des champions sont colorés.
 
-À quoi sert le site (ma lecture, qu'il n'a pas corrigée) : un site qu'on garde ouvert pendant une partie, et où on
+Le 31 décembre, devant la première maquette cliquable : « c'est un peu mieux, mais y a des petits détails au niveau de
+l'UX qui peuvent être améliorés. et là on est un peu trop dans le minimaliste, on veut quand même un petit "wow" qui
+fait se démarquer ». La direction est donc la bonne, avec deux demandes de plus : polir l'usage, et une signature. La
+règle « aucune illustration » est levée, mais seulement pour cette signature (§ 5).
+
+À quoi sert le site (ma lecture, pas corrigée jusqu'ici) : un site qu'on garde ouvert pendant une partie, et où on
 trouve sa réponse en deux secondes.
 
 ## 2. Ce qui ne va pas aujourd'hui (mesuré le 30 décembre)
@@ -30,8 +35,8 @@ Distance entre le haut de la page et la première chose utile. Écran d'ordinate
 S'y ajoutent jusqu'à 13 tailles de texte par page (de 12 à 150 px) et des couleurs vives sur 9 à 21 % de l'écran,
 contre 1 à 5 % chez MetaTFT (mesure approximative, sur captures).
 
-**Le piège à éviter.** La version d'avant était sobre et il la trouvait « moche et vide » : elle montrait 4 ou 5 compos
-par écran. Minimaliste veut dire ici : moins de décor et de place perdue, jamais moins d'information.
+**Le piège à éviter.** La version d'avant était sobre et jugée « moche et vide » : elle montrait 4 ou 5 compos par
+écran. Minimaliste veut dire ici : moins de décor et de place perdue, jamais moins d'information.
 
 ## 3. Buts et limites
 
@@ -41,11 +46,14 @@ par écran. Minimaliste veut dire ici : moins de décor et de place perdue, jama
 2. Même endroit, même forme pour la même chose, sur toutes les pages.
 3. Aucune information perdue : elle reste, elle se déplie, ou elle était en double (§ 7).
 4. Lisible et utilisable au clavier, au doigt, et sans distinguer les couleurs.
+5. Un « wow » qu'on remarque dès la première seconde et qui ne gêne jamais : il apprend quelque chose, et il ne prend
+   aucune place au contenu.
 
 **Hors champ** : les données et les calculs, la clé Riot, les comptes, un thème clair, de nouvelles fonctions.
 
 **Ce qui ferait échouer, même si tout marche** : que le site redevienne vide ; qu'il faille chercher où est passée une
-information ; qu'il ressemble à un tableau de bord générique fait de cartes identiques.
+information ; qu'il ressemble à un tableau de bord générique fait de cartes identiques ; qu'il soit si sobre qu'on ne le
+reconnaisse pas ; que la signature redevienne « grosse, envahissante ».
 
 **Contraintes** (cahier des charges et consignes de l'utilisateur)
 
@@ -64,7 +72,7 @@ information ; qu'il ressemble à un tableau de bord générique fait de cartes i
 | Piste | Pour | Contre | Suite |
 | --- | --- | --- | --- |
 | A. Gris neutre | Le plus reposant ; les portraits ressortent | Moins de personnalité, assez proche de MetaTFT | **Choisie par l'utilisateur** |
-| B. Violet de la charte d'origine, sans décor | Plus proche de ses maquettes | Garde une couleur de fond qui se bat avec les portraits | Écartée |
+| B. Violet de la charte d'origine, sans décor | Plus proche des maquettes d'origine | Garde une couleur de fond qui se bat avec les portraits | Écartée |
 
 **L'ampleur du changement** (mon choix)
 
@@ -72,7 +80,19 @@ information ; qu'il ressemble à un tableau de bord générique fait de cartes i
 | --- | --- | --- | --- |
 | Changer seulement couleurs et tailles | Rapide | La réponse resterait sous le premier écran | Écartée |
 | Changer l'habillage **et** l'ordre des pages | Règle les deux reproches : trop gros, on s'y perd | Presque tous les écrans bougent | **Retenue** |
-| Tout reconstruire | Table rase | Il trouve la base meilleure : on perdrait du bon | Écartée |
+| Tout reconstruire | Table rase | La base est jugée meilleure : on perdrait du bon | Écartée |
+
+**La signature** (mon choix, montré dans la deuxième maquette)
+
+| Piste | Pour | Contre | Suite |
+| --- | --- | --- | --- |
+| La lumière sur les visages | Dit la force de la compo ; reconnaissable ; ne prend pas de place | Des images à charger, plus de couleur dans Méta | **Retenue** |
+| Un grand plateau animé en haut de Méta | Spectaculaire | Repousse la liste : le « gros, envahissant » déjà refusé | Écartée |
+| Du mouvement seulement | Rien à charger | Ne se voit pas tant qu'on n'a rien touché | Gardé en complément |
+
+Se démarque-t-elle ? Sur les trois listes de compos que j'ai pu voir le 30 décembre (MetaTFT, TFT Academy,
+tactics.tools), aucune ne montre la force d'une compo par la lumière. OP.GG et Mobalytics ne m'ont pas laissé voir la
+leur, et il existe d'autres sites : je ne peux pas dire que personne ne le fait.
 
 ## 5. La charte
 
@@ -94,19 +114,44 @@ Tout le reste est gris :
 | Panneau (ce qui se manipule, ce qui flotte) | `#232427` | 13,2 |
 | Bouton, puce, case | `#2D2E32` | 11,5 |
 | Survol | `#35363B` | 10,2 |
-| Trait entre deux lignes | `#34353A` | |
+| Trait entre deux lignes | `#2F3034` | |
 | Bord d'un champ | `#6B6D76` (3:1 au moins) | |
 
 Textes : `#ECECEE` (principal), `#B9BABF` (secondaire), `#A0A2A8` (légendes). Le plus faible, une légende sur une ligne
 survolée, garde 4,7:1 (le seuil d'accessibilité est 4,5:1).
 
-- **Tiers** : S en or, A à D dans des gris de plus en plus discrets. La charte d'origine mettait A en violet et B en
-  bleu ; ici le violet veut dire « ça se clique », il ne peut pas aussi vouloir dire « tier A ».
+- **Tiers** : une lettre dans un hexagone, la forme du plateau et du logo. S en or, A à D dans des gris de plus en plus
+  discrets. La charte d'origine mettait A en violet et B en bleu ; ici le violet veut dire « ça se clique », il ne peut
+  pas aussi vouloir dire « tier A ».
 - **Places** : 1re en or, 2e à 4e en gris clair, 5e à 8e en gris foncé, toujours avec le chiffre. On lit d'un coup
   d'œil victoire, top 4 ou défaite.
 - **Bouton principal** : lavande plein, texte foncé, un seul par page. Les autres boutons sont gris.
-- Seules exceptions au fond uni : le logo, le bord des unités à 7 PO et le palier chromatique, qui sont des dégradés
-  dans le jeu et dans la marque.
+- Seules exceptions au fond uni : les visages de la signature, le logo, le bord des unités à 7 PO et le palier
+  chromatique, qui sont des dégradés dans le jeu et dans la marque.
+
+### La signature : la lumière
+
+Le set 19 se passe sur scène : ici, ce sont les champions qu'on éclaire. C'est la seule audace du site. Trois règles.
+
+1. **La lumière dit la force.** Chaque ligne de compo porte une bande du visage de son carry. Plus le tier est haut,
+   plus elle est éclairée : S 100 %, A 80 %, B 52 %, C 32 %, D 18 %. La lettre du tier est toujours posée dessus. Le
+   survol éclaire le visage en entier. Ce sens est le même partout, y compris dans « J'ai quoi ? » : la lumière y dit
+   toujours le tier, et la correspondance s'écrit en chiffres.
+2. **La lumière répond.** Toucher un composant éclaire les objets qu'il fait ; toucher un trait éclaire ses unités ; le
+   reste s'assombrit. Un second appui remet tout. À la souris, le survol suffit.
+3. **Le champion ouvre sa fiche.** En tête d'une compo, d'un champion ou d'un profil : jusqu'à trois visages fondus dans
+   le gris, à droite sur ordinateur (138 px de haut) ; un seul, à gauche, sur téléphone (106 px). **Jamais de texte
+   dessus.**
+
+**Un seul moment de spectacle.** À la première liste de compos ouverte dans la visite (la vie d'un onglet du
+navigateur), les projecteurs s'allument, S d'abord, puis tout le classement : 1,5 s au plus sur un appareil courant. Le
+texte se lit avant que ça commence, et un clic n'attend jamais.
+
+**Les autres mouvements répondent à un geste et montrent ce qui change** : les portraits d'une ligne vont se poser sur
+leurs cases, puis reviennent à leur ligne ; au changement de niveau, les unités glissent et les nouvelles se posent ; la
+spatule du logo se retourne quand un code est copié.
+
+Pour qui demande moins d'animations à son appareil, rien ne bouge et les lumières sont déjà posées.
 
 ### Texte : une police, quatre tailles
 
@@ -131,9 +176,9 @@ Geist partout, chiffres alignés.
 
 ### Ce qui disparaît du décor
 
-Illustrations, points de LED, lumière de scène, dégradés de texte et de bouton, halos, biseaux, police condensée,
-animations d'entrée. Restent les mouvements qui répondent à un geste : ouvrir, trier, survoler, et un trait fin sous
-l'en-tête quand une page tarde.
+Grandes illustrations, points de LED, lumière de scène en fond de page, dégradés de texte et de bouton, halos, biseaux,
+police condensée, animations d'entrée. Restent la signature ci-dessus, et un trait fin sous l'en-tête quand une page
+tarde.
 
 ## 6. Les pages
 
@@ -147,54 +192,64 @@ l'en-tête quand une page tarde.
 4. **Se déplier** : un titre, son résumé en une phrase, un chevron. La réponse se lit déjà fermé, le détail s'ouvre.
 5. **Onglets** quand une page a plusieurs parties qu'on ne lit pas ensemble. Jamais d'onglets dans des onglets ; un bloc
    peut seulement avoir un petit choix à lui (le niveau du plateau, 10 ou 20 parties).
+6. **Infobulles** au survol, au clavier et à l'appui long. Unité : coût, traits, objets les plus portés. Objet :
+   statistiques et recette. Trait : effet et paliers. Rien ne s'ouvre sous une souris qui n'a pas bougé.
+7. **Revenir, c'est revenir au même endroit** : même position, même filtre, même tri.
 
 ### Méta : un seul tableau
 
-```
-Méta  Patch 19.2, 4 000 parties, Émeraude et plus           [ Chercher une compo, un champion ]
-[Toutes] [Reroll] [Carry 4 PO] [Carry 5 PO] [Épinglées]
+La maquette cliquable (artefact privé « Maquette spatgg », version 2) fait foi pour Méta et pour la fiche compo : place
+des blocs, tailles, mouvements.
 
-   Compo                 Unités et objets                    Place   Top 4  Victoire  Joueurs
-S  Jax Garde du corps    ▣ ▣ ▣ ▣ ▣ ▣ ▣ ▣                       4,23    54 %      21 %      0,6   ⧉
-   Reroll à 2 PO
-S  Jhin Classique        ▣ ▣ ▣ ▣ ▣ ▣ ▣ ▣ ▣                   ▲ 4,26    …
+```
+Méta  Patch 19.2, 4 000 parties, Émeraude et plus                            [ Une compo, un champion   / ]
+[Toutes 42] [Reroll 17] [Carry 4 PO 19] [Carry 5 PO 6] [Épinglées 0]
+
+Compo                        Unités               Ses objets  1re à 8e   ▾ Place  Top 4  Victoire  Jouée
+▓▓▒⬡S  Jax Garde du corps    ▣ ▣ ▣ ▣ ▣ ▣ ▣ ▣      ▪ ▪ ▪       ▇▃▂▂▂▃▃▃      4,23   54 %      21 %    7 %   épingler, copier
+       Reroll à 2 PO
+▓▓▒⬡S  Jhin Classique        ▣ ▣ ▣ ▣ ▣ ▣ ▣ ▣ ▣    ▪ ▪ ▪       ▇▆▅▆▆▅▅▄    ▲ 4,26   …
 ```
 
-- Chaque ligne : tier, nom, style, unités avec 3 étoiles et objets des porteurs, place moyenne, top 4, victoire,
-  joueurs par partie, copie du code. Les quatre chiffres se trient d'un clic.
+- Chaque ligne : visage éclairé et tier, nom, style, unités avec leurs 3 étoiles, les trois objets du carry, répartition
+  des places de 1 à 8, place moyenne, top 4, victoire, part des joueurs qui la jouent, épingler, copier le code.
+- Les quatre chiffres se trient d'un clic ; un second clic inverse. Chaque filtre dit combien de compos il garde.
 - La flèche à côté de la place dit ce que le patch a changé, quand l'écart dépasse la marge d'erreur.
-- Téléphone : deux lignes par compo (tier, nom et place, puis unités et top 4) ; tri dans un menu. Les objets sont sur
-  la fiche : à cette taille ils seraient illisibles.
+- Téléphone : le visage à gauche, le nom et **un seul chiffre, celui du tri** (place, top 4, victoire ou jouée, dans un
+  menu), les unités dessous. Tous les filtres tiennent sans défiler sur le côté. Les objets sont sur la fiche : à cette
+  taille ils seraient illisibles.
 - Le tier reste écrit sur chaque ligne : le tableau garde son sens quand on trie autrement que par place.
-- Un clic ouvre la fiche, en pleine page. Plus de liste permanente à gauche : une seule chose à la fois.
+- Un clic ouvre la fiche, en pleine page. Plus de liste permanente à gauche : une seule chose à la fois. Au retour, la
+  ligne qu'on quitte s'éclaire un instant.
+- Clavier : `/` cherche, les flèches descendent dans la liste, Entrée ouvre, Échap revient.
 
 ### Fiche compo : tout pour la partie, sur un écran
 
 ```
-‹ Méta                                                                                 ‹ 1 sur 42 ›
-S  ▣ Jax Garde du corps    4,23 place   54 % top 4   21 % victoires   0,6 joueur    [Copier le code] [Épingler]
-     Reroll à 2 PO, relances au niveau 6
+‹ Méta     ‹ 1 sur 42 ›                                                                     ░▒▓ visages ▓▓
+⬡S Jax Garde du corps    4,23 place  54 % top 4  21 % victoires  7 % jouée   [Copier le code niv. 8] [Épingler]
+   Reroll à 2 PO, relances au niveau 6
 
-Plateau   6  7  [8]  9  10             Objets                              [Par trois] [Un par un]
-  ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                         ▣ Jax        ▪▪▪ 4,06 (71 %)   ▪▪▪ 3,92   ▪▪▪ 4,31
-   ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                        ▣ Séraphine  ▪▪▪ 3,47 (20 %)   …
-  ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                         ▣ Nasus      ▪▪▪ 3,61 (7 %)    …
-   ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                        Composants à prendre   ▪ 3,5  ▪ 3,1  ▪ 3,1 …
-6 Garde du corps  5 K/DA  2 EDM         Pour commencer   ▣ Jax  ▣ Nasus  ▣ Séraphine …
-Montée   2-1 niv. 4 | 3-1 niv. 5 | 3-2 niv. 6 | 4-5 niv. 7 | …
+Plateau        niveau  6  7  [8]  9  10    Objets  place moyenne, part des parties    [Par trois] [Un par un]
+  ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                            ▣ Jax        ▪▪▪ 4,06 (71 %)   ▪▪▪ 3,92   ▪▪▪ 4,31
+   ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                           ▣ Séraphine  ▪▪▪ 3,47 (20 %)   …
+  ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                            ▣ Nasus      ▪▪▪ 3,61 (7 %)    …
+   ⬡ ⬡ ⬡ ⬡ ⬡ ⬡ ⬡                           Composants à prendre   ▪ 3,5  ▪ 3,1  ▪ 3,1 …
+6 Garde du corps  2 EDM  5 K/DA            Pour commencer   ▣ Jax  ▣ Nasus  ▣ Séraphine …
+Montée   2-1 niv. 4 | 3-1 niv. 5 | 3-2 niv. 6 relance | 4-5 niv. 7 | 5-2 niv. 8
 ```
 
-Une maquette cliquable de Méta et des 42 fiches, avec les vrais chiffres, a servi à régler cette page : la montée passe
-sous le plateau, « Pour commencer » rejoint les composants, et un seul choix, « Par trois » ou « Un par un », remplace
-la ligne d'écarts répétée sous chaque porteur.
-
-- Téléphone, dans l'ordre : nom et chiffres, bouton du code, plateau, objets, composants, pour commencer, montée, puis
-  les blocs.
+- **Le code copié est celui du niveau affiché**, et le bouton le dit : « Copier le code niv. 8 », puis « Code copié ».
+- Cliquer une étape de la montée affiche le plateau de ce niveau. « Relance » est écrit sur l'étape où l'on relance.
+- Quand la fiche défile, l'en-tête du site montre le tier, le nom et la copie du code.
+- Compo précédente et suivante, avec le rang, dans la liste d'où l'on vient : après le filtre Reroll, « 3 sur 17 ».
+- Un porteur dont aucun trio d'objets n'est assez joué le dit, et montre ses objets les plus portés (16 cas aujourd'hui).
+- Téléphone, dans l'ordre : nom et chiffres, bouton du code, plateau et traits, montée, objets, composants, pour
+  commencer, puis les blocs.
 - Dessous, en blocs courts : Si ça ne vient pas ; Ce qui la rend meilleure ; Concurrence (seul, à deux,
   et vers quoi pivoter) ; Places de 1 à 8 ; Au patch 19.2.
-- Ordinateur : ces blocs sont ouverts, sur deux ou trois colonnes. Téléphone : repliés, avec leur résumé
+- Ordinateur : ces blocs sont ouverts, sur trois colonnes. Téléphone : repliés, avec leur résumé
   (« Seul dessus 4,02, à deux 5,48 »).
-- Compo précédente et suivante, dans l'ordre du classement de Méta, en haut à droite, avec le rang (« 1 sur 42 »).
 - « Un seul écran » vaut pour les 42 compos, donc aussi pour celles qui ont le plus de porteurs.
 
 ### Profil : le rang et les parties d'abord
@@ -212,6 +267,7 @@ Parties                                                   Compos          Champi
 - Sans rang connu (la clé Riot manque encore), l'en-tête ne montre rien à sa place et le bloc Rang dit pourquoi, comme
   aujourd'hui. Moins de 20 parties : on montre celles qu'on a.
 - « Plus » range Comparer, Partager et Télécharger la carte.
+- En tête, le visage du carry le plus joué, à la même place que sur une fiche compo.
 - Téléphone : trois onglets, **Parties**, **Compos** (compos, champions, objets, traits, l'un sous l'autre) et **Style**
   (notes, places, forme, rang, records).
 - L'hexagone des 6 notes reste, en petit, à côté des notes en lettres.
@@ -223,7 +279,8 @@ Parties                                                   Compos          Champi
 - Augments : les 341 restent consultables, mais 24 par rang d'abord, puis « Voir les 95 autres ». La recherche et les
   filtres portent toujours sur les 341.
 - Fiches champion, objet, trait : portrait de 48 px, nom, chiffres sur une ligne, puis deux colonnes de blocs. Champion :
-  objets, étoiles et compos à gauche ; sort, statistiques, chances en boutique et patch à droite.
+  objets, étoiles et compos à gauche ; sort, statistiques, chances en boutique et patch à droite ; son visage en tête, à
+  droite sur ordinateur, à la place du portrait sur téléphone.
 
 ### Patch : la liste d'abord
 
@@ -245,7 +302,7 @@ Champions                                                         Plus jouées  
 ### Accueil : un champ, dix compos, trois raccourcis
 
 - En haut, la recherche de joueur, avec les joueurs déjà ouverts.
-- Dessous, les 10 meilleures compos, dans le même tableau que Méta.
+- Dessous, les 10 meilleures compos, dans le même tableau que Méta, visages compris.
 - À droite (dessous sur téléphone) : ce que le patch a déplacé, les 10 composants de « J'ai quoi ? », les outils.
 
 ### J'ai quoi ? : les compos d'abord
@@ -267,13 +324,15 @@ noms clairs : Rencontres (avec les chances des trois augments) et Déblocages.
   `/tools/openings#debloquer`.
 - Les fonctions ne changent pas : tableau 11 × 11 des recettes, emblèmes sans recette, calcul de reroll et sa courbe,
   25 rencontres, 32 champions à débloquer, plateau à glisser-déposer et code d'équipe.
+- La lumière y répond aussi : un composant éclaire sa ligne et sa colonne dans les recettes, un trait éclaire ses unités
+  dans le planificateur.
 - Reroll : la réponse en haut (« 19 % avec 50 PO, relance maintenant »), les réglages à côté.
 
 ### Le reste
 
 Joueurs, comparaison, analyse d'une partie, À propos, page introuvable, recherche Ctrl+K, infobulles, chargements et
-images à partager (profil, compo, patch) prennent la même charte. Les images à partager n'ont plus d'illustration, mais
-de grands portraits.
+images à partager (profil, compo, patch) prennent la même charte. Les images à partager portent la signature : le visage
+fondu dans le gris, sans texte dessus.
 
 **Navigation.** Les six entrées restent. Sur téléphone, la barre du bas garde ses cinq onglets et le patch, qui n'y tient
 pas, devient une puce « 19.2 » en haut, à côté de la recherche.
@@ -283,7 +342,9 @@ pas, devient une puce « 19.2 » en haut, à côté de la recherche.
 | Élément retiré | Où la retrouver |
 | --- | --- |
 | Affiche de noms géants (accueil) | Les 10 premières compos en tableau, les 42 dans Méta |
-| Carte « fort / disputé » (Méta) | Colonnes « Place » et « Joueurs », triables |
+| Carte « fort / disputé » (Méta) | Colonnes « Place » et « Jouée », triables |
+| « Joueurs par partie » (Méta, fiche) | « Jouée », en part des joueurs ; le bloc Concurrence garde seul, à deux, à trois |
+| Top 4 sur chaque ligne de Méta (téléphone) | Menu de tri, et la fiche |
 | « Ce que le patch a déplacé » (Méta) | Flèche dans la ligne ; liste sur l'accueil et sur Patch |
 | Liste des compos à gauche des fiches | Page Méta, recherche Ctrl+K, compo précédente et suivante |
 | Podium des coûts (Stats) | Première ligne de chaque filtre de coût |
@@ -309,8 +370,11 @@ Chaque ligne devient un test automatique, sur 1440 × 900 et 390 × 844.
 | Première ligne de Stats | 809 / 993 px | 220 / 260 px au plus |
 | Premier changement du patch | 2 735 / 4 867 px | 260 / 340 px au plus |
 | Tailles de texte par page | jusqu'à 13 | 4 |
-| Couleurs vives sur le premier écran (accueil, Méta, fiche compo, profil, Stats, Patch) | 9 à 21 % | 8 % au plus |
-| Illustrations téléchargées | une par compo dans Méta, 3 en tête d'une fiche | aucune |
+| Couleurs vives, premier écran de la fiche compo, du profil, de Stats et du patch | 9 à 21 % | 8 % au plus |
+| Couleurs vives, premier écran des listes de compos (Méta, accueil), visages compris | 9 à 21 % | 10 / 14 % au plus |
+| Contraste d'un texte proche d'un visage, mesuré sur les pixels | non mesuré | 4,5:1 au moins |
+| Images de Méta | 833 Ko | pas plus qu'aujourd'hui ; 10 Ko au plus par visage, chargé quand on s'en approche |
+| Allumage | sans objet | 1,5 s au plus (2,6 s avec un processeur six fois plus lent), une fois par visite, texte lisible avant |
 
 Les pages faites d'icônes du jeu (Recettes, J'ai quoi ?, Planificateur) n'ont pas d'objectif de couleur : leurs icônes
 sont le contenu. Une couleur « vive » a une saturation de plus de 45 % et une clarté de plus de 35 % ; c'est la même
@@ -319,6 +383,12 @@ mesure que pour les autres sites.
 S'y ajoutent les tests déjà en place : pas de débordement de 360 à 1 920 px, zéro erreur d'accessibilité automatique,
 cibles d'au moins 24 px, et Lighthouse à 90 ou plus.
 
+**Où en est la maquette** (31 décembre, navigateur automatique) : première compo à 189 / 199 px, 14 / 8 compos visibles,
+plateau à 213 / 304 px au plus bas, couleurs vives dans Méta à 8,1 / 12,6 %, contraste le plus faible près d'un visage
+5,25:1, allumage en 1,5 / 1,2 s, 48 gestes vérifiés (souris, doigt, clavier), aucune erreur d'accessibilité automatique
+sur les trois pages testées. Pas encore mesurés : Lighthouse, qui n'a de sens que sur le vrai site, et de vrais
+téléphones.
+
 **Limite de ces mesures.** Elles prouvent que c'est plus petit, plus haut et plus calme. Elles ne prouvent pas que c'est
 beau ni qu'on s'y retrouve : cela, seuls l'utilisateur et de vrais joueurs peuvent le dire.
 
@@ -326,8 +396,8 @@ beau ni qu'on s'y retrouve : cela, seuls l'utilisateur et de vrais joueurs peuve
 
 1. **La peau.** Nouvelle charte, une police, en-tête, navigation, tableaux et boutons communs : tout le site devient
    calme d'un coup, même si l'ordre des pages n'a pas encore changé.
-2. **Méta et fiche compo**, mises en ligne et montrées en capture à l'utilisateur. La construction continue sans
-   attendre ; s'il n'aime pas, on corrige là avant que le reste ne suive.
+2. **Méta et fiche compo, avec la signature**, mises en ligne et montrées en capture à l'utilisateur. La construction
+   continue sans attendre ; si ça ne plaît pas, on corrige là avant que le reste ne suive.
 3. **Profil et Joueurs. Stats. Patch.**
 4. **Accueil, J'ai quoi ?, Outils.**
 5. **Le reste**, images à partager, nettoyage de l'ancien décor, mesures finales, documents.
@@ -339,3 +409,4 @@ beau ni qu'on s'y retrouve : cela, seuls l'utilisateur et de vrais joueurs peuve
 - Le texte des résumés et des infobulles, simple, dans les deux langues.
 - Les squelettes de chargement et les états vides, dans la même charte.
 - L'ordre exact des blocs du bas des fiches.
+- Comment les visages sont préparés (une bande par champion, cadrée sur le visage, faite à la construction du site).
