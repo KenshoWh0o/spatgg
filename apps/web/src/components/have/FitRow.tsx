@@ -30,7 +30,7 @@ export function FitRow({ fit, data }: { fit: Fit; data: HaveData }) {
           <img src={comp.art} alt="" width={256} height={256} loading="lazy" decoding="async" style={{ objectPosition: comp.at }} />
         </span>
         <span className={styles.name}>
-          <TierMark tier={comp.tier} size="sm" />
+          <TierMark tier={comp.tier} />
           <span className={styles.lead}>{comp.lead}</span>
           <span className={styles.trait}>{comp.trait}</span>
           <span className={styles.style}>{ts(comp.style)}</span>

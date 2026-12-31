@@ -42,7 +42,7 @@ export function ToolRack({ data }: { data: ToolsData }) {
               <Link href={board.href} prefetch={false}>
                 <MiniBoard units={board.units} />
                 <span className={styles.comp}>
-                  <TierMark tier={board.tier} size="sm" />
+                  <TierMark tier={board.tier} />
                   <span>
                     {board.lead} {board.trait}
                   </span>

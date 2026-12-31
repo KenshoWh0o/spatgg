@@ -47,6 +47,8 @@
     "placeShare": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} {share}",
     "chance": "chance 12.5%",
     "tier": "Tier {tier}",
+    "tierHint": "Tier {tier}: average place up to {limit}.",
+    "tierLast": "Tier D: average place beyond {limit}.",
     "close": "Close",
     "more": "Show more",
     "all": "All",

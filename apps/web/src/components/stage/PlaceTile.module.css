@@ -7,52 +7,27 @@
   width: var(--side);
   height: var(--side);
   border-radius: var(--radius-sm);
-  background: var(--tone-5);
+  background: var(--place-low);
   color: var(--ink);
-  font: var(--type-figure-m);
+  font: var(--type-mark);
 }
 
 .sm {
   --side: var(--tile-sm);
-
-  border-radius: var(--radius-xs);
-  font: var(--type-figure-s);
 }
 
 .lg {
   --side: var(--tile-lg);
 
-  font: var(--type-figure-l);
+  font: var(--type-mark-lg);
 }
 
-.tile[data-tone='1'] {
-  background: var(--gradient-prism);
-  color: var(--on-prism);
+.tile[data-tone='first'] {
+  background: var(--best);
+  color: var(--on-accent);
 }
 
-.tile[data-tone='2'] {
-  background: var(--tone-2);
-  color: var(--on-prism);
-}
-
-.tile[data-tone='3'] {
-  background: var(--tone-3);
-  color: var(--on-prism);
-}
-
-.tile[data-tone='4'] {
-  background: var(--tone-4);
-  color: var(--on-prism);
-}
-
-.tile[data-tone='6'] {
-  background: var(--tone-6);
-}
-
-.tile[data-tone='7'] {
-  background: var(--tone-7);
-}
-
-.tile[data-tone='8'] {
-  background: var(--tone-8);
+.tile[data-tone='top'] {
+  background: var(--tier-a);
+  color: var(--on-accent);
 }

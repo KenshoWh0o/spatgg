@@ -19,8 +19,8 @@
 .item img {
   width: 100%;
   height: 100%;
-  border-radius: var(--radius-xs);
-  background: var(--surface-deep);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
 }
 
 .count {
@@ -28,9 +28,9 @@
   inset: auto calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) auto;
   min-width: var(--icon-small);
   padding-inline: var(--space-1);
-  border-radius: var(--radius-xs);
-  background: var(--surface-deep);
+  border-radius: var(--radius-sm);
+  background: var(--surface-base);
   color: var(--ink);
-  font: var(--type-small);
+  font: var(--type-key);
   text-align: center;
 }

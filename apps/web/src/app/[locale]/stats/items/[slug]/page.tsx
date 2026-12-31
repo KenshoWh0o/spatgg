@@ -106,10 +106,10 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/items/
           {row ? (
             <div className={styles.summary}>
               <Figures>
-                {row.delta === null ? null : <Figure size="xl" value={<Delta value={row.delta} sure={row.sure} />} label={ts('effect')} />}
-                <Figure size="lg" value={<Avg value={row.avg} thin={row.n < 100} />} label={ts('avg')} />
-                <Figure size="lg" value={n.percent(row.top4)} label={ts('top4')} />
-                <Figure size="lg" value={n.short(row.perGame)} label={ts('perGame')} />
+                {row.delta === null ? null : <Figure value={<Delta value={row.delta} sure={row.sure} />} label={ts('effect')} />}
+                <Figure value={<Avg value={row.avg} thin={row.n < 100} />} label={ts('avg')} />
+                <Figure value={n.percent(row.top4)} label={ts('top4')} />
+                <Figure value={n.short(row.perGame)} label={ts('perGame')} />
               </Figures>
               <Equalizer places={row.places} size="lg" />
             </div>

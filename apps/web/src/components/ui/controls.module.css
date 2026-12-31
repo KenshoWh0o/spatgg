@@ -1,94 +1,129 @@
-/* Boutons et liens-boutons. Un seul bouton « primary » (prisme) par écran : l'action pour laquelle on est là. */
+/*
+ * Boutons, choix et champs. La lavande veut dire « ça se clique » ou « c'est choisi » ; un seul bouton plein par écran :
+ * l'action pour laquelle on est là. Au téléphone les formes sont plus rondes et plus hautes, par les tokens.
+ */
 .button {
-  --bg: var(--surface-raised);
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-4);
-  border: var(--border-hairline) solid var(--line);
+  min-height: var(--control-height);
+  padding: var(--space-1) var(--space-3-5);
+  border: 0;
   border-radius: var(--radius-md);
-  background: var(--bg);
+  background: var(--surface-raised);
   color: var(--ink);
   font: var(--type-strong);
   text-align: center;
   text-decoration: none;
-  transition:
-    background-color 140ms,
-    box-shadow 200ms,
-    border-color 140ms;
+  transition: background-color 120ms;
 }
 
 .button:hover {
-  --bg: var(--surface-hover);
-
-  border-color: var(--ink-subtle);
+  background: var(--surface-hover);
   color: var(--ink);
 }
 
+.button[aria-pressed='true'] {
+  color: var(--accent);
+}
+
 .primary {
-  border: 0;
-  background: var(--gradient-prism);
-  color: var(--on-prism);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .primary:hover {
-  box-shadow: var(--shadow-glow);
-  color: var(--on-prism);
+  background: var(--accent-hover);
+  color: var(--on-accent);
 }
 
 .quiet {
-  --bg: transparent;
-
-  border-color: transparent;
-  color: var(--light-cyan);
+  background: transparent;
+  color: var(--accent);
 }
 
 .quiet:hover {
-  --bg: var(--select);
-
-  border-color: transparent;
+  background: var(--select);
+  color: var(--accent);
 }
 
+/* Bouton d'une seule icône : rond au téléphone, carré à coins doux sur ordinateur. */
 .square {
-  width: var(--touch-target);
+  width: var(--control-small);
+  min-height: var(--control-small);
   padding: 0;
+  border-radius: var(--radius-chip);
 }
 
 .button[aria-disabled='true'],
 .button:disabled {
-  border-color: var(--line);
   background: var(--surface-panel);
-  box-shadow: none;
   color: var(--ink-subtle);
   cursor: default;
 }
 
-/* Puce de filtre : case ou bouton radio masqué, avec une étiquette visible. */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  position: relative;
-  min-height: var(--control-small);
-  padding: var(--space-1) var(--space-3);
-  border: var(--border-hairline) solid var(--line);
-  border-radius: var(--radius-pill);
+/* Un choix parmi quelques mots. Téléphone : un rail, le mot choisi dans sa case. Ordinateur : les mots, sans rail. */
+.segments {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: calc(3 * var(--border-hairline));
+  border-radius: var(--radius-md);
   background: var(--surface-panel);
-  color: var(--ink-muted);
-  font: var(--type-label);
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 140ms,
-    border-color 140ms;
+  scrollbar-width: none;
 }
 
-.chip:hover {
-  border-color: var(--ink-subtle);
-  color: var(--ink);
+.segment {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  min-width: var(--control-small);
+  min-height: var(--control-small);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-in);
+  background: transparent;
+  color: var(--ink-muted);
+  font: var(--type-tab);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms;
+}
+
+.segment:is([aria-selected='true'], [aria-pressed='true'], [aria-current='page']) {
+  background: var(--chosen);
+  color: var(--accent);
+}
+
+/* Filtres qui passent à la ligne : case ou bouton radio masqué, avec une étiquette visible. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-height: var(--control-small);
+  padding: 0 var(--space-3-5);
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: var(--surface-panel);
+  color: var(--ink-muted);
+  font: var(--type-tab);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms;
 }
 
 .chip input {
@@ -99,110 +134,42 @@
   cursor: pointer;
 }
 
-.chip:has(input:checked),
-.chip[aria-pressed='true'],
-.chip[aria-current='page'] {
-  border-color: var(--light-cyan);
-  background: var(--select);
-  color: var(--ink);
+.chip:is(:has(input:checked), [aria-pressed='true'], [aria-current='page']) {
+  background: var(--chosen);
+  color: var(--accent);
 }
 
 .chip:has(input:focus-visible) {
-  outline: var(--border-thick) solid var(--light-cyan);
+  outline: var(--border-thick) solid var(--accent);
   outline-offset: var(--border-thick);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-@media (pointer: coarse) {
-  .chip {
-    min-height: var(--touch-target);
-  }
-}
-
-/* Choix exclusif collé : onglets et bascules. */
-.segments {
-  display: inline-flex;
-  max-width: 100%;
-  overflow-x: auto;
-  padding: var(--space-1);
-  border-radius: var(--radius-md);
-  background: var(--surface-deep);
-  scrollbar-width: none;
-}
-
-.segment {
-  flex: none;
-  min-width: var(--touch-target);
-  min-height: var(--control-small);
-  padding: var(--space-1) var(--space-3);
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--ink-muted);
-  font: var(--type-strong);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-a.segment {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.segment:hover {
-  color: var(--ink);
-}
-
-.segment[aria-selected='true'],
-.segment[aria-pressed='true'],
-.segment[aria-current='page'] {
-  background: var(--surface-hover);
-  color: var(--ink);
-}
-
-@media (pointer: coarse) {
-  .segment {
-    min-height: var(--touch-target);
-  }
-}
-
-/* Champ de recherche avec son icône. */
+/* Champ de recherche avec son icône. Le texte tapé fait au moins 16 px au téléphone : la page ne s'agrandit pas. */
 .field {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: var(--touch-target);
-  padding-inline: var(--space-3);
-  border: var(--border-hairline) solid var(--line);
+  min-height: var(--control-height);
+  padding-inline: var(--space-3-5);
   border-radius: var(--radius-md);
-  background: var(--surface-deep);
+  background: var(--surface-panel);
   color: var(--ink-subtle);
 }
 
 .field:focus-within {
-  border-color: var(--light-cyan);
-  outline: var(--border-hairline) solid var(--light-cyan);
+  box-shadow: inset 0 0 0 var(--border-thick) var(--accent);
 }
 
 .field input {
   flex: 1;
   min-width: 0;
-  min-height: var(--touch-target);
+  align-self: stretch;
   padding: 0;
   border: 0;
   outline: 0;
   background: transparent;
   color: var(--ink);
+  font: var(--type-field);
 }
 
 .field input::placeholder {
@@ -214,17 +181,59 @@ a.segment {
   display: none;
 }
 
+/* Raccourci clavier : écrit seulement là où il y a un clavier. */
 .key {
-  padding: 0 var(--space-1);
-  border: var(--border-hairline) solid var(--line);
-  border-radius: var(--radius-xs);
-  background: var(--surface-panel);
-  color: var(--ink-muted);
-  font: var(--type-small);
+  display: none;
+  color: var(--ink-subtle);
+  font: var(--type-label);
 }
 
-@media (hover: none) {
+@media (hover: hover) {
+  .segment:not([aria-selected='true'], [aria-pressed='true'], [aria-current='page']):hover,
+  .chip:not(:has(input:checked), [aria-pressed='true'], [aria-current='page']):hover {
+    background: var(--surface-raised);
+    color: var(--ink);
+  }
+}
+
+@media (min-width: 1000px) {
+  .segments {
+    gap: var(--space-1);
+    overflow: visible;
+    padding: 0;
+    background: none;
+  }
+
+  .segment {
+    flex: none;
+    padding: 0 var(--space-2-5);
+  }
+
+  .chips {
+    gap: var(--space-1);
+  }
+
+  .chip {
+    padding: 0 var(--space-2-5);
+    background: none;
+  }
+
+  .segment:is([aria-selected='true'], [aria-pressed='true'], [aria-current='page']),
+  .chip:is(:has(input:checked), [aria-pressed='true'], [aria-current='page']) {
+    background: var(--select);
+  }
+
+  .field {
+    padding-inline: var(--space-3);
+    border: var(--border-hairline) solid var(--line-field);
+  }
+
+  .field:focus-within {
+    border-color: var(--accent);
+    box-shadow: none;
+  }
+
   .key {
-    display: none;
+    display: inline;
   }
 }

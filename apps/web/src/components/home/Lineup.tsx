@@ -105,9 +105,9 @@ export function Lineup({ groups }: { groups: { tier: Tier; comps: LineupComp[] }
         </ul>
         <div className={styles.result}>
           <Figures>
-            <Figure size="xl" tier={current.tier} value={n.place(current.avg)} label={tu('avg')} />
-            <Figure size="lg" value={n.percent(current.top4)} label={tu('top4')} />
-            <Figure size="lg" value={n.percent(current.win)} label={tu('win')} />
+            <Figure value={n.place(current.avg)} label={tu('avg')} />
+            <Figure value={n.percent(current.top4)} label={tu('top4')} />
+            <Figure value={n.percent(current.win)} label={tu('win')} />
           </Figures>
           <Equalizer places={current.places} size="md" />
         </div>

@@ -1,0 +1,19 @@
+.choice {
+  margin-block-start: var(--space-4);
+}
+
+.part {
+  min-width: 0;
+}
+
+@media (max-width: 999px) and (scripting: enabled) {
+  .part:not([data-shown]) {
+    display: none;
+  }
+}
+
+@media (min-width: 1000px) {
+  .choice {
+    display: none;
+  }
+}

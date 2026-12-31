@@ -53,7 +53,7 @@ export function CompMoves({ up, down }: { up: CompShift[]; down: CompShift[] }) 
                       <span>
                         {comp.names.lead} <span>{comp.names.trait}</span>
                       </span>
-                      <TierMark tier={comp.tier} size="sm" />
+                      <TierMark tier={comp.tier} />
                     </span>
                     <span
                       className={styles.range}

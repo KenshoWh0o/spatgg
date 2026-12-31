@@ -43,7 +43,7 @@ export function BottomNav() {
   const t = useTranslations('nav');
   return (
     <div className={styles.dock}>
-      <nav aria-label={t('label')} className={styles.bar}>
+      <nav aria-label={t('label')} className={styles.bar} data-bar="">
         <Here>{(pathname) => <Tabs pathname={pathname} />}</Here>
       </nav>
     </div>

@@ -51,7 +51,7 @@ export function Starts({
           {data.comps.slice(0, SHOWN).map((comp) => (
             <li key={comp.id}>
               <button type="button" className={styles.comp} onClick={() => onOpen(comp.start)}>
-                <TierMark tier={comp.tier} size="sm" />
+                <TierMark tier={comp.tier} />
                 <Portrait unit={index.units.get(comp.carry)!} size="sm" named={false} tip={false} />
                 <span className={styles.name}>
                   {comp.lead} <span>{comp.trait}</span>

@@ -1,25 +1,30 @@
 /*
- * Infobulle (TipLayer) : panneau plein, posé en JS (placeTip) ; --tip-gap est l'écart avec l'élément et avec les
- * bords de l'écran.
+ * Téléphone : un panneau posé au-dessus de la barre du bas, large et lisible. Ordinateur : une petite bulle placée en JS
+ * (placeTip) près de l'élément ; --tip-gap est l'écart avec lui et avec les bords de l'écran.
  */
 .tip {
-  --tip-gap: var(--space-2);
+  --tip-gap: var(--space-3);
 
   position: fixed;
   z-index: 60;
-  top: 0;
-  left: 0;
+  inset: auto var(--space-3-5) calc(var(--bottom-nav) + var(--space-2));
   display: grid;
-  gap: var(--space-3);
-  width: max-content;
-  max-width: min(var(--tip-width), 100% - 2 * var(--tip-gap));
-  padding: var(--space-3) var(--space-4);
-  border: var(--border-hairline) solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface-deep);
+  gap: var(--space-2-5);
+  overflow-y: auto;
+  max-width: var(--tip-width);
+  max-height: calc(100dvh - var(--header-height) - var(--bottom-nav) - var(--space-6));
+  margin-inline: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-float);
+  background: var(--surface-float);
   box-shadow: var(--shadow-float);
   color: var(--ink-muted);
-  font: var(--type-label);
+  font: var(--type-body);
+  overscroll-behavior: contain;
+}
+
+.tip[data-side='top'] {
+  inset-block: calc(var(--header-height) + var(--space-2)) auto;
 }
 
 .head {
@@ -30,7 +35,8 @@
 
 .name {
   color: var(--ink);
-  font: var(--type-title-s);
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
 }
 
 .sub {
@@ -40,12 +46,7 @@
 
 .strong {
   color: var(--ink);
-  font: var(--type-label);
   font-weight: var(--type-strong-weight);
-}
-
-.text {
-  color: var(--ink-muted);
 }
 
 .ability {
@@ -62,36 +63,36 @@
 .traits li {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-1-5);
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1-5);
 }
 
 .rows {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-1-5);
 }
 
 .rows li {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: baseline;
-  gap: var(--space-2);
+  gap: var(--space-2-5);
 }
 
 /* Palier d'un trait, aux couleurs du jeu : 1 bronze, 2 argent, 3 unique, 4 or, 5 chromatique. */
 .tier {
-  min-width: var(--trait-size);
-  padding: 0 var(--space-1);
-  border-radius: var(--radius-xs);
+  min-width: var(--trait-size-lg);
+  padding: var(--border-hairline) var(--space-1);
+  border-radius: var(--radius-sm);
   background: var(--trait-bronze);
-  color: var(--on-trait);
-  font: var(--type-figure-s);
+  color: var(--on-accent);
+  font: var(--type-key);
   text-align: center;
 }
 
@@ -112,27 +113,57 @@
   background: var(--trait-chromatic);
 }
 
-/* Apparition courte qui part de l'élément (vers le bas, ou vers le haut si la bulle est au-dessus). */
+@media (min-width: 1000px) {
+  .tip {
+    --tip-gap: var(--space-2);
+
+    inset: 0 auto auto 0;
+    gap: var(--space-2);
+    width: max-content;
+    max-width: min(var(--tip-width), 100% - 2 * var(--tip-gap));
+    max-height: calc(100dvh - 2 * var(--tip-gap));
+    padding: var(--space-2-5) var(--space-3);
+    border: var(--border-hairline) solid var(--line-field);
+    font: var(--type-small);
+  }
+
+  .name {
+    font: var(--type-name);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .tip {
-    animation: tip-in 120ms ease-out;
+    animation: lift 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  .tip[data-side='above'] {
-    animation-name: tip-in-above;
+  .tip[data-side='top'] {
+    animation-name: drop;
+  }
+
+  @media (min-width: 1000px) {
+    .tip {
+      animation: show 90ms ease-out;
+    }
   }
 }
 
-@keyframes tip-in {
+@keyframes lift {
   from {
     opacity: 0;
-    translate: 0 calc(-1 * var(--space-1));
+    transform: translateY(var(--space-6));
   }
 }
 
-@keyframes tip-in-above {
+@keyframes drop {
   from {
     opacity: 0;
-    translate: 0 var(--space-1);
+    transform: translateY(calc(-1 * var(--space-6)));
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
   }
 }

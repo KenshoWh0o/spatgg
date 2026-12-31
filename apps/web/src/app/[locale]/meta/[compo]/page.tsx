@@ -102,15 +102,13 @@ export default async function Page({ params }: PageProps<'/[locale]/meta/[compo]
         <div className={styles.summary}>
           <Figures className={styles.figures}>
             <Figure
-              size="xl"
-              tier={comp.tier}
               value={n.place(comp.avg)}
               label={tu('avg')}
               note={<span title={tu('marginHint')}>{tu('margin', { margin: n.place(comp.margin) })}</span>}
             />
-            <Figure size="lg" value={n.percent(comp.top4)} label={tu('top4')} />
-            <Figure size="lg" value={n.percent(comp.win)} label={tu('win')} />
-            <Figure size="lg" value={n.short(comp.perGame)} label={tu('perGame')} />
+            <Figure value={n.percent(comp.top4)} label={tu('top4')} />
+            <Figure value={n.percent(comp.win)} label={tu('win')} />
+            <Figure value={n.short(comp.perGame)} label={tu('perGame')} />
           </Figures>
           <div className={styles.actions}>
             <CopyCode primary code={compTeamCode(comp)} missing={missingCodes(comp, locale)} />

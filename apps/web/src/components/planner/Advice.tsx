@@ -37,7 +37,7 @@ export function Advice({
         <h2 id="proche">{t('near')}</h2>
         {comp ? (
           <Link href={`/meta/${comp.id}`} className={styles.comp}>
-            <TierMark tier={comp.tier} size="sm" />
+            <TierMark tier={comp.tier} />
             <Portrait unit={index.units.get(comp.carry)!} size="sm" named={false} tip={false} />
             <span className={styles.name}>
               {comp.lead} <span>{comp.trait}</span>

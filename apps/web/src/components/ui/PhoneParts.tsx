@@ -1,0 +1,31 @@
+'use client';
+
+import { useState, type ReactNode } from 'react';
+import controls from './controls.module.css';
+import styles from './PhoneParts.module.css';
+
+/**
+ * Les parties d'une page. Ordinateur : toutes affichées, rangées par la page (`className`). Téléphone : une à la fois,
+ * choisie en haut.
+ */
+export function PhoneParts({ label, parts, className }: { label: string; parts: { key: string; label: string; content: ReactNode }[]; className?: string }) {
+  const [shown, setShown] = useState(parts[0].key);
+  return (
+    <>
+      <div role="group" aria-label={label} className={`${controls.segments} ${styles.choice}`}>
+        {parts.map((part) => (
+          <button key={part.key} type="button" className={controls.segment} aria-pressed={part.key === shown} onClick={() => setShown(part.key)}>
+            {part.label}
+          </button>
+        ))}
+      </div>
+      <div className={className ? `${styles.parts} ${className}` : styles.parts}>
+        {parts.map((part) => (
+          <section key={part.key} aria-label={part.label} className={styles.part} data-part={part.key} data-shown={part.key === shown || undefined}>
+            {part.content}
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}

@@ -284,7 +284,7 @@ export function RerollTool({ data, stock, children, ask: asked, onAsk = () => {}
               {unit.comps.map((comp) => (
                 <li key={comp.id}>
                   <Link href={`/meta/${comp.id}`}>
-                    <TierMark tier={comp.tier} size="sm" />
+                    <TierMark tier={comp.tier} />
                     <span>
                       {comp.lead} <span>{comp.trait}</span>
                     </span>

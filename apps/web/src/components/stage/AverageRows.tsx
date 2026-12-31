@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { useLocale } from 'next-intl';
 import { numbers } from '@/lib/format';
-import { averageTier } from '@/lib/perf';
 import styles from './AverageRows.module.css';
 
 export type AverageRow = { key: string; label: ReactNode; avg: number; share?: number };
@@ -12,7 +11,7 @@ export function AverageRows({ rows }: { rows: AverageRow[] }) {
   return (
     <ul className={styles.rows}>
       {rows.map((row) => (
-        <li key={row.key} data-tier={averageTier(row.avg)}>
+        <li key={row.key}>
           <span className={styles.label}>{row.label}</span>
           <span className={styles.meter} style={{ ['--w' as string]: (8.5 - row.avg) / 7.5 }} />
           <strong>{n.place(row.avg)}</strong>

@@ -1,64 +1,62 @@
+/*
+ * Téléphone : un panneau, des cases égales séparées d'un filet. Ordinateur : les chiffres posés sur la ligne, sans cadre.
+ */
 .figures {
   display: grid;
-  grid-auto-columns: auto;
+  grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  grid-template-rows: auto auto;
-  justify-content: start;
-  gap: var(--space-1) var(--space-6);
   min-width: 0;
+  padding-block: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--surface-panel);
 }
 
 .figure {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-end;
   min-width: 0;
+  padding-inline: var(--space-1);
+  text-align: center;
+}
+
+.figure + .figure {
+  border-inline-start: var(--border-hairline) solid var(--surface-hover);
 }
 
 .label {
-  grid-row: 2;
   color: var(--ink-subtle);
-  font: var(--type-label);
+  font: var(--type-small);
 }
 
 .value {
-  grid-row: 1;
-  align-self: end;
   margin: 0;
-  font: var(--type-figure-m);
-}
-
-.lg .value {
-  font: var(--type-figure-l);
-}
-
-.xl .value {
-  font: var(--type-figure-xl);
+  font: var(--type-head);
+  letter-spacing: var(--type-head-tracking);
+  white-space: nowrap;
 }
 
 .note {
   white-space: nowrap;
 }
 
-@media (max-width: 519px) {
+@media (min-width: 1000px) {
   .figures {
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-3);
+    grid-auto-columns: auto;
+    justify-content: start;
+    gap: calc(var(--space-7) - var(--space-0-5));
+    padding: 0;
+    background: none;
   }
-}
 
-.value[data-tier='S'] {
-  color: var(--text-s);
-}
+  .figure {
+    align-items: flex-start;
+    padding: 0;
+    text-align: start;
+  }
 
-.value[data-tier='A'] {
-  color: var(--text-a);
-}
-
-.value[data-tier='B'] {
-  color: var(--text-b);
-}
-
-.value[data-tier='D'] {
-  color: var(--text-d);
+  .figure + .figure {
+    border: 0;
+  }
 }

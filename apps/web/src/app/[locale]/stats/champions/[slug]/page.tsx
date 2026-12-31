@@ -21,7 +21,6 @@ import { haveLink } from '@/lib/have-data';
 import { numbers } from '@/lib/format';
 import { game, tr } from '@/lib/game';
 import { roleName, statName, statValue } from '@/lib/game-text';
-import { averageTier } from '@/lib/perf';
 import { rollHref } from '@/lib/reroll-data';
 import { unitBySlug } from '@/lib/slugs';
 
@@ -95,10 +94,10 @@ export default async function Page({ params }: PageProps<'/[locale]/stats/champi
             <>
               <div className={styles.summary}>
                 <Figures>
-                  <Figure size="xl" tier={averageTier(row.avg)} value={n.place(row.avg)} label={tu('avg')} />
-                  <Figure size="lg" value={<Delta value={row.vsCost} sure={row.sure} />} label={ts('vsCost')} />
-                  <Figure size="lg" value={n.percent(row.top4)} label={ts('top4')} />
-                  <Figure size="lg" value={n.percent(row.pick)} label={ts('pick')} />
+                  <Figure value={n.place(row.avg)} label={tu('avg')} />
+                  <Figure value={<Delta value={row.vsCost} sure={row.sure} />} label={ts('vsCost')} />
+                  <Figure value={n.percent(row.top4)} label={ts('top4')} />
+                  <Figure value={n.percent(row.pick)} label={ts('pick')} />
                 </Figures>
                 <Equalizer places={row.places} size="lg" />
               </div>

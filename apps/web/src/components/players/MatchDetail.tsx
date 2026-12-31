@@ -42,7 +42,7 @@ function ReviewPart({ review, level: rank }: { review: Review; level: Level }) {
       <dl className={styles.facts}>
         <div>
           <dt>
-            <TierMark tier={comp.tier} size="sm" />
+            <TierMark tier={comp.tier} />
             <Link href={`/meta/${comp.id}`} prefetch={false}>
               {comp.lead} <span>{comp.trait}</span>
             </Link>

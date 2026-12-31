@@ -51,7 +51,7 @@ function Card({ unit }: { unit: Unlockable }) {
           {unit.comps.map((comp) => (
             <li key={comp.id}>
               <Link href={`/meta/${comp.id}`} prefetch={false}>
-                <TierMark tier={comp.tier} size="sm" />
+                <TierMark tier={comp.tier} />
                 {comp.lead} {comp.trait}
               </Link>
             </li>

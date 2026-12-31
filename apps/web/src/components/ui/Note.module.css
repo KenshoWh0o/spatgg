@@ -1,0 +1,41 @@
+.note {
+  margin-block-start: var(--space-6);
+  border-block: var(--border-hairline) solid var(--line);
+}
+
+.note summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--row-height);
+  list-style: none;
+  cursor: pointer;
+}
+
+.note summary::-webkit-details-marker {
+  display: none;
+}
+
+.note h2 {
+  font: var(--type-strong);
+  letter-spacing: normal;
+}
+
+.arrow {
+  color: var(--ink-subtle);
+  transition: transform 160ms;
+}
+
+.note[open] .arrow {
+  transform: rotate(180deg);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 76ch;
+  padding-block-end: var(--space-4);
+  color: var(--ink-muted);
+  font: var(--type-small);
+}

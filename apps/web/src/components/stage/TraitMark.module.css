@@ -5,7 +5,7 @@
 
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-1-5);
   flex: none;
 }
 
@@ -15,37 +15,36 @@
   gap: var(--space-2);
 }
 
+.trait:is([data-style='1'], [data-style='2'], [data-style='3'], [data-style='4'], [data-style='5'], [data-style='6']) {
+  --sign: var(--on-accent);
+}
+
 .trait[data-style='1'] {
   --fill: var(--trait-bronze);
-  --sign: var(--on-trait);
 }
 
 .trait[data-style='2'] {
   --fill: var(--trait-silver);
-  --sign: var(--on-trait);
 }
 
 .trait[data-style='3'] {
   --fill: var(--trait-unique);
-  --sign: var(--on-trait);
 }
 
 .trait[data-style='4'] {
   --fill: var(--trait-gold);
-  --sign: var(--on-trait);
 }
 
 .trait[data-style='5'],
 .trait[data-style='6'] {
   --fill: var(--trait-chromatic);
-  --sign: var(--on-trait);
 }
 
 .hex {
   display: grid;
   place-items: center;
   width: var(--side);
-  aspect-ratio: 0.88;
+  height: calc(var(--side) * 1.1547);
   background: var(--fill);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
@@ -60,11 +59,24 @@
 
 .count {
   color: var(--ink);
-  font: var(--type-figure-s);
+  font: var(--type-num);
 }
 
-.lg .count {
-  font: var(--type-figure-m);
+/* Ordinateur, petite taille : l'icône seule, à la couleur du palier. L'hexagone plein ne tiendrait pas en 18 px. */
+@media (min-width: 1000px) {
+  .md .hex {
+    height: var(--side);
+    background: none;
+    clip-path: none;
+  }
+
+  .md .glyph {
+    width: calc(100% - var(--space-0-5));
+  }
+
+  .md:not([data-style='0']) .glyph {
+    background: var(--fill);
+  }
 }
 
 @media (forced-colors: active) {

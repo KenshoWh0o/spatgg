@@ -44,9 +44,9 @@ export default async function About() {
 
       <Section id="chiffres" title={t('sampleTitle')}>
         <Figures>
-          <Figure size="lg" value={n.count(meta.games)} label={t('games')} />
-          <Figure size="lg" value={n.count(meta.boards)} label={t('boards')} />
-          <Figure size="lg" value={meta.patch} label={t('patch', { dates: span(format, meta.from, meta.to) })} />
+          <Figure value={n.count(meta.games)} label={t('games')} />
+          <Figure value={n.count(meta.boards)} label={t('boards')} />
+          <Figure value={meta.patch} label={t('patch', { dates: span(format, meta.from, meta.to) })} />
         </Figures>
         <p>{t('sampleText')}</p>
         <p>

@@ -28,7 +28,6 @@ import { Tabs } from '@/components/ui/Tabs';
 import { Link } from '@/i18n/navigation';
 import { CARD } from '@/lib/cards/format';
 import { numbers, span } from '@/lib/format';
-import { averageTier } from '@/lib/perf';
 import { parsePlayerSlug, playerHref, REGION, type RiotId } from '@/lib/players/address';
 import type { Badge } from '@/lib/players/badges';
 import { profileView, reference, type ProfileView } from '@/lib/players/profile';
@@ -193,15 +192,10 @@ async function Sheet({ view, count }: { view: ProfileView; count: number }) {
         <Badges badges={view.badges} />
         <div className={styles.summary}>
           <Figures className={styles.figures}>
-            <Figure
-              size="xl"
-              tier={summary.avg !== null && summary.n >= 5 ? averageTier(summary.avg) : undefined}
-              value={summary.avg === null ? '…' : n.place(summary.avg)}
-              label={tu('avg')}
-            />
-            <Figure size="lg" value={n.percent(summary.top4)} label={tu('top4')} />
-            <Figure size="lg" value={n.percent(summary.win)} label={tu('win')} />
-            <Figure size="lg" value={n.count(summary.n)} label={t('table.games').toLowerCase()} />
+            <Figure value={summary.avg === null ? '…' : n.place(summary.avg)} label={tu('avg')} />
+            <Figure value={n.percent(summary.top4)} label={tu('top4')} />
+            <Figure value={n.percent(summary.win)} label={tu('win')} />
+            <Figure value={n.count(summary.n)} label={t('table.games').toLowerCase()} />
           </Figures>
           <div className={styles.actions}>
             <RefreshButton {...id} />

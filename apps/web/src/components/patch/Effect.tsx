@@ -54,7 +54,7 @@ export function Effect({ row, named = false }: { row: PatchRow; named?: boolean 
                       <span className={styles.name}>
                         {comp.names.lead} <span>{comp.names.trait}</span>
                       </span>
-                      <TierMark tier={comp.tier} size="sm" />
+                      <TierMark tier={comp.tier} />
                     </>
                   ) : (
                     <span className="sr-only">{comp.names.full}</span>

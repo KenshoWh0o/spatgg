@@ -1,15 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { tierOf } from '@spatgg/stats';
-import { averageTier, gradeOf, gradeTone, placeTone, tierTone } from '@/lib/perf';
+import { TIER_LIMITS, tierOf } from '@spatgg/stats';
+import { averageTier, gradeOf, gradeTone, placeTone, TIER_LIMIT } from '@/lib/perf';
 
 describe('échelle de performance', () => {
-  it('donne un ton par place, du prisme (1re) au plus effacé (8e)', () => {
-    expect([1, 2, 3, 4, 5, 6, 7, 8].map((p) => placeTone(p))).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-    expect(placeTone(12)).toBe(8);
-  });
-
-  it('range les tiers sur la même échelle : S comme une 1re place, D comme une 8e', () => {
-    expect((['S', 'A', 'B', 'C', 'D'] as const).map(tierTone)).toEqual([1, 2, 4, 5, 8]);
+  it('sépare les places comme les joueurs : victoire, top 4, défaite', () => {
+    expect([1, 2, 3, 4, 5, 6, 7, 8].map(placeTone)).toEqual(['first', 'top', 'top', 'top', 'low', 'low', 'low', 'low']);
   });
 
   it('classe une moyenne par rapport à 4,5, la moyenne de tous les joueurs', () => {
@@ -22,6 +17,7 @@ describe('échelle de performance', () => {
 
   it('avec les mêmes seuils que le classement des compos : une couleur ne contredit jamais une lettre', () => {
     for (let avg = 3.5; avg < 5.5; avg = Math.round((avg + 0.01) * 100) / 100) expect(averageTier(avg), String(avg)).toBe(tierOf(avg));
+    for (const [tier, limit] of TIER_LIMITS) expect(TIER_LIMIT[tier as 'S']).toBe(Number.isFinite(limit) ? limit : undefined);
   });
 });
 

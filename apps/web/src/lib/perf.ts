@@ -1,24 +1,20 @@
 /**
- * L'échelle de performance unique du site : huit tons, du prisme (le meilleur) au plus effacé. Places, tiers et
- * notes la partagent, pour qu'une couleur garde toujours le même sens. Toujours doublée d'un chiffre ou d'une lettre.
+ * L'échelle de performance du site. Une place se lit comme les joueurs la lisent : victoire, top 4, défaite. Une place
+ * moyenne donne un tier de S à D. Toujours doublée d'un chiffre ou d'une lettre.
  */
 import type { Tier } from '@spatgg/stats';
 
 export type Tone = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type PlaceTone = 'first' | 'top' | 'low';
 export type { Tier };
 
-export const placeTone = (place: number): Tone => Math.min(Math.max(Math.round(place), 1), 8) as Tone;
+export const placeTone = (place: number): PlaceTone => (place <= 1 ? 'first' : place <= 4 ? 'top' : 'low');
 
-const TIER: Record<Tier, Tone> = { S: 1, A: 2, B: 4, C: 5, D: 8 };
-export const tierTone = (tier: Tier): Tone => TIER[tier];
+/** Place moyenne la plus haute de chaque tier (TIER_LIMITS de packages/stats). Au-delà, c'est un D. */
+export const TIER_LIMIT = { S: 4.3, A: 4.4, B: 4.6, C: 4.9 } as const;
 
-/** Seuils du classement des compos (TIER_LIMITS de packages/stats), appliqués à toute place moyenne. */
 export function averageTier(average: number): Tier {
-  if (average <= 4.3) return 'S';
-  if (average <= 4.4) return 'A';
-  if (average <= 4.6) return 'B';
-  if (average <= 4.9) return 'C';
-  return 'D';
+  return (['S', 'A', 'B', 'C'] as const).find((tier) => average <= TIER_LIMIT[tier]) ?? 'D';
 }
 
 export const GRADES = ['F', 'D', 'C', 'B', 'A', 'A+', 'S', 'S+', 'S++'] as const;

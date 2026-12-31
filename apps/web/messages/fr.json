@@ -47,6 +47,8 @@
     "placeShare": "{place, plural, one {#re} other {#e}} {share}",
     "chance": "hasard 12,5 %",
     "tier": "Tier {tier}",
+    "tierHint": "Tier {tier} : place moyenne jusqu'à {limit}.",
+    "tierLast": "Tier D : place moyenne au-delà de {limit}.",
     "close": "Fermer",
     "more": "Voir plus",
     "all": "Tout",

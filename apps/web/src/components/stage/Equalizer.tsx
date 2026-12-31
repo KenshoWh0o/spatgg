@@ -1,10 +1,11 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { numbers } from '@/lib/format';
+import { placeTone } from '@/lib/perf';
 import styles from './Equalizer.module.css';
 
 /**
- * La signature du site : huit barres, une par place de la 1re à la 8e. On voit d'un coup d'œil si une compo, une
- * unité ou un joueur gagne souvent, finit au milieu ou ferme la marche.
+ * Huit barres, une par place de la 1re à la 8e. On voit d'un coup d'œil si une compo, une unité ou un joueur gagne
+ * souvent, finit au milieu ou ferme la marche. Mêmes tons que les places : victoire, top 4, défaite.
  * `lg` écrit la part sous chaque barre et la ligne du hasard (12,5 %), nommée à droite.
  */
 export function Equalizer({
@@ -40,8 +41,8 @@ export function Equalizer({
         </span>
       ) : null}
       {shares.map((share, i) => (
-        <span key={i} className={styles.col} data-tone={i + 1}>
-          <span className={styles.bar} style={{ ['--h' as string]: Math.round((share / top) * 1000) / 1000, ['--i' as string]: i }} />
+        <span key={i} className={styles.col} data-tone={placeTone(i + 1)}>
+          <span className={styles.bar} style={{ ['--h' as string]: Math.round((share / top) * 1000) / 1000 }} />
           {size === 'xs' ? null : <span className={styles.place}>{i + 1}</span>}
           {size === 'lg' ? <span className={styles.value}>{n.percent(share)}</span> : null}
         </span>

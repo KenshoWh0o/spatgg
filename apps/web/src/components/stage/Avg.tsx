@@ -1,13 +1,12 @@
 import { useLocale } from 'next-intl';
 import { numbers } from '@/lib/format';
-import { averageTier } from '@/lib/perf';
 import styles from './Avg.module.css';
 
-/** Une place moyenne, teintée selon l'échelle du site. `thin` : trop peu de plateaux pour la teinter. */
+/** Une place moyenne. `thin` : trop peu de plateaux pour s'y fier, le chiffre s'efface. */
 export function Avg({ value, thin = false }: { value: number; thin?: boolean }) {
   const n = numbers(useLocale());
   return (
-    <span className={styles.avg} data-tier={thin ? undefined : averageTier(value)}>
+    <span className={styles.avg} data-thin={thin || undefined}>
       {n.place(value)}
     </span>
   );

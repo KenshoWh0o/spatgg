@@ -122,7 +122,7 @@ function Comps({ thing, title }: { thing: RecipeThing; title: string }) {
         {thing.comps.map((comp) => (
           <li key={comp.id}>
             <Link href={`/meta/${comp.id}`}>
-              <TierMark tier={comp.tier} size="sm" />
+              <TierMark tier={comp.tier} />
               <span>
                 {comp.lead} <span>{comp.trait}</span>
               </span>
