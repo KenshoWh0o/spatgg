@@ -48,6 +48,12 @@ const PATHS = {
   items: <path d="M7 4h10l3 5-8 11L4 9zM4 9h16M12 20L8.5 9 10 4M12 20l3.5-11L14 4" />,
   reroll: <path d="M4 11a8 8 0 0114-4.5L20 9M20 4v5h-5M20 13a8 8 0 01-14 4.5L4 15M4 20v-5h5" />,
   encounters: <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" />,
+  unlocks: (
+    <>
+      <rect x="5" y="10.5" width="14" height="10" rx="2.4" />
+      <path d="M8.5 10.5V7.3a3.6 3.6 0 016.9-1.5" />
+    </>
+  ),
   search: (
     <>
       <circle cx="11" cy="11" r="7" />

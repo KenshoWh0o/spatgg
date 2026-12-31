@@ -1,6 +1,7 @@
 /** Les compos, réduites à ce que montre une ligne de liste. Construites côté serveur, une fois par langue. */
 import type { Tier } from '@spatgg/stats';
 import type { ItemView, UnitView } from '@/components/stage/Portrait';
+import { listComps } from './comp-list';
 import { comps, compNames, compTeamCode, mainBoard, styleKey, type StyleKey } from './comps';
 import { championById, tr } from './game';
 import { normalizeSearch } from './search';
@@ -88,4 +89,17 @@ export function compRows(locale: string): CompRows {
     };
   });
   return { rows, units, items };
+}
+
+const only = <T>(all: Record<string, T>, ids: Iterable<string>): Record<string, T> => Object.fromEntries([...new Set(ids)].map((id) => [id, all[id]]));
+
+/** Les premières compos de Méta, telles que Méta les range, avec les unités et les objets de ces lignes seulement. */
+export function bestRows(locale: string, count: number): CompRows {
+  const all = compRows(locale);
+  const rows = listComps(all.rows, { filter: 'all', sort: 'avg' }).list.slice(0, count);
+  return {
+    rows,
+    units: only(all.units, rows.flatMap((row) => row.units.map(([id]) => id))),
+    items: only(all.items, rows.flatMap((row) => row.items)),
+  };
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
@@ -10,14 +10,11 @@ import { usePageSearch } from '@/components/search/use-page-search';
 import { Beyond } from '@/components/ui/Beyond';
 import controls from '@/components/ui/controls.module.css';
 import { Menu } from '@/components/ui/Menu';
-import { useCopy } from '@/components/ui/use-copy';
-import { leaveList } from '@/lib/come-back';
-import { FILTERS, leaveTrail, listComps, SORTS, type Sort } from '@/lib/comp-list';
-import type { CompRows, CompRowView } from '@/lib/comp-rows';
+import { FILTERS, listComps, SORTS, type Sort } from '@/lib/comp-list';
+import type { CompRows } from '@/lib/comp-rows';
 import { numbers } from '@/lib/format';
 import { countAll, rankWith, type Have } from '@/lib/have';
 import type { MapLayout } from '@/lib/meta-map';
-import { togglePin, usePins } from '@/lib/pins';
 import { useRemembered } from '@/lib/remember';
 import { isWide } from '@/lib/screen';
 import { Arrival } from './Arrival';
@@ -27,10 +24,9 @@ import { HandPanel } from './HandPanel';
 import { MetaMap } from './MetaMap';
 import styles from './MetaTool.module.css';
 import { useHand, type Parts } from './use-hand';
+import { useRows } from './use-rows';
 
 const VIEWS = ['table', 'graph'] as const;
-/** Le temps de voir que le code est copié (millisecondes). */
-const DONE = 2600;
 
 /**
  * La page Méta : les compos, triées et filtrées, en tableau ou sur un graphique. Filtre, tri et affichage sont retenus
@@ -49,14 +45,12 @@ export function MetaTool({
 }: CompRows & { maps: { wide: MapLayout; phone: MapLayout }; games: number; patch: string; previous: string | null; parts: Parts }) {
   const t = useTranslations('metaPage');
   const tu = useTranslations('ui');
-  const copyCode = useCopy();
   const n = numbers(useLocale());
-  const pins = usePins();
+  const { pins, actionsOf, onRowKey, leave } = useRows(rows);
   const [filter, setFilter] = useRemembered('meta-style', FILTERS, 'all');
   const [sort, setSort] = useRemembered('meta-tri', SORTS, 'avg');
   const [flip, setFlip] = useState(false);
   const [view, setView] = useRemembered('meta-vue', VIEWS, 'table');
-  const [copied, setCopied] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const search = usePageSearch(input);
   const start = useRef<HTMLDivElement>(null);
@@ -83,15 +77,6 @@ export function MetaTool({
   }, [data, have, list]);
   const shown = ranked && byHand ? ranked.sorted : list;
 
-  useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(null), DONE);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const copy = async (row: CompRowView) => {
-    if (row.code && (await copyCode(row.code))) setCopied(row.id);
-  };
   const sortBy = (key: Sort | 'hand') => {
     setByFigure(key !== 'hand');
     setFlip(key === sort && !byHand ? !flip : false);
@@ -119,41 +104,18 @@ export function MetaTool({
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Escape') return onRowKey(event, input.current);
     // Échap dans le champ : il s'en occupe (SearchHead).
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
-    const field = event.target === input.current;
-    const here = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-comp]') : null;
-    if (event.key === 'Escape') {
-      if (!hand.open) return;
-      event.preventDefault();
-      showHand(false);
-    } else if ((field || here) && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
-      const links = [...event.currentTarget.querySelectorAll<HTMLAnchorElement>('a[data-comp]')];
-      const at = (here ? links.indexOf(here) : -1) + (event.key === 'ArrowDown' ? 1 : -1);
-      if (field && at < 0) return;
-      event.preventDefault();
-      if (at < 0) input.current?.focus();
-      else links[at]?.focus();
-    } else if (here && event.key.toLowerCase() === 'c') {
-      const row = rows.find((x) => x.id === here.dataset.comp);
-      if (row) void copy(row);
-    }
-  };
-
-  /** La fiche qu'on ouvre garde cette liste : sa précédente et sa suivante sont celles qu'on voit ici. */
-  const leave = (event: React.MouseEvent) => {
-    if (!(event.target instanceof Element) || !event.target.closest('a[data-comp]')) return;
-    leaveList();
-    leaveTrail(
-      (graph ? list : shown).map((row) => row.id),
-      t('trail', { filter: typed ? 'search' : filter, sort: byHand ? 'hand' : sort }),
-    );
+    if (event.defaultPrevented || !hand.open) return;
+    event.preventDefault();
+    showHand(false);
   };
 
   const graph = view === 'graph';
   const everything = filter === 'all' && !typed;
+  const trail = t('trail', { filter: typed ? 'search' : filter, sort: byHand ? 'hand' : sort });
   return (
-    <section aria-label={t('listLabel')} onKeyDown={onKeyDown} onClickCapture={leave} data-searching={search.open || undefined} data-hand={(hand.open && !graph) || undefined} className={styles.tool}>
+    <section aria-label={t('listLabel')} onKeyDown={onKeyDown} onClickCapture={(event) => leave(event, (graph ? list : shown).map((row) => row.id), trail)} data-searching={search.open || undefined} data-hand={(hand.open && !graph) || undefined} className={styles.tool}>
       <Arrival />
       <Suspense fallback={null}>
         <HandAddress data={hand.data} onRead={hand.read} />
@@ -262,12 +224,7 @@ export function MetaTool({
             onSort={sortBy}
             previous={previous}
             label={t('listLabel')}
-            actionsOf={(row) => ({
-              pinned: pins.includes(row.id),
-              onPin: () => togglePin(row.id),
-              copied: copied === row.id,
-              onCopy: () => void copy(row),
-            })}
+            actionsOf={actionsOf}
           />
         )}
       </div>

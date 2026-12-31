@@ -15,8 +15,9 @@ import styles from './PlayerSearch.module.css';
 /**
  * « Cherche un joueur » : Nom#TAG, suggestions prises dans les parties connues dès deux lettres, et les joueurs
  * suivis ou vus sur cet appareil. Entrée ouvre le profil tapé ou, pour un nom seul, le premier joueur proposé.
+ * `brief` : le champ et une rangée de noms (l'accueil).
  */
-export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
+export function PlayerSearch({ autoFocus = false, brief = false }: { autoFocus?: boolean; brief?: boolean }) {
   const t = useTranslations('playerSearch');
   const tp = useTranslations('playersPage');
   const { go, marker } = useGo();
@@ -40,7 +41,7 @@ export function PlayerSearch({ autoFocus = false }: { autoFocus?: boolean }) {
   };
 
   return (
-    <div className={styles.search}>
+    <div className={styles.search} data-brief={brief || undefined}>
       <form role="search" aria-label={t('title')} className={styles.form} onSubmit={submit} onChange={() => setProblem(null)}>
         <PlayerField field={field} label={t('label')} problem={problem ? `${id}-problem` : undefined} autoFocus={autoFocus} onPick={open} />
         <button type="submit" className={`${controls.button} ${controls.primary}`}>

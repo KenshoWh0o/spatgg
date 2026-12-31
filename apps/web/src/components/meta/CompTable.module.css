@@ -28,6 +28,17 @@
     --inset: calc(16 * var(--space-1));
     --bars: none;
     --pins: none;
+    --wins: block;
+  }
+
+  /* À côté d'autre chose (l'accueil) : les victoires s'en vont, les portraits gardent leur taille. */
+  @container compos (max-width: 930px) {
+    .table {
+      --columns: calc(7 * var(--space-1)) calc(57 * var(--space-1)) minmax(0, 1fr) calc(20 * var(--space-1))
+        calc(14 * var(--space-1)) calc(13 * var(--space-1)) calc(12 * var(--space-1)) calc(9 * var(--space-1));
+      --fixed: calc(160 * var(--space-1));
+      --wins: none;
+    }
   }
 
   /* Avec « Mes objets », serré : la colonne des objets s'en va, ce qu'on donne à qui passe sous le nom. */
@@ -95,6 +106,10 @@
   .sort {
     justify-self: end;
     white-space: nowrap;
+  }
+
+  .sort[data-key='win'] {
+    display: var(--wins);
   }
 
   /* Serré, son titre partage la case de « Compo » : c'est là que la colonne s'écrit. */

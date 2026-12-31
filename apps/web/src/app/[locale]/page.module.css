@@ -1,204 +1,251 @@
-/* Hauteur de l'en-tête et de la recherche : l'écran de scène monte derrière elles, jusqu'en haut de la page. */
-.search {
-  position: relative;
-  z-index: 2;
+.home {
+  container: accueil / inline-size;
+}
+
+.page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-  padding-block: var(--space-6) var(--space-7);
+  gap: var(--space-7);
+  padding-block-start: var(--space-2);
 }
 
-.search h2 {
-  font: var(--type-title-m);
+.page section > h2 + p {
+  color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
-.meta {
-  --tour-lift: calc(var(--space-11) + var(--space-11) + var(--space-11));
-
+/* Les dix compos. Au téléphone, le lien vers les autres suit la dernière. */
+.best {
   display: grid;
-  gap: var(--space-5);
-  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.meta header,
-.block header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-4);
+.best > div {
+  margin-block-start: var(--space-1);
 }
 
-.meta h2 {
-  font: var(--type-title-s);
+.all {
+  margin-block-start: var(--space-2);
 }
 
-.meta header p,
-.block header p {
-  max-width: var(--reading-max);
-  color: var(--ink-muted);
-}
-
-.block {
-  display: grid;
-  gap: var(--space-5);
-  min-width: 0;
-  padding-block-start: var(--space-9);
-}
-
-.block h2 {
-  font: var(--type-title-m);
-}
-
-.movers {
-  display: grid;
-  gap: var(--border-thick);
-}
-
-.mover {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0 var(--space-3);
-  height: 100%;
-  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
-  border-radius: var(--radius-md);
-  background: var(--surface-panel);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.mover:hover {
-  background: var(--surface-raised);
-}
-
-.mover > :first-child {
-  grid-row: span 2;
-}
-
-.moverName {
-  align-self: end;
-  font: var(--type-title-s);
-}
-
-.moverName span,
-.moverMove s {
-  color: var(--ink-muted);
-}
-
-.moverMove {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  align-self: start;
-  font: var(--type-figure-s);
-}
-
-.moverMove b {
-  font: var(--type-figure-m);
-}
-
-.arrow {
-  width: var(--star-size);
-  height: var(--star-size);
-  background: var(--gain);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.moverMove[data-way='up'] b {
-  color: var(--gain);
-}
-
-.moverMove[data-way='down'] b {
-  color: var(--loss);
-}
-
-.moverMove[data-way='down'] .arrow {
-  background: var(--loss);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+/* Ce que le patch a déplacé. */
+.moves h3 {
+  padding-block-start: var(--space-4);
 }
 
 .more {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
-  min-height: var(--touch-target);
+  min-height: var(--control-small);
+  margin-block-start: var(--space-1);
+  color: var(--link);
+  font: var(--type-strong);
+  text-decoration: none;
 }
 
-.pad {
+.more:hover {
+  color: var(--accent-hover);
+}
+
+/* Les dix composants : des touches nommées, comme dans « Mes objets ». */
+.parts {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: var(--space-1-5);
+  margin-block-start: var(--space-3);
 }
 
-.key {
+.part {
   display: grid;
   justify-items: center;
-  align-content: start;
-  gap: var(--space-2);
-  height: 100%;
-  padding: var(--space-3) var(--space-1);
-  border-radius: var(--radius-md);
+  align-content: center;
+  gap: var(--space-1);
+  min-height: calc(16 * var(--space-1));
+  padding: var(--space-1-5) var(--space-0-5);
+  border-radius: var(--radius-in);
   background: var(--surface-panel);
   color: var(--ink-muted);
-  font: var(--type-small);
-  hyphens: auto;
-  overflow-wrap: anywhere;
+  font: var(--type-bar);
   text-align: center;
   text-decoration: none;
 }
 
-.key:hover {
+.part:hover {
   background: var(--surface-raised);
   color: var(--ink);
 }
 
+/* Les outils : une liste au téléphone, une rangée sur ordinateur. */
 .tools {
-  display: grid;
-  gap: var(--border-thick);
+  margin-block-start: var(--space-1);
+}
+
+.tools li + li {
+  border-block-start: var(--border-hairline) solid var(--line);
 }
 
 .tool {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 0 var(--space-3);
-  height: 100%;
-  padding: var(--space-4) 0;
-  border-block-start: var(--border-hairline) solid var(--line);
+  align-content: center;
+  align-items: center;
+  column-gap: var(--space-3-5);
+  min-height: calc(var(--row-height) + var(--space-2));
+  padding-block: var(--space-2);
   color: var(--ink);
   text-decoration: none;
 }
 
-.tool:hover .toolName {
-  color: var(--light-cyan);
+.tool svg {
+  grid-row: 1 / 3;
+  color: var(--accent);
 }
 
-.toolName {
-  font: var(--type-title-s);
+.tool b {
+  font: var(--type-name);
+  letter-spacing: var(--type-name-tracking);
 }
 
-.toolText {
-  grid-column: 2;
-  color: var(--ink-muted);
+.tool span {
+  color: var(--ink-subtle);
+  font: var(--type-small);
 }
 
-@media (min-width: 720px) {
-  .movers {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-2);
+.tool:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 1000px) {
+  /* En haut, le champ et les composants ; dessous, le tableau. Les deux dernières colonnes portent ensemble les composants. */
+  .page {
+    grid-template-columns: minmax(0, 1fr) calc(38 * var(--space-1)) calc(70 * var(--space-1));
+    gap: var(--space-6) calc(10 * var(--space-1));
+    padding-block-start: calc(var(--space-4) + var(--space-0-5));
   }
 
-  .pad {
-    grid-template-columns: repeat(10, minmax(0, 1fr));
+  .page > * {
+    grid-column: 1 / -1;
   }
 
-  .tools {
+  .page > :first-child {
+    grid-area: 1 / 1;
+  }
+
+  .page > .objects {
+    display: flex;
+    grid-area: 1 / 2 / 2 / 4;
+    align-items: center;
+    justify-content: end;
+    gap: var(--space-3-5);
+    height: var(--control-height);
+  }
+
+  .objects h2 {
+    font: var(--type-strong);
+    letter-spacing: normal;
+  }
+
+  /* Vue au survol du titre, lue par les lecteurs d'écran. */
+  .page > .objects > p {
+    position: absolute;
+    overflow: hidden;
+    width: var(--border-hairline);
+    height: var(--border-hairline);
+    clip-path: inset(50%);
+  }
+
+  .parts {
+    display: flex;
+    margin: 0;
+  }
+
+  .part {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+  }
+
+  .part > span:first-child {
+    display: block;
+  }
+
+  .part > span + span {
+    display: none;
+  }
+
+  .part:hover {
+    box-shadow: 0 0 0 var(--border-thick) var(--accent);
+  }
+
+  /* Le titre, sa précision et le lien sur une ligne, le tableau dessous. */
+  .best {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: var(--space-3-5);
+  }
+
+  .best > div {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .all {
+    grid-area: 1 / 3;
+    min-height: var(--space-6);
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: var(--link);
+  }
+
+  .all:hover {
+    background: none;
+    color: var(--accent-hover);
+  }
+
+  /* Pas la place d'une colonne à droite : les deux listes du patch côte à côte, sous le tableau. */
+  .moves {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--space-7);
+    column-gap: calc(10 * var(--space-1));
   }
-}
 
-@media (min-width: 1200px) {
+  .moves > :not(div) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
   .tools {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+
+  .tools li + li {
+    border: 0;
+  }
+
+  .tool {
+    align-items: start;
+    column-gap: var(--space-2-5);
+    min-height: 0;
+  }
+
+  /* Assez large : le patch à droite du tableau. Tout tient sur un écran. */
+  @container accueil (min-width: 1200px) {
+    .page > .best {
+      grid-area: 2 / 1 / 3 / 3;
+    }
+
+    .page > .moves {
+      display: block;
+      grid-area: 2 / 3 / 4 / 4;
+    }
+
+    .page > .use {
+      grid-area: 3 / 1 / 4 / 3;
+    }
   }
 }

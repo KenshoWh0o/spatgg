@@ -427,7 +427,7 @@
   "playerSearch": {
     "title": "Player search",
     "label": "Player name and tag, for example Name#EUW",
-    "placeholder": "Name#TAG",
+    "placeholder": "Player name#TAG",
     "regionHint": "Europe West, the only region tracked",
     "submit": "Search",
     "listLabel": "Known players",
@@ -440,37 +440,35 @@
   },
   "home": {
     "title": "spatgg, Teamfight Tactics meta and player profiles",
-    "searchTitle": "Find a player",
-    "posterTitle": "Patch {patch} meta",
-    "posterScope": "The bigger the name, the better it finishes. {games} ranked games, Emerald and up, EUW, {dates}.",
-    "stageLabel": "Highlighted comp",
-    "unitsLabel": "Reference board",
-    "moversTitle": "What patch {patch} moved",
-    "moversText": "Average place before and after {before}, when the gap beats the margin of error.",
-    "moversMore": "Every change in patch {patch}",
-    "up": "Up:",
-    "down": "Down:",
-    "haveTitle": "What do I have?",
-    "haveText": "Tap your first component: we tell you which comps it leads to.",
     "toolsTitle": "During the game",
     "tools": {
       "planner": {
         "name": "Planner",
-        "text": "Build a board, see its traits, copy its code into the game."
+        "text": "Your board, its traits, its code."
       },
       "items": {
         "name": "Recipes",
-        "text": "Two components, one item: the full table, emblems included."
+        "text": "Two components, one item."
       },
       "reroll": {
         "name": "Reroll",
-        "text": "How much gold for your 3-star, by level and by what others hold."
+        "text": "The gold your 3-star needs."
       },
       "openings": {
-        "name": "Opening",
-        "text": "Encounters, augment odds and champions to unlock."
+        "name": "Encounters",
+        "text": "What they change, and your three augments."
+      },
+      "unlocks": {
+        "name": "Unlocks",
+        "text": "{count} champions, and how to get them."
       }
-    }
+    },
+    "best": "The {count} best comps",
+    "all": "All {count} comps",
+    "movesTitle": "What patch {patch} moved",
+    "movesText": "Play rate and average place, {before} to {patch}.",
+    "movesAll": "All changes",
+    "partsText": "Tap the one you have: Meta sorts for it."
   },
   "player": {
     "back": "Players",

@@ -427,7 +427,7 @@
   "playerSearch": {
     "title": "Recherche de joueur",
     "label": "Nom du joueur et tag, par exemple Nom#EUW",
-    "placeholder": "Nom#TAG",
+    "placeholder": "Nom du joueur#TAG",
     "regionHint": "Europe de l'Ouest, seule région suivie",
     "submit": "Chercher",
     "listLabel": "Joueurs connus",
@@ -440,37 +440,35 @@
   },
   "home": {
     "title": "spatgg, la méta et les profils de Teamfight Tactics",
-    "searchTitle": "Cherche un joueur",
-    "posterTitle": "La méta du patch {patch}",
-    "posterScope": "Plus le nom est grand, mieux la compo finit. {games} parties classées, Émeraude et plus, EUW, {dates}.",
-    "stageLabel": "Compo pointée",
-    "unitsLabel": "Plateau de référence",
-    "moversTitle": "Ce que le patch {patch} a bougé",
-    "moversText": "Place moyenne avant et après le {before}, quand l'écart dépasse la marge d'erreur.",
-    "moversMore": "Tous les changements du patch {patch}",
-    "up": "Monte :",
-    "down": "Descend :",
-    "haveTitle": "J'ai quoi ?",
-    "haveText": "Touche ton premier composant : on te dit vers quelles compos il mène.",
     "toolsTitle": "Pendant la partie",
     "tools": {
       "planner": {
         "name": "Planificateur",
-        "text": "Construis un plateau, vois ses traits, copie son code dans le jeu."
+        "text": "Ton plateau, ses traits, son code."
       },
       "items": {
         "name": "Recettes",
-        "text": "Deux composants, un objet : la table complète, emblèmes compris."
+        "text": "Deux composants, un objet."
       },
       "reroll": {
         "name": "Reroll",
-        "text": "Combien d'or pour ton 3 étoiles, selon ton niveau et ce que gardent les autres."
+        "text": "L'or qu'il faut pour ton 3 étoiles."
       },
       "openings": {
-        "name": "Début de partie",
-        "text": "Rencontres, chances des augments et champions à débloquer."
+        "name": "Rencontres",
+        "text": "Ce qu'elles changent, et tes trois augments."
+      },
+      "unlocks": {
+        "name": "Déblocages",
+        "text": "{count} champions, et comment les avoir."
       }
-    }
+    },
+    "best": "Les {count} meilleures compos",
+    "all": "Les {count} compos",
+    "movesTitle": "Ce que le patch {patch} a déplacé",
+    "movesText": "Présence et place moyenne, du {before} au {patch}.",
+    "movesAll": "Tous les changements",
+    "partsText": "Touche celui que tu as : Méta se trie pour lui."
   },
   "player": {
     "back": "Joueurs",

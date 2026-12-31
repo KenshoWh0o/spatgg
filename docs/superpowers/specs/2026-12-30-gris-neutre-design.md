@@ -478,10 +478,13 @@ Champions 38                                   Effet mesuré          Compos tou
 
 ### Accueil : un champ, dix compos, trois raccourcis
 
-- En haut, la recherche de joueur, avec les joueurs déjà ouverts.
-- Dessous, les 10 meilleures compos, dans le même tableau que Méta, visages compris.
-- À droite (dessous sur téléphone) : ce que le patch a déplacé, les 10 composants (en toucher un ouvre Méta avec cet
-  objet en main), les outils.
+- En haut, la recherche de joueur, avec les joueurs déjà ouverts : une rangée de noms sous le champ. Sur ordinateur, les
+  10 composants sont sur la même ligne, à droite (« Mes objets ») : en toucher un ouvre Méta avec cet objet en main.
+- Dessous, les 10 meilleures compos, dans le même tableau que Méta, visages compris. À côté d'une autre colonne, ce
+  tableau perd le taux de victoire et l'épingle, jamais le code d'équipe.
+- À droite du tableau : ce que le patch a déplacé, soit les trois compos qu'on joue plus et les trois qu'on joue moins,
+  avec leur place. Sous le tableau : les cinq outils. Le tout tient sur un écran de 1440 × 900.
+- Téléphone : une colonne, dans cet ordre : champ, dix compos, patch, composants, outils.
 
 ### Outils : cinq onglets, plus de page d'attente
 

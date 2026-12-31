@@ -372,6 +372,11 @@
     font: var(--type-num);
   }
 
+  .fig[data-fig='win'],
+  .link[data-use] .fig[data-fig='win'] {
+    display: var(--wins);
+  }
+
   .fig[data-role='small'] .what {
     position: absolute;
     width: var(--border-hairline);

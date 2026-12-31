@@ -14,62 +14,8 @@
   clip-path: inset(50%);
 }
 
-.meta h3 {
-  padding-block: var(--space-6) var(--space-1);
-  color: var(--ink);
-  font: var(--type-name);
-  letter-spacing: var(--type-name-tracking);
-}
-
 .meta > p + p {
   margin-block-start: var(--space-3);
-}
-
-.comps a {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: var(--space-2-5);
-  padding-block: var(--space-2);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.comps li + li {
-  border-block-start: var(--border-hairline) solid var(--line);
-}
-
-.comps a > :first-child {
-  grid-row: 1 / 3;
-}
-
-.name {
-  grid-area: 1 / 2;
-  font: var(--type-name);
-  letter-spacing: var(--type-name-tracking);
-}
-
-.under {
-  --tile-md: var(--tile-sm);
-
-  display: flex;
-  grid-area: 2 / 2;
-  align-items: center;
-  gap: var(--space-2-5);
-}
-
-.touches {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--ink-subtle);
-  font: var(--type-small);
-}
-
-.figures {
-  display: grid;
-  grid-area: 1 / 3 / 3 / 4;
-  justify-items: end;
 }
 
 .units {
@@ -126,11 +72,7 @@
     display: none;
   }
 
-  .riot + p {
+  .meta > .riot + p {
     margin: 0;
-  }
-
-  .comps a:hover .name {
-    color: var(--accent);
   }
 }

@@ -49,6 +49,19 @@ test('la première liste de la visite s’allume, la meilleure d’abord, une se
   expect(await moves(page, /light-up$/)).toEqual([]);
 });
 
+test('l’accueil s’allume aussi, et Méta ne recommence pas derrière lui', async ({ page }) => {
+  await watch(page);
+  await open(page, '/');
+  await expect.poll(async () => (await moves(page, /light-up$/, 'animationend')).length, { timeout: 4000 }).toBe(10);
+  expect((await moves(page, /light-up$/))[0].comp).toBe('jax-bodyguard');
+  await page.waitForTimeout(700);
+  await page.getByRole('link', { name: 'Les 42 compos' }).click();
+  await page.waitForURL('**/meta');
+  await expect(page.locator('[data-comp-row]:visible')).toHaveCount(42);
+  await page.waitForTimeout(300);
+  expect(await moves(page, /light-up$/)).toHaveLength(10);
+});
+
 for (const [device, use] of [['ordinateur', {}], ['téléphone', PHONE]] as const) {
   test.describe(device, () => {
     test.use(use);

@@ -9,13 +9,33 @@ import { bottoms, cutTexts, onScreen, textSizes, vivid } from './measure';
  */
 const { defaultBrowserType: _browser, ...phone } = devices['iPhone 13'];
 const SCREENS = [
-  { name: 'ordinateur', use: { viewport: { width: 1440, height: 900 } }, sizes: 4, first: 200, rows: 14, colour: 0.1, board: 220, end: 900, game: 300, line: 48, stat: 220, height: 40, patch: 260 },
-  { name: 'téléphone', use: { ...phone, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, sizes: 6, first: 200, rows: 6, colour: 0.14, board: 370, end: 620, game: 400, line: 52, stat: 260, height: 52, patch: 340 },
+  { name: 'ordinateur', use: { viewport: { width: 1440, height: 900 } }, sizes: 4, first: 200, rows: 14, colour: 0.1, board: 220, end: 900, game: 300, line: 48, stat: 220, height: 40, patch: 260, home: 10 },
+  { name: 'téléphone', use: { ...phone, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, sizes: 6, first: 200, rows: 6, colour: 0.14, board: 370, end: 620, game: 400, line: 52, stat: 260, height: 52, patch: 340, home: 4 },
 ];
 
 for (const screen of SCREENS) {
   test.describe(screen.name, () => {
     test.use(screen.use);
+
+    test('accueil : le champ joueur et les premières compos sur le premier écran, même avec des joueurs suivis', async ({ page }) => {
+      const field = page.getByRole('main').getByRole('combobox', { name: /Nom du joueur et tag/ });
+      await open(page, '/');
+      await expect(field).toBeInViewport({ ratio: 1 });
+      expect((await onScreen(page, '[data-comp-row]')).whole).toBeGreaterThanOrEqual(screen.home);
+      expect(await vivid(page)).toBeLessThanOrEqual(screen.colour);
+      if (screen.end === 900) for (const [part, bottom] of Object.entries(await bottoms(page, ['main section']))) expect(bottom, part).toBeLessThanOrEqual(900);
+      const sizes = await textSizes(page);
+      expect(sizes.length, sizes.join(', ')).toBeLessThanOrEqual(screen.sizes);
+
+      const players = ['Un Nom Assez Long', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'].map((name) => ({ name, tag: 'EUW', places: [1, 4, 8, 2, 6], followed: true }));
+      await page.evaluate((list) => localStorage.setItem('spatgg:players', list), JSON.stringify(players));
+      for (const path of ['/players', '/']) {
+        await open(page, path);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path} déborde`).toBeLessThanOrEqual(0);
+      }
+      await expect(page.getByRole('main').getByRole('link', { name: /Un Nom Assez Long/ })).toBeInViewport({ ratio: 1 });
+      expect((await onScreen(page, '[data-comp-row]')).whole).toBeGreaterThanOrEqual(screen.home);
+    });
 
     test('Méta : la première compo est haut dans l’écran, et on en voit beaucoup', async ({ page }) => {
       await open(page, '/meta');
@@ -152,7 +172,7 @@ for (const screen of SCREENS) {
 }
 
 test('un nom de compo n’est jamais raccourci, de 360 à 1440 px, dans les deux langues', async ({ page }) => {
-  for (const path of ['/meta', '/en/meta', '/meta/taliyah-beach-pop', '/en/meta/senna-ekko-true-damage']) {
+  for (const path of ['/', '/en', '/meta', '/en/meta', '/meta/taliyah-beach-pop', '/en/meta/senna-ekko-true-damage']) {
     await open(page, path);
     for (const width of [360, 390, 1000, 1240, 1440]) {
       await page.setViewportSize({ width, height: 900 });

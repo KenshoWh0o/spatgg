@@ -58,7 +58,7 @@ export function CompTable({
                 </SortButton>
               </span>
             ) : (
-              <span key={key} className={styles.sort} data-tip={`text:${t(`hints.${key}`)}`}>
+              <span key={key} className={styles.sort} data-key={key} data-tip={`text:${t(`hints.${key}`)}`}>
                 {t(`sorts.${key}`)}
               </span>
             ),
