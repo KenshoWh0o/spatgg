@@ -1,8 +1,8 @@
 # Gris neutre : un site plus petit, plus calme, plus simple
 
-Date : 30 décembre 2026, complété le 31 après trois maquettes cliquables. Ce document remplace la direction visuelle de
-`2026-12-30-la-tournee-design.md` (§ 6). Les données, les calculs et les adresses de ce premier document restent
-valables.
+Date : 30 décembre 2026, complété le 31 après trois maquettes cliquables, approuvé le 31. Ce document
+remplace la direction visuelle de `2026-12-30-la-tournee-design.md` (§ 6). Les données, les calculs et les adresses de ce
+premier document restent valables.
 
 ## 1. Ce que veut l'utilisateur
 
@@ -22,6 +22,11 @@ Le 31 décembre encore, devant la deuxième maquette : « c'est tarpin moche sur
 « nan mais cette maquette est bien juste améliore la version mobile ». Donc : **sur ordinateur, la mise en page est la
 bonne et ne bouge plus** ; le téléphone est redessiné pour lui-même au lieu d'être l'ordinateur en petit ; la police des
 titres change partout. La troisième maquette montre ce résultat.
+
+Le 31 décembre enfin, devant la troisième maquette et la question de construire tout le site : « oui vas-y construis tout
+le site, et au passage la barre en bas sur mobile elle est pas belle. et l'écran "j'ai quoi" est un peu useless ». Donc :
+**ce document est approuvé, la construction commence**, avec deux changements. La barre du bas est redessinée. L'écran
+« J'ai quoi ? » disparaît, et ce qu'il savait faire entre dans Méta (§ 6, « Mes objets »).
 
 À quoi sert le site (ma lecture, pas corrigée jusqu'ici) : un site qu'on garde ouvert pendant une partie, et où on
 trouve sa réponse en deux secondes.
@@ -108,6 +113,29 @@ reconnaisse pas ; que la signature redevienne « grosse, envahissante ».
 | Fiche : une grande case du plateau sur un halo | Légère | Refait la ligne en plus grand, sans surprise | Écartée |
 | Fiche : l'illustration à droite, le texte à gauche | Comme l'ordinateur | Les noms longs manquent de place | Écartée |
 
+**La barre du bas** (mon choix, six essais posés sur la vraie liste)
+
+| Piste | Pour | Contre | Suite |
+| --- | --- | --- | --- |
+| Barre plate collée au bord (troisième maquette) | Prend le moins de place | Jugée « pas belle » | Écartée |
+| Capsule flottante simple | Propre | Ne dit rien du site | Écartée |
+| Capsule, l'onglet choisi dans une case qui dépasse | La forme du plateau | Couvre la liste, crie plus fort qu'elle | Écartée |
+| Seul l'onglet choisi garde son mot | Légère | Il faut deviner les quatre autres icônes | Écartée |
+| Icônes posées sur un fondu, sans boîte | Élégante | On ne sent pas où toucher | Écartée |
+| Capsule, l'onglet choisi dans une case éclairée | La forme et la lumière | Moins lisible que la suivante en petit | Écartée |
+| Capsule, un projecteur au-dessus de l'onglet choisi | La signature du site, en petit ; glisse d'un onglet à l'autre | Un effet de lumière de plus | **Retenue** |
+
+**« J'ai quoi ? »** (mon choix, annoncé à l'utilisateur)
+
+Ce qui clochait, à mon avis : la page demandait de remplir un inventaire avant de donner quoi que ce soit, et la réponse,
+les compos, arrivait loin dessous. En pleine partie, personne ne fait ça.
+
+| Piste | Pour | Contre | Suite |
+| --- | --- | --- | --- |
+| Garder la page, en mieux | Rien à déplacer | Deux listes de compos sur le site, et toujours une page à aller chercher | Écartée |
+| Supprimer la fonction | Le plus simple | Perd les compos selon 1 à 4 emblèmes, demandées par le cahier des charges | Écartée |
+| La mettre dans Méta : un bouton, la liste se reclasse à chaque appui | La réponse est déjà à l'écran ; une page de moins | Un bouton de plus dans Méta | **Retenue** |
+
 Se démarque-t-elle ? Sur les trois listes de compos que j'ai pu voir le 30 décembre (MetaTFT, TFT Academy,
 tactics.tools), aucune ne montre la force d'une compo par la lumière. OP.GG et Mobalytics ne m'ont pas laissé voir la
 leur, et il existe d'autres sites : je ne peux pas dire que personne ne le fait.
@@ -155,8 +183,8 @@ Le set 19 se passe sur scène : ici, ce sont les champions qu'on éclaire. C'est
    du plateau sur téléphone, cerclée de la couleur du coût. Plus le tier est haut, plus il est éclairé : S 100 %,
    A 80 %, B 52 %, C 32 %, D 18 %. La lettre du tier est toujours posée dessus. Le survol éclaire le visage en entier. Sur
    téléphone, les meilleurs jettent en plus une lueur de leur propre couleur sur le fond, qui s'éteint vite quand le
-   tier baisse. Ce sens est le même partout, y compris dans « J'ai quoi ? » : la lumière y dit toujours le tier, et la
-   correspondance s'écrit en chiffres.
+   tier baisse. Ce sens est le même partout, y compris quand la liste est reclassée selon ses propres objets : la lumière
+   dit toujours le tier, jamais la correspondance.
 2. **La lumière répond.** Toucher un composant éclaire les objets qu'il fait ; toucher un trait éclaire ses unités ; le
    reste s'assombrit. Un second appui remet tout. À la souris, le survol suffit.
 3. **Le champion ouvre sa fiche.** En tête d'une compo, d'un champion ou d'un profil. Ordinateur : jusqu'à trois visages
@@ -200,7 +228,9 @@ il touche le chiffre (« Senna Ekko True Damage ») ; sur ordinateur, il prend s
 ### Place
 
 - Largeur du contenu : 1 240 px au plus, centré.
-- En-tête du site : 52 px. Barre du bas sur téléphone : 56 px.
+- En-tête du site : 52 px. Barre du bas sur téléphone : une capsule flottante de 62 px, à 14 px des côtés et 12 px du bas,
+  opaque, sur un fondu qui éteint la liste derrière elle. Cinq icônes au trait, pleine et lavande pour la page ouverte,
+  chacune avec son mot.
 - Lignes de tableau : 48 px pour une compo, 40 px pour un nom et des chiffres. Au doigt : 93 px pour une compo, 52 px
   pour le reste, et 40 px au moins pour un bouton isolé.
 - 32 px entre deux blocs, 12 px entre un titre et son contenu.
@@ -222,8 +252,8 @@ tarde.
 ### Règles communes
 
 1. **Une ligne d'en-tête** : le nom à gauche, une précision en 12 px (« Patch 19.2, 4 000 parties, Émeraude et plus »),
-   les commandes de la page à droite. Sur téléphone : le nom, puis les filtres, puis une ligne avec la précision à
-   gauche et le tri à droite.
+   les commandes de la page à droite. Sur téléphone : le nom et le patch, puis les filtres, puis une ligne avec le reste
+   de la précision à gauche et le tri à droite.
 2. **Les filtres juste dessous**, sur une ligne. Puis le contenu.
 3. **Les explications à un seul endroit** : une infobulle sur chaque en-tête de colonne, et un bloc replié
    « Lire ces chiffres » en bas de page. Toutes les mises en garde actuelles y restent, mot pour mot si possible.
@@ -239,11 +269,12 @@ tarde.
 ### Méta : un seul tableau
 
 La maquette cliquable (artefact privé « Maquette spatgg », version 3) fait foi pour Méta et pour la fiche compo, sur
-ordinateur et sur téléphone : place des blocs, tailles, mouvements.
+ordinateur et sur téléphone : place des blocs, tailles, mouvements. Deux différences, demandées après elle : la barre du
+bas et le bouton « Mes objets ».
 
 ```
 Méta  Patch 19.2, 4 000 parties, Émeraude et plus                            [ Une compo, un champion   / ]
-[Toutes 42] [Reroll 17] [Carry 4 PO 19] [Carry 5 PO 6] [Épinglées 0]
+[Toutes 42] [Reroll 17] [Carry 4 PO 19] [Carry 5 PO 6] [Épinglées 0]                          [ Mes objets ]
 
 Compo                        Unités               Ses objets  1re à 8e   ▾ Place  Top 4  Victoire  Jouée
 ▓▓▒⬡S  Jax Garde du corps    ▣ ▣ ▣ ▣ ▣ ▣ ▣ ▣      ▪ ▪ ▪       ▇▃▂▂▂▃▃▃      4,23   54 %      21 %    7 %   épingler, copier
@@ -258,8 +289,8 @@ Compo                        Unités               Ses objets  1re à 8e   ▾ P
 - Téléphone :
 
   ```
-  spatgg              (Patch 19.2) (⌕)
-  Méta
+  spatgg                           (⌕)
+  Méta  Patch 19.2        (Mes objets)
   [ Toutes | Reroll | Carry 4 PO | Carry 5 PO | épinglées ]
   4 000 parties, Émeraude et plus   Place moyenne ▾
 
@@ -276,6 +307,45 @@ Compo                        Unités               Ses objets  1re à 8e   ▾ P
 - Un clic ouvre la fiche, en pleine page. Plus de liste permanente à gauche : une seule chose à la fois. Au retour, la
   ligne qu'on quitte s'éclaire un instant.
 - Clavier : `/` cherche, les flèches descendent dans la liste, Entrée ouvre, Échap revient.
+
+### Mes objets, dans Méta
+
+Ce qu'on a en main reclasse la liste des compos. Rien à remplir : on touche une pièce, la liste répond.
+
+```
+  Méta  Patch 19.2        (Mes objets 3)
+  ⬡  Jax Garde du corps             4,23
+     ▪ ▫ Jax
+     ▣ ▣ ▣ ▣ ▣ ▣ ▣ ▣
+  ⬡  Jhin Classique                 4,26
+     ▫ Jhin   ▪ Vladimir
+  ┌────────────────────────────────────┐
+  │ ▪ ▪ ▪                 Tout effacer ˅│
+  │ ▪ Lance de Shojin             [Fait]│
+  │   9 des 10 meilleures              │
+  │ Composants Emblèmes Objets Champions│
+  │  BF    Arc   Baguette Larme  Cotte  │
+  │ Négatron Ceinture Gants Spatule Poêle
+  └────────────────────────────────────┘
+     Méta   Stats   Joueurs  Patch  Outils
+```
+
+- **Téléphone** : un panneau sous le pouce, au-dessus de la barre du bas. En s'ouvrant, il fait remonter la page : la liste
+  commence juste sous l'en-tête, on voit au moins trois compos bouger à chaque appui.
+- **Ordinateur** : le même bouton, au bout de la ligne des filtres, ouvre une bande entre les filtres et le tableau. Fermé,
+  rien ne change par rapport à la maquette.
+- **Dans chaque ligne**, à la place du style (téléphone) ou de la colonne « Ses objets » (ordinateur) : l'objet à fabriquer
+  et sur qui le mettre. Plein, il se fait tout de suite ; pâle, il manque un composant, montré dans le coin.
+- **« À fabriquer »** : jusqu'à trois objets qui se font maintenant sans fermer de porte, avec le nombre des 10 meilleures
+  compos qui les jouent. « Fait » retire les composants et garde l'objet.
+- **Emblèmes** (le cas « Rencontre 3 emblèmes » du cahier des charges) : 1 à 4, dans une grille pour le pouce. Chaque ligne
+  dit alors sur quelle unité les mettre, quel palier de trait ils ouvrent, l'écart de place mesuré et le nombre de
+  parties derrière ; une combinaison trop rare est estimée emblème par emblème, et la ligne le dit.
+- Objets terminés, artefacts et champions déjà eus : deux autres onglets, avec une recherche.
+- Les compos qui n'en font rien restent à la fin, dans leur ordre normal. Les filtres et la recherche marchent en même
+  temps. Le tri s'appelle alors « Avec mes objets » ; on peut toujours trier par chiffre.
+- Tout est dans l'adresse, comme avant : on peut la partager. Les anciennes adresses `/have` et `/emblems` mènent à Méta,
+  objets compris.
 
 ### Fiche compo : tout pour la partie, sur un écran
 
@@ -380,15 +450,8 @@ Champions                                                         Plus jouées  
 
 - En haut, la recherche de joueur, avec les joueurs déjà ouverts.
 - Dessous, les 10 meilleures compos, dans le même tableau que Méta, visages compris.
-- À droite (dessous sur téléphone) : ce que le patch a déplacé, les 10 composants de « J'ai quoi ? », les outils.
-
-### J'ai quoi ? : les compos d'abord
-
-- À gauche ce qu'on a en main, au milieu les compos où ça sert, à droite quoi fabriquer. Les lignes de compo sont
-  celles de Méta, avec ce qui manque.
-- Le mur de 42 barres devient une phrase : « 33 compos, dont 9 des 10 meilleures ».
-- Rien de choisi : la page montre d'abord les premiers objets à fabriquer sans fermer de porte.
-- Téléphone : les 10 composants, puis tout de suite les compos ; emblèmes, objets et champions derrière trois boutons.
+- À droite (dessous sur téléphone) : ce que le patch a déplacé, les 10 composants (en toucher un ouvre Méta avec cet
+  objet en main), les outils.
 
 ### Outils : cinq onglets, plus de page d'attente
 
@@ -411,8 +474,8 @@ Joueurs, comparaison, analyse d'une partie, À propos, page introuvable, recherc
 images à partager (profil, compo, patch) prennent la même charte. Les images à partager portent la signature : le visage
 fondu dans le gris, sans texte dessus.
 
-**Navigation.** Les six entrées restent. Sur téléphone, la barre du bas garde ses cinq onglets et le patch, qui n'y
-tient pas, devient une puce « 19.2 » en haut, à côté de la recherche.
+**Navigation.** Cinq entrées, les mêmes et dans le même ordre sur ordinateur et sur téléphone : Méta, Stats, Joueurs,
+Patch, Outils. « J'ai quoi ? » n'en est plus une ; Patch prend sa place dans la barre du bas.
 
 ## 7. Ce qui s'en va, et où est passée l'information
 
@@ -425,7 +488,9 @@ tient pas, devient une puce « 19.2 » en haut, à côté de la recherche.
 | Liste des compos à gauche des fiches | Page Méta, recherche Ctrl+K, compo précédente et suivante |
 | Podium des coûts (Stats) | Première ligne de chaque filtre de coût |
 | Mur « Qui gagne, qui perd » (Patch) | Marque ▲ ou ▼ et filtres de la liste |
-| Mur de barres (J'ai quoi ?) | La phrase « 33 compos, dont 9 des 10 meilleures » |
+| Page « J'ai quoi ? » | Méta, bouton « Mes objets » |
+| Mur de barres (J'ai quoi ?) | « 9 des 10 meilleures », à côté de l'objet à fabriquer, et la liste reclassée |
+| Phrases sous chaque compo (J'ai quoi ?) : champions joués ou non, objets inutilisés | Les champions qu'on a sont les seuls éclairés dans les unités de la ligne ; un objet inutilisé n'y apparaît pas |
 | Mur de la forme (Profil) | Les 20 dernières places, et une courbe fine sur 10 ou 20 parties |
 | Page d'accueil des outils | Les cinq onglets |
 
@@ -452,9 +517,10 @@ Chaque ligne devient un test automatique, sur 1440 × 900 et 390 × 844.
 | Couleurs vives, premier écran des listes de compos (Méta, accueil), visages compris | 9 à 21 % | 10 / 14 % au plus |
 | Contraste d'un texte proche d'un visage, mesuré sur les pixels | non mesuré | 4,5:1 au moins |
 | Images de Méta | 833 Ko | pas plus qu'aujourd'hui ; 10 Ko au plus par visage, chargé quand on s'en approche |
+| « Mes objets » ouvert sur téléphone : compos visibles au-dessus du panneau | 0 | 3 au moins |
 | Allumage | sans objet | 1,5 s au plus (2,6 s avec un processeur six fois plus lent), une fois par visite, texte lisible avant |
 
-Les pages faites d'icônes du jeu (Recettes, J'ai quoi ?, Planificateur) n'ont pas d'objectif de couleur : leurs icônes
+Les pages faites d'icônes du jeu (Recettes, « Mes objets » ouvert, Planificateur) n'ont pas d'objectif de couleur : leurs icônes
 sont le contenu. Une couleur « vive » a une saturation de plus de 45 % et une clarté de plus de 35 % ; c'est la même
 mesure que pour les autres sites.
 
@@ -481,10 +547,10 @@ beau ni qu'on s'y retrouve : cela, seuls l'utilisateur et de vrais joueurs peuve
 
 1. **La peau.** Nouvelle charte, les deux polices, en-tête, navigation, tableaux et boutons communs : tout le site
    devient calme d'un coup, même si l'ordre des pages n'a pas encore changé.
-2. **Méta et fiche compo, avec la signature**, mises en ligne et montrées en capture à l'utilisateur. La construction
+2. **Méta, « Mes objets » et fiche compo, avec la signature**, mises en ligne et montrées en capture à l'utilisateur. La construction
    continue sans attendre ; si ça ne plaît pas, on corrige là avant que le reste ne suive.
 3. **Profil et Joueurs. Stats. Patch.**
-4. **Accueil, J'ai quoi ?, Outils.**
+4. **Accueil, Outils.**
 5. **Le reste**, images à partager, nettoyage de l'ancien décor, mesures finales, documents.
 
 ## 10. Laissé au constructeur
