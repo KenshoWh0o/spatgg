@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { comps } from '@/lib/comps';
 import {
   add,
+  askedTab,
+  bestAims,
+  bestSlams,
   byHolder,
   craft,
   craftable,
@@ -11,6 +14,7 @@ import {
   fitComps,
   LIMITS,
   make,
+  rankWith,
   readHave,
   remove,
   slams,
@@ -29,15 +33,9 @@ import { haveData, haveLink } from '@/lib/have-data';
 const item = (kind: HaveData['items'][string]['kind'], recipe?: [string, string], trait?: string) => ({ name: '', icon: '', kind, recipe, trait });
 const comp = (id: string, prudent: number, over: Partial<HaveComp>): HaveComp => ({
   id,
-  lead: id,
-  trait: null,
-  tier: 'A',
-  style: 'carry4',
   avg: prudent,
   prudent,
   carry: 'Ahri',
-  art: '',
-  at: '',
   items: {},
   units: {},
   usual: {},
@@ -114,6 +112,21 @@ describe('ce que j’ai : l’adresse', () => {
   });
 });
 
+describe('l’adresse ouvre le panneau', () => {
+  it.each([
+    ['', null],
+    ['x=1', null],
+    ['c=', 'components'],
+    ['e=', 'emblems'],
+    ['e=PopEmblem', 'emblems'],
+    ['c=Tear&e=PopEmblem', 'components'],
+    ['u=Jax', 'components'],
+    ['i=Relic', 'components'],
+  ])('« %s » demande l’onglet %s', (search, tab) => {
+    expect(askedTab(new URLSearchParams(search))).toBe(tab);
+  });
+});
+
 describe('le nom court d’un composant', () => {
   it.each(['fr', 'en'])('est celui que disent les joueurs, et se retrouve dans le nom complet (%s)', (locale) => {
     const components = Object.values(haveData(locale).items).filter((i) => i.kind === 'component');
@@ -130,8 +143,8 @@ describe('le nom court d’un composant', () => {
 
 describe('ouvrir l’outil depuis une fiche', () => {
   it('avec la chose déjà en main', () => {
-    expect(haveLink('DA_Component_TearOfTheGoddess', 'fr')).toEqual({ href: '/have?c=TearOfTheGoddess', name: 'Larme de la déesse' });
-    expect(haveLink('DA_Jhin19', 'fr')).toEqual({ href: '/have?u=Jhin19', name: 'Jhin' });
+    expect(haveLink('DA_Component_TearOfTheGoddess', 'fr')).toEqual({ href: '/meta?c=TearOfTheGoddess', name: 'Larme de la déesse' });
+    expect(haveLink('DA_Jhin19', 'fr')).toEqual({ href: '/meta?u=Jhin19', name: 'Jhin' });
   });
   it('sans lien si l’outil ne la propose pas', () => {
     expect(haveLink('DA_Inconnu', 'fr')).toBeNull();
@@ -180,7 +193,6 @@ describe('ce que je peux fabriquer', () => {
     expect(craft(['Bow', 'Tear', 'Sword'], wants('jax'), DATA)).toEqual({
       builds: [{ item: 'Shojin', holder: 'Jax', freq: 0.9 }],
       waiting: [{ component: 'Bow', missing: 'Sword', item: 'Titan', holder: 'Jax', freq: 0.8 }],
-      idle: [],
       gain: 0.09,
     });
     // Deux épées : les deux objets.
@@ -188,22 +200,25 @@ describe('ce que je peux fabriquer', () => {
     expect(both.builds.map((b) => b.item).sort()).toEqual(['Shojin', 'Titan']);
     expect(both.gain).toBeCloseTo(0.17);
   });
-  it('ne fabrique pas deux fois le même objet pour le même porteur, et dit ce qui ne sert pas', () => {
+  it('ne fabrique pas deux fois le même objet pour le même porteur, et laisse de côté ce qui ne sert pas', () => {
     const made = craft(['Sword', 'Sword', 'Tear', 'Tear', 'Bow'], wants('ahri'), DATA);
     expect(made.builds.map((b) => b.item)).toEqual(['Blue']);
     expect(made.waiting).toEqual([{ component: 'Sword', missing: 'Tear', item: 'Shojin', holder: 'Ahri', freq: 0.3 }]);
-    expect(made.idle.sort()).toEqual(['Bow', 'Sword']);
   });
   it('un objet rare dans la compo ne vaut pas la peine : mieux vaut attendre', () => {
     // Titan n’est que sur 10 % des plateaux d’Ashe.
-    expect(craft(['Bow', 'Sword'], wants('ashe'), DATA)).toMatchObject({ builds: [], waiting: [{ component: 'Bow', item: 'Runaan' }], idle: ['Sword'] });
+    expect(craft(['Bow', 'Sword'], wants('ashe'), DATA)).toEqual({
+      builds: [],
+      waiting: [{ component: 'Bow', missing: 'Bow', item: 'Runaan', holder: 'Ahri', freq: 0.9 }],
+      gain: 0,
+    });
   });
   it('les objets du Tacticien servent partout, sur un porteur de la compo', () => {
     expect(craft(['Spatula', 'Spatula'], wants('ashe'), DATA)).toMatchObject({ builds: [{ item: 'Crown', holder: 'Ahri' }], gain: 0.5 });
   });
   it('une spatule seule attend le composant de son meilleur emblème, pas une deuxième spatule', () => {
     expect(craft(['Spatula'], wants('jax'), DATA).waiting).toEqual([{ component: 'Spatula', missing: 'Sword', item: 'PopEmblem', holder: 'Vi', freq: 0.1 }]);
-    expect(craft(['Spatula'], wants('ashe'), DATA)).toMatchObject({ waiting: [], idle: ['Spatula'] });
+    expect(craft(['Spatula'], wants('ashe'), DATA)).toEqual({ builds: [], waiting: [], gain: 0 });
   });
   it('ne refait pas un objet qu’on a déjà, même en version radieuse', () => {
     const { made } = fitComps(have({ items: ['ShinyBlue'], components: ['Tear', 'Tear', 'Sword'] }), DATA).fits.find((f) => f.comp.id === 'ahri')!;
@@ -267,7 +282,7 @@ describe('compos classées', () => {
   it('un champion choisi : les compos qui le jouent d’abord, les autres à part', () => {
     const { fits, others } = fitComps(have({ units: ['Ahri'] }), DATA);
     expect(fits.map((f) => f.comp.id)).toEqual(['ahri']);
-    expect(fits[0].units).toEqual([{ id: 'Ahri', freq: 1 }]);
+    expect(fits[0].units).toEqual(['Ahri']);
     expect(others.map((f) => f.comp.id)).toEqual(['jax', 'ashe']);
     // Joué dans 10 % des plateaux seulement : ce n’est pas une raison de la proposer.
     expect(fitComps(have({ units: ['Jax'] }), DATA).fits.map((f) => f.comp.id)).toEqual(['jax']);
@@ -301,18 +316,103 @@ describe('compos classées', () => {
       { holder: 'Vi', items: [{ item: 'PopEmblem', state: 'have' }] },
     ]);
   });
-  it('peut classer par usage de ce qu’on a plutôt que par résultat', () => {
-    // Deux arcs : Ashe les utilise à 90 %, mais finit moins bien que Jax.
-    const mine = have({ components: ['Bow', 'Bow'] });
-    expect(fitComps(mine, DATA).fits.map((f) => f.comp.id)).toEqual(['jax', 'ahri', 'ashe']);
-    const [first] = fitComps(mine, DATA, 'usage').fits;
-    expect([first.comp.id, first.used, first.total]).toEqual(['ashe', 2, 2]);
-  });
   it('un porteur n’a que trois objets', () => {
     const mine = have({ items: ['Shojin', 'Titan', 'Blue', 'Runaan'] });
     const crowded = { ...DATA, comps: [comp('jax', 4.2, { items: { Shojin: [0.9, 'Jax', 0.09], Titan: [0.8, 'Jax', 0.08], Blue: [0.7, 'Jax', 0.07], Runaan: [0.6, 'Jax', 0.06] }, units: { Jax: 1 } })] };
     expect(fitComps(mine, crowded).fits[0].items.map((i) => i.item)).toEqual(['Shojin', 'Titan', 'Blue']);
-    expect(fitComps(mine, crowded).fits[0].unused).toEqual(['Runaan']);
+  });
+});
+
+describe('la liste avec mes objets', () => {
+  // Comme le tableau peut les donner : triées autrement que par force.
+  const ids = ['ashe', 'jax', 'ahri'];
+  const rank = (mine: Partial<Have>, only = ids, data = DATA) => rankWith(have(mine), data, only);
+
+  it('met devant les compos qui s’en servent, de la meilleure place attendue à la moins bonne', () => {
+    const { order, uses, rest } = rank({ components: ['Sword', 'Tear'] });
+    expect(order).toEqual(['jax', 'ahri', 'ashe']);
+    expect(uses.jax).toEqual({ holders: [{ holder: 'Jax', items: [{ item: 'Shojin', state: 'build' }] }], owned: [], effect: null });
+    expect(uses.ahri.holders).toEqual([{ holder: 'Ahri', items: [{ item: 'Shojin', state: 'build' }] }]);
+    // Ashe ne veut ni l’épée ni la larme : elle reste à la fin, sans rien à montrer.
+    expect(uses.ashe).toBeUndefined();
+    expect(rest).toBe(1);
+  });
+  it('les compos qui n’en font rien gardent leur ordre, à la fin', () => {
+    const { order, rest, uses } = rank({ units: ['Vi'] });
+    expect(order).toEqual(['jax', 'ashe', 'ahri']);
+    expect(rest).toBe(2);
+    expect(uses.jax).toEqual({ holders: [], owned: ['Vi'], effect: null });
+  });
+  it('un filtre ne garde que ses compos', () => {
+    const { order, uses } = rank({ components: ['Sword', 'Tear'] }, ['ashe', 'ahri']);
+    expect(order).toEqual(['ahri', 'ashe']);
+    expect(Object.keys(uses)).toEqual(['ahri']);
+  });
+  it('un emblème oriente plus qu’un composant : les compos qui ne prennent que les composants viennent après', () => {
+    const { order, uses, rest } = rank({ components: ['Bow', 'Bow'], emblems: ['RockEmblem'] });
+    expect(order).toEqual(['ahri', 'jax', 'ashe']);
+    expect(uses.ashe.holders).toEqual([{ holder: 'Ahri', items: [{ item: 'Runaan', state: 'build' }] }]);
+    expect(uses.ashe.effect).toBeNull();
+    expect(rest).toBe(0);
+  });
+  it('dit ce que change un emblème : l’écart mesuré, sur combien de plateaux, et le palier de son trait', () => {
+    const { uses } = rank({ emblems: ['PopEmblem'] });
+    expect(uses.jax.effect).toEqual({ basis: 'exact', delta: -0.6, n: 40, reached: [{ trait: 'Pop', from: 2, count: 4 }] });
+    // Chez Ahri, le trait ne s’active pas : l’emblème n’est qu’un objet.
+    expect(uses.ahri.effect).toEqual({ basis: 'exact', delta: 0.4, n: 10, reached: [{ trait: 'Pop', from: 0, count: 0 }] });
+  });
+  it('des emblèmes jamais vus ensemble : une estimation, emblème par emblème', () => {
+    const { effect } = rank({ emblems: ['RockEmblem', 'PopEmblem'] }).uses.jax;
+    expect(effect).toMatchObject({ basis: 'parts', n: 80 });
+    // 0,3 pour l’un, 0,025 pour l’autre, et 60 % de la somme, arrondie.
+    expect(effect!.delta).toBe(-0.2);
+    expect(effect!.reached.map((r) => [r.trait, r.count])).toEqual([
+      ['Pop', 4],
+      ['Rock', 0],
+    ]);
+  });
+  it('un seul des emblèmes a été vu : le chiffre est le sien, mesuré', () => {
+    const rare = { ...DATA, sets: { PopEmblem: DATA.sets.PopEmblem } };
+    expect(rank({ emblems: ['RockEmblem', 'PopEmblem'] }, ids, rare).uses.jax.effect).toEqual({
+      basis: 'exact',
+      delta: -0.6,
+      n: 40,
+      reached: [{ trait: 'Pop', from: 2, count: 4 }],
+    });
+  });
+  it('le même emblème en double ne répète pas son trait', () => {
+    const { effect, holders } = rank({ emblems: ['PopEmblem', 'PopEmblem'] }).uses.jax;
+    expect(effect).toEqual({ basis: 'exact', delta: -0.8, n: 12, reached: [{ trait: 'Pop', from: 2, count: 4 }] });
+    expect(holders.map((h) => h.holder)).toEqual(['Jax', 'Vi']);
+  });
+});
+
+describe('quoi fabriquer, quoi viser', () => {
+  it('jusqu’à trois objets qui se font maintenant : combien de compos les veulent, dont combien des dix meilleures', () => {
+    const mine = have({ components: ['Sword', 'Tear', 'Bow'] });
+    expect(bestSlams(mine, DATA)).toEqual([
+      { item: 'Shojin', wanted: 2, top: 2 },
+      { item: 'Titan', wanted: 1, top: 1 },
+    ]);
+    expect(bestSlams(mine, DATA, 1)).toHaveLength(1);
+    // Les dix meilleures s’arrêtent à dix.
+    const long = { ...DATA, comps: Array.from({ length: 14 }, (_, i) => ({ ...wants('jax'), id: `jax${i}` })) };
+    expect(bestSlams(mine, long)[0]).toEqual({ item: 'Shojin', wanted: 14, top: 10 });
+  });
+  it('ne repropose pas un objet qu’on a déjà, même en version radieuse', () => {
+    expect(bestSlams(have({ components: ['Sword', 'Tear', 'Bow'], items: ['Shojin'] }), DATA).map((s) => s.item)).toEqual(['Titan']);
+    expect(bestSlams(have({ components: ['Tear', 'Tear'], items: ['ShinyBlue'] }), DATA)).toEqual([]);
+  });
+  it('à un composant près : lequel prendre au carrousel', () => {
+    expect(bestAims(have({ components: ['Tear'] }), DATA)).toEqual([
+      { item: 'Shojin', missing: 'Sword', wanted: 2, top: 2 },
+      { item: 'Blue', missing: 'Tear', wanted: 1, top: 1 },
+    ]);
+    expect(bestAims(have({ components: ['Tear'], items: ['Shojin'] }), DATA).map((s) => s.item)).toEqual(['Blue']);
+  });
+  it('sans composant, rien à proposer', () => {
+    expect(bestSlams(have({ emblems: ['PopEmblem'] }), DATA)).toEqual([]);
+    expect(bestAims(EMPTY, DATA)).toEqual([]);
   });
 });
 
@@ -372,6 +472,16 @@ describe('avec les chiffres du patch', () => {
       const { fits } = fitComps(have({ emblems: [id] }), real);
       if (real.sets[id]) expect(fits.length, id).toBeGreaterThanOrEqual(3);
     }
+  });
+  it('BF, Larme et Arc : Jax d’abord, avec une Lance de Shojin à fabriquer', () => {
+    const mine = have({ components: ['DA_Component_BFSword', 'DA_Component_TearOfTheGoddess', 'DA_Component_RecurveBow'] });
+    const { order, uses } = rankWith(mine, real, real.comps.map((c) => c.id).reverse());
+    expect(order[0]).toBe('jax-bodyguard');
+    expect(uses[order[0]].holders[0]).toMatchObject({ holder: 'DA_Jax19', items: [{ item: 'DA_SpearOfShojin', state: 'build' }, { state: 'wait' }] });
+    const [first] = bestSlams(mine, real);
+    expect(first.item).toBe('DA_SpearOfShojin');
+    expect(first.top).toBeGreaterThanOrEqual(7);
+    expect(first.wanted).toBeGreaterThan(first.top);
   });
   it('quatre composants au hasard trouvent un usage dans presque toutes les compos', () => {
     const mine = have({ components: ['DA_Component_BFSword', 'DA_Component_TearOfTheGoddess', 'DA_Component_ChainVest', 'DA_Component_NegatronCloak'] });

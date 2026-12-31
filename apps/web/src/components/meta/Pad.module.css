@@ -1,0 +1,69 @@
+/* Une touche : l'image, son nom, et un anneau quand on l'a. */
+.pad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  min-height: calc(11 * var(--space-1));
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-in);
+  background: none;
+  color: var(--ink-muted);
+  transition: background-color 120ms;
+}
+
+.pad > span:first-child {
+  --side: calc(9 * var(--space-1));
+}
+
+.pad[data-named] {
+  align-content: start;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-1-5) var(--space-0-5) var(--space-1-5);
+  background: var(--surface-raised);
+}
+
+.pad[data-named] > span:first-child {
+  --side: calc(8 * var(--space-1) + var(--space-0-5));
+}
+
+.pad[data-lit] {
+  background: var(--chosen);
+  box-shadow: inset 0 0 0 calc(1.5 * var(--border-hairline)) var(--accent);
+  color: var(--accent);
+}
+
+.pad[aria-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.name {
+  max-width: 100%;
+  font: var(--type-bar);
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-align: center;
+}
+
+.count {
+  position: absolute;
+  inset: var(--border-hairline) var(--border-hairline) auto auto;
+  min-width: var(--icon-ui);
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: var(--type-key);
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .pad:not([aria-disabled], [data-lit]):hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+}

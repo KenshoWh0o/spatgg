@@ -3,7 +3,7 @@ import { expect, open, test } from './kit';
 
 const KO = 1024;
 
-const PATHS = ['/', '/meta', '/meta/jax-bodyguard', '/have', '/players', '/stats', '/stats/items/spear-of-shojin', '/patch', '/tools', '/tools/planner'];
+const PATHS = ['/', '/meta', '/meta/jax-bodyguard', '/meta?c=BFSword', '/players', '/stats', '/stats/items/spear-of-shojin', '/patch', '/tools', '/tools/planner'];
 
 for (const [device, use] of [
   ['ordinateur', { viewport: { width: 1440, height: 900 } }],

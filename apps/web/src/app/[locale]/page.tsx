@@ -100,7 +100,7 @@ export default async function Home() {
             const item = itemView(component.id, locale);
             return (
               <li key={item.id}>
-                <Link href={{ pathname: '/have', query: { c: item.id.replace('DA_Component_', '') } }} className={styles.key}>
+                <Link href={{ pathname: '/meta', query: { c: item.id.replace('DA_Component_', '') } }} className={styles.key}>
                   <ItemIcon item={item} size="lg" named={false} tip={false} />
                   <span>{item.name}</span>
                 </Link>

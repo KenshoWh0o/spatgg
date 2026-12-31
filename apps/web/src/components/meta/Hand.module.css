@@ -1,0 +1,9 @@
+.button[data-on] {
+  background: var(--chosen);
+  color: var(--accent);
+}
+
+.count {
+  color: var(--ink);
+  font: var(--type-num);
+}

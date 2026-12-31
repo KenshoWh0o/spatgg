@@ -6,6 +6,7 @@ import { PageHead } from '@/components/ui/PageHead';
 import { compRows } from '@/lib/comp-rows';
 import { stats, statsVisible } from '@/lib/comps';
 import { numbers, span } from '@/lib/format';
+import { partsOf } from '@/lib/have-data';
 import { FRAMES, mapLayout } from '@/lib/meta-map';
 import styles from './page.module.css';
 
@@ -36,6 +37,7 @@ export default async function Page() {
         games={meta.games}
         patch={meta.patch}
         previous={previous}
+        parts={partsOf(locale)}
       />
       <Note title={t('readTitle')}>
         <p>{t('readLight')}</p>
@@ -49,6 +51,13 @@ export default async function Page() {
         <p>{t('readRare', { comps: meta.rare.comps, boards: meta.rare.boards, unclassified: meta.unclassified })}</p>
         <p>{t('mapApart')}</p>
         <p className={styles.keys}>{t('keys')}</p>
+      </Note>
+      <Note title={t('hand.howTitle')}>
+        <p>{t('hand.howStart')}</p>
+        {(['items', 'emblems', 'units'] as const).map((key) => (
+          <p key={key}>{t(`hand.how.${key}`)}</p>
+        ))}
+        <p>{t('hand.howEnd')}</p>
       </Note>
     </>
   );

@@ -60,7 +60,6 @@ function sitemapPages(): { path: string; lastModified?: string }[] {
     '',
     '/meta',
     ...stats.comps.map((comp) => `/meta/${comp.id}`),
-    '/have',
     '/stats',
     '/stats/items',
     '/stats/traits',

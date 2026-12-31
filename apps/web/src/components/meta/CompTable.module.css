@@ -11,6 +11,12 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+.idle {
+  padding-block: var(--space-4) var(--space-2);
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
 @media (min-width: 1000px) {
   /* Tableau serré : pas de barres ni d'épingle (elle est sur la fiche), des colonnes plus étroites. */
   .table {
@@ -24,6 +30,16 @@
     --pins: none;
   }
 
+  /* Avec « Mes objets », serré : la colonne des objets s'en va, ce qu'on donne à qui passe sous le nom. */
+  .table[data-hand] {
+    --columns: calc(7 * var(--space-1)) calc(66 * var(--space-1)) minmax(0, 1fr) calc(14 * var(--space-1)) calc(13 * var(--space-1))
+      calc(14 * var(--space-1)) calc(12 * var(--space-1)) calc(9 * var(--space-1));
+    --fixed: calc(163 * var(--space-1));
+    --use: 2 / 2 / 3 / 3;
+    --use-inset: var(--inset);
+    --use-style: none;
+  }
+
   @container compos (min-width: 1180px) {
     .table {
       --columns: calc(7 * var(--space-1)) calc(66 * var(--space-1)) minmax(0, 1fr) calc(20 * var(--space-1))
@@ -35,6 +51,15 @@
       --inset: calc(26 * var(--space-1));
       --bars: block;
       --pins: grid;
+    }
+
+    .table[data-hand] {
+      --columns: calc(7 * var(--space-1)) calc(66 * var(--space-1)) minmax(0, 1fr) calc(50 * var(--space-1)) calc(16 * var(--space-1))
+        calc(14 * var(--space-1)) calc(16 * var(--space-1)) calc(14 * var(--space-1)) calc(17 * var(--space-1));
+      --fixed: calc(238 * var(--space-1));
+      --use: 1 / 4 / 3 / 5;
+      --use-inset: 0;
+      --use-style: inline;
     }
   }
 
@@ -52,6 +77,11 @@
     background: var(--surface-base);
     color: var(--ink-subtle);
     font: var(--type-label);
+  }
+
+  /* Tout sur la première rangée, même les deux titres qui partagent une case (voir plus bas). */
+  .head > * {
+    grid-row: 1;
   }
 
   .name {
@@ -75,6 +105,18 @@
 
   button.sort:hover {
     color: var(--ink);
+  }
+
+  /* Serré, son titre partage la case de « Compo » : c'est là que la colonne s'écrit. */
+  .sort[data-key='hand'] {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  @container compos (min-width: 1180px) {
+    .sort[data-key='hand'] {
+      grid-area: 1 / 4 / 2 / 5;
+      justify-self: start;
+    }
   }
 
   .sort[aria-pressed='true'] {

@@ -235,7 +235,7 @@ export function ThingPanel({
       <p className={styles.actions}>
         {thing.have ? (
           <Link href={thing.have} className={controls.button}>
-            <Icon name="have" small />
+            <Icon name="bag" small />
             {t(item ? (item.recipe ? 'haveBoth' : 'haveItem') : 'haveOne')}
           </Link>
         ) : null}

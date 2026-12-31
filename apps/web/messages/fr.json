@@ -7,7 +7,6 @@
     "label": "Navigation principale",
     "homeLink": "spatgg, accueil",
     "meta": "Méta",
-    "have": "J'ai quoi ?",
     "players": "Joueurs",
     "stats": "Stats",
     "patch": "Patch",
@@ -125,13 +124,15 @@
       "avg": "Place",
       "top4": "Top 4",
       "win": "Victoire",
-      "pick": "Jouée"
+      "pick": "Jouée",
+      "hand": "Avec mes objets"
     },
     "sortNames": {
       "avg": "Place moyenne",
       "top4": "Top 4",
       "win": "Victoire",
-      "pick": "Jouée"
+      "pick": "Jouée",
+      "hand": "Avec mes objets"
     },
     "units": {
       "top4": "top 4",
@@ -145,7 +146,8 @@
       "win": "Parties finies premier.",
       "pick": "Part des joueurs qui finissent sur cette compo.",
       "items": "Les trois objets les plus joués sur le carry.",
-      "places": "Comment elle finit, de la 1re à la 8e place."
+      "places": "Comment elle finit, de la 1re à la 8e place.",
+      "hand": "Les compos où ce que tu as en main sert le mieux, d'abord."
     },
     "viewTable": "Tableau",
     "viewGraph": "Graphique",
@@ -154,7 +156,66 @@
     "mapTap": "Touche un champion pour voir sa compo",
     "mapApart": "Sur le graphique, deux portraits qui se touchent sont un peu écartés : le chiffre exact est dans l'infobulle et sur la fiche.",
     "readLight": "Plus une compo est forte, plus son champion est éclairé. La lettre dit la même chose : S, A, B, C, D.",
-    "readTrend": "Une flèche à côté de la place : la compo a bougé depuis le {patch}, au-delà de la marge d'erreur."
+    "readTrend": "Une flèche à côté de la place : la compo a bougé depuis le {patch}, au-delà de la marge d'erreur.",
+    "hand": {
+      "title": "Mes objets",
+      "held": ", {count} en main",
+      "some": "{count, plural, one {# en main} other {# en main}}",
+      "close": "Fermer le panneau",
+      "lead": "Touche ce que tu as en main : la liste se reclasse.",
+      "tray": "Ce que tu as en main",
+      "clear": "Tout effacer",
+      "remove": "Enlever {name}",
+      "again": "{name}, {count} en main",
+      "ideas": "Quoi fabriquer, quoi viser",
+      "craft": "Fabrique <b>{item}</b>",
+      "aim": "Vise {part} pour <b>{item}</b>",
+      "top": "{top, plural, =0 {Aucune des {total} meilleures compos ne le joue} other {# des {total} meilleures compos}}",
+      "done": "Fait",
+      "got": "Je l'ai",
+      "of": " : {name}",
+      "banksLabel": "Quoi ajouter",
+      "banks": {
+        "components": "Composants",
+        "emblems": "Emblèmes",
+        "items": "Objets",
+        "units": "Champions"
+      },
+      "groups": {
+        "standard": "Objets courants",
+        "artifact": "Artefacts",
+        "other": "Objets spéciaux",
+        "radiant": "Objets radieux"
+      },
+      "search": "Ajouter en tapant son nom",
+      "placeholder": "Larme, Hitmaker, Jax…",
+      "enter": "Entrée ajoute {name}.",
+      "noMatch": "Rien à ce nom dans le set.",
+      "loading": "Chargement…",
+      "offline": "Pas de connexion : la liste ne peut pas se reclasser.",
+      "retry": "Réessayer",
+      "needs": " (il manque {name})",
+      "on": "sur",
+      "steps": {
+        "opens": "{trait} {to}",
+        "raises": "{trait} de {from} à {to}",
+        "keeps": "{trait} reste à {to}",
+        "idle": "{trait} inactif"
+      },
+      "effect": "<gap></gap> sur {n, plural, one {# plateau} other {# plateaux}}",
+      "guess": "estimé",
+      "rest": "{count, plural, one {L'autre n'en fait rien.} other {Les # autres n'en font rien.}}",
+      "nobody": "Aucune compo courante du patch ne s'en sert : voici les meilleures en général.",
+      "howTitle": "Comment « Mes objets » classe",
+      "howStart": "Au départ, la place moyenne de chaque compo. Ce que tu as en main la fait monter ou descendre :",
+      "how": {
+        "items": "Un objet que la compo porte dans toutes ses parties compte pour 0,1 place, moins s'il y est plus rare. C'est l'écart que nous mesurons : un carry à trois objets habituels finit 0,3 place devant le même à trois objets inhabituels.",
+        "emblems": "Un emblème compte pour l'écart mesuré dans cette compo, à niveau de joueur égal. Avec peu de parties, il est ramené vers son effet habituel. Des emblèmes jamais vus ensemble comptent pour 60 % de la somme : c'est ce qu'on mesure quand on les voit ensemble.",
+        "units": "Un champion choisi que la compo ne joue pas coûte 0,35 place. C'est notre estimation, pas une mesure."
+      },
+      "howEnd": "Ce calcul ne sert qu'à l'ordre : la place affichée reste la vraie moyenne de la compo. Tu saisis tout à la main, la page ne lit rien dans ta partie.",
+      "guessTip": "Ces emblèmes sont trop rarement joués ensemble dans cette compo : l'effet de chacun, pris à part, est additionné."
+    }
   },
   "search": {
     "title": "Recherche",
@@ -203,10 +264,6 @@
         "label": "Méta",
         "sub": "Toutes les compos, par tier"
       },
-      "have": {
-        "label": "J'ai quoi ?",
-        "sub": "La compo qui va avec tes objets et emblèmes"
-      },
       "players": {
         "label": "Joueurs",
         "sub": "Chercher un profil"
@@ -242,6 +299,10 @@
       "about": {
         "label": "Données et vie privée",
         "sub": "D'où viennent les chiffres, ce que le site garde"
+      },
+      "hand": {
+        "label": "Mes objets",
+        "sub": "J'ai quoi ? Les compos qui vont avec tes objets et emblèmes"
       }
     }
   },
@@ -813,113 +874,6 @@
     "have": "J'ai {name} : quelles compos ?",
     "unlockAll": "Tous les champions à débloquer"
   },
-  "havePage": {
-    "title": "J'ai quoi ?",
-    "description": "Donne tes composants, emblèmes, objets et champions : spatgg classe les compos où ils servent, dit quoi fabriquer et qui le porte.",
-    "lead": "Appuie sur ce que tu as en main.",
-    "trayLabel": "Ce que tu as",
-    "empty": "Rien pour l'instant",
-    "count": "{count, plural, one {# chose en main} other {# choses en main}}",
-    "clear": "Tout enlever",
-    "remove": "Enlever {name}",
-    "add": "{name}",
-    "again": "{name}, {count} en main",
-    "searchLabel": "Ajouter en tapant son nom",
-    "placeholder": "Larme, Hitmaker, Jax…",
-    "enter": "Entrée ajoute {name}.",
-    "noMatch": "Rien à ce nom dans le set.",
-    "banksLabel": "Quoi ajouter",
-    "banks": {
-      "components": "Composants",
-      "emblems": "Emblèmes",
-      "items": "Objets",
-      "units": "Champions"
-    },
-    "groups": {
-      "standard": "Objets courants",
-      "artifact": "Artefacts",
-      "other": "Objets spéciaux",
-      "radiant": "Objets radieux"
-    },
-    "toResults": "Voir les compos",
-    "makeTitle": "Quoi fabriquer",
-    "firstTitle": "Tes premiers objets, sans fermer de porte",
-    "wanted": "{count, plural, one {# compo} other {# compos}}",
-    "wantedTop": "dont {top} des {total} meilleures",
-    "moreItems": "Voir les {count} autres objets",
-    "compsTitle": "Les compos où ça sert",
-    "orderLabel": "Classer par",
-    "orders": {
-      "result": "Meilleure place",
-      "usage": "Sert le plus"
-    },
-    "used": "{used} sur {total} {used, plural, one {sert} other {servent}}",
-    "missing": "manque",
-    "idle": "Sans usage ici : {list}.",
-    "plays": "Joue {list}.",
-    "playsNot": "Ne joue pas {list}.",
-    "more": "{count, plural, one {Voir une autre compo} other {Voir les # autres compos}}",
-    "others": "{count, plural, one {Une autre compo ne se sert de rien} other {# autres compos ne se servent de rien}} de ce que tu as choisi.",
-    "nobody": "Aucune compo courante du patch ne s'en sert. Voici les meilleures en général.",
-    "effect": {
-      "sure": "<gap></gap> place à niveau égal avec {count, plural, one {cet emblème} other {ces emblèmes}}, sur {n, plural, one {# plateau} other {# plateaux}}.",
-      "unsure": "<gap></gap> place à niveau égal, sur {n, plural, one {# plateau} other {# plateaux}} seulement : trop peu pour conclure.",
-      "parts": "Pas vus ensemble dans cette compo. Chacun à part : {list}.",
-      "part": "{trait} {gap} sur {n, plural, one {# plateau} other {# plateaux}}",
-      "unseen": "Pas vu dans cette compo : {list}.",
-      "unseenTwice": "Pas vu en double dans cette compo : {list}."
-    },
-    "steps": {
-      "opens": {
-        "one": "{trait} {to}",
-        "all": "Active {list}."
-      },
-      "raises": {
-        "one": "{trait} passe de {from} à {to}",
-        "all": "{list}."
-      },
-      "keeps": {
-        "one": "{trait} reste à {to}",
-        "all": "{list}."
-      },
-      "idle": {
-        "one": "{trait}",
-        "all": "N'active pas {list} : {count, plural, one {l'emblème ne sert} other {les emblèmes ne servent}} que d'objet."
-      }
-    },
-    "howTitle": "Comment c'est classé",
-    "howStart": "Au départ, la place moyenne de chaque compo sur nos {games} parties. Ce que tu as la fait monter ou descendre :",
-    "how": {
-      "items": "Un objet que la compo porte dans toutes ses parties compte pour 0,1 place, moins s'il y est plus rare. C'est l'écart que nous mesurons : un carry à trois objets habituels finit 0,3 place devant le même à trois objets inhabituels.",
-      "emblems": "Un emblème compte pour l'écart mesuré dans cette compo, à niveau de joueur égal. Avec peu de parties, il est ramené vers son effet habituel. Des emblèmes jamais vus ensemble comptent pour 60 % de la somme : c'est ce qu'on mesure quand on les voit ensemble.",
-      "units": "Un champion choisi que la compo ne joue pas coûte 0,35 place. C'est notre estimation, pas une mesure."
-    },
-    "howEnd": "Ce calcul ne sert qu'à l'ordre : la place affichée reste la vraie moyenne de la compo. Tu saisis tout à la main, la page ne lit rien dans ta partie.",
-    "views": {
-      "now": "Maintenant",
-      "soon": "Avec un composant de plus"
-    },
-    "wall": {
-      "first": "Les objets que le plus de bonnes compos veulent. Une colonne par compo, la meilleure à gauche ; allumée, elle veut l'objet.",
-      "now": "Une colonne par compo, la meilleure à gauche. Allumée : la compo veut cet objet.",
-      "soon": "Le composant à viser au prochain carrousel : la première ligne sert au plus de bonnes compos."
-    },
-    "press": {
-      "first": {
-        "text": "Je l'ai",
-        "label": "Je l'ai : {item}"
-      },
-      "now": {
-        "text": "Fabriquer",
-        "label": "Fabriquer {item}"
-      },
-      "soon": {
-        "text": "Ajouter",
-        "label": "Ajouter {item}"
-      }
-    },
-    "playsShare": "{name} ({share} des parties)"
-  },
   "patchPage": {
     "title": "Patch {patch}",
     "description": "Les {count} changements du patch {patch} de TFT : ce qui change, pourquoi, quelles compos sont touchées et ce que nos parties mesurent.",
@@ -1300,11 +1254,11 @@
       "recipes": "Choisir ses composants avec les recettes",
       "bestItems": "Voir ce qu'apporte chaque objet",
       "radiant": "Comparer les objets radieux",
-      "have": "Dire ce que tu as reçu, voir les compos",
       "reroll": "Voir ce que valent tes relances",
       "rerollComps": "Voir les compos reroll",
       "fives": "Comparer les champions à 5 PO",
-      "library": "Chercher un augment"
+      "library": "Chercher un augment",
+      "hand": "Dire ce que tu as reçu, voir les compos"
     },
     "augmentsTitle": "Tes trois augments",
     "augmentsText": "Le jeu tire les trois rangs d'un coup. Touche celui que tu as eu, les autres s'ajustent.",

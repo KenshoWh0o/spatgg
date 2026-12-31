@@ -7,7 +7,6 @@
     "label": "Main navigation",
     "homeLink": "spatgg, home",
     "meta": "Meta",
-    "have": "What do I have?",
     "players": "Players",
     "stats": "Stats",
     "patch": "Patch",
@@ -125,13 +124,15 @@
       "avg": "Place",
       "top4": "Top 4",
       "win": "Win",
-      "pick": "Played"
+      "pick": "Played",
+      "hand": "With my items"
     },
     "sortNames": {
       "avg": "Average place",
       "top4": "Top 4",
       "win": "Win rate",
-      "pick": "Play rate"
+      "pick": "Play rate",
+      "hand": "With my items"
     },
     "units": {
       "top4": "top 4",
@@ -145,7 +146,8 @@
       "win": "Games finished first.",
       "pick": "Share of players who end on this comp.",
       "items": "The three items most played on the carry.",
-      "places": "How it finishes, from 1st to 8th place."
+      "places": "How it finishes, from 1st to 8th place.",
+      "hand": "The comps that make the best use of what you have, first."
     },
     "viewTable": "Table",
     "viewGraph": "Graph",
@@ -154,7 +156,66 @@
     "mapTap": "Tap a champion to see its comp",
     "mapApart": "On the graph, two portraits that touch are moved slightly apart: the exact figure is in the tooltip and on the comp's page.",
     "readLight": "The stronger a comp, the brighter its champion. The letter says the same: S, A, B, C, D.",
-    "readTrend": "An arrow next to the place: the comp has moved since {patch}, beyond the margin of error."
+    "readTrend": "An arrow next to the place: the comp has moved since {patch}, beyond the margin of error.",
+    "hand": {
+      "title": "My items",
+      "held": ", {count} in hand",
+      "some": "{count, plural, one {# in hand} other {# in hand}}",
+      "close": "Close the panel",
+      "lead": "Tap what you have: the list re-sorts.",
+      "tray": "What you have",
+      "clear": "Clear all",
+      "remove": "Remove {name}",
+      "again": "{name}, {count} in hand",
+      "ideas": "What to craft, what to aim for",
+      "craft": "Craft <b>{item}</b>",
+      "aim": "Aim for {part}, for <b>{item}</b>",
+      "top": "{top, plural, =0 {None of the {total} best comps plays it} other {# of the {total} best comps}}",
+      "done": "Done",
+      "got": "Got it",
+      "of": ": {name}",
+      "banksLabel": "What to add",
+      "banks": {
+        "components": "Components",
+        "emblems": "Emblems",
+        "items": "Items",
+        "units": "Champions"
+      },
+      "groups": {
+        "standard": "Standard items",
+        "artifact": "Artifacts",
+        "other": "Special items",
+        "radiant": "Radiant items"
+      },
+      "search": "Add by typing its name",
+      "placeholder": "Tear, Hitmaker, Jax…",
+      "enter": "Enter adds {name}.",
+      "noMatch": "Nothing by that name in this set.",
+      "loading": "Loading…",
+      "offline": "No connection: the list cannot re-sort.",
+      "retry": "Try again",
+      "needs": " (needs {name})",
+      "on": "on",
+      "steps": {
+        "opens": "{trait} {to}",
+        "raises": "{trait} from {from} to {to}",
+        "keeps": "{trait} stays at {to}",
+        "idle": "{trait} inactive"
+      },
+      "effect": "<gap></gap> over {n, plural, one {# board} other {# boards}}",
+      "guess": "estimated",
+      "rest": "{count, plural, one {The other one has no use for it.} other {The other # have no use for it.}}",
+      "nobody": "No common comp of the patch uses it: here are the best ones overall.",
+      "howTitle": "How \"My items\" ranks",
+      "howStart": "It starts from the average place of each comp. What you have moves it up or down:",
+      "how": {
+        "items": "An item the comp holds in every game counts for 0.1 place, less if it is rarer there. That is the gap we measure: a carry with three usual items finishes 0.3 place ahead of the same carry with three unusual ones.",
+        "emblems": "An emblem counts for the gap measured in that comp, at equal player level. With few games, it is pulled toward its usual effect. Emblems never seen together count for 60% of the sum: that is what we measure when they are seen together.",
+        "units": "A champion you picked that the comp does not play costs 0.35 place. That is our estimate, not a measurement."
+      },
+      "howEnd": "This only decides the order: the place shown is still the true average of the comp. You enter everything by hand; the page reads nothing from your game.",
+      "guessTip": "These emblems are too rarely played together in this comp: the effect of each one, taken alone, is added up."
+    }
   },
   "search": {
     "title": "Search",
@@ -203,10 +264,6 @@
         "label": "Meta",
         "sub": "Every comp, by tier"
       },
-      "have": {
-        "label": "What do I have?",
-        "sub": "The comp that fits your items and emblems"
-      },
       "players": {
         "label": "Players",
         "sub": "Find a profile"
@@ -242,6 +299,10 @@
       "about": {
         "label": "Data and privacy",
         "sub": "Where the numbers come from, what the site keeps"
+      },
+      "hand": {
+        "label": "My items",
+        "sub": "What do I have? The comps that go with your items and emblems"
       }
     }
   },
@@ -813,113 +874,6 @@
     "have": "I have {name}: which comps?",
     "unlockAll": "All champions to unlock"
   },
-  "havePage": {
-    "title": "What do I have?",
-    "description": "Enter your components, emblems, items and champions: spatgg ranks the comps that use them, and says what to craft and who holds it.",
-    "lead": "Tap what you have.",
-    "trayLabel": "What you have",
-    "empty": "Nothing yet",
-    "count": "{count, plural, one {# thing in hand} other {# things in hand}}",
-    "clear": "Clear all",
-    "remove": "Remove {name}",
-    "add": "{name}",
-    "again": "{name}, {count} in hand",
-    "searchLabel": "Add by typing its name",
-    "placeholder": "Tear, Hitmaker, Jax…",
-    "enter": "Enter adds {name}.",
-    "noMatch": "Nothing by that name in this set.",
-    "banksLabel": "What to add",
-    "banks": {
-      "components": "Components",
-      "emblems": "Emblems",
-      "items": "Items",
-      "units": "Champions"
-    },
-    "groups": {
-      "standard": "Standard items",
-      "artifact": "Artifacts",
-      "other": "Special items",
-      "radiant": "Radiant items"
-    },
-    "toResults": "See the comps",
-    "makeTitle": "What to craft",
-    "firstTitle": "Your first items, keeping every door open",
-    "wanted": "{count, plural, one {# comp} other {# comps}}",
-    "wantedTop": "including {top} of the best {total}",
-    "moreItems": "See {count} more items",
-    "compsTitle": "The comps that use it",
-    "orderLabel": "Sort by",
-    "orders": {
-      "result": "Best place",
-      "usage": "Uses the most"
-    },
-    "used": "{used} of {total} used",
-    "missing": "needs",
-    "idle": "No use here: {list}.",
-    "plays": "Plays {list}.",
-    "playsNot": "Does not play {list}.",
-    "more": "{count, plural, one {See one more comp} other {See # more comps}}",
-    "others": "{count, plural, one {One other comp uses} other {# other comps use}} none of what you picked.",
-    "nobody": "No common comp of the patch uses it. Here are the best ones overall.",
-    "effect": {
-      "sure": "<gap></gap> place at equal level with {count, plural, one {this emblem} other {these emblems}}, over {n, plural, one {# board} other {# boards}}.",
-      "unsure": "<gap></gap> place at equal level, over only {n, plural, one {# board} other {# boards}}: too few to conclude.",
-      "parts": "Not seen together in this comp. One by one: {list}.",
-      "part": "{trait} {gap} over {n, plural, one {# board} other {# boards}}",
-      "unseen": "Not seen in this comp: {list}.",
-      "unseenTwice": "Not seen twice in this comp: {list}."
-    },
-    "steps": {
-      "opens": {
-        "one": "{trait} {to}",
-        "all": "Turns on {list}."
-      },
-      "raises": {
-        "one": "{trait} goes from {from} to {to}",
-        "all": "{list}."
-      },
-      "keeps": {
-        "one": "{trait} stays at {to}",
-        "all": "{list}."
-      },
-      "idle": {
-        "one": "{trait}",
-        "all": "Does not turn on {list}: {count, plural, one {the emblem is} other {the emblems are}} only an item here."
-      }
-    },
-    "howTitle": "How the ranking works",
-    "howStart": "It starts from the average place of each comp over our {games} games. What you have moves it up or down:",
-    "how": {
-      "items": "An item the comp holds in every game counts for 0.1 place, less if it is rarer there. That is the gap we measure: a carry with three usual items finishes 0.3 place ahead of the same carry with three unusual ones.",
-      "emblems": "An emblem counts for the gap measured in that comp, at equal player level. With few games, it is pulled toward its usual effect. Emblems never seen together count for 60% of the sum: that is what we measure when they are seen together.",
-      "units": "A champion you picked that the comp does not play costs 0.35 place. That is our estimate, not a measurement."
-    },
-    "howEnd": "This only decides the order: the place shown is still the true average of the comp. You enter everything by hand; the page reads nothing from your game.",
-    "views": {
-      "now": "Now",
-      "soon": "With one more component"
-    },
-    "wall": {
-      "first": "The items most good comps want. One column per comp, the best on the left; lit, it wants the item.",
-      "now": "One column per comp, the best on the left. Lit: the comp wants this item.",
-      "soon": "What to aim for on the next carousel: the first row serves the most good comps."
-    },
-    "press": {
-      "first": {
-        "text": "I have it",
-        "label": "I have it: {item}"
-      },
-      "now": {
-        "text": "Craft",
-        "label": "Craft {item}"
-      },
-      "soon": {
-        "text": "Add",
-        "label": "Add {item}"
-      }
-    },
-    "playsShare": "{name} ({share} of games)"
-  },
   "patchPage": {
     "title": "Patch {patch}",
     "description": "The {count} changes in TFT patch {patch}: what changed, why, which comps it hits and what our games measure.",
@@ -1300,11 +1254,11 @@
       "recipes": "Pick components with the recipes",
       "bestItems": "See what each item brings",
       "radiant": "Compare radiant items",
-      "have": "Enter what you got, see the comps",
       "reroll": "See what your rolls are worth",
       "rerollComps": "See the reroll comps",
       "fives": "Compare 5-cost champions",
-      "library": "Look up an augment"
+      "library": "Look up an augment",
+      "hand": "Enter what you got, see the comps"
     },
     "augmentsTitle": "Your three augments",
     "augmentsText": "The game draws all three tiers at once. Press the one you got, the others adjust.",

@@ -39,7 +39,6 @@ const PATHS = {
     </>
   ),
   bag: <path d="M5 9h14l-1.2 11H6.2zM8.5 9V7.5a3.5 3.5 0 017 0V9" />,
-  have: <path d="M5 9h14l-1.2 11H6.2zM8.5 9V7.5a3.5 3.5 0 017 0V9M12 12.5v4M10 14.5h4" />,
   planner: (
     <>
       <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />

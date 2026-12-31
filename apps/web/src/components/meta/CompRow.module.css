@@ -8,8 +8,10 @@
 }
 
 .link {
+  --face: calc(16 * var(--space-1) + var(--space-0-5));
+
   display: grid;
-  grid-template: auto auto auto / calc(16 * var(--space-1) + var(--space-0-5)) minmax(0, 1fr) auto;
+  grid-template: auto auto auto / var(--face) minmax(0, 1fr) auto;
   align-content: start;
   column-gap: var(--space-3-5);
   margin-inline: calc(-1 * var(--space-2));
@@ -35,7 +37,7 @@
 
   position: relative;
   grid-area: 1 / 1 / 4 / 2;
-  align-self: center;
+  align-self: start;
   aspect-ratio: 0.866;
 }
 
@@ -78,12 +80,13 @@
   --cost: var(--cost-7);
 }
 
+/* La lettre tient au bas du visage, même quand la ligne est plus haute que lui. */
 .tier {
   position: relative;
   grid-area: 1 / 1 / 4 / 2;
-  align-self: end;
+  align-self: start;
   justify-self: end;
-  margin: 0 calc(-1 * var(--space-1-5)) calc(3 * var(--border-hairline)) 0;
+  margin: calc(1.1547 * (var(--face) - var(--tile-sm)) - 3 * var(--border-hairline)) calc(-1 * var(--space-1-5)) 0 0;
 }
 
 /* Un vide de la couleur du fond détache la lettre du visage. */
@@ -128,6 +131,26 @@
 /* Neuf unités tiennent toujours : --fixed est la largeur prise par le reste de la ligne (ici, celle du téléphone). */
 .units > span {
   --side: min(var(--portrait-sm), calc((100cqw - var(--fixed, 26 * var(--space-1))) / 9));
+}
+
+/* « Mes objets » prend la place du style et du second chiffre, sur toute la largeur. */
+.use {
+  display: none;
+}
+
+.link[data-use] .use {
+  display: flex;
+  grid-area: 2 / 2 / 3 / 4;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-height: var(--portrait-xs);
+  margin-block-start: calc(3 * var(--border-hairline));
+}
+
+.link[data-use] .style,
+.link[data-use] .fig[data-role='small'] {
+  display: none;
 }
 
 .items,
@@ -296,8 +319,30 @@
     grid-column: 5;
   }
 
+  /* Tableau large : une colonne à part. Tableau serré : sous le nom, à la place du style (--use, dans CompTable). */
+  .use,
+  .link[data-use] .use {
+    display: flex;
+    grid-area: var(--use);
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2-5);
+    margin: 0;
+    padding-inline-start: var(--use-inset);
+  }
+
+  .link:has(.use) {
+    height: auto;
+    min-height: calc(12 * var(--space-1));
+    padding-block: var(--space-1-5);
+  }
+
+  .link[data-use] .style {
+    display: var(--use-style);
+  }
+
   .fig,
-  .fig[data-role] {
+  .fig[data-role],
+  .link[data-use] .fig[data-role] {
     display: block;
     grid-area: 1 / auto / 3 / auto;
     color: var(--ink-muted);

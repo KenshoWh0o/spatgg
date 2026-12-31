@@ -55,8 +55,9 @@ describe('plan du site', () => {
     for (const unit of stats.units) expect(urls).toContain(`https://s.example${unitHref(unit.id)}`);
     for (const item of stats.items) expect(urls).toContain(`https://s.example${itemHref(item.id)}`);
     for (const trait of stats.traits) expect(urls).toContain(`https://s.example${traitHref(trait.id)}`);
-    const pages = ['/have', '/players', '/stats', '/stats/items', '/stats/traits', '/stats/augments', '/patch', '/tools', '/about'];
+    const pages = ['/players', '/stats', '/stats/items', '/stats/traits', '/stats/augments', '/patch', '/tools', '/about'];
     for (const path of pages) expect(urls).toContain(`https://s.example${path}`);
+    expect(urls.some((u) => u.endsWith('/have'))).toBe(false);
     for (const tool of ['planner', 'items', 'reroll', 'openings']) expect(urls).toContain(`https://s.example/tools/${tool}`);
   });
 

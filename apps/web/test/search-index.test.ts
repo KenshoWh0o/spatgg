@@ -48,7 +48,7 @@ describe('index de la recherche', () => {
   });
 
   it('ne donne que des adresses du site', () => {
-    for (const entry of [...fr, ...en]) expect(entry.href).toMatch(/^\/(meta|have|players|stats|patch|tools|about)/);
+    for (const entry of [...fr, ...en]) expect(entry.href).toMatch(/^\/(meta|players|stats|patch|tools|about)/);
   });
 });
 
@@ -58,12 +58,14 @@ describe('les pages dans la recherche', () => {
 
   it('toutes les pages du site qui ont une adresse fixe, sauf l’accueil et les catégories de Stats', () => {
     expect(pages.map((page) => page.href).sort()).toEqual(
-      ['/about', '/have', '/meta', '/patch', '/players', '/stats', '/tools', '/tools/items', '/tools/openings', '/tools/planner', '/tools/reroll'].sort(),
+      ['/about', '/meta', '/meta?c=', '/patch', '/players', '/stats', '/tools', '/tools/items', '/tools/openings', '/tools/planner', '/tools/reroll'].sort(),
     );
   });
 
   it('se trouvent par leur nom', () => {
     expect(found('vie privée')).toContain('/about');
     expect(found('outils')).toContain('/tools');
+    // « Mes objets » n'est pas une page : l'entrée ouvre son panneau dans Méta.
+    expect(found('mes objets')).toContain('/meta?c=');
   });
 });

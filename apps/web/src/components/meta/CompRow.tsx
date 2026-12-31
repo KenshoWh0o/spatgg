@@ -8,11 +8,15 @@ import { Link } from '@/i18n/navigation';
 import { SORTS, type Sort } from '@/lib/comp-list';
 import type { CompRows, CompRowView } from '@/lib/comp-rows';
 import { numbers } from '@/lib/format';
+import type { HaveData, RowUse } from '@/lib/have';
 import { WIDE } from '@/lib/screen';
+import { RowHand } from './RowHand';
 import styles from './CompRow.module.css';
 
 /** Ce que font les boutons de la ligne, sur ordinateur. Au téléphone, épingler et copier sont sur la fiche. */
 export type RowActions = { pinned: boolean; onPin: () => void; copied: boolean; onCopy: () => void };
+/** Avec « Mes objets » : ce que la compo fait de ce qu'on a en main ; `use` est vide si elle n'en fait rien. */
+export type RowInHand = { data: HaveData; use?: RowUse };
 
 /**
  * Une compo dans une liste. La même ligne donne deux mises en page : une ligne de tableau sur ordinateur, un visage dans
@@ -25,19 +29,25 @@ export function CompRow({
   sort,
   previous,
   actions,
+  hand,
 }: Omit<CompRows, 'rows'> & {
   row: CompRowView;
-  sort: Sort;
+  sort: Sort | 'hand';
   /** Le patch d'avant, pour dire d'où vient la compo. */
   previous: string | null;
   actions?: RowActions;
+  hand?: RowInHand;
 }) {
   const t = useTranslations('metaPage');
   const ts = useTranslations('styles');
   const n = numbers(useLocale());
   const full = row.trait ? `${row.lead} ${row.trait}` : row.lead;
-  const second: Sort = sort === 'avg' ? 'top4' : 'avg';
-  const role = (key: Sort) => (key === sort ? 'big' : key === second ? 'small' : undefined);
+  const main: Sort = sort === 'hand' ? 'avg' : sort;
+  const second: Sort = main === 'avg' ? 'top4' : 'avg';
+  const role = (key: Sort) => (key === main ? 'big' : key === second ? 'small' : undefined);
+  const use = hand?.use;
+  // Un champion choisi se voit déjà dans les unités, les autres s'éteignent : rien de plus à écrire.
+  const says = Boolean(use && (use.holders.length || use.effect));
   const moved =
     row.before != null && previous
       ? t(row.trend === 'up' ? 'trendUp' : 'trendDown', { patch: previous, before: n.place(row.before), now: n.place(row.avg) })
@@ -45,7 +55,7 @@ export function CompRow({
 
   return (
     <li className={styles.row} data-light={row.tier} data-comp-row="">
-      <Link href={`/meta/${row.id}`} className={styles.link} data-comp={row.id}>
+      <Link href={`/meta/${row.id}`} className={styles.link} data-comp={row.id} data-use={says ? '' : undefined}>
         <span className={styles.face} data-cost={row.cost}>
           <picture>
             <source media={`(min-width: ${WIDE}px)`} srcSet={row.strip} />
@@ -59,17 +69,23 @@ export function CompRow({
         <span className={styles.style}>{ts(row.style)}</span>
         <span className={styles.units}>
           {row.units.map(([id, star], i) => (
-            <Portrait key={`${id}-${i}`} unit={{ id, ...units[id] }} size="sm" stars={star === 3 ? 3 : 0} />
+            <Portrait key={`${id}-${i}`} unit={{ id, ...units[id] }} size="sm" stars={star === 3 ? 3 : 0} dim={Boolean(use?.owned.length) && !use!.owned.includes(id)} />
           ))}
         </span>
-        <span className={styles.items}>
-          {row.items.map((id, i) => (
-            <ItemIcon key={`${id}-${i}`} item={{ id, ...items[id] }} />
-          ))}
-        </span>
-        <span className={styles.places}>
-          <Equalizer places={row.places} />
-        </span>
+        {hand ? (
+          <span className={styles.use}>{says ? <RowHand use={use!} data={hand.data} /> : null}</span>
+        ) : (
+          <>
+            <span className={styles.items}>
+              {row.items.map((id, i) => (
+                <ItemIcon key={`${id}-${i}`} item={{ id, ...items[id] }} />
+              ))}
+            </span>
+            <span className={styles.places}>
+              <Equalizer places={row.places} />
+            </span>
+          </>
+        )}
         {SORTS.map((key) => (
           <span key={key} className={styles.fig} data-fig={key} data-role={role(key)}>
             {key === 'avg' ? (

@@ -9,7 +9,8 @@ const to = (from: string) => list.find((r) => r.source === from)?.destination;
 
 describe('anciennes adresses', () => {
   it('mènent chacune à la page qui a pris le relais', () => {
-    expect(to('/emblems')).toBe('/have');
+    expect(to('/have')).toBe('/meta');
+    expect(to('/emblems')).toBe('/meta');
     expect(to('/profile')).toBe('/players');
     expect(to('/stats/champions')).toBe('/stats');
     expect(to('/stats/emblems')).toBe('/stats/items');

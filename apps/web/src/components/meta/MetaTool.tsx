@@ -1,6 +1,6 @@
 'use client';
 
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/icons/Icon';
@@ -13,13 +13,17 @@ import { FILTERS, listComps, SORTS, type Sort } from '@/lib/comp-list';
 import type { CompRows, CompRowView } from '@/lib/comp-rows';
 import { useEarlyInput } from '@/lib/early-input';
 import { numbers } from '@/lib/format';
+import { countAll, rankWith, type Have } from '@/lib/have';
 import type { MapLayout } from '@/lib/meta-map';
 import { togglePin, usePins } from '@/lib/pins';
 import { useRemembered } from '@/lib/remember';
 import { isWide } from '@/lib/screen';
 import { CompTable } from './CompTable';
+import { HAND_PANEL, HandAddress, HandButton } from './Hand';
+import { HandPanel } from './HandPanel';
 import { MetaMap } from './MetaMap';
 import styles from './MetaTool.module.css';
+import { useHand, type Parts } from './use-hand';
 
 const VIEWS = ['table', 'graph'] as const;
 /** Le temps de lire « Code copié » (millisecondes). */
@@ -27,7 +31,8 @@ const SAY = 2600;
 
 /**
  * La page Méta : les compos, triées et filtrées, en tableau ou sur un graphique. Filtre, tri et affichage sont retenus
- * d'une visite à l'autre. Au clavier : / cherche, ↑ ↓ changent de compo, Entrée ouvre, C copie le code.
+ * d'une visite à l'autre. « Mes objets » reclasse la liste avec ce qu'on a en main (voir use-hand et HandPanel).
+ * Au clavier : / cherche, ↑ ↓ changent de compo, Entrée ouvre, C copie le code.
  */
 export function MetaTool({
   rows,
@@ -37,7 +42,8 @@ export function MetaTool({
   games,
   patch,
   previous,
-}: CompRows & { maps: { wide: MapLayout; phone: MapLayout }; games: number; patch: string; previous: string | null }) {
+  parts,
+}: CompRows & { maps: { wide: MapLayout; phone: MapLayout }; games: number; patch: string; previous: string | null; parts: Parts }) {
   const t = useTranslations('metaPage');
   const tc = useTranslations('copy');
   const n = numbers(useLocale());
@@ -52,12 +58,29 @@ export function MetaTool({
   const [copied, setCopied] = useState<{ id: string; ok: boolean } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   useEarlyInput(input, query, setQuery);
+  const start = useRef<HTMLDivElement>(null);
+  const hand = useHand(parts, start);
+  const opener = useRef<HTMLButtonElement>(null);
+  /** Vrai quand on a choisi de trier par un chiffre, des objets en main. */
+  const [byFigure, setByFigure] = useState(false);
 
   const typed = useDeferredValue(query);
+  const held = countAll(hand.have);
+  const byHand = held > 0 && !byFigure;
   const { list, counts, beyond } = useMemo(
-    () => listComps(rows, { filter, sort, flip, query: typed, pins }),
-    [rows, filter, sort, flip, typed, pins],
+    () => listComps(rows, { filter, sort: byHand ? 'avg' : sort, flip: !byHand && flip, query: typed, pins }),
+    [rows, filter, sort, flip, typed, pins, byHand],
   );
+  // Le calcul suit la main d'un temps : la case touchée s'allume tout de suite, la liste bouge juste après.
+  const have = useDeferredValue(hand.have);
+  const { data } = hand;
+  const ranked = useMemo(() => {
+    if (!data || !countAll(have)) return null;
+    const byId = new Map(list.map((row) => [row.id, row]));
+    const { order, uses, rest } = rankWith(have, data, [...byId.keys()]);
+    return { sorted: order.map((id) => byId.get(id)!), uses, rest, data };
+  }, [data, have, list]);
+  const shown = ranked && byHand ? ranked.sorted : list;
 
   useEffect(() => {
     const search = () => {
@@ -95,9 +118,26 @@ export function MetaTool({
   const copy = async (row: CompRowView) => {
     if (row.code) setCopied({ id: row.id, ok: await writeClipboard(row.code) });
   };
-  const sortBy = (key: Sort) => {
-    setFlip(key === sort ? !flip : false);
-    setSort(key);
+  const sortBy = (key: Sort | 'hand') => {
+    setByFigure(key !== 'hand');
+    setFlip(key === sort && !byHand ? !flip : false);
+    if (key !== 'hand') setSort(key);
+  };
+  const setHand = (next: Have) => {
+    // La main repart de zéro : le prochain objet reclassera de nouveau la liste.
+    if (!countAll(next)) setByFigure(false);
+    hand.change(next);
+    hand.settle('tap');
+  };
+  const showHand = (open: boolean) => {
+    flushSync(() => {
+      if (open) setView('table');
+      hand.toggle(open);
+    });
+    if (!open) return opener.current?.focus({ preventScroll: true });
+    const panel = document.getElementById(HAND_PANEL);
+    (isWide() ? panel?.querySelector('input') : panel)?.focus({ preventScroll: true });
+    hand.settle('open');
   };
   const endSearch = () => {
     setQuery('');
@@ -115,9 +155,11 @@ export function MetaTool({
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const field = event.target === input.current;
     const here = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-comp]') : null;
-    if (field && event.key === 'Escape') {
+    if (event.key === 'Escape') {
+      if (!field && !hand.open) return;
       event.preventDefault();
-      if (query || searching) endSearch();
+      if (!field) showHand(false);
+      else if (query || searching) endSearch();
       else input.current?.blur();
     } else if ((field || here) && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
       const links = [...event.currentTarget.querySelectorAll<HTMLAnchorElement>('a[data-comp]')];
@@ -135,7 +177,10 @@ export function MetaTool({
   const graph = view === 'graph';
   const everything = filter === 'all' && !typed;
   return (
-    <section aria-label={t('listLabel')} onKeyDown={onKeyDown} data-searching={searching || undefined} className={styles.tool}>
+    <section aria-label={t('listLabel')} onKeyDown={onKeyDown} data-searching={searching || undefined} data-hand={(hand.open && !graph) || undefined} className={styles.tool}>
+      <Suspense fallback={null}>
+        <HandAddress data={hand.data} onRead={hand.read} />
+      </Suspense>
       <PageHead
         title={t('title')}
         note={
@@ -190,6 +235,7 @@ export function MetaTool({
             </button>
           ))}
         </div>
+        <HandButton ref={opener} count={held} open={hand.open && !graph} className={styles.hand} onClick={() => showHand(!hand.open || graph)} />
         <div role="group" aria-label={t('view')} className={`${controls.segments} ${styles.views}`}>
           {VIEWS.map((key) => (
             <button key={key} type="button" className={controls.segment} aria-pressed={view === key} onClick={() => setView(key)}>
@@ -200,12 +246,16 @@ export function MetaTool({
         </div>
       </div>
 
+      {hand.open && !graph ? <HandPanel hand={hand} parts={parts} onChange={setHand} /> : null}
+
       <div className={styles.line}>
         <p className={styles.found} role="status">
           {!everything ? (
             t('some', { count: list.length, total: rows.length })
           ) : graph ? (
             t('mapTap')
+          ) : held ? (
+            t('hand.some', { count: held })
           ) : (
             <>
               <span>{t('scopeGames', { games: n.count(games) })}</span>
@@ -215,17 +265,19 @@ export function MetaTool({
         </p>
         {graph ? null : (
           <span className={styles.sort}>
-            <span aria-hidden="true">{t(`sortNames.${sort}`)}</span>
+            <span aria-hidden="true">{t(`sortNames.${byHand ? 'hand' : sort}`)}</span>
             <Icon name="down" small />
             <select
               aria-label={t('sortBy')}
-              value={sort}
+              value={byHand ? 'hand' : sort}
               onChange={(event) => {
+                const key = event.target.value as Sort | 'hand';
+                setByFigure(key !== 'hand');
                 setFlip(false);
-                setSort(event.target.value as Sort);
+                if (key !== 'hand') setSort(key);
               }}
             >
-              {SORTS.map((key) => (
+              {(held ? (['hand', ...SORTS] as const) : SORTS).map((key) => (
                 <option key={key} value={key}>
                   {t(`sortNames.${key}`)}
                 </option>
@@ -238,41 +290,45 @@ export function MetaTool({
         </button>
       </div>
 
-      {beyond ? <Beyond /> : null}
-      {!list.length && !graph ? (
-        <div className={styles.none}>
-          <p>{t(filter === 'pins' && !typed ? 'noPinned' : 'none')}</p>
-          <button type="button" className={`${controls.button} ${controls.quiet}`} onClick={seeAll}>
-            {t('clear')}
-          </button>
-          {typed ? (
-            <button type="button" className={`${controls.button} ${controls.quiet}`} onClick={() => openPalette(query)}>
-              {t('searchSite')}
+      <div ref={start} className={styles.start}>
+        {beyond ? <Beyond /> : null}
+        {ranked && !graph && list.length && ranked.rest === list.length ? <p className={styles.nobody}>{t('hand.nobody')}</p> : null}
+        {!list.length && !graph ? (
+          <div className={styles.none}>
+            <p>{t(filter === 'pins' && !typed ? 'noPinned' : 'none')}</p>
+            <button type="button" className={`${controls.button} ${controls.quiet}`} onClick={seeAll}>
+              {t('clear')}
             </button>
-          ) : null}
-        </div>
-      ) : graph ? (
-        <div className={styles.graph}>
-          <MetaMap rows={list} units={units} items={items} maps={maps} previous={previous} />
-        </div>
-      ) : (
-        <CompTable
-          rows={list}
-          units={units}
-          items={items}
-          sort={sort}
-          flip={flip}
-          onSort={sortBy}
-          previous={previous}
-          label={t('listLabel')}
-          actionsOf={(row) => ({
-            pinned: pins.includes(row.id),
-            onPin: () => togglePin(row.id),
-            copied: copied?.id === row.id && copied.ok,
-            onCopy: () => void copy(row),
-          })}
-        />
-      )}
+            {typed ? (
+              <button type="button" className={`${controls.button} ${controls.quiet}`} onClick={() => openPalette(query)}>
+                {t('searchSite')}
+              </button>
+            ) : null}
+          </div>
+        ) : graph ? (
+          <div className={styles.graph}>
+            <MetaMap rows={list} units={units} items={items} maps={maps} previous={previous} />
+          </div>
+        ) : (
+          <CompTable
+            rows={shown}
+            units={units}
+            items={items}
+            sort={byHand ? 'hand' : sort}
+            flip={flip}
+            hand={ranked ?? undefined}
+            onSort={sortBy}
+            previous={previous}
+            label={t('listLabel')}
+            actionsOf={(row) => ({
+              pinned: pins.includes(row.id),
+              onPin: () => togglePin(row.id),
+              copied: copied?.id === row.id && copied.ok,
+              onCopy: () => void copy(row),
+            })}
+          />
+        )}
+      </div>
       <p role="status" className={styles.said} data-shown={copied ? true : undefined}>
         {copied ? tc(copied.ok ? 'done' : 'failed') : ''}
       </p>

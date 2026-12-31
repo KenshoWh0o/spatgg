@@ -4,6 +4,38 @@
   margin-block-start: var(--space-1);
 }
 
+.tool {
+  position: relative;
+}
+
+/* Téléphone : au bout de la ligne du titre. Ordinateur : au bout de celle des filtres. */
+.bar .hand {
+  position: absolute;
+  inset: 0 0 auto auto;
+  min-height: calc(10 * var(--space-1));
+  border-radius: var(--radius-pill);
+}
+
+/* Le panneau couvre le bas de l'écran : la page garde de quoi faire passer la dernière compo au-dessus. */
+.tool[data-hand] {
+  padding-block-end: calc(100 * var(--space-1));
+}
+
+/*
+ * Ramenée sous l'en-tête, la liste y touche : rien de la ligne du dessus ne dépasse. Quand elle se reclasse, le navigateur
+ * ne doit pas faire défiler la page pour suivre une ligne qui a changé de rang.
+ */
+.start {
+  overflow-anchor: none;
+  scroll-margin-top: calc(-1 * var(--space-2-5));
+}
+
+.nobody {
+  padding-block: var(--space-2);
+  color: var(--ink-muted);
+  font: var(--type-small);
+}
+
 .wide,
 .views,
 .close[data-empty] {
@@ -28,8 +60,7 @@
     transform 180ms;
 }
 
-.tool[data-searching] .top h1,
-.tool[data-searching] .phone {
+.tool[data-searching] :is(.top h1, .phone, .hand) {
   visibility: hidden;
 }
 
@@ -209,8 +240,19 @@
     transform: none;
   }
 
-  .tool[data-searching] .top h1 {
+  .tool[data-searching] :is(.top h1, .hand) {
     visibility: visible;
+  }
+
+  .tool[data-hand] {
+    padding: 0;
+  }
+
+  .bar .hand {
+    position: static;
+    min-height: var(--control-small);
+    margin-inline: auto var(--space-3);
+    border-radius: var(--radius-md);
   }
 
   .tool[data-searching] .close[data-empty] {

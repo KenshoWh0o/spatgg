@@ -1,6 +1,6 @@
 /**
- * « J'ai quoi ? » : ce que le joueur a en main, et les compos où ça sert. Fonctions pures : l'outil les appelle dans
- * le navigateur à chaque appui ; les données viennent de lib/have-data.ts.
+ * « Mes objets », dans Méta : ce que le joueur a en main, et ce que chaque compo en fait. Fonctions pures, appelées dans le
+ * navigateur à chaque appui ; les données viennent de lib/have-data.ts.
  *
  * Classement : la place moyenne prudente de la compo, moins les places que rapporte ce qu'on a déjà.
  * - Objet que la compo joue : 0,1 place s'il est sur tous ses plateaux, moins s'il y est plus rare. Mesuré sur nos
@@ -10,8 +10,6 @@
  * - Champion choisi que la compo ne joue pas : 0,35 place de retard. C'est notre pondération, pas une mesure : selon nos
  *   calculs, une copie d'avance vaut de 0,03 place (carry à 2 PO visé en 3 étoiles) à 0,7 (carry à 4 PO).
  */
-import type { Tier } from '@spatgg/stats';
-import type { StyleKey } from './comps';
 import { normalizeSearch } from './search';
 
 export type HaveKind = 'component' | 'standard' | 'radiant' | 'artifact' | 'emblem' | 'other';
@@ -33,18 +31,12 @@ export type HaveItem = {
 };
 /** Objet d'une compo : part des plateaux qui l'ont, porteur habituel, places qu'il rapporte. */
 export type Want = [freq: number, holder: string, gain: number];
+/** Ce que le calcul lit d'une compo ; son nom, son visage et ses chiffres sont déjà dans la ligne du tableau. */
 export type HaveComp = {
   id: string;
-  lead: string;
-  trait: string | null;
-  tier: Tier;
-  style: StyleKey;
   avg: number;
   prudent: number;
   carry: string;
-  art: string;
-  /** Cadrage du visage dans la tranche (object-position). */
-  at: string;
   items: Record<string, Want>;
   /** Part des plateaux où chaque champion est joué. */
   units: Record<string, number>;
@@ -95,6 +87,7 @@ const PARAMS: [key: string, list: HaveList][] = [
   ['i', 'items'],
   ['u', 'units'],
 ];
+export const KEYS = PARAMS.map(([key]) => key);
 const shorten = (id: string) => id.replace(/^DA_(Component_)?/, '');
 
 /** Dans quelle liste va cet identifiant ; null s'il n'existe pas. */
@@ -109,7 +102,7 @@ export function listOf(id: string, data: Pick<HaveData, 'items' | 'units'>): Hav
 /** Objets finis et champions : on l'a ou on ne l'a pas. */
 const single = (list: HaveList) => list === 'items' || list === 'units';
 
-export function readHave(params: Pick<URLSearchParams, 'get'>, data: HaveData): Have {
+export function readHave(params: Pick<URLSearchParams, 'get'>, data: Pick<HaveData, 'items' | 'units'>): Have {
   const full = new Map([...Object.keys(data.items), ...Object.keys(data.units)].map((id) => [`${listOf(id, data)}:${shorten(id)}`, id]));
   let have = EMPTY;
   for (const [key, list] of PARAMS) {
@@ -119,6 +112,15 @@ export function readHave(params: Pick<URLSearchParams, 'get'>, data: HaveData): 
     }
   }
   return have;
+}
+
+/**
+ * L'onglet que l'adresse demande d'ouvrir ; null si elle ne parle pas de « Mes objets ». Une clé vide suffit : « ?e= »
+ * ouvre les emblèmes, la main vide.
+ */
+export function askedTab(params: Pick<URLSearchParams, 'has'>): 'components' | 'emblems' | null {
+  if (!PARAMS.some(([key]) => params.has(key))) return null;
+  return PARAMS.every(([key]) => params.has(key) === (key === 'e')) ? 'emblems' : 'components';
 }
 
 export const writeHave = (have: Have): string =>
@@ -204,10 +206,8 @@ export type Placed = { item: string; holder: string; freq: number };
 export type Crafted = {
   /** Objets à fabriquer maintenant, et leur porteur. */
   builds: Placed[];
-  /** Composant qui attend sa moitié. */
+  /** Composant qui attend sa moitié. Un composant sans usage dans la compo n'est nulle part. */
   waiting: (Placed & { component: string; missing: string })[];
-  /** Composants sans usage dans cette compo. */
-  idle: string[];
   gain: number;
 };
 
@@ -260,23 +260,19 @@ export function craft(
 
   const taken = new Set(best.picks.map((p) => p.item));
   const waiting: Crafted['waiting'] = [];
-  const idle: string[] = [];
   for (const component of components) {
     if (!have.get(component)) continue;
     plus(have, component, -1);
     // Un composant courant n'attend pas une spatule ; une spatule, elle, attend l'emblème le plus utile.
     const common = Object.values(data.items).some((i) => i.kind === 'standard' && !i.gain && i.recipe?.includes(component));
     const next = useful.find((w) => w.recipe.includes(component) && !taken.has(w.item) && free(w.holder) && w.kind === (common ? 'standard' : 'emblem'));
-    if (!next) {
-      idle.push(component);
-      continue;
-    }
+    if (!next) continue;
     taken.add(next.item);
     plus(load, next.holder, 1);
     const { item, holder, freq, recipe } = next;
     waiting.push({ component, missing: recipe[0] === component ? recipe[1] : recipe[0], item, holder, freq });
   }
-  return { builds: best.picks.map(({ item, holder, freq }) => ({ item, holder, freq })), waiting, idle, gain: best.gain };
+  return { builds: best.picks.map(({ item, holder, freq }) => ({ item, holder, freq })), waiting, gain: best.gain };
 }
 
 /* ---------- Emblèmes ---------- */
@@ -338,66 +334,44 @@ export type Fit = {
   /** Objets finis qu'on a déjà, et leur porteur. */
   items: Placed[];
   emblem: EmblemEffect | null;
-  units: { id: string; freq: number }[];
-  /** Objets, emblèmes et champions que la compo n'utilise pas. */
-  unused: string[];
-  /** Parmi les choses qu'on a, combien servent tout de suite. */
-  used: number;
-  total: number;
+  /** Champions choisis que la compo joue. */
+  units: string[];
   score: number;
 };
 
 function fit(have: Have, comp: HaveComp, data: HaveData): Fit {
   const effect = have.emblems.length ? emblemEffect(have.emblems, comp.id, data) : null;
   const load = countOf((effect?.placed ?? []).map((p) => p.holder));
-  const unused = effect ? [...effect.unseen] : [...have.emblems];
 
   let gain = effect?.gain ?? 0;
   const items: Placed[] = [];
   const held = have.items
-    .map((item) => {
+    .flatMap((item) => {
       const { base, gain: always } = data.items[item];
-      const want = comp.items[base ?? item] ?? (always ? [0, comp.carry, always] : undefined);
-      return { item, want: want && { freq: want[0], holder: want[1], gain: always ?? want[2] } };
+      const want = comp.items[base ?? item] ?? (always ? ([0, comp.carry, always] as Want) : undefined);
+      return want ? [{ item, freq: want[0], holder: want[1], gain: always ?? want[2] }] : [];
     })
-    .sort((a, b) => (b.want?.gain ?? 0) - (a.want?.gain ?? 0));
-  for (const { item, want } of held) {
-    if (!want || (load.get(want.holder) ?? 0) >= SLOTS) {
-      unused.push(item);
-      continue;
-    }
-    plus(load, want.holder, 1);
-    items.push({ item, holder: want.holder, freq: want.freq });
-    gain += want.gain;
+    .sort((a, b) => b.gain - a.gain);
+  for (const { item, freq, holder, gain: own } of held) {
+    if ((load.get(holder) ?? 0) >= SLOTS) continue;
+    plus(load, holder, 1);
+    items.push({ item, holder, freq });
+    gain += own;
   }
 
   const made = craft(have.components, comp, data, { owned: [...have.items, ...have.emblems], worn: load });
-  const units = have.units.flatMap((id) => ((comp.units[id] ?? 0) >= PLAYED ? [{ id, freq: comp.units[id] }] : []));
-  const missing = have.units.filter((id) => !units.some((u) => u.id === id));
-  return {
-    comp,
-    made,
-    items,
-    emblem: effect,
-    units,
-    unused: [...unused, ...missing],
-    used: made.builds.length * 2 + items.length + (effect?.placed.length ?? 0) + units.length,
-    total: countAll(have),
-    score: comp.prudent - gain - made.gain + NOT_PLAYED * missing.length,
-  };
+  const units = have.units.filter((id) => (comp.units[id] ?? 0) >= PLAYED);
+  const score = comp.prudent - gain - made.gain + NOT_PLAYED * (have.units.length - units.length);
+  return { comp, made, items, emblem: effect, units, score };
 }
 
-/** result : la place qu'on peut espérer ; usage : le plus de choses qui servent tout de suite. */
-export type Order = 'result' | 'usage';
-
 /**
- * Toutes les compos, classées. `others` : celles qui n'utilisent aucun des objets, emblèmes ou champions choisis (les
- * composants vont à peu près partout : ils classent, ils n'écartent personne).
+ * Toutes les compos, de la meilleure place qu'on peut espérer à la moins bonne. `others` : celles qui n'utilisent aucun
+ * des objets, emblèmes ou champions choisis (les composants vont à peu près partout : ils classent, ils n'écartent
+ * personne).
  */
-export function fitComps(have: Have, data: HaveData, order: Order = 'result'): { fits: Fit[]; others: Fit[] } {
-  const byScore = (a: Fit, b: Fit) => a.score - b.score || a.comp.avg - b.comp.avg;
-  const byUse = (a: Fit, b: Fit) => b.used - a.used || b.made.waiting.length - a.made.waiting.length || byScore(a, b);
-  const all = data.comps.map((comp) => fit(have, comp, data)).sort(order === 'usage' ? byUse : byScore);
+export function fitComps(have: Have, data: HaveData): { fits: Fit[]; others: Fit[] } {
+  const all = data.comps.map((comp) => fit(have, comp, data)).sort((a, b) => a.score - b.score || a.comp.avg - b.comp.avg);
   if (!have.items.length && !have.emblems.length && !have.units.length) return { fits: all, others: [] };
   const uses = (f: Fit) => f.items.length > 0 || f.units.length > 0 || f.emblem !== null;
   return { fits: all.filter(uses), others: all.filter((f) => !uses(f)) };
@@ -416,6 +390,55 @@ export function byHolder(one: Fit): { holder: string; items: HeldItem[] }[] {
   for (const p of one.made.waiting) give(p.holder, { item: p.item, state: 'wait', missing: p.missing });
   const lead = (holder: string) => (holder === one.comp.carry ? 1 : 0);
   return [...out].map(([holder, items]) => ({ holder, items })).sort((a, b) => lead(b.holder) - lead(a.holder) || b.items.length - a.items.length);
+}
+
+/* ---------- La liste de Méta ---------- */
+
+/** Ce qu'une compo fait de ce qu'on a en main. */
+export type RowUse = {
+  holders: { holder: string; items: HeldItem[] }[];
+  /** Champions choisis que la compo joue. */
+  owned: string[];
+  effect: {
+    /** exact : mesuré avec ces emblèmes dans cette compo ; parts : estimé emblème par emblème, jamais vus ensemble. */
+    basis: 'exact' | 'parts';
+    /** Places d'écart à niveau de joueur égal (négatif : mieux), et plateaux derrière ce chiffre. */
+    delta: number;
+    n: number;
+    /** Le palier que chaque trait atteint d'habitude dans la compo (0 : aucun), et avec l'emblème. */
+    reached: { trait: string; from: number; count: number }[];
+  } | null;
+};
+
+/** L'ordre de la liste avec ce qu'on a en main. `rest` : combien de compos, à la fin, n'en font rien. */
+export type Ranked = { order: string[]; uses: Record<string, RowUse>; rest: number };
+
+function effectOf({ emblem, comp }: Fit, data: Pick<HaveData, 'items'>): RowUse['effect'] {
+  if (!emblem) return null;
+  // Une seule combinaison vue : le chiffre est le sien, même si un autre emblème en main ne sert pas ici.
+  const measured = emblem.parts.length === 1;
+  const reached = new Map(emblem.placed.map((p) => [data.items[p.emblem].trait!, p.reached]));
+  return {
+    basis: measured ? 'exact' : 'parts',
+    delta: measured ? emblem.parts[0].delta : Number((-emblem.gain).toFixed(2)),
+    n: emblem.parts.reduce((sum, part) => sum + part.n, 0),
+    reached: [...reached].map(([trait, count]) => ({ trait, from: comp.usual[trait] ?? 0, count })),
+  };
+}
+
+/**
+ * Reclasse `ids`, la liste affichée. D'abord les compos qui se servent d'un objet, emblème ou champion choisi, puis celles
+ * qui ne prennent que les composants, puis celles qui n'en font rien, dans l'ordre où elles étaient.
+ */
+export function rankWith(have: Have, data: HaveData, ids: readonly string[]): Ranked {
+  const { fits, others } = fitComps(have, { ...data, comps: data.comps.filter((comp) => ids.includes(comp.id)) });
+  const uses: Ranked['uses'] = {};
+  for (const one of [...fits, ...others]) {
+    const holders = byHolder(one);
+    if (holders.length || one.units.length) uses[one.comp.id] = { holders, owned: one.units, effect: effectOf(one, data) };
+  }
+  const rest = ids.filter((id) => !uses[id]);
+  return { order: [...Object.keys(uses), ...rest], uses, rest: rest.length };
 }
 
 /* ---------- Premiers objets ---------- */
@@ -460,3 +483,25 @@ export function soon(components: string[], data: Pick<HaveData, 'items' | 'comps
   );
   return byDemand([...missing.keys()], data).map((s) => ({ ...s, missing: missing.get(s.item)! }));
 }
+
+/** Une idée d'objet : combien de compos le veulent, dont combien des dix meilleures. */
+export type Idea = { item: string; wanted: number; top: number };
+/** « 9 des 10 meilleures compos. » */
+export const BEST = 10;
+
+function ideas<T extends Slam>(list: T[], have: Have, data: Pick<HaveData, 'items' | 'comps'>, count: number) {
+  const done = new Set([...have.items, ...have.emblems].map((id) => data.items[id].base ?? id));
+  const best = new Set(data.comps.slice(0, BEST).map((comp) => comp.id));
+  return list
+    .filter(({ item }) => !done.has(item))
+    .slice(0, count)
+    .map(({ wanted, ...one }) => ({ ...one, wanted: wanted.length, top: wanted.filter((id) => best.has(id)).length }));
+}
+
+/** À fabriquer maintenant, sans fermer de porte : les objets que le plus de bonnes compos veulent. */
+export const bestSlams = (have: Have, data: Pick<HaveData, 'items' | 'comps'>, count = 3): Idea[] =>
+  have.components.length ? ideas(slams(have.components, data), have, data, count) : [];
+
+/** À un composant près : celui à prendre au prochain carrousel. */
+export const bestAims = (have: Have, data: Pick<HaveData, 'items' | 'comps'>, count = 2): (Idea & { missing: string })[] =>
+  ideas(soon(have.components, data), have, data, count);

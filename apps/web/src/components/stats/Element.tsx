@@ -57,8 +57,8 @@ export function Block({ id, title, text, children }: { id: string; title: ReactN
 }
 
 /**
- * Compos où l'élément se joue : le tier de la compo, et la place des plateaux où il est. `have` : l'outil « J'ai
- * quoi ? » ouvert avec l'élément en main, pour les classer toutes.
+ * Compos où l'élément se joue : le tier de la compo, et la place des plateaux où il est. `have` : Méta avec
+ * l'élément en main, pour les classer toutes.
  */
 export function CompLinks({ comps, have }: { comps: CompLink[]; have?: { href: string; name: string } | null }) {
   const t = useTranslations('elementPage');

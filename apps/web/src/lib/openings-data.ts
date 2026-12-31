@@ -43,7 +43,7 @@ const SIGNS: Record<string, Sign> = {
   RadiantItemEncounter: { image: itemById.get('DA_GuinsoosRagebladeRadiant')!.icon },
   ItemForge: { icon: 'items' },
   ScoutingParty: { icon: 'reroll' },
-  ScuttleParty: { icon: 'have' },
+  ScuttleParty: { icon: 'bag' },
   SuperstarEncounter: { icon: 'copy' },
 };
 
@@ -53,9 +53,9 @@ const NEXT: Record<string, NextStep> = {
   AnvilComponents: { key: 'recipes', href: '/tools/items' },
   Encounter_CompletedAnvil: { key: 'bestItems', href: '/stats/items', filter: ['stats-kind', 'standard'] },
   RadiantItemEncounter: { key: 'radiant', href: '/stats/items', filter: ['stats-kind', 'radiant'] },
-  EmblemEnsemble: { key: 'have', href: '/have' },
-  ItemForge: { key: 'have', href: '/have' },
-  SalvagerEncounter: { key: 'have', href: '/have' },
+  EmblemEnsemble: { key: 'hand', href: '/meta?e=' },
+  ItemForge: { key: 'hand', href: '/meta?c=' },
+  SalvagerEncounter: { key: 'hand', href: '/meta?c=' },
   RerollSubscription: { key: 'reroll', href: '/tools/reroll' },
   '2CostStart': { key: 'rerollComps', href: '/meta', filter: ['meta-style', 'reroll'] },
   '3CostStart': { key: 'rerollComps', href: '/meta', filter: ['meta-style', 'reroll'] },

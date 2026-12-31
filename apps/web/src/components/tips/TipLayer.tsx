@@ -58,7 +58,8 @@ function place(tip: HTMLElement, el: Element): number {
   tip.dataset.side = 'bottom';
   const keep = el.closest('[data-tip-keep]')?.getBoundingClientRect() ?? box;
   const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
-  const left = Math.max(0, root.scrollHeight - root.clientHeight - window.scrollY);
+  // Dans un panneau posé sur l'écran, faire défiler la page ne découvrirait rien : la bulle se pose en haut.
+  const left = el.closest('[data-tip-fixed]') ? 0 : Math.max(0, root.scrollHeight - root.clientHeight - window.scrollY);
   const { lift, onTop } = clearPanel(box, keep, { top: tip.offsetTop, height: tip.offsetHeight }, { top: Math.max(0, header), left }, gap);
   if (onTop) tip.dataset.side = 'top';
   return lift;

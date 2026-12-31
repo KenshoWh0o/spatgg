@@ -1,0 +1,397 @@
+/*
+ * « Mes objets ». Au téléphone, un panneau qui flotte au-dessus de la barre du bas ; tant qu'on tape un nom, il monte sous
+ * l'en-tête, au-dessus du clavier. Sur ordinateur, une bande dans la page : la main et les idées à gauche, les cases à droite.
+ */
+.panel {
+  position: fixed;
+  z-index: 31;
+  inset: auto var(--space-3-5) calc(var(--bottom-nav) + var(--space-2));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  max-width: calc(120 * var(--space-1));
+  max-height: calc(100dvh - var(--header-height) - var(--bottom-nav) - var(--space-4));
+  margin-inline: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-float);
+  background: var(--surface-float);
+  box-shadow: var(--shadow-float);
+}
+
+.panel:focus {
+  outline: 0;
+}
+
+.panel[data-typing] {
+  inset-block: calc(var(--header-height) + var(--space-2)) auto;
+}
+
+.top {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.lead {
+  flex: 1;
+  align-self: center;
+  color: var(--ink-muted);
+  font: var(--type-small);
+}
+
+.tray {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+}
+
+/* Ce qu'on a : un appui l'enlève. La croix le dit sans attendre le survol, qui n'existe pas au doigt. */
+.held {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+}
+
+.held > span:first-child {
+  --side: calc(9 * var(--space-1));
+}
+
+.cross {
+  position: absolute;
+  inset: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) auto auto;
+  display: grid;
+  place-items: center;
+  width: var(--icon-small);
+  height: var(--icon-small);
+  border-radius: var(--radius-pill);
+  background: var(--surface-float);
+  color: var(--ink-muted);
+}
+
+.cross svg {
+  width: calc(3 * var(--space-1));
+  height: calc(3 * var(--space-1));
+}
+
+.held:hover .cross {
+  color: var(--accent);
+}
+
+.times {
+  position: absolute;
+  inset: auto calc(-1 * var(--border-thick)) calc(-1 * var(--border-thick)) auto;
+  min-width: var(--icon-small);
+  padding-inline: calc(3 * var(--border-hairline));
+  border-radius: var(--radius-sm);
+  background: var(--surface-base);
+  color: var(--ink);
+  font: var(--type-key);
+  text-align: center;
+}
+
+.panel .clear {
+  flex: none;
+  min-height: calc(9 * var(--space-1));
+  padding: 0 var(--space-1);
+  font: var(--type-tab);
+}
+
+.panel .close {
+  flex: none;
+  width: calc(9 * var(--space-1));
+  min-height: calc(9 * var(--space-1));
+}
+
+/* Ne défile que si l'écran est trop bas pour tout montrer (téléphone couché). */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-2-5);
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-field) transparent;
+}
+
+.offline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--ink-muted);
+  font: var(--type-small);
+}
+
+.offline button {
+  flex: none;
+}
+
+/* Les idées : ce qui se fabrique, plein ; ce qui attend un composant, pâle, avec ce composant dans le coin. */
+.ideas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1-5) var(--space-2);
+  align-items: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--surface-base);
+}
+
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+}
+
+.pick {
+  --behind: var(--surface-base);
+
+  position: relative;
+  display: block;
+  padding: var(--space-0-5);
+  border: 0;
+  border-radius: calc(var(--radius-sm) + var(--space-0-5));
+  background: none;
+}
+
+.pick > span:first-child {
+  --side: calc(8 * var(--space-1));
+
+  display: block;
+}
+
+.pick[data-short] > span:first-child {
+  filter: grayscale(0.5);
+  opacity: 0.45;
+}
+
+.pick[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 var(--border-thick) var(--accent);
+}
+
+.missing {
+  position: absolute;
+  inset: auto calc(-1 * var(--border-hairline)) calc(-1 * var(--border-hairline)) auto;
+  width: var(--icon-small);
+  height: var(--icon-small);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 0 0 var(--border-thick) var(--behind);
+}
+
+.panel .done {
+  min-height: calc(9 * var(--space-1));
+}
+
+.what {
+  display: grid;
+  grid-column: 1 / -1;
+  color: var(--ink-muted);
+  font: var(--type-body);
+}
+
+.what b {
+  color: var(--ink);
+  font: var(--type-strong);
+}
+
+.what small {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+}
+
+.add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.panel .tabs {
+  gap: 0;
+  justify-content: space-between;
+  padding: 0;
+  background: none;
+}
+
+.panel .tabs button {
+  flex: auto;
+  padding-inline: var(--space-1-5);
+  border-radius: var(--radius-chip);
+}
+
+.search {
+  display: none;
+}
+
+.add:is([data-bank='items'], [data-bank='units'], [data-searching]) .search {
+  display: block;
+}
+
+.search label {
+  min-height: calc(10 * var(--space-1));
+  background: var(--surface-raised);
+}
+
+.bank {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-2-5);
+}
+
+/* Trois compos au moins restent visibles au-dessus : les longues listes défilent dans le panneau. */
+.add:not([data-bank='components']) .bank,
+.add[data-searching] .bank {
+  overflow-y: auto;
+  max-height: calc(48 * var(--space-1));
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-field) transparent;
+}
+
+.pads {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(10 * var(--space-1)), 1fr));
+  gap: var(--space-0-5);
+}
+
+.pads[data-named] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1-5);
+}
+
+.group,
+.hint {
+  color: var(--ink-subtle);
+  font: var(--type-small);
+  letter-spacing: normal;
+}
+
+.group {
+  padding-block-end: var(--space-1);
+}
+
+/* Téléphone couché : la main et les idées à gauche, les cases à droite, sans rien couvrir de plus. */
+@media (max-width: 999px) and (orientation: landscape) {
+  .panel {
+    max-width: calc(160 * var(--space-1));
+  }
+
+  .body:has(.ideas) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: var(--space-3);
+  }
+
+  .offline {
+    grid-column: 1 / -1;
+  }
+
+  .ideas {
+    align-self: start;
+  }
+}
+
+@media (min-width: 1000px) {
+  .panel,
+  .panel[data-typing] {
+    position: static;
+    display: grid;
+    grid-template: auto 1fr / minmax(0, calc(92 * var(--space-1))) minmax(0, 1fr);
+    gap: var(--space-3) var(--space-6);
+    max-width: none;
+    max-height: none;
+    margin-block: var(--space-2-5) var(--space-2);
+    margin-inline: calc(-1 * var(--space-2-5));
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--surface-panel);
+    box-shadow: none;
+  }
+
+  .top {
+    align-items: center;
+    min-height: calc(9 * var(--space-1));
+  }
+
+  .cross {
+    background: var(--surface-panel);
+  }
+
+  .panel .close {
+    display: none;
+  }
+
+  .body {
+    display: contents;
+  }
+
+  .ideas {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .offline {
+    grid-column: 1;
+  }
+
+  .add {
+    container: add / inline-size;
+    grid-area: 1 / 2 / 3 / 3;
+    grid-template-columns: auto minmax(0, calc(64 * var(--space-1)));
+    gap: var(--space-2-5) var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .panel .tabs {
+    gap: var(--space-1);
+  }
+
+  .panel .tabs button {
+    padding-inline: var(--space-2-5);
+  }
+
+  .search {
+    display: block;
+  }
+
+  .search label {
+    min-height: var(--control-height);
+    background: none;
+  }
+
+  .bank {
+    grid-column: 1 / -1;
+  }
+
+  .pads[data-named] {
+    grid-template-columns: repeat(auto-fill, minmax(calc(16 * var(--space-1)), 1fr));
+  }
+
+  /* Dix composants sur une ligne, ou cinq et cinq ; vingt-deux emblèmes, onze et onze quand la place le permet. */
+  .add[data-bank='components'] .pads[data-named] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  @container add (min-width: 720px) {
+    .pads[data-named] {
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+    }
+
+    .add[data-bank='components'] .pads[data-named] {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+  }
+
+  .add:not([data-bank='components']) .bank,
+  .add[data-searching] .bank {
+    max-height: calc(56 * var(--space-1));
+  }
+}

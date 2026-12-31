@@ -56,7 +56,7 @@ export function recipeData(locale: string): RecipeData {
         freq: c.freq,
         ...(c.perBoard !== undefined && { perBoard: c.perBoard }),
       })),
-      have: item.recipe ? `/have?${writeHave({ ...EMPTY, components: item.recipe })}` : (haveLink(id, locale)?.href ?? null),
+      have: item.recipe ? `/meta?${writeHave({ ...EMPTY, components: item.recipe })}` : (haveLink(id, locale)?.href ?? null),
     };
     return { base, sheet };
   };

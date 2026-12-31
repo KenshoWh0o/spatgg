@@ -1,16 +1,13 @@
-/** Ce que l'outil « J'ai quoi ? » emporte dans le navigateur, construit côté serveur, une fois par langue. */
+/** Ce que « Mes objets » emporte dans le navigateur à la première ouverture, construit côté serveur, une fois par langue. */
 import { PRUDENCE, prudentAverage, type Comp } from '@spatgg/stats';
-import { focusPosition } from './art';
-import { compNames, comps, stats, styleKey } from './comps';
-import { championById, components, game, itemById, otherNames, shortName, traitById, tr, type Item } from './game';
+import { comps, stats } from './comps';
+import { components, game, itemById, otherNames, shortName, traitById, tr, type Item } from './game';
 import { add, countAll, EMPTY, TOGETHER, writeHave, type HaveComp, type HaveData, type HaveItem, type SeenSet, type Want } from './have';
 
 /** Places gagnées par un objet présent sur tous les plateaux d'une compo (mesure : voir lib/have.ts). */
 const ITEM_GAIN = 0.1;
 /** En dessous, un objet courant n'apprend rien sur la compo. */
 const MIN_FREQ = 0.1;
-/** Format de la tranche d'illustration d'une ligne (largeur / hauteur). */
-const SLICE_RATIO = 1.9;
 
 const statOf = new Map(stats.items.map((i) => [i.id, i]));
 const round = (x: number, digits = 2) => Number(x.toFixed(digits));
@@ -106,26 +103,17 @@ export function haveData(locale: string): HaveData {
   const known = cache.get(locale);
   if (known) return known;
 
-  const list = comps.map((comp): HaveComp => {
-    const { lead, trait } = compNames(comp, locale);
-    const carry = championById.get(comp.carry)!;
-    const at = focusPosition(carry.focus, SLICE_RATIO);
-    return {
+  const list = comps.map(
+    (comp): HaveComp => ({
       id: comp.id,
-      lead,
-      trait,
-      tier: comp.tier,
-      style: styleKey(comp),
       avg: comp.avg,
       prudent: round(prudentAverage(comp.avg, comp.n), 3),
       carry: comp.carry,
-      art: carry.artSmall,
-      at: `${at.x}% ${at.y}%`,
       items: wantsOf(comp),
       units: Object.fromEntries(comp.units.map((u) => [u.id, round(u.freq)])),
       usual: usualOf(comp),
-    };
-  });
+    }),
+  );
 
   // Un objet qu'aucune compo n'utilise n'a rien à répondre : il n'est pas proposé.
   const answered = new Set(list.flatMap((c) => Object.keys(c.items)));
@@ -170,9 +158,13 @@ export function haveData(locale: string): HaveData {
   return data;
 }
 
-/** L'outil ouvert avec cette chose déjà en main ; null si elle n'y est pas proposée. */
+/** Les dix composants : le panneau les montre dès l'appui, avant que le reste n'arrive. */
+export type Parts = Record<string, HaveItem>;
+export const partsOf = (locale: string): Parts => Object.fromEntries(Object.entries(haveData(locale).items).filter(([, item]) => item.kind === 'component'));
+
+/** Méta avec cette chose déjà en main ; null si elle n'y est pas proposée. */
 export function haveLink(id: string, locale: string): { href: string; name: string } | null {
   const data = haveData(locale);
   const have = add(EMPTY, id, data);
-  return countAll(have) ? { href: `/have?${writeHave(have)}`, name: (data.items[id] ?? data.units[id]).name } : null;
+  return countAll(have) ? { href: `/meta?${writeHave(have)}`, name: (data.items[id] ?? data.units[id]).name } : null;
 }

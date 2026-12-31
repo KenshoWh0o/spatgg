@@ -20,7 +20,7 @@ export const NOTHING: Seen = [null, null, null];
 
 export type FamilyKey = 'augments' | 'items' | 'economy' | 'champions' | 'other';
 /** Où aller avec cette rencontre ; `filter` : le filtre à régler sur la page d'arrivée (lib/remember). */
-export type NextStep = { key: 'recipes' | 'bestItems' | 'radiant' | 'have' | 'reroll' | 'rerollComps' | 'fives' | 'library'; href: string; filter?: [name: string, value: string] };
+export type NextStep = { key: 'recipes' | 'bestItems' | 'radiant' | 'hand' | 'reroll' | 'rerollComps' | 'fives' | 'library'; href: string; filter?: [name: string, value: string] };
 /** Sans champion hôte, un signe dit ce que la rencontre donne. */
 export type Sign = { cost: number } | { icon: IconName } | { image: string } | { rank: AugmentTier };
 export type Encounter = {

@@ -499,6 +499,9 @@ Patch, Outils. « J'ai quoi ? » n'en est plus une ; Patch prend sa place dans l
 | Page « J'ai quoi ? » | Méta, bouton « Mes objets » |
 | Mur de barres (J'ai quoi ?) | « 9 des 10 meilleures », à côté de l'objet à fabriquer, et la liste reclassée |
 | Phrases sous chaque compo (J'ai quoi ?) : champions joués ou non, objets inutilisés | Les champions qu'on a sont les seuls éclairés dans les unités de la ligne ; un objet inutilisé n'y apparaît pas |
+| Ordre « Sert le plus » (J'ai quoi ?) | Un seul ordre, « Avec mes objets » : il compte déjà ce qui sert. Les quatre tris par chiffre restent à côté |
+| « Tes premiers objets, sans fermer de porte », la main vide (J'ai quoi ?) | Stats, Objets ; dès le premier composant, le panneau dit quoi fabriquer |
+| Au téléphone, le style et le second chiffre d'une compo, quand des objets sont en main | La fiche ; sans objet en main, la ligne les montre |
 | Mur de la forme (Profil) | Les 20 dernières places, et une courbe fine sur 10 ou 20 parties |
 | Page d'accueil des outils | Les cinq onglets |
 

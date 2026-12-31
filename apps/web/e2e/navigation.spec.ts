@@ -29,7 +29,7 @@ test('changer de langue garde la page et ce qu’on y a réglé', async ({ page 
 });
 
 test('les anciennes adresses mènent à leur remplaçante, en français et en anglais', async ({ page }) => {
-  for (const [from, to] of [['/emblems', '/have'], ['/profile', '/players'], ['/tools/encounters', '/tools/openings'], ['/stats/unlocks', '/tools/openings'], ['/en/emblems', '/en/have']] as const) {
+  for (const [from, to] of [['/have', '/meta'], ['/emblems', '/meta'], ['/profile', '/players'], ['/tools/encounters', '/tools/openings'], ['/stats/unlocks', '/tools/openings'], ['/en/emblems', '/en/meta']] as const) {
     await open(page, from);
     expect(new URL(page.url()).pathname, from).toBe(to);
   }

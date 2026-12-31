@@ -1,6 +1,10 @@
-/** Adresses de la première version du site, gardées dans des messages ou des favoris. Lu par next.config.ts. */
+/**
+ * Adresses des versions d'avant, gardées dans des messages ou des favoris. Ce qui suit le « ? » est gardé : les objets en
+ * main de /have arrivent dans Méta. Lu par next.config.ts.
+ */
 const MOVED = {
-  '/emblems': '/have',
+  '/have': '/meta',
+  '/emblems': '/meta',
   '/profile': '/players',
   '/stats/champions': '/stats',
   '/stats/emblems': '/stats/items',

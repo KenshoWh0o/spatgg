@@ -16,7 +16,8 @@ const MESSAGES = { fr, en };
 
 const PAGES: { href: string; icon: IconName; key: keyof typeof fr.search.pages }[] = [
   { href: '/meta', icon: 'meta', key: 'meta' },
-  { href: '/have', icon: 'have', key: 'have' },
+  // « Mes objets » est un panneau de Méta : cette adresse l'ouvre, sans rien mettre en main.
+  { href: '/meta?c=', icon: 'bag', key: 'hand' },
   { href: '/players', icon: 'players', key: 'players' },
   { href: '/patch', icon: 'patch', key: 'patch' },
   { href: '/stats', icon: 'stats', key: 'stats' },
